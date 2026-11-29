@@ -1,64 +1,41 @@
 # ACCT — AliceSoft Character Completion Tracker
 
-ACCT is a portable Windows Forms application for tracking character recruitment and character-clear progress in AliceSoft games. It keeps character data in JSON and saves player progress separately in `ProgressSaveFile` beside the application.
+ACCT is a portable Windows tracker for character recruitment, Character Clear, and CG or event progress.
 
-Character notes can point out missable events, betrayal conditions, or character-death risks. They are not a complete campaign walkthrough and cannot guarantee that every mistake or accidental death will be prevented. A full walkthrough is outside ACCT’s current scope.
+## Quick start
+
+1. Extract the release folder and run `ACCT.exe`.
+2. Open **Game** and choose DaiAkuji, DaiBanchou, DaiTeikoku, or Sengoku Rance. DaiAkuji opens by default.
+3. Select a character and check off objectives as you complete them. Progress is saved automatically.
+
+![ACCT showing the DaiAkuji character gallery on the left and Aoba Youko’s profile and checklists on the right](docs/acct-screenshot.jpg)
 
 ## Features
 
-- **Three-column character gallery** with search, completion-status filters, and a multi-select affiliation filter.
-- **Sorting and favorites.** Choose affiliation or alphabetical order; favorites stay at the top independently of the selected status and affiliation filters.
-- **Character profiles** with recruitment information, character-clear steps, notes, event and CG lists, custom fields, and images.
-- **Separate recruitment and character-clear checklists.** Informational notes and sub-bullets can be shown without adding progress checkboxes.
-- **Keyboard navigation** through the gallery with the arrow keys when the search field is not focused.
-- **Portable, per-game and per-profile progress** stored under `ProgressSaveFile` next to the application. Generated gallery thumbnails are cached there too.
-- **JSON validation** from **Options → Validate JSON Files**. The report includes field paths and source locations where available; image-path problems are warnings, since missing portraits can be intentional.
-- **Anchor Mode** from **Options → Anchor to AliceSoft Game**. Open a supported AliceSoft game in windowed mode, then use this option to place ACCT’s gallery and details beside the game and keep them aligned as the game window moves. Select **Exit Anchor Mode** to restore the normal layout.
-- **English, Italian, Spanish, Simplified Chinese, and Japanese interface languages.** Database text is shown as written in JSON and is not translated. The Italian, Spanish, Chinese, and Japanese interface translations are machine-translated; English is the original interface language.
+- **Four included games** — DaiAkuji, DaiBanchou, DaiTeikoku, and Sengoku Rance.
+- **Separate progress tracking** — track recruitment, Character Clear, and CGs or events with individual checklists.
+- **Searchable character gallery** — find characters by name, pin favorites, change the sort order, and filter by status, affiliation, route, or tags.
+- **Anchor Mode** — place the gallery and character details on either side of a supported game window.
+- **Custom game profiles** — use the standalone ACCT Database Editor to create character databases with portraits, checklists, and custom metadata.
 
-The interface is built with C# and Windows Forms on .NET Framework 4.8.
+## Finding characters
 
-## Custom game data
+- Search by name or narrow the gallery by status, affiliation, route, or tags. Route filters appear for profiles that define routes. Use the arrow keys to move through the gallery when the search box is out of focus.
+- Use **Sorting** to switch between affiliation and alphabetical order. Favorites stay at the top of the results. If affiliation headers are enabled, click a header to collapse its group and the group counter to reopen it. Turn off **Show affiliation headers** under **Sorting** to use the affiliation filter.
+- Character notes can flag missable events and other risks. For campaign steps, consult a walkthrough. The bundled databases vary in coverage. See the [game sources](GameData/README.md) for references and known gaps.
 
-Choose **Game → Custom Game...** and select a `characters.json`. Selecting `ui.json` in the same folder is also supported; ACCT uses the adjacent character database. Keep custom data and assets together, for example:
+## Playing with ACCT open
 
-```text
-My Custom Game/
-  characters.json
-  ui.json                 (optional)
-  images/
-  thumbnails/             (optional)
-```
+Open a supported AliceSoft game in windowed mode, then choose **Options → Anchor to AliceSoft Game**. ACCT places the gallery and character details beside the game and follows its window. Use **Exit Anchor Mode** to restore the usual layout.
 
-Image paths are relative to the folder containing `characters.json`. A thumbnail with the same filename in `thumbnails/` is used automatically; `ThumbnailPath` can specify another path. See [CUSTOM_GAMES.md](CUSTOM_GAMES.md) and [THUMBNAILS.md](THUMBNAILS.md) for the JSON format and image options.
+The interface supports English, Italian, Spanish, Simplified Chinese, and Japanese. Character text uses the language of the database.
 
-The optional `CustomFields` list adds game-specific display-only labels and values. Section and field labels can be customized in `ui.json`. ACCT does not include an editor for `ui.json`. Not yet at least.
+## Backing up progress
 
-A separate prototype for editing character records is in the repository at `tools/CharacterDatabaseEditor/`; it does not edit progress saves or `ui.json`.
+Keep a copy of the `ProgressSaveFile` folder next to `ACCT.exe`. **Options → Open Progress Folder** opens the active game's save folder. If you move or rename a custom database, ACCT may open a separate progress slot because it identifies custom profiles by their file path.
 
-## Progress and portability
+## Custom games and further help
 
-Progress, selected game, collapsed-section preferences, and generated thumbnail cache are stored in `ProgressSaveFile` next to the executable. Custom-game progress is separated by database profile. Keep this folder when backing up or moving an installation whose progress you want to retain.
-
-## Included games
-
-This build includes these game databases under `GameData/`:
-
-- **DaiAkuji**
-- **DaiBanchou**
-- **DaiTeikoku**
-- **Sengoku Rance**
-- **Custom Game** for user-provided databases
-
-Choose a built-in title from the **Game** menu. The databases are works in progress and can differ in completeness; consult each game folder’s `SOURCE.md` for sourcing and known gaps. Info is taken from the Alicesoft Wiki.
-
-## Getting started
-
-1. Run `ACCT.exe` on Windows.
-2. DaiAkuji opens by default.
-3. Choose a built-in game from **Game**, or choose **Game → Custom Game...** to load another database.
-
-## Screenshot
-![description](https://i.ibb.co/JRxB3vV3/Cattura2.jpg)
-> [!NOTE]
-> This project is a work in progress. Features, UI and screenshots are subject to change.
+- **Game → Custom Game…** opens a custom profile. Select its `characters.json` or the accompanying `ui.json`.
+- Use the standalone **ACCT Database Editor** to create or edit custom profiles. See the [custom game guide](CUSTOM_GAMES.md) for setup, JSON formats, and validation.
+- See the [thumbnail guide](THUMBNAILS.md) for image paths, transparency, and the crop tool.
