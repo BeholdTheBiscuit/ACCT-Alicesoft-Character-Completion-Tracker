@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACCT — Thumbnail Crop Preview</title>
+  <style>
+    :root { color-scheme: light; --ink:#1e2931; --muted:#687681; --line:#d8e0e4; --green:#399769; --pale:#eef7f1; --paper:#fff; --bg:#f3f6f7; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 "Segoe UI",system-ui,sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:18px 24px; }
+    header h1 { margin:0; font-size:21px; font-weight:650; }
+    header p { margin:4px 0 0; color:var(--muted); }
+    main { max-width:1180px; margin:20px auto; padding:0 18px 28px; }
+    .loaders,.workspace { display:grid; gap:16px; }
+    .loaders { grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); margin-bottom:16px; }
+    .workspace { grid-template-columns:minmax(280px,360px) minmax(300px,1fr); align-items:start; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:0 2px 8px #20313b0a; }
+    h2 { margin:0 0 12px; font-size:16px; }
+    label { display:block; margin:11px 0 5px; font-size:13px; font-weight:600; }
+    input[type=file],select { width:100%; font:inherit; }
+    select { padding:8px; border:1px solid var(--line); border-radius:7px; background:#fff; }
+    .hint,.muted { color:var(--muted); font-size:12px; }
+    .status { margin:9px 0 0; color:var(--muted); font-size:13px; min-height:19px; }
+    .field { display:grid; grid-template-columns:1fr 74px; gap:10px; align-items:center; }
+    input[type=range] { width:100%; accent-color:var(--green); }
+    input[type=number] { width:74px; padding:5px 6px; border:1px solid var(--line); border-radius:6px; font:inherit; text-align:right; }
+    .readout { padding:10px 11px; margin-top:12px; border-radius:8px; background:var(--pale); color:#245c40; font:13px ui-monospace,Consolas,monospace; }
+    button { border:0; border-radius:7px; padding:9px 13px; color:#fff; background:var(--green); font:600 14px "Segoe UI",sans-serif; cursor:pointer; }
+    button:hover { background:#2f8059; }
+    button:disabled { background:#9ba9a1; cursor:not-allowed; }
+    .secondary { background:#e9eef0; color:var(--ink); }
+    .secondary:hover { background:#dce5e8; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .preview-grid { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:16px; align-items:start; }
+    .canvas-wrap { min-height:300px; display:grid; place-items:center; border:1px dashed var(--line); border-radius:9px; background-color:#fff; background-image:linear-gradient(45deg,#f2f4f5 25%,transparent 25%),linear-gradient(-45deg,#f2f4f5 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f2f4f5 75%),linear-gradient(-45deg,transparent 75%,#f2f4f5 75%); background-size:20px 20px; background-position:0 0,0 10px,10px -10px,-10px 0; overflow:hidden; }
+    #sourceCanvas { display:block; max-width:100%; max-height:620px; cursor:crosshair; touch-action:none; }
+    .thumb-wrap { text-align:center; }
+    .thumb-previews { display:flex; justify-content:center; align-items:flex-end; gap:14px; margin-top:10px; }
+    .thumb-preview-item { text-align:center; color:var(--muted); font-size:12px; }
+    #thumbCanvas { display:block; width:100px; height:100px; max-width:100%; margin:0 auto 6px; border:1px solid var(--line); background:#fff; image-rendering:auto; }
+    #galleryCanvas { display:block; width:76px; height:76px; max-width:100%; margin:0 auto 6px; border:1px solid var(--line); background:#fff; image-rendering:auto; }
+    .thumb-label { font-weight:650; }
+    .empty { color:var(--muted); text-align:center; padding:42px 18px; }
+    @media (max-width:760px) { .workspace,.preview-grid { grid-template-columns:1fr; } .thumb-wrap { order:-1; } .canvas-wrap { min-height:220px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ACCT Thumbnail Crop Preview</h1>
+    <p>Adjust the crop with the sliders or drag the square over the image. The preview follows ACCT's thumbnail rules.</p>
+  </header>
+  <main>
+    <section class="loaders">
+      <div class="card">
+        <label for="jsonFile">1. Load characters.json</label>
+        <input id="jsonFile" type="file" accept=".json,application/json">
+        <p class="hint">The file is read locally in your browser and is not uploaded anywhere.</p>
+      </div>
+      <div class="card">
+        <label for="imageFolder">2. Select the image folder</label>
+        <input id="imageFolder" type="file" accept="image/*" webkitdirectory directory multiple>
+        <p class="hint">Select the <code>images</code> folder used by the database.</p>
+      </div>
+      <div class="card">
+        <label for="characterSelect">3. Character</label>
+        <select id="characterSelect" disabled><option>Load characters.json</option></select>
+        <label for="singleImage">Or choose an image manually</label>
+        <input id="singleImage" type="file" accept="image/*">
+        <p id="status" class="status">Load the JSON and image folder to begin.</p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="card">
+        <h2>Adjustments</h2>
+        <label for="cropSize">Zoom / crop size</label>
+        <div class="field"><input id="cropSize" type="range" min="1" max="300" value="120" disabled><input id="cropSizeNumber" type="number" step="1" min="1" max="300" value="120" disabled></div>
+        <label for="offsetX">Horizontal offset</label>
+        <div class="field"><input id="offsetX" type="range" min="-300" max="300" value="0" disabled><input id="offsetXNumber" type="number" step="1" value="0" disabled></div>
+        <label for="offsetY">Vertical offset</label>
+        <div class="field"><input id="offsetY" type="range" min="-300" max="300" value="0" disabled><input id="offsetYNumber" type="number" step="1" value="0" disabled></div>
+        <div id="readout" class="readout">Crop: —</div>
+        <div class="actions">
+          <button id="downloadJson" disabled>Download updated characters.json</button>
+          <button id="resetButton" class="secondary" disabled>Reset to original values</button>
+        </div>
+        <p class="hint">Positive X moves the crop right; positive Y moves it down. A smaller crop zooms in. You can drag the square over the image. Changes are kept in memory as you switch characters; download the JSON once when you're done.</p>
+      </div>
+
+      <div class="card">
+        <div class="preview-grid">
+          <div>
+            <h2>Original image — drag the crop square</h2>
+            <div class="canvas-wrap"><canvas id="sourceCanvas" hidden></canvas><div id="emptySource" class="empty">Load characters.json and the image folder to see a preview.</div></div>
+          </div>
+          <div class="thumb-wrap">
+            <h2>Gallery preview</h2>
+            <div class="thumb-previews">
+              <div class="thumb-preview-item"><canvas id="thumbCanvas" width="100" height="100"></canvas>Generated: 100 × 100</div>
+              <div class="thumb-preview-item"><canvas id="galleryCanvas" width="76" height="76"></canvas>In gallery: 76 × 76</div>
+            </div>
+            <div class="muted">The second preview is shown at the gallery PictureBox's actual display size. It may look slightly more pixelated here than it does in ACCT because browser and Windows image scaling can differ.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const jsonFile = byId('jsonFile'), imageFolder = byId('imageFolder'), singleImage = byId('singleImage');
+      const characterSelect = byId('characterSelect'), status = byId('status');
+      const sourceCanvas = byId('sourceCanvas'), sourceCtx = sourceCanvas.getContext('2d');
+      const thumbCanvas = byId('thumbCanvas'), thumbCtx = thumbCanvas.getContext('2d');
+      const galleryCanvas = byId('galleryCanvas'), galleryCtx = galleryCanvas.getContext('2d');
+      const cropSize = byId('cropSize'), cropSizeNumber = byId('cropSizeNumber');
+      const offsetX = byId('offsetX'), offsetXNumber = byId('offsetXNumber');
+      const offsetY = byId('offsetY'), offsetYNumber = byId('offsetYNumber');
+      const downloadJson = byId('downloadJson'), resetButton = byId('resetButton');
+      let database = null, databaseName = 'characters.json', imageFiles = [], currentImage = null;
+      let currentObjectUrl = null, selectedIndex = -1, dragStart = null, initialSettings = null;
+
+      function selectedCharacter() { return database && database[selectedIndex]; }
+      function setStatus(message) { status.textContent = message; }
+      function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+      function getSettings(character) {
+        const settings = character && character.Thumbnail ? character.Thumbnail : {};
+        return { CropOffsetX: Number(settings.CropOffsetX) || 0, CropOffsetY: Number(settings.CropOffsetY) || 0, CropSize: Number(settings.CropSize) || 120 };
+      }
+      function setNumberPair(slider, number, value) {
+        const min = Number(slider.min), max = Number(slider.max);
+        const safe = clamp(Math.round(value), min, max);
+        slider.value = String(safe); number.value = String(safe);
+      }
+      function configureRange(slider, number, min, max, value) {
+        slider.min = String(min); slider.max = String(max);
+        number.min = String(min); number.max = String(max);
+        slider.disabled = number.disabled = false;
+        setNumberPair(slider, number, value);
+      }
+      function setSettingsControls(settings) {
+        if (!currentImage) return;
+        const maxSize = Math.min(currentImage.naturalWidth, currentImage.naturalHeight);
+        configureRange(cropSize, cropSizeNumber, 1, maxSize, clamp(settings.CropSize, 1, maxSize));
+        const offsetLimit = Math.max(currentImage.naturalWidth, currentImage.naturalHeight);
+        configureRange(offsetX, offsetXNumber, -offsetLimit, offsetLimit, settings.CropOffsetX);
+        configureRange(offsetY, offsetYNumber, -offsetLimit, offsetLimit, settings.CropOffsetY);
+        initialSettings = { CropOffsetX: settings.CropOffsetX, CropOffsetY: settings.CropOffsetY, CropSize: settings.CropSize || 120 };
+        resetButton.disabled = false;
+        downloadJson.disabled = !database;
+      }
+      function readControls() {
+        return { CropOffsetX: Math.round(Number(offsetXNumber.value) || 0), CropOffsetY: Math.round(Number(offsetYNumber.value) || 0), CropSize: Math.round(Number(cropSizeNumber.value) || 120) };
+      }
+      function currentCrop() {
+        const width = currentImage.naturalWidth, height = currentImage.naturalHeight;
+        const size = Math.min(Math.round(Number(cropSizeNumber.value) || 120), width, height);
+        const x = clamp(Math.floor((width - size) / 2) + Math.round(Number(offsetXNumber.value) || 0), 0, width - size);
+        const y = clamp(Math.min(20, height - size) + Math.round(Number(offsetYNumber.value) || 0), 0, height - size);
+        return { x, y, size, width, height };
+      }
+      function draw() {
+        if (!currentImage) return;
+        const crop = currentCrop();
+        const fit = Math.min(1, 560 / crop.width, 620 / crop.height);
+        sourceCanvas.width = Math.max(1, Math.round(crop.width * fit));
+        sourceCanvas.height = Math.max(1, Math.round(crop.height * fit));
+        sourceCanvas.style.width = sourceCanvas.width + 'px';
+        sourceCanvas.style.height = sourceCanvas.height + 'px';
+        sourceCanvas.hidden = false;
+        byId('emptySource').hidden = true;
+        sourceCtx.clearRect(0, 0, sourceCanvas.width, sourceCanvas.height);
+        sourceCtx.fillStyle = '#fff'; sourceCtx.fillRect(0, 0, sourceCanvas.width, sourceCanvas.height);
+        sourceCtx.imageSmoothingEnabled = true;
+        sourceCtx.imageSmoothingQuality = 'high';
+        sourceCtx.drawImage(currentImage, 0, 0, sourceCanvas.width, sourceCanvas.height);
+
+        const scaleX = sourceCanvas.width / crop.width, scaleY = sourceCanvas.height / crop.height;
+        const rect = { x: crop.x * scaleX, y: crop.y * scaleY, width: crop.size * scaleX, height: crop.size * scaleY };
+        sourceCtx.fillStyle = 'rgba(12, 21, 25, .38)';
+        sourceCtx.fillRect(0, 0, sourceCanvas.width, rect.y);
+        sourceCtx.fillRect(0, rect.y + rect.height, sourceCanvas.width, sourceCanvas.height - rect.y - rect.height);
+        sourceCtx.fillRect(0, rect.y, rect.x, rect.height);
+        sourceCtx.fillRect(rect.x + rect.width, rect.y, sourceCanvas.width - rect.x - rect.width, rect.height);
+        sourceCtx.strokeStyle = '#38a873'; sourceCtx.lineWidth = 2;
+        sourceCtx.strokeRect(rect.x + 1, rect.y + 1, Math.max(0, rect.width - 2), Math.max(0, rect.height - 2));
+
+        thumbCtx.fillStyle = '#fff'; thumbCtx.fillRect(0, 0, 100, 100);
+        thumbCtx.imageSmoothingEnabled = true; thumbCtx.imageSmoothingQuality = 'high';
+        thumbCtx.drawImage(currentImage, crop.x, crop.y, crop.size, crop.size, 0, 0, 100, 100);
+        galleryCtx.fillStyle = '#fff'; galleryCtx.fillRect(0, 0, 76, 76);
+        galleryCtx.imageSmoothingEnabled = true; galleryCtx.imageSmoothingQuality = 'high';
+        galleryCtx.drawImage(thumbCanvas, 0, 0, 100, 100, 0, 0, 76, 76);
+        byId('readout').textContent = `Effective crop: X ${crop.x}, Y ${crop.y}, ${crop.size} × ${crop.size} px`;
+        const character = selectedCharacter();
+        if (character) character.Thumbnail = readControls();
+      }
+      function findImage(character) {
+        const imagePath = String(character.ImagePath || '').replace(/\\/g, '/').replace(/^\.\//, '').toLowerCase();
+        const exact = imageFiles.find(file => file.webkitRelativePath.toLowerCase().endsWith('/' + imagePath));
+        if (exact) return exact;
+        const basename = imagePath.split('/').pop();
+        return imageFiles.find(file => file.name.toLowerCase() === basename);
+      }
+      function loadImageFile(file) {
+        if (!file) return;
+        if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+        currentObjectUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          currentImage = image;
+          setSettingsControls(getSettings(selectedCharacter()));
+          draw();
+          setStatus(`${selectedCharacter()?.Name || file.name} — ${image.naturalWidth} × ${image.naturalHeight} px`);
+        };
+        image.onerror = () => setStatus('Could not read this image.');
+        image.src = currentObjectUrl;
+      }
+      function chooseCharacter(index) {
+        selectedIndex = Number(index);
+        const character = selectedCharacter();
+        if (!character) return;
+        const file = findImage(character);
+        if (file) {
+          loadImageFile(file);
+        } else {
+          currentImage = null;
+          sourceCanvas.hidden = true;
+          byId('emptySource').hidden = false;
+          [cropSize,cropSizeNumber,offsetX,offsetXNumber,offsetY,offsetYNumber,resetButton].forEach(control => control.disabled = true);
+          byId('emptySource').textContent = `Image not found for “${character.Name}”. Choose it manually above.`;
+          setStatus(`Image not found: ${character.ImagePath || '(empty ImagePath)'}`);
+          downloadJson.disabled = false;
+        }
+      }
+
+      jsonFile.addEventListener('change', async () => {
+        const file = jsonFile.files && jsonFile.files[0]; if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (!Array.isArray(parsed)) throw new Error('The JSON does not contain a character list.');
+          database = parsed; databaseName = file.name;
+          characterSelect.innerHTML = '';
+          database.forEach((character, index) => {
+            const option = document.createElement('option');
+            option.value = String(index); option.textContent = character.Name || `Personaggio ${index + 1}`;
+            characterSelect.appendChild(option);
+          });
+          characterSelect.disabled = database.length === 0;
+          downloadJson.disabled = false;
+          if (database.length) chooseCharacter(0);
+          setStatus(`Loaded ${database.length} characters from ${file.name}.`);
+        } catch (error) { setStatus(`JSON error: ${error.message}`); }
+      });
+      imageFolder.addEventListener('change', () => {
+        imageFiles = Array.from(imageFolder.files || []);
+        if (selectedCharacter()) chooseCharacter(selectedIndex);
+        setStatus(`Loaded ${imageFiles.length} files from the selected folder.`);
+      });
+      singleImage.addEventListener('change', () => {
+        const file = singleImage.files && singleImage.files[0]; if (file) loadImageFile(file);
+      });
+      characterSelect.addEventListener('change', () => chooseCharacter(characterSelect.value));
+      [[cropSize,cropSizeNumber],[offsetX,offsetXNumber],[offsetY,offsetYNumber]].forEach(([slider,number]) => {
+        slider.addEventListener('input', () => { number.value = slider.value; draw(); });
+        number.addEventListener('input', () => { if (number.value !== '') { slider.value = number.value; draw(); } });
+        number.addEventListener('change', () => { setNumberPair(slider, number, number.value); draw(); });
+      });
+      resetButton.addEventListener('click', () => {
+        if (!currentImage || !initialSettings) return;
+        setSettingsControls(initialSettings); draw();
+      });
+      downloadJson.addEventListener('click', () => {
+        if (!database) return;
+        const blob = new Blob([JSON.stringify(database, null, 2) + '\n'], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob); link.download = databaseName;
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      });
+      sourceCanvas.addEventListener('pointerdown', event => {
+        if (!currentImage) return;
+        const crop = currentCrop(), bounds = sourceCanvas.getBoundingClientRect();
+        const sx = sourceCanvas.width / bounds.width, sy = sourceCanvas.height / bounds.height;
+        const px = (event.clientX - bounds.left) * sx, py = (event.clientY - bounds.top) * sy;
+        const scale = sourceCanvas.width / crop.width;
+        const rect = { x: crop.x * scale, y: crop.y * scale, size: crop.size * scale };
+        if (px >= rect.x && px <= rect.x + rect.size && py >= rect.y && py <= rect.y + rect.size) {
+          dragStart = { x:event.clientX, y:event.clientY, offsetX:Number(offsetXNumber.value)||0, offsetY:Number(offsetYNumber.value)||0, scale:scale / sx };
+          sourceCanvas.setPointerCapture(event.pointerId);
+        }
+      });
+      sourceCanvas.addEventListener('pointermove', event => {
+        if (!dragStart) return;
+        const dx = (event.clientX - dragStart.x) / dragStart.scale;
+        const dy = (event.clientY - dragStart.y) / dragStart.scale;
+        setNumberPair(offsetX, offsetXNumber, dragStart.offsetX + dx);
+        setNumberPair(offsetY, offsetYNumber, dragStart.offsetY + dy);
+        draw();
+      });
+      ['pointerup','pointercancel','lostpointercapture'].forEach(name => sourceCanvas.addEventListener(name, () => { dragStart = null; }));
+
+    })();
+  </script>
+</body>
+</html>

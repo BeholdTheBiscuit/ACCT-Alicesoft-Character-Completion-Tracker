@@ -1,0 +1,105 @@
+{
+  "MetadataFields": [
+    {
+      "Key": "area",
+      "Label": {
+        "en": "Area"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "range",
+      "Label": {
+        "en": "Range"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "brothelAvailability",
+      "Label": {
+        "en": "Brothel Availability"
+      },
+      "VisibleInProfile": false,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "captureRegion",
+      "Label": {
+        "en": "Capture Region"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "loyaltyType",
+      "Label": {
+        "en": "Loyalty Type"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "custom:Class",
+      "Label": {
+        "default": "Class"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "custom:Age",
+      "Label": {
+        "default": "Age"
+      },
+      "VisibleInProfile": false,
+      "VisibleInBiography": true,
+      "IncludeInFilters": false
+    },
+    {
+      "Key": "custom:Race~hidden",
+      "Label": {
+        "default": "Race"
+      },
+      "VisibleInProfile": false,
+      "IncludeInFilters": true,
+      "VisibleInBiography": true
+    },
+    {
+      "Key": "custom:Sex~hidden",
+      "Label": {
+        "default": "Sex"
+      },
+      "VisibleInProfile": false,
+      "IncludeInFilters": true,
+      "VisibleInBiography": true
+    },
+    {
+      "Key": "custom:Japanese name~excluded",
+      "Label": {
+        "default": "Japanese name"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": false
+    },
+    {
+      "Key": "custom:Romanization~excluded",
+      "Label": {
+        "default": "Romanization"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": false
+    }
+  ],
+  "GalleryMarkers": {
+    "CG": {
+      "Text": "EV"
+    }
+  },
+  "OverlayMarkers": {
+    "CG": {
+      "Text": "EV"
+    }
+  }
+}

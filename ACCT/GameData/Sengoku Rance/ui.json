@@ -1,0 +1,136 @@
+{
+  "SkillMetadataFields": [
+    {
+      "Key": "AvailableByDefault",
+      "Label": "Default availability",
+      "Type": "Boolean",
+      "TrueTooltipText": "Available by default.",
+      "FalseTooltipText": "Not available by default.",
+      "ShowInTooltip": true,
+      "ShowTrueValue": false,
+      "Icon": "lock"
+    },
+    {
+      "Key": "DungeonOnly",
+      "Label": "Battle type",
+      "Type": "Boolean",
+      "TrueTooltipText": "Dungeon battles only.",
+      "ShowInTooltip": true,
+      "ShowTrueValue": true,
+      "Icon": "dungeon"
+    },
+    {
+      "Key": "CanBeLost",
+      "Label": "Availability",
+      "Type": "Boolean",
+      "TrueTooltipText": "Can be permanently lost.",
+      "ShowInTooltip": true,
+      "ShowTrueValue": true,
+      "Icon": "warning"
+    },
+    {
+      "Key": "UpgradeOf",
+      "Label": "Upgrade of",
+      "Type": "Text",
+      "ShowInTooltip": true,
+      "Icon": "info"
+    },
+    {
+      "Key": "SkillChange",
+      "Label": "Skill change",
+      "Type": "Text",
+      "ShowInTooltip": true,
+      "Icon": "info"
+    },
+    {
+      "Key": "LossCondition",
+      "Label": "Availability",
+      "Type": "Text",
+      "ShowInTooltip": true,
+      "Icon": "warning"
+    },
+    {
+      "Key": "BattleContext",
+      "Label": "Usage",
+      "Type": "Text",
+      "ShowInTooltip": true,
+      "Icon": "info"
+    }
+  ],
+  "MetadataFields": [
+    {
+      "Key": "area",
+      "Label": {
+        "en": "Area"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "range",
+      "Label": {
+        "en": "Range"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "brothelAvailability",
+      "Label": {
+        "en": "Brothel Availability"
+      },
+      "VisibleInProfile": false,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "captureRegion",
+      "Label": {
+        "en": "Capture Region"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "loyaltyType",
+      "Label": {
+        "en": "Loyalty Type"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "custom:Class",
+      "Label": {
+        "default": "Class"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": true
+    },
+    {
+      "Key": "custom:Japanese name~excluded",
+      "Label": {
+        "default": "Japanese name"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": false
+    },
+    {
+      "Key": "custom:Romanization~excluded",
+      "Label": {
+        "default": "Romanization"
+      },
+      "VisibleInProfile": true,
+      "IncludeInFilters": false
+    },
+    {
+      "Key": "affiliation",
+      "Label": {
+        "en": "Affiliation",
+        "it": "Affiliazione"
+      },
+      "VisibleInProfile": false,
+      "IncludeInFilters": false
+    }
+  ],
+  "AffiliationFieldKey": "affiliation"
+}
