@@ -22,7 +22,7 @@ ACCT is a portable Windows tracker for character recruitment, Character Clear, a
 
 - Search by name or narrow the gallery by status, affiliation, route, or tags. Route filters appear for profiles that define routes. Use the arrow keys to move through the gallery when the search box is out of focus.
 - Use **Sorting** to switch between affiliation and alphabetical order. Favorites stay at the top of the results. If affiliation headers are enabled, click a header to collapse its group and the group counter to reopen it. Turn off **Show affiliation headers** under **Sorting** to use the affiliation filter.
-- Character notes can flag missable events and other risks. For campaign steps, consult a walkthrough. The bundled databases vary in coverage. See the [game sources](GameData/README.md) for references and known gaps.
+- Character notes can flag missable events and other risks. For campaign steps, consult a walkthrough. The bundled databases vary in coverage. See the [game sources](ACCT/GameData/README.md) for references and known gaps.
 
 ## Playing with ACCT open
 
@@ -37,5 +37,5 @@ Keep a copy of the `ProgressSaveFile` folder next to `ACCT.exe`. **Options → O
 ## Custom games and further help
 
 - **Game → Custom Game…** opens a custom profile. Select its `characters.json` or the accompanying `ui.json`.
-- Use the standalone **ACCT Database Editor** to create or edit custom profiles. See the [custom game guide](CUSTOM_GAMES.md) for setup, JSON formats, and validation.
-- See the [thumbnail guide](THUMBNAILS.md) for image paths, transparency, and the crop tool.
+- Use the standalone **ACCT Database Editor** to create or edit custom profiles. See the [custom game guide](ACCT/CUSTOM_GAMES.md) for setup, JSON formats, and validation.
+- See the [thumbnail guide](ACCT/THUMBNAILS.md) for image paths, transparency, and the crop tool.
