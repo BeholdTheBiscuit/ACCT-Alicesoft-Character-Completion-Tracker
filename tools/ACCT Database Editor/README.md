@@ -4,6 +4,8 @@ Create or edit the character data, interface settings, and routes for an ACCT cu
 
 ## Quick start
 
+The editor requires **.NET Framework 4.8 or 4.8.1** on Windows. If it is missing, install the Runtime. [Microsoft .NET Framework 4.8 download](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48)
+
 1. Run `ACCTDatabaseEditor.exe`. Choose **File → New custom game…**, enter a game name, and choose a folder.
 2. Fill in the first character or click **Add character** to add another. **Name** is the only required character field.
 3. To add a portrait, open **Images & extras** and use **Import image…** on the **Gallery image** row. This copies the image into the profile folder.
