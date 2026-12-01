@@ -53,7 +53,7 @@ namespace AliceSoftCharacterCompletionTracker
         private void CheckQuickFilterHover(Point cursor)
         {
             var quickButtons = new Rectangle(0, 0, quickScopeButton.Right, PanelStatusFilter.ClientSize.Height);
-            if (!PanelStatusFilter.Visible || !PanelStatusFilter.IsHandleCreated ||
+            if (anchorFilterMouseHook != null || !PanelStatusFilter.Visible || !PanelStatusFilter.IsHandleCreated ||
                 !quickButtons.Contains(PanelStatusFilter.PointToClient(cursor)) ||
                 WindowFromPoint(cursor) != PanelStatusFilter.Handle)
             {
@@ -214,9 +214,8 @@ namespace AliceSoftCharacterCompletionTracker
                     });
             }
 
-            popup.Show(anchor, new Point(0, anchor.Height));
-            PositionFilterPopup(popup, anchor);
-            affiliationFocusMonitor.Start();
+            ShowFilterPopup(popup, anchor);
+            StartFilterPopupMonitor();
         }
 
         private string GetAdvancedScopeLabel(CompletionScope scope)
@@ -470,9 +469,8 @@ namespace AliceSoftCharacterCompletionTracker
                 BeginInvoke(new Action(popup.Dispose));
             };
             UpdatePopup();
-            popup.Show(advancedStatusFilterButton, new Point(0, advancedStatusFilterButton.Height));
-            PositionFilterPopup(popup, advancedStatusFilterButton);
-            affiliationFocusMonitor.Start();
+            ShowFilterPopup(popup, advancedStatusFilterButton);
+            StartFilterPopupMonitor();
             (galleryFilters.MatchAnyAdvancedCondition ? any : all).Focus();
         }
     }

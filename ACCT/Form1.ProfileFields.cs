@@ -100,6 +100,7 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ReflowProfileFields()
         {
+            profileFieldsReflowPending = false;
             if (profileFieldsHost == null || profileFieldsHost.IsDisposed || LabelCompletionStatus == null) return;
 
             int width = Math.Max(1, LabelCharacterName.Width);

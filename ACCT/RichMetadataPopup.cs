@@ -31,6 +31,9 @@ namespace AliceSoftCharacterCompletionTracker
         private readonly Font bodyFont;
         private readonly Font titleFont;
         private readonly Func<Point, bool> isOverLinkedText;
+        private OutsideMouseClickHook mouseHook;
+        private bool dismissQueued;
+        private readonly System.Diagnostics.Stopwatch focusOutsideGroup = new System.Diagnostics.Stopwatch();
         internal Control AnchorControl => anchor;
         protected override bool ShowWithoutActivation => true;
         protected override CreateParams CreateParams
@@ -38,7 +41,8 @@ namespace AliceSoftCharacterCompletionTracker
             get { var cp = base.CreateParams; cp.ExStyle |= 0x08000000 | 0x80; cp.Style |= 0x00040000; return cp; }
         }
 
-        public RichMetadataPopup(Control anchor, IEnumerable<TooltipBlock> source, Func<Point, bool> isOverLinkedText, string preferredFontFamily, string fontFile)
+        public RichMetadataPopup(Control anchor, IEnumerable<TooltipBlock> source, Func<Point, bool> isOverLinkedText,
+            string preferredFontFamily, string fontFile, Func<bool> keepOpenWithoutActiveOwner = null)
         {
             this.anchor = anchor;
             this.isOverLinkedText = isOverLinkedText;
@@ -88,23 +92,80 @@ namespace AliceSoftCharacterCompletionTracker
                 Math.Max(screen.Top + 4, Math.Min(top, screen.Bottom - Height - 4)));
             dismissTimer.Tick += (s, e) =>
             {
-                if (anchor.IsDisposed || !anchor.Visible) { Close(); return; }
-                if (Form.ActiveForm != anchor.FindForm() && Form.ActiveForm != this)
-                    Close();
+                if (anchor.IsDisposed || !anchor.Visible) { Dismiss("anchor hidden or disposed"); return; }
+                bool focusInGroup = Form.ActiveForm == anchor.FindForm() || Form.ActiveForm == this ||
+                    keepOpenWithoutActiveOwner?.Invoke() == true;
+                if (focusInGroup)
+                {
+                    focusOutsideGroup.Reset();
+                    return;
+                }
+
+                if (keepOpenWithoutActiveOwner == null)
+                {
+                    Dismiss("focus left owner");
+                    return;
+                }
+
+                // Windows can briefly activate another window between mouse-down
+                // and LinkClicked. Let that click finish before dismissing on focus alone.
+                if ((Control.MouseButtons & MouseButtons.Left) != 0 && isOverLinkedText(Cursor.Position))
+                {
+                    focusOutsideGroup.Reset();
+                    return;
+                }
+                if (!focusOutsideGroup.IsRunning) focusOutsideGroup.Start();
+                if (focusOutsideGroup.ElapsedMilliseconds >= 300) Dismiss("focus left anchor group");
             };
             Shown += (s, e) =>
             {
+                TraceDetailsPopup("shown", anchor);
                 Application.AddMessageFilter(this);
+                if (keepOpenWithoutActiveOwner != null)
+                    mouseHook = new OutsideMouseClickHook((point, button) =>
+                    {
+                        OnExternalMouseClick(point, button);
+                        return false;
+                    });
                 dismissTimer.Start();
             };
+            FormClosed += (s, e) => TraceDetailsPopup("closed: " + e.CloseReason, anchor);
             Disposed += (s, e) =>
             {
                 Application.RemoveMessageFilter(this);
+                mouseHook?.Dispose();
                 dismissTimer.Dispose();
                 titleFont.Dispose();
                 bodyFont.Dispose();
                 profileFont?.Dispose();
             };
+        }
+
+        private void OnExternalMouseClick(Point location, int kind)
+        {
+            if (dismissQueued || IsDisposed || Bounds.Contains(location) ||
+                (kind == 0x0201 && !anchor.IsDisposed && isOverLinkedText(location))) return;
+            dismissQueued = true;
+            BeginInvoke(new Action(() => { if (!IsDisposed) Dismiss("outside mouse hook: " + kind); }));
+        }
+
+        internal void Dismiss(string reason)
+        {
+            TraceDetailsPopup(reason, anchor);
+            Close();
+        }
+
+        [System.Diagnostics.Conditional("ANCHOR_DETAILS_TRACE")]
+        internal static void TraceDetailsPopup(string reason, Control anchor)
+        {
+            try
+            {
+                System.IO.File.AppendAllText(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                    "anchor-details-trace.log"), DateTime.Now.ToString("HH:mm:ss.fff") + " " + reason +
+                    " anchor=" + (anchor?.GetType().Name ?? "-") + Environment.NewLine);
+            }
+            catch (System.IO.IOException) { }
+            catch (UnauthorizedAccessException) { }
         }
 
         private void PopulateLabelContent(Panel panel, List<TooltipBlock> blocks, int contentWidth, ref int y)
@@ -187,7 +248,8 @@ namespace AliceSoftCharacterCompletionTracker
             if (message.Msg == leftButtonUp || message.Msg == rightButtonUp || message.Msg == middleButtonUp)
                 return false;
             bool leftClick = message.Msg == leftButtonDown || message.Msg == leftButtonDoubleClick;
-            if (!leftClick || target != anchor || !isOverLinkedText(Cursor.Position)) Close();
+            if (!leftClick || target != anchor || !isOverLinkedText(Cursor.Position))
+                Dismiss("outside ACCT click: " + message.Msg + " target=" + (target?.GetType().Name ?? "-"));
             return false;
         }
 
@@ -311,6 +373,51 @@ namespace AliceSoftCharacterCompletionTracker
                     }
                 }
             }
+        }
+    }
+    internal sealed class OutsideMouseClickHook : IDisposable
+    {
+        private readonly Func<Point, int, bool> onClick;
+        private readonly MouseHookCallback callback;
+        private IntPtr handle;
+
+        public OutsideMouseClickHook(Func<Point, int, bool> onClick)
+        {
+            this.onClick = onClick;
+            callback = OnMouseMessage;
+            handle = SetWindowsHookEx(14, callback, GetModuleHandle(null), 0);
+        }
+
+        public void Dispose()
+        {
+            if (handle == IntPtr.Zero) return;
+            UnhookWindowsHookEx(handle);
+            handle = IntPtr.Zero;
+        }
+
+        private delegate IntPtr MouseHookCallback(int code, IntPtr message, IntPtr data);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SetWindowsHookEx(int type, MouseHookCallback callback, IntPtr module, uint threadId);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr GetModuleHandle(string moduleName);
+
+        [DllImport("user32.dll")]
+        private static extern bool UnhookWindowsHookEx(IntPtr hook);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr CallNextHookEx(IntPtr hook, int code, IntPtr message, IntPtr data);
+
+        private IntPtr OnMouseMessage(int code, IntPtr message, IntPtr data)
+        {
+            int kind = message.ToInt32();
+            if (code >= 0 && (kind == 0x0201 || kind == 0x0204 || kind == 0x0207 || kind == 0x020B))
+            {
+                var point = new Point(Marshal.ReadInt32(data), Marshal.ReadInt32(data, sizeof(int)));
+                if (onClick(point, kind)) return new IntPtr(1);
+            }
+            return CallNextHookEx(IntPtr.Zero, code, message, data);
         }
     }
 }

@@ -39,10 +39,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -51,7 +48,20 @@
             "32",
             "124",
             "92%",
-            "26",
+            "26"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "35"
@@ -183,10 +193,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -195,7 +202,20 @@
             "1",
             "12",
             "5%",
-            "4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "75",
             "99",
             "15"
@@ -360,10 +380,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -372,7 +389,20 @@
             "28",
             "120",
             "25%",
-            "60",
+            "60"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "32"
@@ -526,10 +556,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -538,7 +565,20 @@
             "8",
             "90",
             "20",
-            "10",
+            "10"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "15"
@@ -694,10 +734,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -706,7 +743,20 @@
             "4",
             "150",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "10"
@@ -874,10 +924,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -886,7 +933,20 @@
             "15",
             "85",
             "78%",
-            "15",
+            "15"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "20",
             "8"
@@ -1068,10 +1128,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -1080,7 +1137,20 @@
             "20",
             "90",
             "30%",
-            "10",
+            "10"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "20",
             "20"
@@ -1263,10 +1333,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -1275,7 +1342,20 @@
             "24",
             "98",
             "24%",
-            "8",
+            "8"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "30",
             "18"
@@ -1458,10 +1538,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -1470,7 +1547,20 @@
             "14",
             "80",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "18"
@@ -1650,10 +1740,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -1662,7 +1749,20 @@
             "14",
             "96",
             "58%",
-            "24",
+            "24"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "28"
@@ -1833,10 +1933,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -1845,7 +1942,20 @@
             "36",
             "64",
             "12%",
-            "2",
+            "2"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "25"
@@ -2022,10 +2132,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -2034,7 +2141,20 @@
             "10",
             "80",
             "64%",
-            "16",
+            "16"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "15"
@@ -2215,10 +2335,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -2227,7 +2344,20 @@
             "16",
             "96",
             "12%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "16"
@@ -2395,10 +2525,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -2407,7 +2534,20 @@
             "26",
             "106",
             "94%",
-            "22",
+            "22"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "20",
             "20"
@@ -2578,10 +2718,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -2590,7 +2727,20 @@
             "32*",
             "68",
             "24%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "25"
@@ -2730,10 +2880,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -2742,7 +2889,20 @@
             "4",
             "60",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "30",
             "8"
@@ -2882,10 +3042,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -2894,7 +3051,20 @@
             "14",
             "64",
             "0%",
-            "4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "8"
@@ -3067,10 +3237,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -3079,7 +3246,20 @@
             "30",
             "92",
             "86%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "10",
             "40"
@@ -3274,10 +3454,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -3286,7 +3463,20 @@
             "23",
             "102",
             "30%",
-            "15",
+            "15"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "80",
             "12"
@@ -3472,10 +3662,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -3484,7 +3671,20 @@
             "27",
             "109",
             "64%",
-            "33",
+            "33"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "20"
@@ -3681,10 +3881,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -3693,7 +3890,20 @@
             "38",
             "124",
             "36%",
-            "20",
+            "20"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "20",
             "40"
@@ -3862,10 +4072,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -3874,7 +4081,20 @@
             "31",
             "99",
             "30%",
-            "16",
+            "16"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "20",
             "25"
@@ -4056,10 +4276,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -4068,7 +4285,20 @@
             "27",
             "87",
             "0%",
-            "13",
+            "13"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "25"
@@ -4229,10 +4459,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -4241,7 +4468,20 @@
             "1",
             "24",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "0",
             "50",
             "2"
@@ -4414,10 +4654,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -4426,7 +4663,20 @@
             "36",
             "110",
             "80%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "30"
@@ -4604,10 +4854,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -4616,7 +4863,20 @@
             "4",
             "80",
             "99%",
-            "34",
+            "34"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "10",
             "6"
@@ -4790,10 +5050,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -4802,7 +5059,20 @@
             "6",
             "60",
             "99%",
-            "38",
+            "38"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "50",
             "6"
@@ -4976,10 +5246,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -4988,7 +5255,20 @@
             "2",
             "70",
             "0%",
-            "30",
+            "30"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "6"
@@ -5132,10 +5412,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -5144,7 +5421,20 @@
             "31",
             "91",
             "64%",
-            "12",
+            "12"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "75",
             "20",
             "15"
@@ -5269,10 +5559,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -5281,7 +5568,20 @@
             "27",
             "97",
             "48%",
-            "20",
+            "20"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "30",
             "10"
@@ -5390,10 +5690,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -5402,7 +5699,20 @@
             "39",
             "76",
             "70%",
-            "3",
+            "3"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "12"
@@ -5555,10 +5865,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -5567,7 +5874,20 @@
             "44",
             "135",
             "48%",
-            "16",
+            "16"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "30",
             "26"
@@ -5732,10 +6052,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -5744,7 +6061,20 @@
             "40",
             "113",
             "0%",
-            "24",
+            "24"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "50"
@@ -5921,10 +6251,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -5933,7 +6260,20 @@
             "29",
             "103",
             "28%",
-            "10",
+            "10"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "20",
             "25"
@@ -6113,10 +6453,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -6125,7 +6462,20 @@
             "23",
             "86",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "20",
             "15"
@@ -6316,10 +6666,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -6328,7 +6675,20 @@
             "15",
             "89",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "80",
             "20"
@@ -6497,10 +6857,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -6509,7 +6866,20 @@
             "4",
             "92",
             "0%",
-            "16",
+            "16"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "35"
@@ -6684,10 +7054,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -6696,7 +7063,20 @@
             "37",
             "101",
             "31%",
-            "15",
+            "15"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "20",
             "30"
@@ -6891,10 +7271,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -6903,7 +7280,20 @@
             "48",
             "103",
             "26%",
-            "9",
+            "9"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "50",
             "20"
@@ -7076,10 +7466,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -7088,7 +7475,20 @@
             "78",
             "158",
             "32%",
-            "44",
+            "44"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "0",
             "0",
             "77"
@@ -7269,10 +7669,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -7281,7 +7678,20 @@
             "50",
             "87",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "40"
@@ -7455,10 +7865,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -7467,7 +7874,20 @@
             "24",
             "88",
             "25%",
-            "3",
+            "3"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "20"
@@ -7658,10 +8078,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -7670,7 +8087,20 @@
             "34",
             "102",
             "24%",
-            "33",
+            "33"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "20",
             "25"
@@ -7841,10 +8271,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -7853,7 +8280,20 @@
             "41",
             "101",
             "0%",
-            "11",
+            "11"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "20",
             "45"
@@ -8018,10 +8458,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -8030,7 +8467,20 @@
             "30",
             "97",
             "24%",
-            "48",
+            "48"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "30",
             "8"
@@ -8169,10 +8619,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -8181,7 +8628,20 @@
             "38",
             "103",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "20",
             "25"
@@ -8344,10 +8804,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -8356,7 +8813,20 @@
             "24",
             "99",
             "0%",
-            "3",
+            "3"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "10"
@@ -8552,10 +9022,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -8564,7 +9031,20 @@
             "18",
             "83",
             "46%",
-            "23",
+            "23"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "20"
@@ -8735,10 +9215,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -8747,7 +9224,20 @@
             "18",
             "96",
             "20%",
-            "3",
+            "3"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "20",
             "25"
@@ -8936,10 +9426,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -8948,7 +9435,20 @@
             "55",
             "83",
             "48%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "10",
             "45"
@@ -9119,10 +9619,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -9131,7 +9628,20 @@
             "33",
             "109",
             "24%",
-            "16",
+            "16"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "28"
@@ -9302,10 +9812,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -9314,7 +9821,20 @@
             "28",
             "92",
             "0%",
-            "13",
+            "13"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "18"
@@ -9497,10 +10017,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -9509,7 +10026,20 @@
             "41",
             "109",
             "26%",
-            "9",
+            "9"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "10",
             "24"
@@ -9680,10 +10210,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -9692,7 +10219,20 @@
             "41",
             "107",
             "20%",
-            "22",
+            "22"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "25"
@@ -9876,10 +10416,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -9888,7 +10425,20 @@
             "63",
             "136",
             "60%",
-            "36",
+            "36"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "10",
             "50"
@@ -10081,10 +10631,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -10093,7 +10640,20 @@
             "33",
             "105",
             "0%",
-            "39",
+            "39"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "18"
@@ -10242,10 +10802,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -10254,7 +10811,20 @@
             "51",
             "92",
             "35%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "30"
@@ -10465,10 +11035,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -10477,7 +11044,20 @@
             "55",
             "85",
             "0%",
-            "25",
+            "25"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "30"
@@ -10652,10 +11232,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -10664,7 +11241,20 @@
             "33",
             "105",
             "0%",
-            "41",
+            "41"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "30",
             "35"
@@ -10843,10 +11433,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -10855,7 +11442,20 @@
             "32",
             "100",
             "50%",
-            "10",
+            "10"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "30",
             "15"
@@ -11019,10 +11619,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -11031,7 +11628,20 @@
             "52",
             "152",
             "32%",
-            "58",
+            "58"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "20",
             "48"
@@ -11206,10 +11816,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -11218,7 +11825,20 @@
             "23",
             "126",
             "24%",
-            "38",
+            "38"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "20",
             "30"
@@ -11406,10 +12026,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -11418,7 +12035,20 @@
             "19",
             "92",
             "10%",
-            "30",
+            "30"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "10"
@@ -11593,10 +12223,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -11605,7 +12232,20 @@
             "35",
             "100",
             "85%",
-            "26",
+            "26"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "15"
@@ -11749,10 +12389,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -11761,7 +12398,20 @@
             "43",
             "114",
             "24%",
-            "31",
+            "31"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "10",
             "10"
@@ -11912,10 +12562,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -11924,7 +12571,20 @@
             "48",
             "117",
             "32%",
-            "34",
+            "34"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "40"
@@ -12049,10 +12709,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -12061,7 +12718,20 @@
             "38",
             "93",
             "0%",
-            "23",
+            "23"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "75",
             "10",
             "25"
@@ -12227,10 +12897,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -12239,7 +12906,20 @@
             "46",
             "116",
             "70%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "20",
             "35"
@@ -12414,10 +13094,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -12426,7 +13103,20 @@
             "15",
             "86",
             "0%",
-            "3",
+            "3"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "15"
@@ -12565,10 +13255,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -12577,7 +13264,20 @@
             "62",
             "112",
             "0%",
-            "9",
+            "9"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "10",
             "30"
@@ -12704,10 +13404,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -12716,7 +13413,20 @@
             "39",
             "152",
             "0%",
-            "66",
+            "66"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "20"
@@ -12891,10 +13601,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -12903,7 +13610,20 @@
             "41",
             "103",
             "46%",
-            "23",
+            "23"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "55"
@@ -13084,10 +13804,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -13096,7 +13813,20 @@
             "32",
             "80",
             "46%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "20"
@@ -13299,10 +14029,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -13311,7 +14038,20 @@
             "44",
             "126",
             "49%",
-            "32",
+            "32"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "60"
@@ -13490,10 +14230,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -13502,7 +14239,20 @@
             "36",
             "107",
             "50%",
-            "35",
+            "35"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "30"
@@ -13677,10 +14427,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -13689,7 +14436,20 @@
             "58",
             "103",
             "30%",
-            "18",
+            "18"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "20",
             "20"
@@ -13856,10 +14616,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -13868,7 +14625,20 @@
             "21",
             "109",
             "60%",
-            "36",
+            "36"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "40"
@@ -14042,10 +14812,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -14054,7 +14821,20 @@
             "64",
             "182",
             "60%",
-            "48",
+            "48"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "60"
@@ -14217,10 +14997,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -14229,7 +15006,20 @@
             "26",
             "146",
             "16%",
-            "24",
+            "24"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "10",
             "10",
             "99"
@@ -14406,10 +15196,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -14418,7 +15205,20 @@
             "38",
             "118",
             "68%",
-            "16",
+            "16"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "80",
             "45"
@@ -14581,10 +15381,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -14593,7 +15390,20 @@
             "16",
             "95",
             "0%",
-            "28",
+            "28"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "10",
             "15"
@@ -14750,10 +15560,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -14762,7 +15569,20 @@
             "12",
             "82",
             "53%",
-            "8",
+            "8"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "80",
             "7"
@@ -14933,10 +15753,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -14945,7 +15762,20 @@
             "8",
             "72",
             "12%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "20",
             "10"
@@ -15093,10 +15923,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -15105,7 +15932,20 @@
             "41",
             "107",
             "98%",
-            "37",
+            "37"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "20",
             "5"
@@ -15235,10 +16075,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -15247,7 +16084,20 @@
             "37",
             "99",
             "0%",
-            "17",
+            "17"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "50",
             "5"
@@ -15381,10 +16231,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -15393,7 +16240,20 @@
             "32",
             "124",
             "0%",
-            "38",
+            "38"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "0",
             "0",
             "64"
@@ -15523,10 +16383,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -15535,7 +16392,20 @@
             "40",
             "140",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "25",
             "30",
             "5"
@@ -15665,10 +16535,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -15677,7 +16544,20 @@
             "50",
             "120",
             "80%",
-            "40",
+            "40"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "75",
             "10",
             "8"
@@ -15807,10 +16687,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -15819,7 +16696,20 @@
             "40",
             "100",
             "90%",
-            "20",
+            "20"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "75",
             "10",
             "3"
@@ -15961,10 +16851,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -15973,7 +16860,20 @@
             "29",
             "92",
             "0%",
-            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "50",
             "50",
             "1"
@@ -16114,10 +17014,7 @@
           "ATK",
           "HIT",
           "Ctr",
-          "EVA",
-          "Law",
-          "Inc",
-          "Pay"
+          "EVA"
         ],
         "Rows": [
           [
@@ -16126,7 +17023,20 @@
             "N.A.",
             "N.A.",
             "N.A.",
-            "N.A.",
+            "N.A."
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
             "N.A.",
             "N.A.",
             "N.A."

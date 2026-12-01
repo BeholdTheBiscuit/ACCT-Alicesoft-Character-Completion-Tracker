@@ -17,7 +17,7 @@ ACCT and the Database Editor require **.NET Framework 4.8 or 4.8.1** on Windows.
 - **Four included games** — DaiAkuji, DaiBanchou, DaiTeikoku, and Sengoku Rance.
 - **Separate progress tracking** — track recruitment, Character Clear, and CGs or events with individual checklists.
 - **Searchable character gallery** — find characters by name, pin favorites, change the sort order, and filter by status, affiliation, route, or tags.
-- **Anchor Mode** — place the gallery and character details on either side of a supported game window.
+- **Anchor Mode** — place the gallery and character details on either side of a game window, including games you track with a custom profile.
 - **Custom game profiles** — use the standalone ACCT Database Editor to create character databases with portraits, checklists, and custom metadata.
 
 ## Finding characters
@@ -28,7 +28,11 @@ ACCT and the Database Editor require **.NET Framework 4.8 or 4.8.1** on Windows.
 
 ## Playing with ACCT open
 
-Open a supported AliceSoft game in windowed mode, then choose **Options → Anchor to AliceSoft Game**. ACCT places the gallery and character details beside the game and follows its window. Use **Exit Anchor Mode** to restore the usual layout.
+Open the game in windowed mode. Choose **Options → Anchor to AliceSoft Game** for a supported AliceSoft runtime, or **Options → Anchor to any window** to select another application window. Select your game database separately from the **Game** menu.
+
+ACCT places the gallery and details on either side of the game and follows it when it moves. **Anchor to any window** needs 315 px for the gallery and at least 280 px for the details. ACCT can shift the game horizontally to make room while preserving its size. Wide statistics tables split into stacked blocks as the details panel narrows.
+
+Click the **ACCT** taskbar icon to bring the game and panels forward. Use **Options → Exit Anchor Mode** to restore the usual layout, or **Options → Close ACCT** to quit while anchored.
 
 The interface supports English, Italian, Spanish, Simplified Chinese, and Japanese. Character text uses the language of the database.
 

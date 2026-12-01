@@ -21,11 +21,13 @@ namespace AliceSoftCharacterCompletionTracker
     {
         private const int WmMouseActivate = 0x0021;
         private const int MaActivate = 1;
+        public event EventHandler MouseActivationRequested;
 
         protected override void WndProc(ref Message message)
         {
             if (message.Msg == WmMouseActivate)
             {
+                MouseActivationRequested?.Invoke(this, EventArgs.Empty);
                 message.Result = (IntPtr)MaActivate;
                 return;
             }
@@ -778,6 +780,12 @@ namespace AliceSoftCharacterCompletionTracker
             profileFieldsResizeTimer.Tick += (sender, args) =>
             {
                 profileFieldsResizeTimer.Stop();
+                if (isAnchorModeActive && richMetadataPopup?.Visible == true &&
+                    richMetadataPopup.AnchorControl.Parent == profileFieldsHost)
+                {
+                    profileFieldsReflowPending = true;
+                    return;
+                }
                 ReflowProfileFields();
             };
             Disposed += (sender, args) =>
@@ -1556,7 +1564,7 @@ namespace AliceSoftCharacterCompletionTracker
                 InitialDirectory = GetCustomGameInitialDirectory()
             })
             {
-                if (dialog.ShowDialog(this) != DialogResult.OK)
+                if (ShowWithAnchorOwner(owner => dialog.ShowDialog(owner)) != DialogResult.OK)
                     return;
 
                 string databasePath = Path.GetFullPath(dialog.FileName);
@@ -1749,7 +1757,7 @@ namespace AliceSoftCharacterCompletionTracker
                 dialog.Controls.Add(output);
                 dialog.Controls.Add(closeButton);
                 dialog.AcceptButton = closeButton;
-                dialog.ShowDialog(this);
+                ShowWithAnchorOwner(owner => dialog.ShowDialog(owner));
             }
         }
 
@@ -1811,7 +1819,7 @@ namespace AliceSoftCharacterCompletionTracker
                     anchorLeftWindow.Activate();
                 using (var aboutDialog = new Form
                 {
-                    Text = T("About ACCT"),
+                    Text = T("About ACCT") + " " + Application.ProductVersion,
                     FormBorderStyle = FormBorderStyle.FixedDialog,
                     StartPosition = FormStartPosition.CenterParent,
                     ClientSize = new Size(400, 142),
@@ -1927,7 +1935,7 @@ namespace AliceSoftCharacterCompletionTracker
                 dialog.AcceptButton = closeButton;
                 dialog.CancelButton = closeButton;
                 dialog.ActiveControl = closeButton;
-                return dialog.ShowDialog(this);
+                return ShowWithAnchorOwner(owner => dialog.ShowDialog(owner));
             }
         }
 
@@ -1976,7 +1984,7 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 metadataDropDown = null;
                 isTagModeListOpen = null;
-                affiliationFocusMonitor.Stop();
+                if (!isAnchorModeActive) StopFilterPopupMonitor();
                 BeginInvoke(new Action(popup.Dispose));
             };
             {
@@ -2257,9 +2265,8 @@ namespace AliceSoftCharacterCompletionTracker
                     ApplyTagFilters();
                 };
                 RenderTags();
-                popup.Show(MetadataFilterButton, new Point(0, MetadataFilterButton.Height));
-                PositionFilterPopup(popup, MetadataFilterButton);
-                affiliationFocusMonitor.Start();
+                ShowFilterPopup(popup, MetadataFilterButton);
+                StartFilterPopupMonitor();
             }
         }
 
@@ -2637,6 +2644,7 @@ namespace AliceSoftCharacterCompletionTracker
                 Padding = Padding.Empty,
                 Size = content.Size
             });
+            EnableDoubleBuffering(content);
             return popup;
         }
 
@@ -2740,7 +2748,10 @@ namespace AliceSoftCharacterCompletionTracker
             Application.AddMessageFilter(affiliationOutsideClickFilter);
             affiliationFocusMonitor = new System.Windows.Forms.Timer { Interval = 150 };
             affiliationFocusMonitor.Tick += AffiliationFocusMonitor_Tick;
-            affiliationDropDown.Closed += (sender, e) => affiliationFocusMonitor.Stop();
+            affiliationDropDown.Closed += (sender, e) =>
+            {
+                if (!isAnchorModeActive) StopFilterPopupMonitor();
+            };
             UpdateAffiliationPopupText();
         }
 
@@ -2810,6 +2821,15 @@ namespace AliceSoftCharacterCompletionTracker
         private void ToggleFilterPopupAtPointer(IntPtr handle)
         {
             Control target = Control.FromHandle(handle);
+
+            if (isAnchorModeActive && target?.FindForm() is AnchorSideWindow menuOwner &&
+                GetForegroundWindow() != menuOwner.Handle)
+            {
+                anchorActivationDeadline = DateTime.MinValue;
+                anchorMenuRequestsActivation = true;
+                try { menuOwner.Activate(); }
+                finally { anchorMenuRequestsActivation = false; }
+            }
             if (target == quickStatusButton || target == quickScopeButton)
             {
                 ToggleQuickCompletionPopup((Button)target);
@@ -2855,9 +2875,8 @@ namespace AliceSoftCharacterCompletionTracker
             ResizeAffiliationPopupToFit();
             RefreshVisibleAffiliationChoices();
             Button anchorButton = routes ? routeFilterButton : AffiliationFilterButton;
-            affiliationDropDown.Show(anchorButton, new Point(0, anchorButton.Height));
-            PositionAffiliationPopup();
-            affiliationFocusMonitor.Start();
+            ShowFilterPopup(affiliationDropDown, anchorButton);
+            StartFilterPopupMonitor();
             affiliationSearchTextBox.Focus();
         }
 
@@ -2897,32 +2916,159 @@ namespace AliceSoftCharacterCompletionTracker
                 UpdateAffiliationFilterButtonText();
         }
 
+        private OutsideMouseClickHook anchorFilterMouseHook;
+        private bool restoreAnchorToolTips;
+
+        private void StartFilterPopupMonitor()
+        {
+            if (isAnchorModeActive && anchorFilterMouseHook == null)
+            {
+                restoreAnchorToolTips = uiToolTip?.Active == true;
+                if (restoreAnchorToolTips) uiToolTip.Active = false;
+                HideQuickFilterHint();
+                anchorFilterMouseHook = new OutsideMouseClickHook(HandleAnchoredMenuClick);
+
+            }
+            affiliationFocusMonitor.Start();
+        }
+
+        private void StopFilterPopupMonitor()
+        {
+            affiliationFocusMonitor?.Stop();
+            anchorFilterMouseHook?.Dispose();
+            anchorFilterMouseHook = null;
+            if (restoreAnchorToolTips)
+            {
+                restoreAnchorToolTips = false;
+                if (uiToolTip != null) uiToolTip.Active = true;
+            }
+        }
+
+        private ToolStripDropDownItem GetOpenTopMenu()
+        {
+            return AppMenuStrip.Items.OfType<ToolStripDropDownItem>()
+                .FirstOrDefault(item => item.HasDropDownItems && item.DropDown.Visible);
+        }
+
+        private bool HandleAnchoredMenuClick(Point point, int button)
+        {
+            if (!isAnchorModeActive) return false;
+            const uint rootWindow = 2;
+            const int leftButtonDown = 0x0201;
+            IntPtr hitWindow = WindowFromPoint(point);
+            var popup = GetOpenManagedPopup() ?? (metadataDropDown?.Visible == true ? metadataDropDown : null);
+            var topMenu = GetOpenTopMenu();
+            if (popup == null && topMenu == null) return false;
+            if (button == leftButtonDown)
+                hitWindow = ResolveAnchorMenuHit(hitWindow, point);
+
+
+            if (button == leftButtonDown && IsAnyFilterButtonAt(hitWindow))
+            {
+                BeginInvoke(new Action(() =>
+                {
+                    if (!isAnchorModeActive || !IsAnyFilterButtonAt(hitWindow)) return;
+                    GetOpenTopMenu()?.HideDropDown();
+                    ToggleFilterPopupAtPointer(hitWindow);
+                }));
+                return true;
+            }
+
+            if (button == leftButtonDown && hitWindow == AppMenuStrip.Handle &&
+                AppMenuStrip.GetItemAt(AppMenuStrip.PointToClient(point)) is ToolStripDropDownItem nextMenu &&
+                nextMenu.HasDropDownItems)
+            {
+                BeginInvoke(new Action(() =>
+                {
+                    if (!isAnchorModeActive || !nextMenu.Available) return;
+                    anchorActivationDeadline = DateTime.MinValue;
+                    anchorMenuRequestsActivation = true;
+                    try
+                    {
+                        var currentMenu = GetOpenTopMenu();
+                        bool sameMenu = ReferenceEquals(currentMenu, nextMenu);
+                        currentMenu?.HideDropDown();
+                        CloseFilterPopups();
+                        if (!sameMenu)
+                        {
+                            nextMenu.Select();
+                            nextMenu.ShowDropDown();
+                            StartFilterPopupMonitor();
+                        }
+                    }
+                    finally { anchorMenuRequestsActivation = false; }
+                }));
+                return true;
+            }
+
+            if (GetAncestor(hitWindow, rootWindow) == anchoredGameWindow)
+            {
+                BeginInvoke(new Action(() =>
+                {
+                    if (popup?.IsDisposed == false && popup.Visible) popup.Close();
+                    if (topMenu?.DropDown.Visible == true) topMenu.HideDropDown();
+                }));
+            }
+            return false;
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern int GetClassName(IntPtr window, StringBuilder className, int capacity);
+
+        private IntPtr ResolveAnchorMenuHit(IntPtr hitWindow, Point point)
+        {
+            if (hitWindow == IntPtr.Zero || IsAnyFilterButtonAt(hitWindow)) return hitWindow;
+            var className = new StringBuilder(64);
+            if (GetClassName(hitWindow, className, className.Capacity) == 0 ||
+                !string.Equals(className.ToString(), "tooltips_class32", StringComparison.OrdinalIgnoreCase))
+                return hitWindow;
+
+            GetWindowThreadProcessId(hitWindow, out uint tooltipProcess);
+            GetWindowThreadProcessId(anchorLeftWindow.Handle, out uint anchorProcess);
+            if (tooltipProcess != anchorProcess) return hitWindow;
+
+
+            foreach (var target in new Control[] { MetadataFilterButton, AffiliationFilterButton,
+                routeFilterButton, advancedStatusFilterButton, quickStatusButton, quickScopeButton,
+                ButtonCompletionScope, AppMenuStrip })
+            {
+                if (target?.IsHandleCreated == true && target.Visible && target.Enabled &&
+                    (target == AppMenuStrip || IsAnyFilterButtonAt(target.Handle)) &&
+                    target.RectangleToScreen(target.ClientRectangle).Contains(point))
+                    return target.Handle;
+            }
+            return hitWindow;
+        }
+
         private void AffiliationFocusMonitor_Tick(object sender, EventArgs e)
         {
             if (affiliationDropDown?.Visible != true && metadataDropDown?.Visible != true &&
                 completionScopeMenu?.Visible != true && advancedCompletionPopup?.Visible != true &&
-                quickCompletionPopup?.Visible != true)
+                quickCompletionPopup?.Visible != true && (!isAnchorModeActive || GetOpenTopMenu() == null))
             {
-                affiliationFocusMonitor.Stop();
+                StopFilterPopupMonitor();
                 return;
             }
 
             IntPtr foregroundWindow = GetForegroundWindow();
-            if (foregroundWindow == IntPtr.Zero) return;
+            if (foregroundWindow == IntPtr.Zero ||
+                (isAnchorModeActive && foregroundWindow == anchoredGameWindow)) return;
 
             uint foregroundProcessId;
             GetWindowThreadProcessId(foregroundWindow, out foregroundProcessId);
             using (Process currentProcess = Process.GetCurrentProcess())
             {
                 if (foregroundProcessId != (uint)currentProcess.Id)
+                {
+
                     CloseFilterPopups();
+                }
             }
         }
 
         private void CloseAffiliationPopupBeforeMenuClick(object sender, MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Left && affiliationDropDown?.Visible == true)
-                affiliationDropDown.Close();
+            if (e.Button == MouseButtons.Left) CloseFilterPopups();
         }
 
         private void AttachAffiliationPopupDismissalHandlers(ToolStripItemCollection items)
@@ -2941,14 +3087,13 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void CloseAffiliationPopupOnMenuActivation(object sender, EventArgs e)
         {
-            if (affiliationDropDown?.Visible == true)
-                affiliationDropDown.Close();
+            CloseFilterPopups();
+            if (isAnchorModeActive) StartFilterPopupMonitor();
         }
 
         private void CloseAffiliationPopupOnMenuStripMouseDown(object sender, MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Left && affiliationDropDown?.Visible == true)
-                affiliationDropDown.Close();
+            if (e.Button == MouseButtons.Left) CloseFilterPopups();
         }
 
         private void ResizeAffiliationPopupToFit()
@@ -2996,6 +3141,7 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void CloseFilterPopups()
         {
+
             affiliationDropDown?.Close();
             metadataDropDown?.Close();
             completionScopeMenu?.Close();
@@ -3003,19 +3149,55 @@ namespace AliceSoftCharacterCompletionTracker
             quickCompletionPopup?.Close();
         }
 
-        private static void PositionFilterPopup(ToolStripDropDown popup, Button anchorButton)
+        private void PositionFilterPopup(ToolStripDropDown popup, Button anchorButton)
         {
             if (popup?.Visible != true || anchorButton?.IsHandleCreated != true)
                 return;
 
+            Point location = GetFilterPopupLocation(anchorButton, popup.Size);
+            if (popup.Location != location) popup.Location = location;
+        }
+
+        private void ShowFilterPopup(ToolStripDropDown popup, Button anchorButton)
+        {
+            foreach (var host in popup.Items.OfType<ToolStripControlHost>())
+                host.Control.PerformLayout();
+            popup.PerformLayout();
+            Size size = popup.AutoSize ? popup.GetPreferredSize(Size.Empty) : popup.Size;
+            Point location = GetFilterPopupLocation(anchorButton, size);
+            popup.Show(anchorButton, anchorButton.PointToClient(location));
+        }
+
+        private Point GetFilterPopupLocation(Button anchorButton, Size popupSize)
+        {
             Point anchor = anchorButton.PointToScreen(new Point(0, anchorButton.Height));
             Rectangle workArea = Screen.FromControl(anchorButton).WorkingArea;
-            int x = Math.Max(workArea.Left, Math.Min(anchor.X, workArea.Right - popup.Width));
+            int x = Math.Max(workArea.Left, Math.Min(anchor.X, workArea.Right - popupSize.Width));
             int y = anchor.Y;
-            if (y + popup.Height > workArea.Bottom)
-                y = anchorButton.PointToScreen(Point.Empty).Y - popup.Height;
-            y = Math.Max(workArea.Top, Math.Min(y, workArea.Bottom - popup.Height));
-            popup.Location = new Point(x, y);
+            if (isAnchorModeActive && anchorButton.FindForm() == anchorLeftWindow)
+            {
+                // Reserve the entire toolbar, including rows below the opening button.
+                int toolbarTop = AppMenuStrip.PointToScreen(Point.Empty).Y;
+                int toolbarBottom = FlowLayoutPanelCharacterGallery.PointToScreen(Point.Empty).Y;
+                if (toolbarBottom + popupSize.Height <= workArea.Bottom)
+                    y = toolbarBottom;
+                else if (toolbarTop - popupSize.Height >= workArea.Top)
+                    y = toolbarTop - popupSize.Height;
+                else
+                {
+                    Rectangle gallery = anchorLeftWindow.Bounds;
+                    if (gallery.Right + popupSize.Width <= workArea.Right)
+                        x = gallery.Right;
+                    else if (gallery.Left - popupSize.Width >= workArea.Left)
+                        x = gallery.Left - popupSize.Width;
+                }
+            }
+            else if (y + popupSize.Height > workArea.Bottom)
+            {
+                y = anchorButton.PointToScreen(Point.Empty).Y - popupSize.Height;
+            }
+            y = Math.Max(workArea.Top, Math.Min(y, workArea.Bottom - popupSize.Height));
+            return new Point(x, y);
         }
 
         private void RefreshVisibleAffiliationChoices()
@@ -3347,7 +3529,7 @@ namespace AliceSoftCharacterCompletionTracker
             ClearThumbnailCache();
             ClearAvatarCache();
             affiliationDropDown?.Dispose();
-            affiliationFocusMonitor?.Stop();
+            StopFilterPopupMonitor();
             affiliationFocusMonitor?.Dispose();
         }
 
@@ -4067,6 +4249,7 @@ namespace AliceSoftCharacterCompletionTracker
             if (!preserveCharacterHeader)
             {
                 profileFieldsResizeTimer.Stop();
+                profileFieldsReflowPending = false;
                 profileFieldsCharacter = null;
                 profileFields.Clear();
                 profilePageStarts.Clear();
@@ -4152,8 +4335,8 @@ namespace AliceSoftCharacterCompletionTracker
             }
 
             CloseFilterPopups();
-            completionScopeMenu.Show(ButtonCompletionScope, new Point(0, ButtonCompletionScope.Height));
-            affiliationFocusMonitor.Start();
+            ShowFilterPopup(completionScopeMenu, ButtonCompletionScope);
+            StartFilterPopupMonitor();
         }
 
         private Button CreateActionButton(string label, bool singleLineCaption = false)
@@ -4497,18 +4680,20 @@ namespace AliceSoftCharacterCompletionTracker
             Panel body = section.Controls.OfType<Panel>().FirstOrDefault();
             if (header == null || body == null) return;
 
+            // Visible is false while the section is being moved into a hidden anchor window.
+            bool expanded = !(header.Tag is string key) ||
+                !expandedSections.TryGetValue(key, out bool savedExpanded) || savedExpanded;
             header.Width = width;
             body.Width = width;
             body.Location = new Point(0, header.Bottom);
 
-            Panel statisticsContentHost = body.Controls.OfType<Panel>()
-                .FirstOrDefault(panel => string.Equals(panel.Tag as string, "StatisticsContentHost", StringComparison.Ordinal));
+            var statisticsContentHost = body.Controls.OfType<StatisticsContentHost>().FirstOrDefault();
             if (statisticsContentHost != null)
             {
                 ResizeStatisticsContentHost(statisticsContentHost, Math.Max(80, width - 16));
                 statisticsContentHost.Location = new Point(8, 4);
                 body.Height = statisticsContentHost.Bottom + 6;
-                section.Height = header.Height + (body.Visible ? body.Height : 0);
+                section.Height = header.Height + (expanded ? body.Height : 0);
                 return;
             }
 
@@ -4536,12 +4721,48 @@ namespace AliceSoftCharacterCompletionTracker
             }
 
             body.Height = top;
-            section.Height = header.Height + (body.Visible ? body.Height : 0);
+            section.Height = header.Height + (expanded ? body.Height : 0);
         }
 
-        private void ResizeStatisticsContentHost(Panel host, int width)
+        private sealed class StatisticsContentHost : Panel
+        {
+            public List<CharacterStatisticsBlock> Blocks { get; set; }
+            public int ColumnCapacity { get; set; }
+        }
+
+        private void ResizeStatisticsContentHost(StatisticsContentHost host, int width)
         {
             host.Width = width;
+            // Rebuild only when the number of columns that can fit changes.
+            int capacity = Math.Max(2, width / 48);
+            if (host.ColumnCapacity != capacity)
+            {
+                host.ColumnCapacity = capacity;
+                host.SuspendLayout();
+                try
+                {
+                    foreach (Control oldBlock in host.Controls.Cast<Control>().ToArray())
+                        oldBlock.Dispose();
+
+                    int top = 0;
+                    foreach (var source in host.Blocks)
+                    foreach (var block in LayoutStatisticsBlock(source, capacity))
+                    {
+                        Panel rendered = CreateStatisticsContentBlock(block, width);
+                        if (rendered == null) continue;
+                        EnableDoubleBuffering(rendered);
+                        rendered.Location = new Point(0, top);
+                        host.Controls.Add(rendered);
+                        top += rendered.Height + 8;
+                    }
+                    host.Height = Math.Max(0, top - 8);
+                }
+                finally
+                {
+                    host.ResumeLayout();
+                }
+                return;
+            }
             int blockTop = 0;
             foreach (Panel block in host.Controls.OfType<Panel>().OrderBy(panel => panel.Top).ToList())
             {
@@ -4646,7 +4867,7 @@ namespace AliceSoftCharacterCompletionTracker
             FlowLayoutPanelDetails.Controls.Add(section);
         }
 
-        private Button CreateDetailsSectionHeader(string title, bool expanded, int width)
+        private Button CreateDetailsSectionHeader(string key, string title, bool expanded, int width)
         {
             var header = new Button
             {
@@ -4660,6 +4881,7 @@ namespace AliceSoftCharacterCompletionTracker
                 Location = Point.Empty,
                 Size = new Size(width, 30),
                 AccessibleName = title,
+                Tag = key,
                 TabStop = false,
                 UseVisualStyleBackColor = false
             };
@@ -4686,7 +4908,7 @@ namespace AliceSoftCharacterCompletionTracker
             bool expanded = !expandedSections.ContainsKey(key) || expandedSections[key];
             var section = new Panel { Width = width, Margin = new Padding(2, 6, 2, 2) };
             EnableDoubleBuffering(section);
-            var header = CreateDetailsSectionHeader(title, expanded, width);
+            var header = CreateDetailsSectionHeader(key, title, expanded, width);
 
             var body = new Panel
             {
@@ -4791,7 +5013,7 @@ namespace AliceSoftCharacterCompletionTracker
                 Margin = margin
             };
             EnableDoubleBuffering(section);
-            var header = CreateDetailsSectionHeader(title, expanded, width);
+            var header = CreateDetailsSectionHeader(key, title, expanded, width);
 
             var body = new Panel
             {
@@ -4851,7 +5073,7 @@ namespace AliceSoftCharacterCompletionTracker
                 Margin = new Padding(2, 6, 2, 2)
             };
             EnableDoubleBuffering(section);
-            var header = CreateDetailsSectionHeader(title, expanded, width);
+            var header = CreateDetailsSectionHeader(key, title, expanded, width);
 
             var body = new Panel
             {
@@ -4918,7 +5140,7 @@ namespace AliceSoftCharacterCompletionTracker
             int width = FlowContentWidth;
             var section = new Panel { Width = width, Margin = new Padding(2, 6, 2, 2) };
             EnableDoubleBuffering(section);
-            var header = CreateDetailsSectionHeader(title, expanded, width);
+            var header = CreateDetailsSectionHeader(key, title, expanded, width);
             var body = new Panel { Location = new Point(0, header.Bottom), Width = width, Visible = expanded };
             EnableDoubleBuffering(body);
 
@@ -4982,23 +5204,17 @@ namespace AliceSoftCharacterCompletionTracker
             int width = FlowContentWidth;
             var section = new Panel { Width = width, Margin = new Padding(2, 6, 2, 2) };
             EnableDoubleBuffering(section);
-            var header = CreateDetailsSectionHeader(title, expanded, width);
+            var header = CreateDetailsSectionHeader(key, title, expanded, width);
             var body = new Panel { Location = new Point(0, header.Bottom), Width = width, Visible = expanded,
                 BackColor = Color.White };
             EnableDoubleBuffering(body);
-            var host = new Panel { Location = new Point(8, 4), Width = Math.Max(80, width - 16), Tag = "StatisticsContentHost" };
-            EnableDoubleBuffering(host);
-            int top = 0;
-            foreach (CharacterStatisticsBlock block in content.Where(item => item != null))
+            var host = new StatisticsContentHost
             {
-                Panel renderedBlock = CreateStatisticsContentBlock(block, host.Width);
-                if (renderedBlock == null) continue;
-                EnableDoubleBuffering(renderedBlock);
-                renderedBlock.Location = new Point(0, top);
-                host.Controls.Add(renderedBlock);
-                top += renderedBlock.Height + 8;
-            }
-            host.Height = Math.Max(0, top - 8);
+                Location = new Point(8, 4),
+                Blocks = content.Where(item => item != null).ToList()
+            };
+            EnableDoubleBuffering(host);
+            ResizeStatisticsContentHost(host, Math.Max(80, width - 16));
             body.Controls.Add(host);
             body.Height = host.Bottom + 6;
             section.Height = header.Height + (expanded ? body.Height : 0);
@@ -5053,6 +5269,50 @@ namespace AliceSoftCharacterCompletionTracker
             FlowLayoutPanelDetails.Controls.Add(section);
         }
 
+        private static IEnumerable<CharacterStatisticsBlock> LayoutStatisticsBlock(
+            CharacterStatisticsBlock block, int capacity)
+        {
+            if (!string.Equals(block.Type, "table", StringComparison.OrdinalIgnoreCase) || block.Columns == null)
+            {
+                yield return block;
+                yield break;
+            }
+
+            var columns = Enumerable.Range(0, block.Columns.Count).ToList();
+            if (columns.Count <= capacity)
+                yield return block;
+            else
+            {
+                bool repeatKey = block.ShadeFirstColumn && columns[0] == 0;
+                int key = columns[0];
+                if (repeatKey) columns.RemoveAt(0);
+                int capacityWithoutKey = capacity - (repeatKey ? 1 : 0);
+                int groupCount = (columns.Count + capacityWithoutKey - 1) / capacityWithoutKey;
+                int groupSize = (columns.Count + groupCount - 1) / groupCount;
+                for (int offset = 0; offset < columns.Count; offset += groupSize)
+                {
+                    var indices = columns.Skip(offset).Take(groupSize).ToList();
+                    if (repeatKey) indices.Insert(0, key);
+                    yield return SelectStatisticsColumns(block, indices, offset == 0 ? block.Title : null);
+                }
+            }
+
+        }
+
+        private static CharacterStatisticsBlock SelectStatisticsColumns(
+            CharacterStatisticsBlock source, List<int> indices, string title)
+        {
+            return new CharacterStatisticsBlock
+            {
+                Type = source.Type,
+                Title = title,
+                Columns = indices.Select(index => source.Columns[index]).ToList(),
+                Rows = (source.Rows ?? new List<List<string>>()).Select(row => indices
+                    .Select(index => row != null && index < row.Count ? row[index] : string.Empty).ToList()).ToList(),
+                ShadeFirstColumn = source.ShadeFirstColumn && indices[0] == 0
+            };
+        }
+
         private Panel CreateStatisticsContentBlock(CharacterStatisticsBlock block, int width)
         {
             bool isTable = string.Equals(block.Type, "table", StringComparison.OrdinalIgnoreCase);
@@ -5061,14 +5321,15 @@ namespace AliceSoftCharacterCompletionTracker
 
             var panel = new Panel { Width = width, BackColor = Color.White, Margin = Padding.Empty };
             int top = 0;
-            if (!string.IsNullOrWhiteSpace(block.Title))
+            string title = block.Title == "Territory control" ? T(block.Title) : block.Title;
+            if (!string.IsNullOrWhiteSpace(title))
             {
                 var heading = new Label
                 {
-                    Text = block.Title,
+                    Text = title,
                     Location = new Point(0, top),
                     Width = width,
-                    Height = Math.Max(20, TextRenderer.MeasureText(block.Title, FlowLayoutPanelDetails.Font,
+                    Height = Math.Max(20, TextRenderer.MeasureText(title, FlowLayoutPanelDetails.Font,
                         new Size(Math.Max(50, width - 8), 1000), TextFormatFlags.WordBreak).Height + 2),
                     Font = new Font(FlowLayoutPanelDetails.Font, FontStyle.Bold),
                     ForeColor = Color.FromArgb(55, 67, 78),
@@ -5279,21 +5540,37 @@ namespace AliceSoftCharacterCompletionTracker
 
 
         private RichMetadataPopup richMetadataPopup;
+        private bool profileFieldsReflowPending;
 
-        private void HideRichMetadataPopup()
+        private void HideRichMetadataPopup([System.Runtime.CompilerServices.CallerMemberName] string caller = null)
         {
-            if (richMetadataPopup != null && !richMetadataPopup.IsDisposed) richMetadataPopup.Close();
+            if (richMetadataPopup != null && !richMetadataPopup.IsDisposed) richMetadataPopup.Dismiss(caller);
         }
 
         private void ShowRichMetadataPopup(Control anchor, IEnumerable<TooltipBlock> blocks)
         {
             bool alreadyOpen = richMetadataPopup != null && !richMetadataPopup.IsDisposed &&
                 richMetadataPopup.AnchorControl == anchor;
+            RichMetadataPopup.TraceDetailsPopup(alreadyOpen ? "toggle existing popup" : "request open", anchor);
             HideRichMetadataPopup();
             if (alreadyOpen) return;
+            Func<bool> keepOpenWhileGameHasFocus = null;
+            if (isAnchorModeActive && anchor.FindForm() == anchorRightWindow)
+                keepOpenWhileGameHasFocus = () =>
+                {
+                    IntPtr foreground = GetForegroundWindow();
+                    return isAnchorModeActive && (foreground == anchoredGameWindow ||
+                        foreground == anchorLeftWindow?.Handle || foreground == anchorRightWindow?.Handle);
+                };
             richMetadataPopup = new RichMetadataPopup(anchor, blocks, point => anchor is SkillTooltipLinkLabel label
                 ? label.IsOverLinkedText(label.PointToClient(point))
-                : anchor.ClientRectangle.Contains(anchor.PointToClient(point)), tooltipFontFamily, tooltipFontPath);
+                : anchor.ClientRectangle.Contains(anchor.PointToClient(point)), tooltipFontFamily, tooltipFontPath,
+                keepOpenWhileGameHasFocus);
+            richMetadataPopup.FormClosed += (sender, args) =>
+            {
+                if (profileFieldsReflowPending && !Disposing && !IsDisposed)
+                    profileFieldsResizeTimer.Start();
+            };
             richMetadataPopup.Show(anchor.FindForm());
         }
 
@@ -5610,12 +5887,11 @@ namespace AliceSoftCharacterCompletionTracker
                 // Remove the previous profile and its nested tables without exposing intermediate frames.
                 ClearDetailsView();
                 int width = FlowContentWidth;
-                var header = new Panel
+                var header = new RoundedCharacterHeaderPanel
                 {
                     Width = width,
                     Height = 190,
-                    BackColor = Color.White,
-                    Margin = new Padding(3, 3, 3, 12),
+                    Margin = new Padding(2, 2, 6, 12),
                     Padding = new Padding(8)
                 };
                 var portrait = new Panel
