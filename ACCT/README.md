@@ -4,6 +4,8 @@ ACCT is a portable Windows tracker for character recruitment, Character Clear, a
 
 ## Quick start
 
+ACCT and the Database Editor require **.NET Framework 4.8 or 4.8.1** on Windows. If it is missing, install the Runtime. [Microsoft .NET Framework 4.8 download](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48)
+
 1. Extract the release folder and run `ACCT.exe`.
 2. Open **Game** and choose DaiAkuji, DaiBanchou, DaiTeikoku, or Sengoku Rance. DaiAkuji opens by default.
 3. Select a character and check off objectives as you complete them. Progress is saved automatically.
