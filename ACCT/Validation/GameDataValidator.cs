@@ -917,6 +917,7 @@ namespace AliceSoftCharacterCompletionTracker.Validation
                 return;
             }
             var supported = new HashSet<string>(new[] { "Recruitment", "CharacterClear", "CG", "Complete" }, StringComparer.OrdinalIgnoreCase);
+            var imageFields = property == "GalleryMarkers" ? new[] { "ImagePath", "DarkImagePath" } : new[] { "ImagePath" };
             foreach (var pair in markers)
             {
                 string location = fileName + " " + property + "." + pair.Key;
@@ -925,29 +926,33 @@ namespace AliceSoftCharacterCompletionTracker.Validation
                 var marker = pair.Value as Dictionary<string, object>;
                 if (marker == null) { results.Add("ERROR: " + location + " — Expected a JSON object."); continue; }
                 foreach (var field in marker.Keys)
-                    if (!string.Equals(field, "Text", StringComparison.OrdinalIgnoreCase) && !string.Equals(field, "ImagePath", StringComparison.OrdinalIgnoreCase))
+                    if (!string.Equals(field, "Text", StringComparison.OrdinalIgnoreCase) && !imageFields.Contains(field, StringComparer.OrdinalIgnoreCase))
                         results.Add("WARNING: " + location + "." + field + " — Unknown gallery marker property; this setting is ignored.");
                 if (TryGetJsonProperty(marker, "Text", out object text))
                 {
                     if (!(text is string)) results.Add("ERROR: " + location + ".Text — Expected text.");
                     else if (((string)text).Trim().Length > 3) results.Add("ERROR: " + location + ".Text — Use at most 3 characters.");
                 }
-                if (!TryGetJsonProperty(marker, "ImagePath", out object imagePath)) continue;
-                if (!(imagePath is string)) { results.Add("ERROR: " + location + ".ImagePath — Expected text."); continue; }
-                string path = (string)imagePath;
-                if (string.IsNullOrWhiteSpace(path)) continue;
-                try
+                foreach (string field in imageFields)
                 {
-                    string fullPath = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(fileName)), path));
-                    if (!File.Exists(fullPath))
-                        results.Add("WARNING: " + location + ".ImagePath — Image file not found (this may be intentional). Text will be used instead. " + fullPath);
-                    else
+                    if (!TryGetJsonProperty(marker, field, out object imagePath)) continue;
+                    string imageLocation = location + "." + field;
+                    if (!(imagePath is string path)) { results.Add("ERROR: " + imageLocation + " — Expected text."); continue; }
+                    if (string.IsNullOrWhiteSpace(path)) continue;
+                    string fallback = field == "DarkImagePath" ? "The default badge will be used instead. " : "Text will be used instead. ";
+                    try
                     {
-                        try { using (var image = Image.FromFile(fullPath)) { } }
-                        catch { results.Add("WARNING: " + location + ".ImagePath — Image cannot be read or has an unsupported format. Text will be used instead. " + fullPath); }
+                        string fullPath = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(fileName)), path));
+                        if (!File.Exists(fullPath))
+                            results.Add("WARNING: " + imageLocation + " — Image file not found (this may be intentional). " + fallback + fullPath);
+                        else
+                        {
+                            try { using (var image = Image.FromFile(fullPath)) { } }
+                            catch { results.Add("WARNING: " + imageLocation + " — Image cannot be read or has an unsupported format. " + fallback + fullPath); }
+                        }
                     }
+                    catch { results.Add("ERROR: " + imageLocation + " — " + T("Invalid image path.")); }
                 }
-                catch { results.Add("ERROR: " + location + ".ImagePath — " + T("Invalid image path.")); }
             }
         }
 

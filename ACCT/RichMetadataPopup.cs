@@ -41,19 +41,28 @@ namespace AliceSoftCharacterCompletionTracker
             get { var cp = base.CreateParams; cp.ExStyle |= 0x08000000 | 0x80; cp.Style |= 0x00040000; return cp; }
         }
 
+        private BackdropWindow backdrop;
+        private readonly Control wheelTarget;
+        private readonly Color frameColor;
+        private readonly Color secondaryInk;
+        private readonly Color dividerColor;
+
         public RichMetadataPopup(Control anchor, IEnumerable<TooltipBlock> source, Func<Point, bool> isOverLinkedText,
-            string preferredFontFamily, string fontFile, Func<bool> keepOpenWithoutActiveOwner = null)
+            string preferredFontFamily, string fontFile, Func<bool> keepOpenWithoutActiveOwner = null, bool dark = false)
         {
             this.anchor = anchor;
             this.isOverLinkedText = isOverLinkedText;
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;
-            BackColor = Color.FromArgb(247, 250, 253);
-            Opacity = 0.90;
+            BackColor = dark ? Color.FromArgb(34, 39, 46) : Color.FromArgb(247, 250, 253);
+            frameColor = dark ? Color.FromArgb(74, 84, 98) : Color.FromArgb(183, 199, 214);
+            secondaryInk = dark ? Color.FromArgb(176, 190, 208) : Color.FromArgb(108, 120, 131);
+            dividerColor = dark ? frameColor : Color.FromArgb(219, 227, 234);
+            TransparencyKey = BackColor;
             Padding = new Padding(2);
             DoubleBuffered = true;
-            ForeColor = Color.FromArgb(42, 53, 63);
+            ForeColor = dark ? Color.FromArgb(229, 235, 243) : Color.FromArgb(42, 53, 63);
             profileFont = PrototypeFont.ProfileFont.TryOpen(fontFile);
             bodyFont = profileFont?.Create(9f, FontStyle.Regular) ?? PrototypeFont.Create(9f, FontStyle.Regular, preferredFontFamily);
             titleFont = profileFont?.Create(10.5f, FontStyle.Bold) ?? PrototypeFont.Create(10.5f, FontStyle.Bold, preferredFontFamily);
@@ -65,6 +74,7 @@ namespace AliceSoftCharacterCompletionTracker
             int width = Math.Min(300, Math.Max(1, screen.Width - 8));
             var panel = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(8) };
             panel.BackColor = BackColor;
+            panel.ForeColor = ForeColor;
             Controls.Add(panel);
             int contentWidth = width - 44;
             int y = 5;
@@ -76,11 +86,13 @@ namespace AliceSoftCharacterCompletionTracker
             if (usesTextViewer)
             {
                 panel.AutoScroll = false;
-                panel.Controls.Add(CreateTextViewer(blocks));
+                wheelTarget = CreateTextViewer(blocks);
+                panel.Controls.Add(wheelTarget);
                 y = 310;
             }
             else
             {
+                wheelTarget = panel;
                 PopulateLabelContent(panel, blocks, contentWidth, ref y);
                 panel.AutoScrollMinSize = new Size(0, y + 2);
             }
@@ -135,10 +147,68 @@ namespace AliceSoftCharacterCompletionTracker
                 Application.RemoveMessageFilter(this);
                 mouseHook?.Dispose();
                 dismissTimer.Dispose();
+                if (backdrop != null)
+                {
+                    backdrop.RemoveOwnedForm(this);
+                    backdrop.Dispose();
+                }
                 titleFont.Dispose();
                 bodyFont.Dispose();
                 profileFont?.Dispose();
             };
+        }
+
+        internal void ShowWithBackdrop(Form owner)
+        {
+            // The owned foreground keeps fully opaque lettering. Only its background
+            // color is keyed out to reveal the translucent form beneath it.
+            backdrop = new BackdropWindow
+            {
+                Bounds = Bounds,
+                BackColor = BackColor
+            };
+            try
+            {
+                // Let both windows and the native text controls finish their first paint
+                // before either layer reaches the screen.
+                Opacity = 0;
+                backdrop.Show(owner);
+                Show(backdrop);
+                backdrop.Bounds = Bounds;
+                backdrop.Refresh();
+                Refresh();
+                backdrop.Opacity = 0.90;
+                Opacity = 1;
+            }
+            catch
+            {
+                Dispose();
+                throw;
+            }
+        }
+
+        private sealed class BackdropWindow : Form
+        {
+            public BackdropWindow()
+            {
+                FormBorderStyle = FormBorderStyle.None;
+                ShowInTaskbar = false;
+                StartPosition = FormStartPosition.Manual;
+                Opacity = 0;
+            }
+
+            protected override bool ShowWithoutActivation => true;
+
+            protected override CreateParams CreateParams
+            {
+                get
+                {
+                    var parameters = base.CreateParams;
+                    const int toolWindow = 0x80, noActivate = 0x08000000;
+                    parameters.ExStyle |= toolWindow | noActivate;
+                    return parameters;
+                }
+            }
         }
 
         private void OnExternalMouseClick(Point location, int kind)
@@ -182,14 +252,14 @@ namespace AliceSoftCharacterCompletionTracker
                 {
                     y += 2;
                     int noteY = y;
-                    var icon = new TooltipIcon { Icon = note.Icon, Bounds = new Rectangle(10, noteY, 16, 16) };
+                    var icon = new TooltipIcon { Icon = note.Icon, ForeColor = secondaryInk, Bounds = new Rectangle(10, noteY, 16, 16) };
                     panel.Controls.Add(icon);
                     AddText(panel, note.Text, false, true, contentWidth - 22, ref y, 32);
                 }
                 y += 4;
                 if (!ReferenceEquals(block, blocks.Last()))
                 {
-                    panel.Controls.Add(new Panel { BackColor = Color.FromArgb(219, 227, 234), Bounds = new Rectangle(10, y, contentWidth, 1) });
+                    panel.Controls.Add(new Panel { BackColor = dividerColor, Bounds = new Rectangle(10, y, contentWidth, 1) });
                     y += 4;
                 }
             }
@@ -221,7 +291,7 @@ namespace AliceSoftCharacterCompletionTracker
                 Add(block.Description, bodyFont, ForeColor, block.FormatDescription);
                 foreach (var note in block.Notes)
                     if (!string.IsNullOrWhiteSpace(note.Text))
-                        Add("• " + note.Text, bodyFont, Color.FromArgb(108, 120, 131));
+                        Add("• " + note.Text, bodyFont, secondaryInk);
             }
 
             viewer.Select(0, 0);
@@ -237,13 +307,21 @@ namespace AliceSoftCharacterCompletionTracker
             const int rightButtonUp = 0x0205;
             const int middleButtonUp = 0x0208;
             const int middleButtonDoubleClick = 0x0209;
+            const int mouseWheel = 0x020A;
+            if (message.Msg == mouseWheel && Bounds.Contains(Cursor.Position))
+            {
+                var wheelRecipient = Control.FromChildHandle(message.HWnd);
+                if (wheelRecipient == this || (wheelRecipient != null && Contains(wheelRecipient))) return false;
+                SendPopupMessage(wheelTarget.Handle, message.Msg, message.WParam, message.LParam);
+                return true;
+            }
             if (message.Msg < leftButtonDown || message.Msg > middleButtonDoubleClick)
                 return false;
 
             var target = Control.FromChildHandle(message.HWnd);
             // Only consume client button messages. The native scrollbars use
             // non-client messages, and the mouse wheel has its own message.
-            if (target == this || (target != null && Contains(target)))
+            if (target == this || target == backdrop || (target != null && Contains(target)))
                 return true;
             if (message.Msg == leftButtonUp || message.Msg == rightButtonUp || message.Msg == middleButtonUp)
                 return false;
@@ -273,10 +351,13 @@ namespace AliceSoftCharacterCompletionTracker
             int height = TextRenderer.MeasureText(text, font, new Size(width, int.MaxValue),
                 TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height + 1;
             parent.Controls.Add(new Label { Text = text, UseMnemonic = false, Font = font,
-                ForeColor = secondary ? Color.FromArgb(108, 120, 131) : ForeColor,
+                ForeColor = secondary ? secondaryInk : ForeColor,
                 BackColor = BackColor, Bounds = new Rectangle(x, y, width, height) });
             y += height;
         }
+
+        [DllImport("user32.dll", EntryPoint = "SendMessageW")]
+        private static extern IntPtr SendPopupMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
 
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
@@ -290,7 +371,7 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 int cornerPreference = 2;
                 DwmSetWindowAttribute(Handle, 33, ref cornerPreference, sizeof(int));
-                int borderColor = 183 | (199 << 8) | (214 << 16);
+                int borderColor = ColorTranslator.ToWin32(frameColor);
                 DwmSetWindowAttribute(Handle, 34, ref borderColor, sizeof(int));
             }
             catch (DllNotFoundException) { }
@@ -326,7 +407,7 @@ namespace AliceSoftCharacterCompletionTracker
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            using (var pen = new Pen(Color.FromArgb(183, 199, 214)))
+            using (var pen = new Pen(frameColor))
                 e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
         }
 
@@ -338,7 +419,7 @@ namespace AliceSoftCharacterCompletionTracker
                 base.OnPaint(e);
                 if (string.IsNullOrEmpty(Icon) || Icon == "none") return;
                 e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                using (var pen = new Pen(Color.FromArgb(108, 120, 131), 1.15f))
+                using (var pen = new Pen(ForeColor, 1.15f))
                 {
                     switch (Icon)
                     {

@@ -64,7 +64,7 @@ namespace AliceSoftCharacterCompletionTracker
                 {
                     TextRenderer.DrawText(e.Graphics, HeaderText, font,
                         new Rectangle(4, 0, Math.Max(1, Width - 8), Height),
-                        Color.FromArgb(75, 84, 94), TextFormatFlags.Left | TextFormatFlags.VerticalCenter
+                        (BackColor.GetBrightness() < .35f ? ForeColor : Color.FromArgb(75, 84, 94)), TextFormatFlags.Left | TextFormatFlags.VerticalCenter
                         | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
                 }
             }
@@ -95,16 +95,19 @@ namespace AliceSoftCharacterCompletionTracker
         private sealed class CollapsedGalleryGroupButton : Button
         {
             public int CharacterCount { get; set; }
+            public bool Dark { get; set; }
 
             protected override void OnPaint(PaintEventArgs e)
             {
                 e.Graphics.Clear(Parent?.BackColor ?? SystemColors.Control);
                 e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                 var frame = new Rectangle(1, 1, Width - 3, Height - 3);
+                Color fillColor = ClientRectangle.Contains(PointToClient(Cursor.Position))
+                    ? Color.FromArgb(246, 248, 250) : Color.White;
+                Color borderColor = Dark ? Color.FromArgb(75, 88, 104) : Color.FromArgb(207, 216, 210);
                 using (var path = GalleryTilePanel.CreateRoundedPath(frame, 8))
-                using (var fill = new SolidBrush(ClientRectangle.Contains(PointToClient(Cursor.Position))
-                    ? Color.FromArgb(246, 248, 250) : Color.White))
-                using (var border = new Pen(Color.FromArgb(207, 216, 210)))
+                using (var fill = new SolidBrush(Dark ? ThemePalette.Surface(fillColor) : fillColor))
+                using (var border = new Pen(borderColor))
                 {
                     e.Graphics.FillPath(fill, path);
                     e.Graphics.DrawPath(border, path);

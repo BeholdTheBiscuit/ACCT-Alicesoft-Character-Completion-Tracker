@@ -9,6 +9,7 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
     {
         public string CharacterName { get; set; } = string.Empty;
         public CompletionVisualState VisualState { get; set; }
+        public bool Dark { get; set; }
 
         public GalleryCharacterNameLabel()
         {
@@ -25,12 +26,13 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
             const float iconSize = 10f;
             float iconX = 2f;
             float iconY = (Height - iconSize) / 2f;
-            using (var pen = new Pen(Color.FromArgb(55, 65, 75), 1.4f))
+            Color iconColor = Dark ? ForeColor : Color.FromArgb(55, 65, 75);
+            using (var pen = new Pen(iconColor, 1.4f))
             {
                 e.Graphics.DrawEllipse(pen, iconX, iconY, iconSize, iconSize);
                 if (VisualState == CompletionVisualState.InProgress)
                 {
-                    using (var dot = new SolidBrush(Color.FromArgb(55, 65, 75)))
+                    using (var dot = new SolidBrush(iconColor))
                         e.Graphics.FillEllipse(dot, iconX + 3.5f, iconY + 3.5f, 3f, 3f);
                 }
                 else if (VisualState == CompletionVisualState.Completed)

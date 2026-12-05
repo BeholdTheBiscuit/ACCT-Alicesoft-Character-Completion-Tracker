@@ -8,6 +8,7 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
     internal sealed class RoundedThumbnailPictureBox : PictureBox
     {
         public const int BadgeStripHeight = 14;
+        public bool Dark { get; set; }
         private const int BadgeWidth = 17;
         private const int BadgeHeight = 12;
         private const int SideBadgeWidth = 16;
@@ -143,6 +144,16 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
         {
             int width = LayoutMode == MarkerLayout.Beside ? SideBadgeWidth : BadgeWidth;
             var bounds = new Rectangle(location, new Size(width, BadgeHeight));
+            if (Dark)
+            {
+                switch (key)
+                {
+                    case "Recruitment": color = Color.FromArgb(153, 226, 182); break;
+                    case "CharacterClear": color = Color.FromArgb(157, 204, 249); break;
+                    case "CG": color = Color.FromArgb(212, 181, 249); break;
+                    default: color = Color.FromArgb(208, 221, 231); break;
+                }
+            }
             using (var font = new Font("Segoe UI", 10f, FontStyle.Bold, GraphicsUnit.Pixel))
                 DrawMarkerContent(graphics, key, fallback, bounds, color, font);
         }
@@ -151,9 +162,9 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
         {
             GalleryMarkerSetting marker = null;
             Markers?.TryGetValue(key, out marker);
-            if (marker?.LoadedImage != null)
+            var icon = marker?.GetImage(Dark && LayoutMode != MarkerLayout.Overlay);
+            if (icon != null)
             {
-                var icon = marker.LoadedImage;
                 float scale = Math.Min(bounds.Width / (float)icon.Width, bounds.Height / (float)icon.Height);
                 graphics.DrawImage(icon, bounds.X + (bounds.Width - icon.Width * scale) / 2f,
                     bounds.Y + (bounds.Height - icon.Height * scale) / 2f, icon.Width * scale, icon.Height * scale);

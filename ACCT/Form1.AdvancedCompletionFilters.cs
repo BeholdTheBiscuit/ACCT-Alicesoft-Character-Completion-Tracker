@@ -20,13 +20,14 @@ namespace AliceSoftCharacterCompletionTracker
             AdvancedCompletionState.Completed, AdvancedCompletionState.NotApplicable
         };
 
-        private Button quickStatusButton, quickScopeButton, advancedStatusFilterButton;
+        private SingleClickButton quickStatusButton, quickScopeButton;
+        private Button advancedStatusFilterButton;
         private Label quickStatusLabel, quickScopeLabel;
         private ContextMenuStrip quickCompletionPopup;
         private ToolStripDropDown advancedCompletionPopup;
 
         private readonly Timer quickFilterHoverTimer = new Timer { Interval = 100 };
-        private readonly ToolTip quickFilterHint = new ToolTip { ShowAlways = true };
+        private readonly ThemeToolTip quickFilterHint = new ThemeToolTip { ShowAlways = true };
         private readonly System.Diagnostics.Stopwatch quickFilterHover = new System.Diagnostics.Stopwatch();
         private bool quickFilterHintShown;
 
@@ -90,19 +91,13 @@ namespace AliceSoftCharacterCompletionTracker
             PanelStatusFilter.Controls.AddRange(new Control[] { quickStatusLabel, quickScopeLabel, quickStatusButton, quickScopeButton });
         }
 
-        private Button CreateQuickCompletionButton(string name, int tabIndex)
+        private SingleClickButton CreateQuickCompletionButton(string name, int tabIndex)
         {
             var button = new SingleClickButton
             {
                 Name = name, TabIndex = tabIndex, TextAlign = ContentAlignment.MiddleLeft,
-                UseMnemonic = false, Padding = new Padding(1, 0, 11, 0), AutoEllipsis = true
-            };
-            button.Paint += (sender, args) =>
-            {
-                int x = button.Width - 7;
-                int y = button.Height / 2;
-                using (var brush = new SolidBrush(button.Enabled ? button.ForeColor : SystemColors.GrayText))
-                    args.Graphics.FillPolygon(brush, new[] { new Point(x - 3, y - 1), new Point(x + 3, y - 1), new Point(x, y + 3) });
+                UseMnemonic = false, Padding = new Padding(1, 0, 11, 0), AutoEllipsis = true,
+                SingleLineCaption = true, DrawDropDownArrow = true
             };
             button.Click += (sender, args) => ToggleQuickCompletionPopup(button);
             return button;
@@ -140,7 +135,9 @@ namespace AliceSoftCharacterCompletionTracker
             bool enabled = !galleryFilters.HasAdvancedCompletionConditions;
             quickStatusLabel.Text = T("Filter status");
             quickScopeLabel.Text = T("Filter scope");
-            quickStatusLabel.ForeColor = quickScopeLabel.ForeColor = enabled ? Color.FromArgb(48, 60, 66) : SystemColors.GrayText;
+            quickStatusLabel.ForeColor = quickScopeLabel.ForeColor = darkTheme
+                ? (enabled ? Color.FromArgb(229, 235, 243) : Color.FromArgb(163, 177, 195))
+                : (enabled ? Color.FromArgb(48, 60, 66) : SystemColors.GrayText);
             quickStatusButton.Text = GetQuickStatusLabel(galleryFilters.QuickCompletionStatus);
             quickScopeButton.Text = GetQuickScopeButtonLabel(galleryFilters.QuickCompletionScope);
             quickStatusButton.AccessibleName = quickStatusLabel.Text + " — " + quickStatusButton.Text;
@@ -148,9 +145,21 @@ namespace AliceSoftCharacterCompletionTracker
             uiToolTip?.SetToolTip(quickScopeButton, galleryFilters.QuickCompletionScope == CompletionScope.CharacterClear ? GetAdvancedScopeLabel(galleryFilters.QuickCompletionScope) : "");
             foreach (var button in new[] { quickStatusButton, quickScopeButton })
             {
-                StyleAdvancedFilterChoice(button, false);
+                if (darkTheme)
+                {
+                    button.FlatStyle = FlatStyle.Flat;
+                    button.UseVisualStyleBackColor = false;
+                    button.BackColor = enabled ? Color.FromArgb(23, 28, 35) : Color.FromArgb(38, 45, 54);
+                    button.ForeColor = Color.FromArgb(229, 235, 243);
+                    button.FlatAppearance.BorderColor = DarkControlBorder;
+                    button.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 68, 87);
+                }
+                else
+                {
+                    StyleAdvancedFilterChoice(button, false);
+                    button.BackColor = enabled ? Color.White : Color.FromArgb(232, 236, 240);
+                }
                 button.Enabled = enabled;
-                button.BackColor = enabled ? Color.White : Color.FromArgb(232, 236, 240);
             }
             UpdateQuickFilterHint();
             StyleAdvancedFilterButton();
@@ -176,7 +185,7 @@ namespace AliceSoftCharacterCompletionTracker
             }
 
             CloseFilterPopups();
-            var popup = new ContextMenuStrip { AutoClose = false };
+            var popup = new ContextMenuStrip { AutoClose = false, Renderer = CreateAppMenuCheckRenderer() };
             quickCompletionPopup = popup;
             popup.Closed += (sender, args) =>
             {
@@ -214,6 +223,7 @@ namespace AliceSoftCharacterCompletionTracker
                     });
             }
 
+            if (darkTheme) ApplyMenuInk(popup.Items);
             ShowFilterPopup(popup, anchor);
             StartFilterPopupMonitor();
         }
@@ -252,23 +262,28 @@ namespace AliceSoftCharacterCompletionTracker
         {
             if (advancedStatusFilterButton == null) return;
 
-            StyleAdvancedFilterChoice(advancedStatusFilterButton, galleryFilters.HasAdvancedCompletionConditions);
+            StyleAdvancedFilterChoice(advancedStatusFilterButton, galleryFilters.HasAdvancedCompletionConditions, darkTheme);
             uiToolTip?.SetToolTip(advancedStatusFilterButton, galleryFilters.HasAdvancedCompletionConditions
                 ? GetAdvancedCompletionSummary()
                 : T("Advanced completion filters"));
         }
 
-        private static void StyleAdvancedFilterChoice(ButtonBase button, bool selected)
+        private static void StyleAdvancedFilterChoice(ButtonBase button, bool selected, bool dark = false)
         {
             Color blue = Color.FromArgb(49, 112, 181);
             button.FlatStyle = FlatStyle.Flat;
             button.UseVisualStyleBackColor = false;
-            button.BackColor = selected ? blue : Color.White;
-            button.ForeColor = selected ? Color.White : Color.FromArgb(48, 60, 66);
-            button.FlatAppearance.BorderColor = selected ? blue : Color.FromArgb(213, 222, 226);
-            button.FlatAppearance.CheckedBackColor = button.BackColor;
-            button.FlatAppearance.MouseOverBackColor = selected ? Color.FromArgb(42, 96, 154) : Color.FromArgb(239, 246, 255);
-            button.FlatAppearance.MouseDownBackColor = selected ? Color.FromArgb(33, 79, 128) : Color.FromArgb(221, 235, 250);
+            Color background = selected ? blue : Color.White;
+            Color foreground = selected ? Color.White : Color.FromArgb(48, 60, 66);
+            button.BackColor = dark ? ThemePalette.Surface(background) : background;
+            button.ForeColor = dark ? ThemePalette.Ink(foreground) : foreground;
+            button.FlatAppearance.BorderColor = dark ? DarkControlBorder
+                : selected ? blue : Color.FromArgb(213, 222, 226);
+            button.FlatAppearance.CheckedBackColor = dark ? Color.FromArgb(70, 88, 112) : button.BackColor;
+            button.FlatAppearance.MouseOverBackColor = dark ? Color.FromArgb(54, 68, 87)
+                : selected ? Color.FromArgb(42, 96, 154) : Color.FromArgb(239, 246, 255);
+            button.FlatAppearance.MouseDownBackColor = dark ? Color.FromArgb(70, 88, 112)
+                : selected ? Color.FromArgb(33, 79, 128) : Color.FromArgb(221, 235, 250);
         }
 
         private void ToggleAdvancedCompletionPopup()
@@ -294,7 +309,7 @@ namespace AliceSoftCharacterCompletionTracker
                 MinimumSize = new Size(width, 0), Padding = new Padding(9), BackColor = Color.FromArgb(246, 248, 251),
                 ForeColor = text, Font = PanelStatusFilter.Font
             };
-            var popup = CreateFilterPopup(content);
+            var popup = CreateFilterPopup(content, darkTheme);
             var host = popup.Items[0];
 
             var summary = new Label
@@ -369,7 +384,7 @@ namespace AliceSoftCharacterCompletionTracker
                     {
                         Size = new Size(20, 22), Anchor = AnchorStyles.None, Margin = Padding.Empty,
                         AccessibleName = sectionName + " — " + GetAdvancedStateLabel(state),
-                        IndicatorColor = Color.FromArgb(49, 112, 181),
+                        UseDarkPalette = () => darkTheme,
                         Checked = galleryFilters.AdvancedCompletionConditions.TryGetValue(scope, out var selected) && (selected & state) != 0
                     };
                     checkBox.CheckedChanged += (sender, args) =>
@@ -426,6 +441,11 @@ namespace AliceSoftCharacterCompletionTracker
                 }
                 StyleAdvancedFilterChoice(all, all.Checked);
                 StyleAdvancedFilterChoice(any, any.Checked);
+                if (darkTheme)
+                {
+                    ThemeControlTree(all);
+                    ThemeControlTree(any);
+                }
                 content.PerformLayout();
                 host.Size = content.GetPreferredSize(new Size(width, 0));
                 PositionFilterPopup(popup, advancedStatusFilterButton);
@@ -468,6 +488,11 @@ namespace AliceSoftCharacterCompletionTracker
                 advancedCompletionPopup = null;
                 BeginInvoke(new Action(popup.Dispose));
             };
+            if (darkTheme)
+            {
+                ThemeControlTree(popup);
+                ThemeControlTree(content);
+            }
             UpdatePopup();
             ShowFilterPopup(popup, advancedStatusFilterButton);
             StartFilterPopupMonitor();

@@ -173,7 +173,11 @@ internal static class ProfileAssetCopy
             string key = FindKey(ui, property);
             if (key != null && ui[key] is Dictionary<string, object> markers)
                 foreach (var marker in markers.Values.OfType<Dictionary<string, object>>())
+                {
                     CopyReference(marker, "ImagePath");
+                    if (property == "GalleryMarkers")
+                        CopyReference(marker, "DarkImagePath");
+                }
         }
         return copies;
     }

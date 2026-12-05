@@ -386,4 +386,6 @@ The setting preserves the `Skills` data. To present ability details elsewhere, a
 
 ## Custom gallery indicators
 
-In **Game settings**, use **Edit badges…** for indicators below or beside thumbnails and **Edit thumbnail markers…** for indicators drawn over thumbnails. Each category accepts short text of up to three characters and an optional image. **Import image…** copies the image into the profile folder. The editor saves the two sets independently in `ui.json` as `GalleryMarkers` and `OverlayMarkers`. A missing or unreadable image uses the configured text or the built-in label.
+In **Game settings**, use **Edit badges…** for indicators below or beside thumbnails and **Edit thumbnail markers…** for indicators drawn over thumbnails. Each category accepts short text of up to three characters and an optional image. **Import image…** copies the image into the profile folder. A missing or unreadable image uses the configured text or the built-in label. The editor saves the two sets independently in `ui.json` as `GalleryMarkers` and `OverlayMarkers`.
+
+In **Edit badges…**, **Import Dark image…** adds an optional image for Dark. Clear its path to use the main image in both themes. ACCT also falls back to the main image if the Dark file is missing or unreadable. The editor stores the optional path as `GalleryMarkers.<category>.DarkImagePath` and includes its file when saving a copy of the profile.

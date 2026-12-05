@@ -104,6 +104,20 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
             Color borderColor = isSelected
                 ? Color.FromArgb(49, 112, 181)
                 : isHovered ? Color.FromArgb(174, 188, 201) : Color.FromArgb(207, 216, 210);
+            if (BackColor.GetBrightness() < .35f)
+            {
+                if (isSelected)
+                {
+                    fillColor = isCompletedTile ? Color.FromArgb(45, 59, 75)
+                        : isFavoriteTile ? Color.FromArgb(63, 54, 35)
+                        : Color.FromArgb(40, 59, 82);
+                }
+                else
+                {
+                    fillColor = ThemePalette.Surface(fillColor);
+                    borderColor = Color.FromArgb(75, 88, 104);
+                }
+            }
             if (isFavoriteTile) borderColor = Color.FromArgb(242, 185, 24);
             float borderWidth = isSelected || isFavoriteTile ? 2.25f : 1f;
 

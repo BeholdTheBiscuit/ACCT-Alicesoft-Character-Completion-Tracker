@@ -8,6 +8,10 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
     {
         public string Text { get; set; }
         public string ImagePath { get; set; }
+        public string DarkImagePath { get; set; }
         public Image LoadedImage { get; set; }
+        public Image LoadedDarkImage { get; set; }
+
+        public Image GetImage(bool dark) => dark ? LoadedDarkImage ?? LoadedImage : LoadedImage;
     }
 }

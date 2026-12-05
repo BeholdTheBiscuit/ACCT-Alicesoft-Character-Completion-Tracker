@@ -48,10 +48,10 @@ namespace AliceSoftCharacterCompletionTracker
             this.RouteFilterComboBox = new System.Windows.Forms.ComboBox();
             this.PanelStatusFilter = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.FlowLayoutPanelCharacterGallery = new System.Windows.Forms.FlowLayoutPanel();
-            this.TextBoxSearch = new System.Windows.Forms.TextBox();
+            this.FlowLayoutPanelCharacterGallery = new ScrollableFlowPanel();
+            this.TextBoxSearch = new ThemeSearchBox();
             this.Panel2 = new System.Windows.Forms.Panel();
-            this.FlowLayoutPanelDetails = new System.Windows.Forms.FlowLayoutPanel();
+            this.FlowLayoutPanelDetails = new CompositedDetailsPanel();
             this.AppMenuStrip.SuspendLayout();
             this.PanelStatusFilter.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -308,9 +308,9 @@ namespace AliceSoftCharacterCompletionTracker
         private System.Windows.Forms.ComboBox RouteFilterComboBox;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel Panel2;
-        private System.Windows.Forms.FlowLayoutPanel FlowLayoutPanelDetails;
-        private System.Windows.Forms.TextBox TextBoxSearch;
-        private System.Windows.Forms.FlowLayoutPanel FlowLayoutPanelCharacterGallery;
+        private ScrollableFlowPanel FlowLayoutPanelDetails;
+        private ThemeSearchBox TextBoxSearch;
+        private ScrollableFlowPanel FlowLayoutPanelCharacterGallery;
     }
 }
 

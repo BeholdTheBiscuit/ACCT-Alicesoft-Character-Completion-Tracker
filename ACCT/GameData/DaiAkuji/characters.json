@@ -89,7 +89,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -121,7 +121,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -161,7 +161,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Mercy",
+        "Name": "Merciful Strike",
         "Description": "An attack that won't kill. Enemies HP will stay at 1."
       }
     ],
@@ -171,7 +171,7 @@
       "When bribing Karasuba the second time."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• She is taken by Ippatsu if Ichihashi Ran is killed or captured during the fight with Wakame.\n• Loyalty Type changes to Duty after recruiting Ichirou. She will commit suicide if Ichirou dies after recruting him.",
+    "OtherNotes": "• She is taken by Ippatsu if Ichihashi Ran is killed or captured during the fight with Wakame.\n• Loyalty Type changes to Devoted after recruiting Ichirou. She will commit suicide if Ichirou dies after recruting him.",
     "ImagePath": "images/Aoba_Youko.jpg",
     "CaptureRequirements": [
       {
@@ -257,7 +257,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -289,7 +289,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -321,10 +321,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Lust → Duty"
+            "Text": "Lustful → Devoted"
           },
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           },
           {
             "Text": "Any loyalty change"
@@ -343,11 +343,11 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Hit Up",
-        "Description": "Attack with Hit rate increased by 30."
+        "Name": "Accuracy Up",
+        "Description": "Attack with Hit rate increased by 30. Upgrade: ★Accuracy Up."
       },
       {
-        "Name": "Tenjin Festival",
+        "Name": "Tenjin Matsuri",
         "Description": "Preemptive Strike, All enemies' HP 20% down."
       }
     ],
@@ -356,7 +356,7 @@
       "When you H her twice."
     ],
     "OtherEvents": "",
-    "OtherNotes": "She gets \"Tenjin festival\" skill at the start of the turn after equipping くりりぷ \"Kuriripu\" item.",
+    "OtherNotes": "She gets \"Tenjin Matsuri\" skill at the start of the turn after equipping くりりぷ \"Kuriripu\" item.",
     "ImagePath": "images/Kako_Mirai.jpg",
     "CaptureRequirements": [
       {
@@ -434,7 +434,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -466,7 +466,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -506,7 +506,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "White smokescreen",
+        "Name": "White Smokescreen",
         "Description": "No damage is dealt."
       }
     ],
@@ -598,7 +598,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -630,7 +630,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -670,8 +670,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Support Hit",
-        "Description": "Hit +10 for all allies. Does not attack, preemptively activate."
+        "Name": "Support Accuracy",
+        "Description": "Hit +10 for all allies. Does not attack, preemptively activate. Upgrade: ★Support Accuracy."
       }
     ],
     "CGList": [],
@@ -686,7 +686,7 @@
     ],
     "Requirements": [
       {
-        "Description": "Recruit Tsukigase Nene and talk to her twice. (Note: you must capture Nene before or immediately after capturing Komiya Youko.)",
+        "Description": "Recruit Tsukigase Nene and talk to her twice. (Note: you must capture Nene before or immediately after capturing Komiya Yoko.)",
         "IsDone": false
       },
       {
@@ -757,7 +757,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -789,7 +789,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -824,7 +824,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Mole",
+        "Name": "Toryu",
         "Description": "Preemtive Strike & Damage 250%"
       }
     ],
@@ -919,7 +919,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -951,7 +951,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -986,7 +986,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Just Die",
+        "Name": "Die Now",
         "Description": "Absolute Hit, Damage 150%"
       }
     ],
@@ -1094,7 +1094,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -1126,7 +1126,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -1162,7 +1162,7 @@
     "Skills": [
       {
         "Name": "Bonus",
-        "Description": "Permament bonus to either HP, hit or evasion. Attack is not performed."
+        "Description": "Permament bonus to either HP, hit or evasion. Attack is not performed. Upgrade: ★Bonus."
       }
     ],
     "CGList": [
@@ -1257,7 +1257,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -1289,7 +1289,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -1417,7 +1417,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -1517,7 +1517,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -1665,7 +1665,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -1697,7 +1697,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -1809,7 +1809,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -1841,7 +1841,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -1953,7 +1953,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Youth Volunteer Group"
+            "Text": "Youth League"
           }
         ]
       },
@@ -1985,7 +1985,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -2030,7 +2030,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 25, before the Gigafloat storyline begins. If army strength exceeds 250 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the American model. Recruitment sets Duty loyalty and pay to 30; the table includes the event's stat changes.",
+    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 25, before the Gigafloat storyline begins. If army strength exceeds 250 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the American model. Recruitment sets Devoted loyalty and pay to 30; the table includes the event's stat changes.",
     "ImagePath": "images/Vlad_Wahaha.png",
     "CaptureRequirements": [
       {
@@ -2138,7 +2138,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -2183,7 +2183,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 25, before the Gigafloat storyline begins. If army strength exceeds 250 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Knife Yakuza model. Recruitment sets Duty loyalty and pay to 30; the table includes the event's stat changes.",
+    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 25, before the Gigafloat storyline begins. If army strength exceeds 250 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Knife Yakuza model. Recruitment sets Devoted loyalty and pay to 30; the table includes the event's stat changes.",
     "ImagePath": "images/Sasaki_Ichigeki.png",
     "CaptureRequirements": [
       {
@@ -2291,7 +2291,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -2336,7 +2336,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 45, before the Gigafloat storyline begins. If army strength exceeds 400 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Elite Yakuza model. Recruitment sets Duty loyalty and pay to 30; the table includes the event's stat changes.",
+    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 45, before the Gigafloat storyline begins. If army strength exceeds 400 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Elite Yakuza model. Recruitment sets Devoted loyalty and pay to 30; the table includes the event's stat changes.",
     "ImagePath": "images/Uesugi_Jou.png",
     "CaptureRequirements": [
       {
@@ -2444,7 +2444,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -2489,7 +2489,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 45, before the Gigafloat storyline begins. If army strength exceeds 400 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Mistress model. Recruitment sets Duty loyalty and pay to 30; the table includes the event's stat changes.",
+    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 45, before the Gigafloat storyline begins. If army strength exceeds 400 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Mistress model. Recruitment sets Devoted loyalty and pay to 30; the table includes the event's stat changes.",
     "ImagePath": "images/Yamaguchi_Toshiko.jpg",
     "CaptureRequirements": [
       {
@@ -2597,7 +2597,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -2642,7 +2642,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 65, before the Gigafloat storyline begins. If army strength exceeds 500 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Nurse model. Recruitment sets Duty loyalty and pay to 30; the table includes the event's stat changes.",
+    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 65, before the Gigafloat storyline begins. If army strength exceeds 500 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Nurse model. Recruitment sets Devoted loyalty and pay to 30; the table includes the event's stat changes.",
     "ImagePath": "images/Bloody_Angel.png",
     "CaptureRequirements": [
       {
@@ -2750,7 +2750,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -2795,7 +2795,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 65, before the Gigafloat storyline begins. If army strength exceeds 500 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Tattooed Yakuza model. Recruitment sets Duty loyalty and pay to 30; the table includes the event's stat changes.",
+    "OtherNotes": "• Ippatsu's offer is checked only once, on or after turn 65, before the Gigafloat storyline begins. If army strength exceeds 500 when that check occurs, this offer is skipped for the rest of the playthrough.\n• Accepting can permanently remove an eligible named female subordinate or prostitute in exchange for the two recruits.\n• Uses the Tattooed Yakuza model. Recruitment sets Devoted loyalty and pay to 30; the table includes the event's stat changes.",
     "ImagePath": "images/Oosugi_Takeshi.png",
     "CaptureRequirements": [
       {
@@ -2903,7 +2903,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -2938,8 +2938,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "The finest attack",
-        "Description": "Attack +8, Hit +15, Evasion +6"
+        "Name": "Special Attack",
+        "Description": "Attack +8, Hit +15, Evasion +6 Upgrade: ★Special Attack."
       }
     ],
     "CGList": [
@@ -3068,7 +3068,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -3103,8 +3103,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "The finest attack",
-        "Description": "Attack +8, Hit +15, Evasion +6"
+        "Name": "Special Attack",
+        "Description": "Attack +8, Hit +15, Evasion +6 Upgrade: ★Special Attack."
       }
     ],
     "CGList": [
@@ -3233,7 +3233,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -3273,8 +3273,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Rain of happiness",
-        "Description": "Double experience for all allies."
+        "Name": "Rain of Happiness",
+        "Description": "Double experience for all allies. Upgrade: ★Rain of Happiness."
       }
     ],
     "CGList": [
@@ -3404,7 +3404,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -3444,8 +3444,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Men-killer",
-        "Description": "Hit +20 and Damage 120% against men"
+        "Name": "Man Killer",
+        "Description": "Hit +20 and Damage 120% against men Upgrade: ★Man Killer."
       }
     ],
     "CGList": [
@@ -3566,10 +3566,10 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -3609,8 +3609,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Evasion70",
-        "Description": "Chance to evade 70%, regardless of the enemy's Hit"
+        "Name": "Evasion 70",
+        "Description": "Chance to evade 70%, regardless of the enemy's Hit Upgrade: ★Evasion 90."
       }
     ],
     "CGList": [
@@ -3761,7 +3761,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -3801,7 +3801,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Because I'm clumsy",
+        "Name": "Because I'm Clumsy",
         "Description": "Hit and Damage 200%, Evasion and Counterattack 0"
       }
     ],
@@ -3811,7 +3811,7 @@
       "When made a prostitute."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• If you place her in Kofun she will disappear, but can be rescued by searching the tomb there (or you can get ロケットエンジン \"Rocket Engine\" item). However if you rescue her once every 10 weeks, the spirit of King Binonon will control her, and her attack is set to 30 instead of the initial 15 (before any applicable epilogue bonus). Loyalty Type changes to Duty. After you talked to him once, Hanny will join your team each time you call him.\n• After an unsuccessful attempt to control Genius Hospital in Sakai 「天才病院（制圧）」, talk to Ai or Kanbara Yuuko once. After that, see 看護婦さんの夜遊 \"Nurse's nightlife\" event in Funai. Then - 天才病院 （深夜の侵入） \"Genius hospital (Late night tresspass)\" event. Hospital will be controlled and you'll get 5000万 yen.",
+    "OtherNotes": "• If you station Ai in Kofun and she disappears, clear floor 12 of Osaka Kofun while her rescue event is active. Use the total weeks elapsed in the campaign: on an even week that is not a multiple of 10 (e.g. week 22), Ai rejoins. On a multiple of 10 (e.g. week 20), King Binonon takes her place. On an odd week, you obtain the Rocket Engine and Ai does not return. As King Binonon, her attack is set to 30 instead of the initial 15 (before any applicable epilogue bonus), and Loyalty Type changes to Devoted. After you talked to him once, Hanny will join your team each time you call him.\n• After an unsuccessful attempt to control Genius Hospital in Sakai 「天才病院（制圧）」, talk to Ai or Kanbara Yuuko once. After that, see 看護婦さんの夜遊 \"Nurse's nightlife\" event in Funai. Then - 天才病院 （深夜の侵入） \"Genius hospital (Late night tresspass)\" event. Hospital will be controlled and you'll get 5000万 yen.",
     "ImagePath": "images/Morita_Ai.jpg",
     "CaptureRequirements": [
       {
@@ -3825,8 +3825,8 @@
         "IsDone": false
       },
       {
-        "Description": "If disappeared in Kofun, she must be saved without letting King Binonon possess her.",
-        "IsDone": false
+        "Description": "If Ai disappeared in Kofun, rescue her on floor 12 of Osaka Kofun when the total weeks elapsed in the campaign is even and not a multiple of 10 (e.g. week 22).",
+        "IsNote": true
       }
     ],
     "IsCompleted": false,
@@ -3924,7 +3924,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -3956,10 +3956,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Lust → Duty"
+            "Text": "Lustful → Devoted"
           },
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           },
           {
             "Text": "Any loyalty change"
@@ -3978,7 +3978,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Mental concentration",
+        "Name": "Mental Focus",
         "Description": "Recovers all Stamina. Does not attack, preemptively activate."
       }
     ],
@@ -3994,7 +3994,7 @@
     ],
     "Requirements": [
       {
-        "Description": "Finish the game with less than four female members. None of them should have \"Lust\" Loyalty Type.",
+        "Description": "Finish the game with less than four female members. None of them should have \"Lustful\" Loyalty Type.",
         "IsDone": false
       }
     ],
@@ -4093,7 +4093,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -4133,8 +4133,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Steal Stamina",
-        "Description": "Normal damage, enemy loses 1 Stamina"
+        "Name": "Energy Drain",
+        "Description": "Normal damage, enemy loses 1 Stamina Upgrade: ★Energy Drain."
       }
     ],
     "CGList": [],
@@ -4264,7 +4264,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -4304,8 +4304,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Medium blow",
-        "Description": "Damage 120%"
+        "Name": "Medium Strike",
+        "Description": "Damage 120% Upgrade: ★Heavy Strike."
       }
     ],
     "CGList": [],
@@ -4431,7 +4431,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -4466,7 +4466,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Healing prayer",
+        "Name": "Healing Wish",
         "Description": "100% HP recovery of all allies. Does not attack, activates after enemy attack."
       }
     ],
@@ -4476,7 +4476,7 @@
       "When made an advanced courtesan."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• By accepting Ehavilla's request you'll lose her in exchange for 5000万.\n• She can't use normal attacks.\n• When you H her several times, she gets additional 20 HP (repeatable).\n• After escape, Yume and Youko can be captured in Shikina prior to 1936 September, 4th week, and sold to Henry Rubin for 20000万.",
+    "OtherNotes": "• By accepting Ehavilla's request you'll lose her in exchange for 5000万.\n• She can't use normal attacks.\n• When you H her several times, she gets additional 20 HP (repeatable).\n• After escape, Yume and Youko can be captured in Shikina prior to 1936 September, 4th week, and sold to Henry Rubin for 20000万.\n• Healing Wish fails to activate if the enemy attack reduces Yume to 0 HP before she can heal.",
     "ImagePath": "images/Yume.jpg",
     "CaptureRequirements": [
       {
@@ -4484,7 +4484,7 @@
         "IsNote": true
       },
       {
-        "Description": "After suppressing Nago, torture Komiya Youko or Tsukigase Nene five times to learn Yume's whereabouts.",
+        "Description": "After suppressing Nago, torture Komiya Yoko or Tsukigase Nene five times to learn Yume's whereabouts.",
         "IsNote": true
       },
       {
@@ -4492,7 +4492,7 @@
         "IsDone": false
       },
       {
-        "Description": "After occupying Shikina, torture Komiya Youko or Tsukigase Nene a 5th time.",
+        "Description": "After occupying Shikina, torture Komiya Yoko or Tsukigase Nene a 5th time.",
         "IsDone": false
       },
       {
@@ -4589,7 +4589,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nago Religion"
+            "Text": "Nako Sect"
           }
         ]
       },
@@ -4621,7 +4621,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -4656,7 +4656,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "White smokescreen",
+        "Name": "White Smokescreen",
         "Description": "No damage is dealt."
       }
     ],
@@ -4688,7 +4688,7 @@
     ],
     "Requirements": [
       {
-        "Description": "Capture her before or immediately after capturing Komiya Youko. Otherwise (if the CG event with Nene and Yume occures) you won't be able to clear her.",
+        "Description": "Capture her before or immediately after capturing Komiya Yoko. Otherwise (if the CG event with Nene and Yume occures) you won't be able to clear her.",
         "IsDone": false
       },
       {
@@ -4763,7 +4763,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nago Religion"
+            "Text": "Nako Sect"
           }
         ]
       },
@@ -4795,7 +4795,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -4831,12 +4831,12 @@
       "CropOffsetY": -16,
       "CropSize": 120
     },
-    "Name": "Komiya Youko",
+    "Name": "Komiya Yoko",
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Men-killer",
-        "Description": "Hit +20 and Damage 120% against men"
+        "Name": "Man Killer",
+        "Description": "Hit +20 and Damage 120% against men Upgrade: ★Man Killer."
       }
     ],
     "CGList": [
@@ -4958,7 +4958,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nago Religion"
+            "Text": "Nako Sect"
           }
         ]
       },
@@ -4990,7 +4990,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -5026,11 +5026,11 @@
       "CropOffsetY": -16,
       "CropSize": 120
     },
-    "Name": "Toki Haruka",
+    "Name": "Touki Haruka",
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Sword breeze",
+        "Name": "Gale Sword",
         "Description": "Hit +30, Damage 200%"
       }
     ],
@@ -5141,7 +5141,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nago Religion"
+            "Text": "Nako Sect"
           }
         ]
       },
@@ -5173,7 +5173,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -5213,8 +5213,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Steal stamina",
-        "Description": "Normal damage, enemy loses 1 Stamina"
+        "Name": "Energy Drain",
+        "Description": "Normal damage, enemy loses 1 Stamina Upgrade: ★Energy Drain."
       }
     ],
     "CGList": [
@@ -5227,7 +5227,7 @@
       "When served 100 customers."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• In battle she sometimes doesn't attack and prevents enemy from attacking as well.\n• Accepting Pan'ichi as a subordinate in his recruitment scene with Asagao changes her loyalty type from Lust to Greed. While Pan'ichi is on the roster, she cannot be seduced. Talking to Asagao when Pan'ichi is no longer on the roster restores Lust.",
+    "OtherNotes": "• In battle she sometimes doesn't attack and prevents enemy from attacking as well.\n• Accepting Panichi as a subordinate in his recruitment scene with Asagao changes her loyalty type from Lustful to Greedy. While Panichi is on the roster, she cannot be seduced. Talking to Asagao when Panichi is no longer on the roster restores Lustful.",
     "ImagePath": "images/Tsutsui_Asagao.jpg",
     "CaptureRequirements": [
       {
@@ -5237,11 +5237,11 @@
     ],
     "Requirements": [
       {
-        "Description": "Meet Pan'ichi in Haruse once.",
+        "Description": "Meet Panichi in Haruse once.",
         "IsDone": false
       },
       {
-        "Description": "Station Asagao in Haruse and take control over Hair Crab Theatre. Pan'ichi will become a prisoner.",
+        "Description": "Station Asagao in Haruse and take control over Hair Crab Theatre. Panichi will become a prisoner.",
         "IsDone": false
       },
       {
@@ -5249,7 +5249,7 @@
         "IsDone": false
       },
       {
-        "Description": "Talk to Pan'ichi.",
+        "Description": "Talk to Panichi.",
         "IsDone": false
       },
       {
@@ -5324,7 +5324,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nago Religion"
+            "Text": "Nako Sect"
           }
         ]
       },
@@ -5357,7 +5357,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -5389,16 +5389,16 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Lust → Greed"
+            "Text": "Lustful → Greedy"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           },
           {
-            "Text": "Greed → Lust"
+            "Text": "Greedy → Lustful"
           },
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
             "Text": "Any loyalty change"
@@ -5417,8 +5417,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Support hit",
-        "Description": "Hit +10 for all allies. Does not attack, preemptively activate."
+        "Name": "Support Accuracy",
+        "Description": "Hit +10 for all allies. Does not attack, preemptively activate. Upgrade: ★Support Accuracy."
       }
     ],
     "CGList": [
@@ -5504,7 +5504,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nago Religion"
+            "Text": "Nako Sect"
           }
         ]
       },
@@ -5537,7 +5537,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -5568,7 +5568,7 @@
     ]
   },
   {
-    "Name": "Yume's Manservant",
+    "Name": "Yume's Servant",
     "HowToObtain": "",
     "Skills": [
       {
@@ -5578,7 +5578,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• This is actually a generic unit, so you have more than once chance to capture one of them.\n• The only unit capable of equipping しいたけ \"Shiitake\" item. Transforms into Yume's Manservant SF with it.\n• Won't fight if sent against other Nago troops.",
+    "OtherNotes": "• This is actually a generic unit, so you have more than once chance to capture one of them.\n• The only unit capable of equipping しいたけ \"Shiitake\" item. Transforms into Yume's Servant SF with it.\n• Won't fight if sent against other Nago troops.",
     "ImagePath": "images/Yume's_Manservant.jpg",
     "Thumbnail": {
       "CropOffsetX": 0,
@@ -5654,7 +5654,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nago Religion"
+            "Text": "Nako Sect"
           }
         ]
       },
@@ -5686,7 +5686,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -5849,7 +5849,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -5894,7 +5894,7 @@
       "When made an advanced courtesan."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Until defeated, at Momoyama Group turn, she sometimes attacks random areas you control together with Tate. Both can be captured during this attacks or through normal battles. Tate automatically becomes prisoner upon her capture.\n• Using Seduce after recruitment changes her loyalty type from Duty to Lust.\n• Stationed at Koushien during the war against PM.",
+    "OtherNotes": "• Until defeated, at Momoyama Group turn, she sometimes attacks random areas you control together with Tate. Both can be captured during this attacks or through normal battles. Tate automatically becomes prisoner upon her capture.\n• Using Seduce after recruitment changes her loyalty type from Devoted to Lustful.\n• Stationed at Koushien during the war against PM.",
     "ImagePath": "images/Hasekura_Aen.jpg",
     "Thumbnail": {
       "CropOffsetX": 0,
@@ -6015,7 +6015,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -6047,10 +6047,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Duty → Lust"
+            "Text": "Devoted → Lustful"
           },
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
             "Text": "Any loyalty change"
@@ -6070,7 +6070,7 @@
     "Skills": [
       {
         "Name": "Evasion Up",
-        "Description": "Evasion +20"
+        "Description": "Evasion +20 Upgrade: ★Evasion Up."
       }
     ],
     "CGList": [],
@@ -6188,7 +6188,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -6223,8 +6223,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Animal-killer",
-        "Description": "Hit +20 and Damage 120% against animals"
+        "Name": "Animal Killer",
+        "Description": "Hit +20 and Damage 120% against animals Upgrade: ★Animal Killer."
       }
     ],
     "CGList": [
@@ -6358,7 +6358,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -6398,7 +6398,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Rime death",
+        "Name": "Death Frost",
         "Description": "Normal damage, enemy's Stamina becomes 0"
       }
     ],
@@ -6408,7 +6408,7 @@
       "After the runaway event."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• If Kirika joined with Duty loyalty, using Seduce after recruitment changes her loyalty type to Lust and sets her loyalty to 99.\n• If you give her a bonus payment and then talk to her again after some time, she'll return twice the amount (only once).",
+    "OtherNotes": "• If Kirika joined with Devoted loyalty, using Seduce after recruitment changes her loyalty type to Lustful and sets her loyalty to 99.\n• If you give her a bonus payment and then talk to her again after some time, she'll return twice the amount (only once).",
     "ImagePath": "images/Hasekura_Kirika.jpg",
     "CaptureRequirements": [
       {
@@ -6420,7 +6420,7 @@
         "IsDone": false
       },
       {
-        "Description": "Win the duel to recruit her. She joins with Lust if you used Seduce before the duel, or Duty otherwise.",
+        "Description": "Win the duel to recruit her. She joins with Lustful if you used Seduce before the duel, or Devoted otherwise.",
         "IsDone": false
       }
     ],
@@ -6533,10 +6533,10 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           },
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -6568,10 +6568,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Duty → Lust"
+            "Text": "Devoted → Lustful"
           },
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
             "Text": "Any loyalty change"
@@ -6590,8 +6590,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Lady-killer",
-        "Description": "Hit +20 and Damage 120% against women"
+        "Name": "Lady Killer",
+        "Description": "Hit +20 and Damage 120% against women Upgrade: ★Lady Killer."
       }
     ],
     "CGList": [],
@@ -6709,7 +6709,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -6744,7 +6744,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Mercy",
+        "Name": "Merciful Strike",
         "Description": "An attack that won´t kill. Enemies HP will stay at 1."
       }
     ],
@@ -6754,7 +6754,7 @@
       "When served 100 customers."
     ],
     "OtherEvents": "",
-    "OtherNotes": "Using Seduce after recruitment changes her loyalty type from Duty to Lust and halves her pay.",
+    "OtherNotes": "Using Seduce after recruitment changes her loyalty type from Devoted to Lustful and halves her pay.",
     "ImagePath": "images/Sasaki_Kanoko.jpg",
     "Thumbnail": {
       "CropOffsetX": -10,
@@ -6875,10 +6875,10 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           },
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -6910,10 +6910,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Duty → Lust"
+            "Text": "Devoted → Lustful"
           },
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
             "Text": "Any loyalty change"
@@ -6927,8 +6927,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Support recovery",
-        "Description": "All allies recover 10 HP. Does not attack, preemptively activate."
+        "Name": "Support Recovery",
+        "Description": "All allies recover 10 HP. Does not attack, preemptively activate. Upgrade: ★Support Recovery."
       }
     ],
     "CGList": [
@@ -7051,10 +7051,10 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -7089,8 +7089,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Hit Up",
-        "Description": "Attack with Hit rate increased by 30"
+        "Name": "Accuracy Up",
+        "Description": "Attack with Hit rate increased by 30 Upgrade: ★Accuracy Up."
       }
     ],
     "CGList": [
@@ -7218,7 +7218,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -7377,7 +7377,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -7578,8 +7578,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Hit 70",
-        "Description": "Chance to hit 70%, regardless of the enemy's Evasion"
+        "Name": "Accuracy 70",
+        "Description": "Chance to hit 70%, regardless of the enemy's Evasion Upgrade: ★Accuracy 90."
       }
     ],
     "CGList": [
@@ -7702,10 +7702,10 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -7844,7 +7844,7 @@
       "After carrying out Chara Clear conditions."
     ],
     "OtherEvents": "",
-    "OtherNotes": "Loyalty Type changes to Greed after carrying out Chara Clear conditions. Can't be H'ed anymore.",
+    "OtherNotes": "Loyalty Type changes to Greedy after carrying out Chara Clear conditions. Can't be H'ed anymore.",
     "ImagePath": "images/Yamazawa_Asami.jpg",
     "Thumbnail": {
       "CropOffsetX": 18,
@@ -7981,7 +7981,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -8013,10 +8013,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Lust → Greed"
+            "Text": "Lustful → Greedy"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           },
           {
             "Text": "Any loyalty change"
@@ -8084,7 +8084,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -8152,7 +8152,7 @@
       "CropOffsetY": -1,
       "CropSize": 120
     },
-    "Name": "Seanel Brawn",
+    "Name": "Seanel Braun",
     "HowToObtain": "N/A",
     "Skills": [
       {
@@ -8180,7 +8180,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -8252,8 +8252,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Support hit",
-        "Description": "Hit +10 for all allies. Does not attack, preemptively activate."
+        "Name": "Support Accuracy",
+        "Description": "Hit +10 for all allies. Does not attack, preemptively activate. Upgrade: ★Support Accuracy."
       }
     ],
     "CGList": [
@@ -8356,7 +8356,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -8388,7 +8388,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -8516,7 +8516,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -8548,7 +8548,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -8669,7 +8669,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -8701,7 +8701,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -8822,7 +8822,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -8854,7 +8854,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -8977,7 +8977,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -9062,7 +9062,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -9211,7 +9211,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "WIME"
+            "Text": "Wime"
           }
         ]
       },
@@ -9566,7 +9566,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -9721,7 +9721,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -9877,7 +9877,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -9912,13 +9912,13 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Advanced attack",
-        "Description": "Attack +5, Hit +10"
+        "Name": "Advanced Attack",
+        "Description": "Attack +5, Hit +10 Upgrade: ★Advanced Attack."
       }
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Will join PM if you don't hire him\n• If you choose to protect Upasu, talk to Ilulakamui again to change his loyalty type from Greed to Duty. This choice is incompatible with his character clear.",
+    "OtherNotes": "• Will join PM if you don't hire him\n• If you choose to protect Upasu, talk to Ilulakamui again to change his loyalty type from Greedy to Devoted. This choice is incompatible with his character clear.",
     "ImagePath": "images/Ilulakamui.jpg",
     "Thumbnail": {
       "CropOffsetX": 0,
@@ -10052,7 +10052,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -10084,10 +10084,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Greed → Duty"
+            "Text": "Greedy → Devoted"
           },
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           },
           {
             "Text": "Any loyalty change"
@@ -10267,7 +10267,7 @@
     "Skills": [
       {
         "Name": "Gamble",
-        "Description": "Damage 200%, chance to hit 50% - regardless of the enemy's Evasion"
+        "Description": "Damage 200%, chance to hit 50% - regardless of the enemy's Evasion Upgrade: ★Big Gamble."
       }
     ],
     "CGList": [],
@@ -10386,7 +10386,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -10421,8 +10421,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Medium blow",
-        "Description": "Damage 120%"
+        "Name": "Medium Strike",
+        "Description": "Damage 120% Upgrade: ★Heavy Strike."
       }
     ],
     "CGList": [],
@@ -10545,7 +10545,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -10580,8 +10580,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Gangster killer",
-        "Description": "Damage 120%, Hit +20 against gangster affinity"
+        "Name": "Yakuza Killer",
+        "Description": "Damage 120%, Hit +20 against gangster affinity Upgrade: ★Yakuza Killer."
       }
     ],
     "CGList": [],
@@ -10709,7 +10709,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -10744,8 +10744,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Gangster killer",
-        "Description": "Damage 120%, Hit +20 against gangster affinity"
+        "Name": "Yakuza Killer",
+        "Description": "Damage 120%, Hit +20 against gangster affinity Upgrade: ★Yakuza Killer."
       }
     ],
     "CGList": [
@@ -10753,7 +10753,7 @@
       "When she receives 100 customers"
     ],
     "OtherEvents": "",
-    "OtherNotes": "Using Seduce on Rin while her loyalty type is Greed changes it to Lust, sets her loyalty to 99 and halves her pay.",
+    "OtherNotes": "Using Seduce on Rin while her loyalty type is Greedy changes it to Lustful, sets her loyalty to 99 and halves her pay.",
     "ImagePath": "images/Souma_Rin.jpg",
     "CaptureRequirements": [
       {
@@ -10871,7 +10871,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -10903,10 +10903,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Greed → Lust"
+            "Text": "Greedy → Lustful"
           },
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
             "Text": "Any loyalty change"
@@ -10920,8 +10920,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Animal killer",
-        "Description": "Damage 120%, Hit +20 against animal affinity"
+        "Name": "Animal Killer",
+        "Description": "Damage 120%, Hit +20 against animal affinity Upgrade: ★Animal Killer."
       }
     ],
     "CGList": [],
@@ -11053,7 +11053,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -11088,8 +11088,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Lady-killer",
-        "Description": "Damage 120%, Hit +20 against woman affinity"
+        "Name": "Lady Killer",
+        "Description": "Damage 120%, Hit +20 against woman affinity Upgrade: ★Lady Killer."
       }
     ],
     "CGList": [],
@@ -11216,7 +11216,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -11333,7 +11333,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces"
+            "Text": "Independent"
           }
         ]
       },
@@ -11365,7 +11365,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -11474,7 +11474,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces"
+            "Text": "Independent"
           }
         ]
       },
@@ -11506,7 +11506,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -11551,7 +11551,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• The three Dark Nurse events become available in order: Mi, San, then Tan. They are unavailable after marrying Minka or after the Gigafloat storyline begins.\n• Uses the Nurse model with Lust loyalty. Recruitment does not increase combat statistics or reduce pay.",
+    "OtherNotes": "• The three Dark Nurse events become available in order: Mi, San, then Tan. They are unavailable after marrying Minka or after the Gigafloat storyline begins.\n• Uses the Nurse model with Lustful loyalty. Recruitment does not increase combat statistics or reduce pay.",
     "ImagePath": "images/Seirogan_Misuko.png",
     "CaptureRequirements": [
       {
@@ -11627,7 +11627,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces"
+            "Text": "Independent"
           }
         ]
       },
@@ -11659,7 +11659,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -11696,7 +11696,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• The three Dark Nurse events become available in order: Mi, San, then Tan. They are unavailable after marrying Minka or after the Gigafloat storyline begins.\n• Uses the Nurse model with Lust loyalty. Recruitment does not increase combat statistics or reduce pay.",
+    "OtherNotes": "• The three Dark Nurse events become available in order: Mi, San, then Tan. They are unavailable after marrying Minka or after the Gigafloat storyline begins.\n• Uses the Nurse model with Lustful loyalty. Recruitment does not increase combat statistics or reduce pay.",
     "ImagePath": "images/Ryuukaku_Sanko.png",
     "CaptureRequirements": [
       {
@@ -11776,7 +11776,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces"
+            "Text": "Independent"
           }
         ]
       },
@@ -11808,7 +11808,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -11845,7 +11845,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• The three Dark Nurse events become available in order: Mi, San, then Tan. They are unavailable after marrying Minka or after the Gigafloat storyline begins.\n• Uses the Nurse model with Lust loyalty. Recruitment does not increase combat statistics or reduce pay.",
+    "OtherNotes": "• The three Dark Nurse events become available in order: Mi, San, then Tan. They are unavailable after marrying Minka or after the Gigafloat storyline begins.\n• Uses the Nurse model with Lustful loyalty. Recruitment does not increase combat statistics or reduce pay.",
     "ImagePath": "images/Youmei_Tanko.png",
     "CaptureRequirements": [
       {
@@ -11929,7 +11929,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces"
+            "Text": "Independent"
           }
         ]
       },
@@ -11961,7 +11961,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -11984,17 +11984,1098 @@
     ]
   },
   {
+    "Name": "Kentou Kanami",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "Foreigner Killer",
+        "Description": "Against Foreigners, Hit +20 and damage +20%. Upgrade: ★Foreigner Killer (Hit +40 and damage +50%)."
+      },
+      {
+        "Name": "★Special Attack",
+        "Description": "Replaces Foreigner Killer after Kanami's event with Rou Baisei. Attack +16, Hit +30 and Evasion +12 for the exchange."
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "",
+    "ImagePath": "images/Kentou_Kanami.jpg",
+    "CaptureRequirements": [
+      {
+        "Description": "Marry Haku Minka and see her post-wedding event.",
+        "IsDone": false
+      },
+      {
+        "Description": "Visit Amphibious (Minka) in Kobe until Rou Baisei joins during the separation storyline.",
+        "IsDone": false
+      },
+      {
+        "Description": "Choose Amphibious (Minka) again to recruit Kentou Kanami.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [
+      {
+        "Description": "Talk to Kanami once after recruiting her.",
+        "IsDone": false
+      },
+      {
+        "Description": "Advance a turn to see Kanami's start-of-turn event with Minka.",
+        "IsDone": false
+      },
+      {
+        "Description": "Talk to Kanami again.",
+        "IsDone": false
+      },
+      {
+        "Description": "Keep Rou Baisei in the roster and advance a turn to see his event with Kanami.",
+        "IsDone": false
+      },
+      {
+        "Description": "Keep Kanami in the roster through the ending.",
+        "IsDone": false
+      }
+    ],
+    "IsCompleted": false,
+    "AvailableRoutes": [],
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Initial Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "EVA",
+          "Luck",
+          "Next EXP"
+        ],
+        "Rows": [
+          [
+            "16",
+            "7",
+            "14",
+            "130",
+            "140",
+            "1",
+            "72"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "Excellent",
+            "100",
+            "100"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Unit Type",
+          "Effective Against"
+        ],
+        "Rows": [
+          [
+            "Female",
+            "Yamamoto Clan, Yakuza, Otherworlder, ??"
+          ]
+        ]
+      }
+    ],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "Independent / Koube"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Medium"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Koube"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Devoted"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "見当 かなみ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "kentō kanami"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "King Binonon",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "Because I'm Clumsy",
+        "Description": "Doubles Hit and damage, but reduces Evasion to zero and prevents attacking second if hit first."
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "• Recruiting King Binonon replaces Morita Ai, so it prevents her Character Clear.\n• No dedicated Character Clear epilogue is listed in the ending script.",
+    "ImagePath": "images/King_Binonon.jpg",
+    "CaptureRequirements": [
+      {
+        "Description": "Recruit Morita Ai and take control of Kofun. Station Ai in Kofun until she disappears.",
+        "IsDone": false
+      },
+      {
+        "Description": "Take over the local business at Kofun and wait for the information event that unlocks the tomb search.",
+        "IsDone": false
+      },
+      {
+        "Description": "Clear floor 12 of Osaka Kofun while Morita Ai's rescue event is active and the total weeks elapsed in the campaign is a multiple of 10 (e.g. week 20). The ritual recruits King Binonon in place of Morita Ai.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [],
+    "IsCompleted": false,
+    "AvailableRoutes": [],
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Initial Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "EVA",
+          "Luck",
+          "Next EXP"
+        ],
+        "Rows": [
+          [
+            "78",
+            "8",
+            "42",
+            "135",
+            "48",
+            "0",
+            "99"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "Useless",
+            "0",
+            "100"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Unit Type",
+          "Effective Against"
+        ],
+        "Rows": [
+          [
+            "??",
+            "Yamamoto Clan, Yakuza, Animal, Otherworlder, ??"
+          ]
+        ]
+      }
+    ],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "Independent / Kofun"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Medium"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Kofun"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Devoted"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ビノノン"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "binonon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "Emperor of Space",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "Random",
+        "Description": "Learns a random skill through Combat Training."
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "• No dedicated Character Clear epilogue is listed in the ending script.",
+    "ImagePath": "images/Emperor_of_Space.jpg",
+    "CaptureRequirements": [
+      {
+        "Description": "Start Henri's route and advance her Kobe events until she disappears.",
+        "IsDone": false
+      },
+      {
+        "Description": "Select Mussolini (Closed) in Kobe to open the Netherworld dungeon, then explore it through the same event.",
+        "IsDone": false
+      },
+      {
+        "Description": "Clear floor 5 of the Netherworld. Emperor of Space joins automatically.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [],
+    "IsCompleted": false,
+    "AvailableRoutes": [],
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Initial Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "EVA",
+          "Luck",
+          "Next EXP"
+        ],
+        "Rows": [
+          [
+            "99",
+            "7",
+            "33",
+            "133",
+            "33",
+            "3",
+            "33"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "Normal",
+            "50",
+            "100"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Unit Type",
+          "Effective Against"
+        ],
+        "Rows": [
+          [
+            "??",
+            "Yamamoto Clan, Yakuza, Male, Female, Believer, Animal, Foreigner, Otherworlder, ??"
+          ]
+        ]
+      }
+    ],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "Independent / Koube"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Long"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Koube"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Greedy"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "宇宙大帝"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "uchū taitei"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "Yurupeno",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "Evasion 70",
+        "Description": "Uses a fixed 70% chance to evade the incoming attack. Upgrade: ★Evasion 90."
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "• The cat Yurupeno shares her name with Cat Mecco and is recruited separately. Cat Mecco's epilogue is tracked on her own card.\n• No dedicated Character Clear epilogue is listed in the ending script.",
+    "ImagePath": "images/Yurupeno.jpg",
+    "CaptureRequirements": [
+      {
+        "Description": "Recruit Cat Mecco and follow her illness storyline through the final hospital scene and her death.",
+        "IsDone": false
+      },
+      {
+        "Description": "Defeat the Nako Sect, if you have not already done so.",
+        "IsDone": false
+      },
+      {
+        "Description": "Advance to the start-of-turn event in which a mysterious cat appears. Yurupeno joins automatically.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [],
+    "IsCompleted": false,
+    "AvailableRoutes": [],
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Initial Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "EVA",
+          "Luck",
+          "Next EXP"
+        ],
+        "Rows": [
+          [
+            "10",
+            "6",
+            "15",
+            "130",
+            "80",
+            "5",
+            "99"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "Useless",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Unit Type",
+          "Effective Against"
+        ],
+        "Rows": [
+          [
+            "Animal",
+            "None"
+          ]
+        ]
+      }
+    ],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "Wime"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Short"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Event"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Devoted"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "yurupeno"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "Ton☆nura",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "Random",
+        "Description": "Learns a random skill through Combat Training."
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "• No dedicated Character Clear epilogue is listed in the ending script.",
+    "ImagePath": "images/Ton_Nura.jpg",
+    "CaptureRequirements": [
+      {
+        "Description": "Take control of Ooana and follow Dr. Saruta's events until Saruta Lab (Heroes) unlocks Blue Cave (Search).",
+        "IsDone": false
+      },
+      {
+        "Description": "Win the floor 11 battle in the Blue Cave. Ton☆nura joins automatically after the battle.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [],
+    "IsCompleted": false,
+    "AvailableRoutes": [],
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Initial Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "EVA",
+          "Luck",
+          "Next EXP"
+        ],
+        "Rows": [
+          [
+            "10",
+            "9",
+            "3",
+            "120",
+            "30",
+            "3",
+            "99"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "Useless",
+            "50",
+            "10"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Unit Type",
+          "Effective Against"
+        ],
+        "Rows": [
+          [
+            "??",
+            "Yamamoto Clan, Yakuza, Male, Female, Believer, Animal, Foreigner, Otherworlder, ??"
+          ]
+        ]
+      }
+    ],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "Independent / Ooana"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Short"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Ooana"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Devoted"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "ton nura"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "Archfriend",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "Random",
+        "Description": "Learns a random skill through Combat Training."
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "• Also known as Daimao (大魔王).\n• Archfriend joins with the Fiend-ish Pot equipped.\n• No dedicated Character Clear epilogue is listed in the ending script.",
+    "ImagePath": "images/Archfriend_Daiakuji.jpg",
+    "CaptureRequirements": [
+      {
+        "Description": "Clear floor 12 of the Maid Cemetery in New Kobe (Shin Koube) to obtain the Fiend-ish Pot.",
+        "IsDone": false
+      },
+      {
+        "Description": "Advance to the next turn. Archfriend joins automatically.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [],
+    "IsCompleted": false,
+    "AvailableRoutes": [],
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Initial Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "EVA",
+          "Luck",
+          "Next EXP"
+        ],
+        "Rows": [
+          [
+            "64",
+            "8",
+            "46",
+            "124",
+            "36",
+            "9",
+            "99"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "Normal",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Unit Type",
+          "Effective Against"
+        ],
+        "Rows": [
+          [
+            "??",
+            "Otherworlder, ??"
+          ]
+        ]
+      }
+    ],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "Independent / Shin-Koube"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Medium"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Shin-Koube"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Greedy"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "大魔王"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "daimaō"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "Kimura Danpaku",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "Accuracy Up",
+        "Description": "Hit +30. Upgrade: ★Accuracy Up (Hit +60)."
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "• Danpaku can appear in a random start-of-turn scene in Kuromon before recruitment. The scene is optional.\n• After his Brothel event, Training Hall (Inspect) can trigger a follow-up scene.",
+    "ImagePath": "images/Kimura_Danpaku.jpg",
+    "CaptureRequirements": [
+      {
+        "Description": "Keep Kanbara Yuuko in your roster and add Yuuki Noemi to your working-girl roster. Noemi can still be in training.",
+        "IsDone": false
+      },
+      {
+        "Description": "In a district you control with a completed Brothel, choose Brothel (Inspect) to recruit Danpaku. One Brothel is enough.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [
+      {
+        "Description": "Talk to Danpaku after recruiting him.",
+        "IsDone": false
+      },
+      {
+        "Description": "Choose Brothel (Inspect) again to see Danpaku's event.",
+        "IsDone": false
+      },
+      {
+        "Description": "Keep Danpaku in your roster through the ending with the training operation still active.",
+        "IsDone": false
+      }
+    ],
+    "IsCompleted": false,
+    "AvailableRoutes": [],
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Initial Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "EVA",
+          "Luck",
+          "Next EXP"
+        ],
+        "Rows": [
+          [
+            "44",
+            "4",
+            "23",
+            "90",
+            "0",
+            "2",
+            "56"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "Normal",
+            "100",
+            "200"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Unit Type",
+          "Effective Against"
+        ],
+        "Rows": [
+          [
+            "Male",
+            "Animal, Foreigner"
+          ]
+        ]
+      }
+    ],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "Independent"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Long"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Event"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Greedy"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "木村 弾白"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "kimura danpaku"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "Name": "Kaneda Sakatarou",
     "HowToObtain": "",
     "Skills": [
       {
         "Name": "Bonus",
-        "Description": "Permament bonus to either HP, hit or evasion. Attack is not performed."
+        "Description": "Permament bonus to either HP, hit or evasion. Attack is not performed. Upgrade: ★Bonus."
       }
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• This will not target characters of the 'duty' loyalty type\n• If stationed alone or with duty loyalty type characters, his own loyalty will drop\n• If equipped with the item \"Ide necklace\", the event can still target that character, but their loyalty will not drop\n• Note that this event can take priority over other start of turn events, meaning it's better avoided entirely...",
+    "OtherNotes": "• This will not target characters of the 'Devoted' loyalty type\n• If stationed alone or with Devoted loyalty type characters, his own loyalty will drop\n• If equipped with the item \"Ide necklace\", the event can still target that character, but their loyalty will not drop\n• Note that this event can take priority over other start of turn events, meaning it's better avoided entirely...",
     "ImagePath": "images/Kaneda_Sakatarou.jpg",
     "Thumbnail": {
       "CropOffsetX": 0,
@@ -12091,7 +13172,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces"
+            "Text": "Independent"
           }
         ]
       },
@@ -12123,7 +13204,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -12158,8 +13239,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Support evasion",
-        "Description": "Evasion +10 for all allies. Does not attack, preemptively activate"
+        "Name": "Support Evasion",
+        "Description": "Evasion +10 for all allies. Does not attack, preemptively activate Upgrade: ★Support Evasion."
       }
     ],
     "CGList": [
@@ -12169,7 +13250,7 @@
       "Get her ending"
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Once married, any brothels will be removed and can no longer be used this leads to many unrecruitable and unclearable characters for that playthrough you can't raise loyalty of lust type characters though sex\n• Not recommended for a first time game\n• If you then 'accept her conditions 条件を聞く' you will get a Game Over with the \"Live happily ever after with Minka' event You can just reload and refuse her conditions to continue your playthrough.\n• In her low-loyalty event, Minka restores the selected subordinate’s loyalty to 99. If the subordinate uses a generic unit template, their loyalty type also changes from Lust or Greed to Duty.\n• Give Akuji +20 EXP",
+    "OtherNotes": "• Once married, any brothels will be removed and can no longer be used this leads to many unrecruitable and unclearable characters for that playthrough you can't raise loyalty of Lustful type characters though sex\n• Not recommended for a first time game\n• If you then 'accept her conditions 条件を聞く' you will get a Game Over with the \"Live happily ever after with Minka' event You can just reload and refuse her conditions to continue your playthrough.\n• In her low-loyalty event, Minka restores the selected subordinate’s loyalty to 99. If the subordinate uses a generic unit template, their loyalty type also changes from Lustful or Greedy to Devoted.\n• Give Akuji +20 EXP",
     "ImagePath": "images/Haku_Minka.jpg",
     "CaptureRequirements": [
       {
@@ -12256,7 +13337,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Kobe"
+            "Text": "Independent / Koube"
           }
         ]
       },
@@ -12280,7 +13361,7 @@
         "Key": "captureRegion",
         "Values": [
           {
-            "Text": "Kobe"
+            "Text": "Koube"
           }
         ]
       },
@@ -12288,7 +13369,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -12333,7 +13414,7 @@
       "Obtain Henri's ending."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Henri is a non-playable character.\n• After clearing Minka's route, select the new-game option that replaces Minka with Henri.\n• Keep visiting Henri until she disappears, then explore the dungeon that appears. At the bottom, choose to save her rather than take the item and lose her.\n• In Henri’s low-loyalty event, Elbehess restores the selected subordinate’s loyalty to 99. If the subordinate uses a generic unit template, their loyalty type also changes from Lust or Greed to Duty.",
+    "OtherNotes": "• Henri is a non-playable character.\n• After clearing Minka's route, select the new-game option that replaces Minka with Henri.\n• Keep visiting Henri until she disappears, then explore the dungeon that appears. At the bottom, choose to save her rather than take the item and lose her.\n• In Henri’s low-loyalty event, Elbehess restores the selected subordinate’s loyalty to 99. If the subordinate uses a generic unit template, their loyalty type also changes from Lustful or Greedy to Devoted.",
     "ImagePath": "images/Henri_Pelori.jpg",
     "Thumbnail": {
       "CropOffsetX": 0,
@@ -12352,7 +13433,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Kobe"
+            "Text": "Independent / Koube"
           }
         ]
       },
@@ -12419,7 +13500,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Mercy",
+        "Name": "Merciful Strike",
         "Description": "Can't kill the enemy - will leave 1 HP"
       }
     ],
@@ -12516,7 +13597,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Kobe"
+            "Text": "Independent / Koube"
           }
         ]
       },
@@ -12540,7 +13621,7 @@
         "Key": "captureRegion",
         "Values": [
           {
-            "Text": "Kobe"
+            "Text": "Koube"
           }
         ]
       },
@@ -12548,7 +13629,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -12639,7 +13720,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Mental concentration",
+        "Name": "Mental Focus",
         "Description": "Recovers all Stamina. Does not attack, preemptively activate."
       }
     ],
@@ -12683,7 +13764,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / New Kobe"
+            "Text": "Independent / Shin-Koube"
           }
         ]
       },
@@ -12715,7 +13796,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -12750,8 +13831,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Foreigner-killer",
-        "Description": "Damage 120%, Hit +20 against foreigners"
+        "Name": "Foreigner Killer",
+        "Description": "Damage 120%, Hit +20 against foreigners Upgrade: ★Foreigner Killer."
       }
     ],
     "CGList": [
@@ -12846,7 +13927,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / New Kobe"
+            "Text": "Independent / Shin-Koube"
           }
         ]
       },
@@ -12878,7 +13959,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -13027,7 +14108,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Heguri"
+            "Text": "Independent / Heguri"
           }
         ]
       },
@@ -13128,7 +14209,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Heguri"
+            "Text": "Independent / Heguri"
           }
         ]
       },
@@ -13195,13 +14276,13 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Mercy",
+        "Name": "Merciful Strike",
         "Description": "An attack that won´t kill. Enemies HP will stay at 1."
       }
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• After seeing 2 events in Nanba he won't commit suicide anymore.\n• Loyalty Type changes to Greed after carrying out Chara Clear conditions.",
+    "OtherNotes": "• After seeing 2 events in Nanba he won't commit suicide anymore.\n• Loyalty Type changes to Greedy after carrying out Chara Clear conditions.",
     "ImagePath": "images/Nagasaki_Hatao.jpg",
     "Thumbnail": {
       "CropOffsetX": 10,
@@ -13298,7 +14379,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Hakua"
+            "Text": "Independent / Hakua"
           }
         ]
       },
@@ -13331,7 +14412,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -13363,10 +14444,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Duty → Greed"
+            "Text": "Devoted → Greedy"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           },
           {
             "Text": "Any loyalty change"
@@ -13380,8 +14461,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Support recovery",
-        "Description": "All allies recover 10 HP. Does not attack, preemptively activate."
+        "Name": "Support Recovery",
+        "Description": "All allies recover 10 HP. Does not attack, preemptively activate. Upgrade: ★Support Recovery."
       }
     ],
     "CGList": [
@@ -13487,7 +14568,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ashiya"
+            "Text": "Independent / Ashiya"
           }
         ]
       },
@@ -13519,7 +14600,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -13554,7 +14635,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Mercy",
+        "Name": "Merciful Strike",
         "Description": "An attack that won´t kill. Enemies HP will stay at 1."
       }
     ],
@@ -13568,11 +14649,11 @@
     },
     "CaptureRequirements": [
       {
-        "Description": "Capture and Conciliate him thrice. Loyalty Type will be Greed.",
+        "Description": "Capture and Conciliate him thrice. Loyalty Type will be Greedy.",
         "IsDone": false
       },
       {
-        "Description": "Visit the Nogi residence five times without invading Ashiya. Loyalty Type will be Duty.",
+        "Description": "Visit the Nogi residence five times without invading Ashiya. Loyalty Type will be Devoted.",
         "IsDone": false,
         "IsAlternative": true,
         "AlternativeScope": "wholeSection"
@@ -13655,7 +14736,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ashiya"
+            "Text": "Independent / Ashiya"
           }
         ]
       },
@@ -13687,10 +14768,10 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -13726,7 +14807,7 @@
     "Skills": [
       {
         "Name": "Evasion Up",
-        "Description": "Evasion +20"
+        "Description": "Evasion +20 Upgrade: ★Evasion Up."
       }
     ],
     "CGList": [],
@@ -13739,11 +14820,11 @@
     },
     "CaptureRequirements": [
       {
-        "Description": "Capture and Conciliate him thrice. Loyalty Type will be Greed.",
+        "Description": "Capture and Conciliate him thrice. Loyalty Type will be Greedy.",
         "IsDone": false
       },
       {
-        "Description": "Visit the Nogi residence five times without invading Ashiya. Loyalty Type will be Duty.",
+        "Description": "Visit the Nogi residence five times without invading Ashiya. Loyalty Type will be Devoted.",
         "IsDone": false,
         "IsAlternative": true,
         "AlternativeScope": "wholeSection"
@@ -13826,7 +14907,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ashiya"
+            "Text": "Independent / Ashiya"
           }
         ]
       },
@@ -13858,10 +14939,10 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -13995,7 +15076,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ashiya"
+            "Text": "Independent / Ashiya"
           }
         ]
       },
@@ -14163,7 +15244,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ashiya"
+            "Text": "Independent / Ashiya"
           }
         ]
       },
@@ -14320,7 +15401,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Hinode"
+            "Text": "Independent / Hinode"
           }
         ]
       },
@@ -14490,7 +15571,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Hinode"
+            "Text": "Independent / Hinode"
           }
         ]
       },
@@ -14553,7 +15634,7 @@
     ]
   },
   {
-    "Name": "Shaa",
+    "Name": "Char",
     "HowToObtain": "",
     "Skills": [
       {
@@ -14562,7 +15643,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "After recruiting, an event will sometimes happen at the end of the turn: random area will be chosen and a character stationed there will be infected and will turn into another Shaa (repeatable). Transforming into Shaa counts as death (for example, if Aoba Ichirou is infected, Aoba Youko will commit suicide). An event will not occur anymore if no one is stationed in the chosen area.",
+    "OtherNotes": "After recruiting, an event will sometimes happen at the end of the turn: random area will be chosen and a character stationed there will be infected and will turn into another Char (repeatable). Transforming into Char counts as death (for example, if Aoba Ichirou is infected, Aoba Youko will commit suicide). An event will not occur anymore if no one is stationed in the chosen area.",
     "ImagePath": "images/Shaa.jpg",
     "Thumbnail": {
       "CropOffsetX": 0,
@@ -14648,7 +15729,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Itami"
+            "Text": "Independent / Itami"
           }
         ]
       },
@@ -14680,7 +15761,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           }
         ]
       },
@@ -14821,7 +15902,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Sakai"
+            "Text": "Independent / Sakai"
           }
         ]
       },
@@ -14995,7 +16076,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Sakai"
+            "Text": "Independent / Sakai"
           }
         ]
       },
@@ -15062,8 +16143,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Rain of happiness",
-        "Description": "All allies gain double experience for current battle. Does not attack, preemptively activate."
+        "Name": "Rain of Happiness",
+        "Description": "All allies gain double experience for current battle. Does not attack, preemptively activate. Upgrade: ★Rain of Happiness."
       }
     ],
     "CGList": [],
@@ -15157,7 +16238,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Danjiri"
+            "Text": "Independent / Danjiri"
           }
         ]
       },
@@ -15189,7 +16270,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -15335,7 +16416,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Danjiri"
+            "Text": "Independent / Danjiri"
           }
         ]
       },
@@ -15402,13 +16483,13 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Evasion up",
-        "Description": "Evasion +20"
+        "Name": "Evasion Up",
+        "Description": "Evasion +20 Upgrade: ★Evasion Up."
       }
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• In addition to the usual exp bonus, Kimon will also get an increase in loyalty whenever you train him\n• Whenever Akuji levels up, Kimon will have a start of turn the following turn that brings him to the exp required to level up on the subsequent turn (so he levels up 2 turns after Akuji)\n• Kimon will die if the rape event for Cat Mecco occurs and Tadayama Ichizu is not recruited\n• There is a start of turn event where he receives a letter from his mom, hinting at this mechanic, but it doesn't appear to be required (?) Since Kimon can be recruited early, this can be very effective early game\n• With 2 Atk and 90 Eva, he is a very high utility subordinate. Consider using him when trying to wait out Motoko in Midorigaoka, when you can't send a Mercy to secure a capture",
+    "OtherNotes": "• In addition to the usual exp bonus, Kimon will also get an increase in loyalty whenever you train him\n• Whenever Akuji levels up, Kimon will have a start of turn the following turn that brings him to the exp required to level up on the subsequent turn (so he levels up 2 turns after Akuji)\n• Kimon will die if the rape event for Cat Mecco occurs and Tadayama Ichizu is not recruited\n• There is a start of turn event where he receives a letter from his mom, hinting at this mechanic, but it doesn't appear to be required (?) Since Kimon can be recruited early, this can be very effective early game\n• With 2 Atk and 90 Eva, he is a very high utility subordinate. Consider using him when trying to wait out Motoko in Midorigaoka, when you can't use Merciful Strike to secure a capture",
     "ImagePath": "images/Kimon_Hajime.jpg",
     "Thumbnail": {
       "CropOffsetX": 0,
@@ -15493,7 +16574,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Kaneshita"
+            "Text": "Independent / Kaneshita"
           }
         ]
       },
@@ -15525,7 +16606,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -15561,7 +16642,7 @@
     "Skills": [
       {
         "Name": "Gamble",
-        "Description": "200% attack, has a 50% chance of landing - ignores accuracy and evasion"
+        "Description": "200% attack, has a 50% chance of landing - ignores accuracy and evasion Upgrade: ★Big Gamble."
       }
     ],
     "CGList": [
@@ -15679,7 +16760,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Kuromon"
+            "Text": "Independent / Kuromon"
           }
         ]
       },
@@ -15746,8 +16827,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Steal stamina",
-        "Description": "Normal damage, enemy loses 1 Stamina"
+        "Name": "Energy Drain",
+        "Description": "Normal damage, enemy loses 1 Stamina Upgrade: ★Energy Drain."
       }
     ],
     "CGList": [],
@@ -15837,7 +16918,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ikoma"
+            "Text": "Independent / Ikoma"
           }
         ]
       },
@@ -15869,7 +16950,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -15992,7 +17073,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ikoma"
+            "Text": "Independent / Ikoma"
           }
         ]
       },
@@ -16059,7 +17140,7 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Preemptive strike",
+        "Name": "Preemptive Strike",
         "Description": "attacks first"
       }
     ],
@@ -16085,7 +17166,7 @@
         "IsDone": false
       },
       {
-        "Description": "Either conciliate once, to recruit a greed loyalty type, or H twice to recruit as a lust loyalty type",
+        "Description": "Either conciliate once, to recruit a Greedy loyalty type, or H twice to recruit as a Lustful loyalty type",
         "IsDone": false
       }
     ],
@@ -16174,7 +17255,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Kitahama"
+            "Text": "Independent / Kitahama"
           }
         ]
       },
@@ -16206,10 +17287,10 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           },
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -16254,7 +17335,7 @@
       "When she becomes a high class prostitute"
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Her skill Hunting has a chance of capturing after you attack a character. To make full use of this, you need to keep her damage down\n• Giving the captured Matsumoto Ryou to Umine changes her loyalty type from Lust to Duty and sets her loyalty to 99.",
+    "OtherNotes": "• Her skill Hunting has a chance of capturing after you attack a character. To make full use of this, you need to keep her damage down\n• Giving the captured Matsumoto Ryou to Umine changes her loyalty type from Lustful to Devoted and sets her loyalty to 99.",
     "ImagePath": "images/Tenkai_Umine.jpg",
     "CaptureRequirements": [
       {
@@ -16363,7 +17444,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Nankou"
+            "Text": "Independent / Nankou"
           }
         ]
       },
@@ -16395,7 +17476,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -16427,10 +17508,10 @@
         "Key": "loyaltyChanges",
         "Values": [
           {
-            "Text": "Lust → Duty"
+            "Text": "Lustful → Devoted"
           },
           {
-            "Text": "Duty"
+            "Text": "Devoted"
           },
           {
             "Text": "Any loyalty change"
@@ -16440,7 +17521,7 @@
     ]
   },
   {
-    "Name": "Ootsugi Himeko",
+    "Name": "Ootsuki Himeko",
     "HowToObtain": "",
     "Skills": [
       {
@@ -16546,7 +17627,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Nankou"
+            "Text": "Independent / Nankou"
           }
         ]
       },
@@ -16712,7 +17793,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Nankou"
+            "Text": "Independent / Nankou"
           }
         ]
       },
@@ -16775,11 +17856,11 @@
     ]
   },
   {
-    "Name": "Pan'ichi",
+    "Name": "Panichi",
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Half attack",
+        "Name": "Halving Attack",
         "Description": "Hit -30, enemy HP halved. When you select him in battle, there's a random chance neither he nor the enemy will attack"
       }
     ],
@@ -16805,7 +17886,7 @@
     ],
     "Requirements": [
       {
-        "Description": "Talk to Pan'ichi",
+        "Description": "Talk to Panichi",
         "IsDone": false
       },
       {
@@ -16817,7 +17898,7 @@
         "IsDone": false
       },
       {
-        "Description": "Keep both Pan'ichi and Asagao as subordinates until game clear",
+        "Description": "Keep both Panichi and Asagao as subordinates until game clear",
         "IsDone": false
       }
     ],
@@ -16884,7 +17965,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Haruse"
+            "Text": "Independent / Haruse"
           }
         ]
       },
@@ -16916,7 +17997,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -16951,8 +18032,8 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Advanced attack",
-        "Description": "Attack +5, Hit +10"
+        "Name": "Advanced Attack",
+        "Description": "Attack +5, Hit +10 Upgrade: ★Advanced Attack."
       }
     ],
     "CGList": [],
@@ -17070,7 +18151,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Suzuka"
+            "Text": "Independent / Suzuka"
           }
         ]
       },
@@ -17102,7 +18183,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Greed"
+            "Text": "Greedy"
           }
         ]
       },
@@ -17237,7 +18318,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Rokkou"
+            "Text": "Independent / Rokkou"
           }
         ]
       },
@@ -17328,7 +18409,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Kusakata"
+            "Text": "Independent / Kusakata"
           }
         ]
       },
@@ -17395,13 +18476,13 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "The Finest Attack",
-        "Description": "Attack +8, Hit +15, Evasion +6"
+        "Name": "Special Attack",
+        "Description": "Attack +8, Hit +15, Evasion +6 Upgrade: ★Special Attack."
       }
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "Big Arthur will leave if Calikoriruli leaves",
+    "OtherNotes": "Big Arthur will leave if Calicoliluri leaves",
     "ImagePath": "images/Big_Arthur.jpg",
     "CaptureRequirements": [
       {
@@ -17427,7 +18508,7 @@
     ],
     "Requirements": [
       {
-        "Description": "Station him in the same territory as Calikoriruli. After a few turns, they will return together to their original world",
+        "Description": "Station him in the same territory as Calicoliluri. After a few turns, they will return together to their original world",
         "IsDone": false
       }
     ],
@@ -17494,7 +18575,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ooana (big hole)"
+            "Text": "Independent / Ooana"
           }
         ]
       },
@@ -17557,12 +18638,12 @@
     ]
   },
   {
-    "Name": "Calikoriruli",
+    "Name": "Calicoliluri",
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Support evasion",
-        "Description": "Evasion +10 for all allies. Does not attack, preemptively activate."
+        "Name": "Support Evasion",
+        "Description": "Evasion +10 for all allies. Does not attack, preemptively activate. Upgrade: ★Support Evasion."
       }
     ],
     "CGList": [
@@ -17663,7 +18744,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Ooana (big hole)"
+            "Text": "Independent / Ooana"
           }
         ]
       },
@@ -17695,7 +18776,7 @@
         "Key": "loyaltyType",
         "Values": [
           {
-            "Text": "Lust"
+            "Text": "Lustful"
           }
         ]
       },
@@ -17841,7 +18922,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Independent Forces / Eden"
+            "Text": "Independent / Eden"
           }
         ]
       },

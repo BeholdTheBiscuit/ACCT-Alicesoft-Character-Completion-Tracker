@@ -66,6 +66,8 @@
     <Compile Include="AnchorMode.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Form1.Theme.cs" />
+    <Compile Include="ProgressScrollBar.cs" />
     <Compile Include="Form1.cs">
       <SubType>Component</SubType>
     </Compile>

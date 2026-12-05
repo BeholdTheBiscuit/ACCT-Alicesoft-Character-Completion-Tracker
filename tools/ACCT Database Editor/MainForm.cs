@@ -1492,6 +1492,7 @@ namespace AcctDatabaseEditor
             var markers = value as Dictionary<string, object>;
             if (markers == null) { problems.Add("ui.json " + property + " must be an object."); return; }
             var keys = new HashSet<string>(new[] { "Recruitment", "CharacterClear", "CG", "Complete" }, StringComparer.OrdinalIgnoreCase);
+            var imageFields = property == "GalleryMarkers" ? new[] { "ImagePath", "DarkImagePath" } : new[] { "ImagePath" };
             foreach (var pair in markers)
             {
                 string location = "ui.json " + property + "." + pair.Key;
@@ -1499,25 +1500,30 @@ namespace AcctDatabaseEditor
                 var marker = pair.Value as Dictionary<string, object>;
                 if (marker == null) { problems.Add(location + " must be an object."); continue; }
                 foreach (string field in marker.Keys)
-                    if (!string.Equals(field, "Text", StringComparison.OrdinalIgnoreCase) && !string.Equals(field, "ImagePath", StringComparison.OrdinalIgnoreCase))
+                    if (!string.Equals(field, "Text", StringComparison.OrdinalIgnoreCase) && !imageFields.Contains(field, StringComparer.OrdinalIgnoreCase))
                         problems.Add("WARNING: " + location + "." + field + " is unknown and will be ignored.");
                 if (TryGetInsensitive(marker, "Text", out object text))
                 {
                     if (!(text is string)) problems.Add(location + ".Text must be text.");
                     else if (((string)text).Trim().Length > 3) problems.Add(location + ".Text must contain at most 3 characters.");
                 }
-                if (!TryGetInsensitive(marker, "ImagePath", out object path)) continue;
-                if (!(path is string)) { problems.Add(location + ".ImagePath must be text."); continue; }
-                if (string.IsNullOrWhiteSpace((string)path)) continue;
-                if (!TryResolveProfileAssetPath(profilePath, (string)path, out string fullPath))
-                    problems.Add(location + ".ImagePath is invalid.");
-                else if (imageStatuses != null)
+                foreach (string field in imageFields)
                 {
-                    ProfileImageStatus status = GetImageStatus(fullPath, imageStatuses);
-                    if (status == ProfileImageStatus.Missing)
-                        problems.Add("WARNING: " + location + ".ImagePath file not found (this may be intentional). Text will be used instead. " + fullPath);
-                    else if (status == ProfileImageStatus.Unreadable)
-                        problems.Add("WARNING: " + location + ".ImagePath image cannot be read or has an unsupported format. Text will be used instead. " + fullPath);
+                    if (!TryGetInsensitive(marker, field, out object valuePath)) continue;
+                    string imageLocation = location + "." + field;
+                    if (!(valuePath is string path)) { problems.Add(imageLocation + " must be text."); continue; }
+                    if (string.IsNullOrWhiteSpace(path)) continue;
+                    if (!TryResolveProfileAssetPath(profilePath, path, out string fullPath))
+                        problems.Add(imageLocation + " is invalid.");
+                    else if (imageStatuses != null)
+                    {
+                        string fallback = field == "DarkImagePath" ? "The default badge will be used instead. " : "Text will be used instead. ";
+                        ProfileImageStatus status = GetImageStatus(fullPath, imageStatuses);
+                        if (status == ProfileImageStatus.Missing)
+                            problems.Add("WARNING: " + imageLocation + " file not found (this may be intentional). " + fallback + fullPath);
+                        else if (status == ProfileImageStatus.Unreadable)
+                            problems.Add("WARNING: " + imageLocation + " image cannot be read or has an unsupported format. " + fallback + fullPath);
+                    }
                 }
             }
         }
@@ -1910,25 +1916,38 @@ namespace AcctDatabaseEditor
             if (string.IsNullOrEmpty(filePath)) { EditorDialogs.Notice(this, "Open a game profile first."); return; }
             var keys = new[] { "Recruitment", "CharacterClear", "CG", "Complete" };
             var defaults = new[] { "R", "CL", "CG", "✓" };
+            bool allowDarkImage = property == "GalleryMarkers";
             var existing = TryGetInsensitive(uiSettings, property, out object value) ? value as Dictionary<string, object> : null;
-            using (var dialog = new Form { Text = title, Size = new Size(740, 330), MinimumSize = new Size(600, 300), StartPosition = FormStartPosition.CenterParent })
+            using (var dialog = new Form { Text = title, Size = new Size(allowDarkImage ? 910 : 740, 330), MinimumSize = new Size(allowDarkImage ? 760 : 600, 300), StartPosition = FormStartPosition.CenterParent })
             {
                 var grid = new DataGridView { Dock = DockStyle.Fill, AllowUserToAddRows = false, AllowUserToDeleteRows = false, RowHeadersVisible = false, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };
                 grid.Columns.Add("Category", "Category"); grid.Columns[0].ReadOnly = true;
-                grid.Columns.Add("Text", "Short text (up to 3 characters)"); grid.Columns.Add("ImagePath", "Image path (optional)");
+                grid.Columns.Add("Text", allowDarkImage ? "Text (max 3 characters)" : "Short text (up to 3 characters)");
+                grid.Columns.Add("ImagePath", "Image path (optional)");
                 grid.Columns.Add(new DataGridViewButtonColumn { Name = "Browse", HeaderText = "", Text = "Import image…", UseColumnTextForButtonValue = true });
+                if (allowDarkImage)
+                {
+                    grid.Columns.Add("DarkImagePath", "Dark image path (optional)");
+                    grid.Columns["DarkImagePath"].ToolTipText = "Leave empty to use the main image in both themes.";
+                    grid.Columns.Add(new DataGridViewButtonColumn { Name = "BrowseDark", HeaderText = "", Text = "Import Dark image…", UseColumnTextForButtonValue = true });
+                }
                 for (int i = 0; i < keys.Length; i++)
                 {
-                    var item = existing != null && existing.TryGetValue(keys[i], out object entry) ? entry as Dictionary<string, object> : null;
-                    grid.Rows.Add(keys[i], item != null ? GetString(item, "Text") : defaults[i], item != null ? GetString(item, "ImagePath") : "");
+                    var item = existing != null && TryGetInsensitive(existing, keys[i], out object entry) ? entry as Dictionary<string, object> : null;
+                    int rowIndex = grid.Rows.Add(keys[i], item != null ? GetString(item, "Text") : defaults[i], item != null ? GetString(item, "ImagePath") : "");
+                    if (allowDarkImage && item != null)
+                        grid.Rows[rowIndex].Cells["DarkImagePath"].Value = GetString(item, "DarkImagePath");
                 }
                 grid.CellContentClick += (sender, args) =>
                 {
-                    if (args.RowIndex < 0 || args.ColumnIndex != 3) return;
+                    if (args.RowIndex < 0 || args.ColumnIndex < 0) return;
+                    string column = grid.Columns[args.ColumnIndex].Name;
+                    if (column != "Browse" && column != "BrowseDark") return;
+                    string field = column == "BrowseDark" ? "DarkImagePath" : "ImagePath";
                     using (var target = new TextBox())
                     {
                         ImportImage(target, Path.Combine("images", "icons"), requiresCharacter: false);
-                        if (!string.IsNullOrEmpty(target.Text)) grid.Rows[args.RowIndex].Cells[2].Value = target.Text;
+                        if (!string.IsNullOrEmpty(target.Text)) grid.Rows[args.RowIndex].Cells[field].Value = target.Text;
                     }
                 };
                 var actions = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 42, FlowDirection = FlowDirection.RightToLeft };
@@ -1940,7 +1959,13 @@ namespace AcctDatabaseEditor
                     {
                         string text = Convert.ToString(row.Cells[1].Value).Trim();
                         if (text.Length > 3) { EditorDialogs.Notice(dialog, "Use up to 3 characters for each marker."); return; }
-                        markers[Convert.ToString(row.Cells[0].Value)] = new Dictionary<string, object> { ["Text"] = text, ["ImagePath"] = Convert.ToString(row.Cells[2].Value).Trim() };
+                        var marker = new Dictionary<string, object> { ["Text"] = text, ["ImagePath"] = Convert.ToString(row.Cells["ImagePath"].Value).Trim() };
+                        if (allowDarkImage)
+                        {
+                            string darkImage = Convert.ToString(row.Cells["DarkImagePath"].Value).Trim();
+                            if (darkImage.Length > 0) marker["DarkImagePath"] = darkImage;
+                        }
+                        markers[Convert.ToString(row.Cells[0].Value)] = marker;
                     }
                     SetInsensitive(uiSettings, property, markers); MarkDirty(); dialog.DialogResult = DialogResult.OK;
                 };

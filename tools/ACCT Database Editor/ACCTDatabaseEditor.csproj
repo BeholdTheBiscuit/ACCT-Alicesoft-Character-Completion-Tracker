@@ -37,6 +37,7 @@
     <Compile Include="JsonDuplicateKeyValidation.cs" />
     <Compile Include="ProfileFileVersion.cs" />
     <Compile Include="EditorDialogs.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
     <None Include="README.md">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
