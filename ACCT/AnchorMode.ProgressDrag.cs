@@ -8,11 +8,13 @@ namespace AliceSoftCharacterCompletionTracker
 {
     public partial class Form1
     {
-        private enum ProgressDock { Floating, SplitRight, BesideProfile, AboveGame, BelowGame, SplitLeft, BesideGallery }
-        private const int MinimumProgressHeightOverGameEdge = 270;
+        private enum ProgressDock { Floating, SplitRight, BesideProfile, BelowGame, SplitLeft, BesideGallery }
+        private const int MinimumProgressHeightBelowGame = 270;
 
         private Form anchorProgressDockWindow;
         private ProgressDock progressDock;
+        private bool HasStandaloneProgressBottomEdge => progressDock == ProgressDock.BelowGame ||
+            progressDock == ProgressDock.BesideGallery || progressDock == ProgressDock.BesideProfile;
         private int? preferredProgressDockHeight;
         private int? preferredProgressDockWidth;
         private Control progressDragHandle;
@@ -87,7 +89,7 @@ namespace AliceSoftCharacterCompletionTracker
 
         private IEnumerable<KeyValuePair<ProgressDock, Rectangle>> ProgressDockZones(Rectangle gameBounds)
         {
-            foreach (var dock in new[] { ProgressDock.SplitRight, ProgressDock.BesideProfile, ProgressDock.AboveGame,
+            foreach (var dock in new[] { ProgressDock.SplitRight, ProgressDock.BesideProfile,
                 ProgressDock.BelowGame, ProgressDock.SplitLeft, ProgressDock.BesideGallery })
             {
                 Rectangle bounds = ProgressDockBounds(dock, gameBounds);
@@ -125,16 +127,14 @@ namespace AliceSoftCharacterCompletionTracker
                     int sideHeight = Math.Min(bottom - gameBounds.Top, Math.Max(preferredHeight ?? gameBounds.Height, minHeight));
                     return width >= GameProgressForm.MinimumProgressWidth && sideHeight >= minHeight && gameBounds.Top >= work.Top
                         ? new Rectangle(x, gameBounds.Top, width, sideHeight) : Rectangle.Empty;
-                case ProgressDock.AboveGame:
                 case ProgressDock.BelowGame:
-                    const int minVerticalHeight = MinimumProgressHeightOverGameEdge + AnchorVerticalResizeGripHeight;
+                    const int minVerticalHeight = MinimumProgressHeightBelowGame + AnchorVerticalResizeGripHeight;
                     int left = Math.Max(work.Left, gameBounds.Left);
                     int span = Math.Min(work.Right, gameBounds.Right) - left;
-                    bool above = dock == ProgressDock.AboveGame;
-                    int verticalSpace = above ? gameBounds.Top - work.Top : bottom - gameBounds.Bottom;
+                    int verticalSpace = bottom - gameBounds.Bottom;
                     int verticalHeight = Math.Min(Math.Max(minVerticalHeight, preferredHeight ?? LogicalToDeviceUnits(420)), verticalSpace);
                     return span >= GameProgressForm.MinimumProgressWidth && verticalHeight >= minVerticalHeight
-                        ? new Rectangle(left, above ? gameBounds.Top - verticalHeight : gameBounds.Bottom, span, verticalHeight)
+                        ? new Rectangle(left, gameBounds.Bottom, span, verticalHeight)
                         : Rectangle.Empty;
                 default:
                     return Rectangle.Empty;
@@ -178,8 +178,7 @@ namespace AliceSoftCharacterCompletionTracker
                 ResizeAnchorGallery(preferredAnchorGalleryWidth);
                 bounds = ProgressDockBounds(dock, gameBounds);
             }
-            bool resizeFromTop = dock == ProgressDock.AboveGame;
-            var host = CreateAnchorSideWindow(resizeFromTop: resizeFromTop,
+            var host = CreateAnchorSideWindow(
                 resizeFromRight: dock == ProgressDock.BesideProfile, resizeFromLeft: dock == ProgressDock.BesideGallery);
             host.Bounds = bounds;
             host.BackColor = progress.BackColor;
@@ -188,7 +187,7 @@ namespace AliceSoftCharacterCompletionTracker
             host.Controls.Add(progress);
             var grip = new Panel
             {
-                Dock = resizeFromTop ? DockStyle.Top : DockStyle.Bottom, Height = AnchorVerticalResizeGripHeight,
+                Dock = DockStyle.Bottom, Height = AnchorVerticalResizeGripHeight,
                 Cursor = Cursors.SizeNS, TabStop = false
             };
             uiToolTip.SetToolTip(grip, T("Drag to resize. Double-click to restore automatic height."));
@@ -198,9 +197,17 @@ namespace AliceSoftCharacterCompletionTracker
                 using (var pen = new Pen(MainPanelDividerColor))
                     args.Graphics.DrawLine(pen, 0, grip.Height / 2, grip.ClientSize.Width, grip.Height / 2);
             };
+            // The composited host can retain the old divider until the next paint.
+            // Finish this six-pixel strip as soon as docking moves it.
+            grip.LocationChanged += (sender, args) =>
+            {
+                if (grip.IsHandleCreated && grip.Visible) grip.Refresh();
+            };
             host.Controls.Add(grip);
-            if (dock == ProgressDock.BesideProfile || dock == ProgressDock.BesideGallery)
-                AddAnchorSeparator(host, onRight: dock == ProgressDock.BesideGallery);
+            if (dock == ProgressDock.BesideProfile)
+                AddAnchorSeparator(host, onRight: false, neighbor: anchorRightWindow);
+            else if (dock == ProgressDock.BesideGallery)
+                AddAnchorSeparator(host, onRight: true, neighbor: anchorLeftWindow);
             else if (dock == ProgressDock.BelowGame)
             {
                 AddAnchorSeparator(host, onRight: false, neighbor: anchorLeftWindow);
@@ -268,10 +275,21 @@ namespace AliceSoftCharacterCompletionTracker
 
             var host = anchorProgressDockWindow;
             if (host.Bounds == bounds) return;
+            Rectangle previousBounds = host.Bounds;
             if (horizontal) MoveProgressBarFrame(host, bounds.Right - host.Right);
             SetWindowPos(host.Handle, IntPtr.Zero, bounds.X, bounds.Y,
                 bounds.Width, bounds.Height, SwpNoActivate | SwpNoZOrder);
             if (horizontal) MoveProgressBarFrame(host, 0);
+            else InvalidatePreviousProgressGrip(host, previousBounds);
+        }
+
+        private static void InvalidatePreviousProgressGrip(Form host, Rectangle previousBounds)
+        {
+            // Repaint the strip where Windows can retain pixels from the previous bottom grip.
+            if (host.Top == previousBounds.Top && host.Height > previousBounds.Height)
+                host.Invalidate(new Rectangle(0, Math.Max(0, previousBounds.Height - AnchorVerticalResizeGripHeight),
+                    host.ClientSize.Width, Math.Min(AnchorVerticalResizeGripHeight, host.Height - previousBounds.Height)),
+                    invalidateChildren: true);
         }
 
         private void ReleaseProgressDock(bool showFloating)

@@ -11,6 +11,8 @@ namespace AliceSoftCharacterCompletionTracker
         private const int HitClient = 1, HitCaption = 2, HitTransparent = -1;
         private readonly CaptionBar caption;
         private bool minimized, restoring;
+        private bool darkFrame, compositorPaintsBorder;
+        private Color FrameBorderColor => darkFrame ? Color.FromArgb(74, 84, 98) : Color.FromArgb(205, 213, 223);
 
         protected override void SetBoundsCore(int x, int y, int width, int height, BoundsSpecified specified)
         {
@@ -48,7 +50,9 @@ namespace AliceSoftCharacterCompletionTracker
 
         internal void SetCaptionTheme(bool dark)
         {
+            darkFrame = dark;
             caption.Dark = dark;
+            ApplyFrameBorder();
             caption.Refresh();
         }
 
@@ -65,6 +69,7 @@ namespace AliceSoftCharacterCompletionTracker
             base.OnHandleCreated(e);
             caption.Visible = HasCaption;
             caption.Sync();
+            ApplyFrameBorder();
         }
 
         protected override void OnStyleChanged(EventArgs e)
@@ -74,6 +79,7 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 caption.Visible = HasCaption;
                 caption.Sync();
+                ApplyFrameBorder();
             }
         }
 
@@ -113,8 +119,21 @@ namespace AliceSoftCharacterCompletionTracker
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
 
-        private const int DwmCloak = 13;
+        private const int DwmCloak = 13, DwmBorderColor = 34;
         private IntPtr restoringFrame;
+
+        private void ApplyFrameBorder()
+        {
+            if (!HasCaption || !IsHandleCreated) return;
+            bool highContrast = SystemInformation.HighContrast;
+            int color = highContrast ? -1 : ColorTranslator.ToWin32(FrameBorderColor);
+            compositorPaintsBorder = DwmSetWindowAttribute(Handle, DwmBorderColor, ref color, sizeof(int)) == 0;
+            if (!compositorPaintsBorder && !highContrast && Visible)
+            {
+                const uint invalidate = 0x0001, updateNow = 0x0100, frame = 0x0400;
+                RedrawWindow(Handle, IntPtr.Zero, IntPtr.Zero, invalidate | updateNow | frame);
+            }
+        }
 
         private void BeginRestoreFrame()
         {
@@ -286,6 +305,8 @@ namespace AliceSoftCharacterCompletionTracker
 
                 message.WParam = frameRegion;
                 base.WndProc(ref message);
+                if (!compositorPaintsBorder && !SystemInformation.HighContrast)
+                    DrawFrameBorder(message.HWnd, window, client, frameRegion);
             }
             finally
             {
@@ -293,6 +314,26 @@ namespace AliceSoftCharacterCompletionTracker
                 DeleteObject(clientRegion);
                 DeleteObject(frameRegion);
             }
+        }
+
+        private void DrawFrameBorder(IntPtr handle, FrameRect window, Rectangle client, IntPtr frameRegion)
+        {
+            IntPtr dc = GetWindowDC(handle);
+            if (dc == IntPtr.Zero) return;
+            try
+            {
+                using (var graphics = Graphics.FromHdc(dc))
+                using (var clip = Region.FromHrgn(frameRegion))
+                using (var outline = new Pen(FrameBorderColor))
+                {
+                    clip.Translate(-window.Left, -window.Top);
+                    graphics.SetClip(clip, System.Drawing.Drawing2D.CombineMode.Intersect);
+                    client.Offset(-window.Left, -window.Top);
+                    // The single visible line surrounds the client within the native sizing margins.
+                    graphics.DrawRectangle(outline, client.Left - 1, client.Top - 1, client.Width + 1, client.Height + 1);
+                }
+            }
+            finally { ReleaseDC(handle, dc); }
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -303,6 +344,15 @@ namespace AliceSoftCharacterCompletionTracker
 
         [DllImport("user32.dll")]
         private static extern bool GetClientRect(IntPtr handle, out FrameRect rect);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetWindowDC(IntPtr handle);
+
+        [DllImport("user32.dll")]
+        private static extern int ReleaseDC(IntPtr handle, IntPtr dc);
+
+        [DllImport("user32.dll")]
+        private static extern bool RedrawWindow(IntPtr handle, IntPtr rectangle, IntPtr region, uint flags);
 
         [DllImport("user32.dll")]
         private static extern bool IsIconic(IntPtr handle);

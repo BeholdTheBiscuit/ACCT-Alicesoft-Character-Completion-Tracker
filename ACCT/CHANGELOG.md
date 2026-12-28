@@ -57,12 +57,13 @@
 
 ### Anchor Mode
 
-- Open **Game Progress** in Anchor Mode to dock it below the character profile when there is room. Drag the handle above the tabs to a highlighted destination. Game Progress can share a panel with the gallery or profile, dock beside either one, or sit above or below the game. It moves on release and stays in a separate window if there is no room to dock.
-- Drag the divider to share height between Game Progress and the gallery or profile. Resize the shared width from either half, or resize a side-by-side Game Progress panel from its outer edge. Side-by-side layouts can use Game Progress's 228 px minimum width. Above or below the game, its content can shrink to 270 px.
+- Open **Game Progress** in Anchor Mode to dock it below the character profile when there is room. Drag the handle above the tabs to a highlighted destination. Game Progress can share a panel with the gallery or profile, dock beside either one, or sit below the game. It moves on release and stays in a separate window if there is no room to dock.
+- Drag the divider to share height between Game Progress and the gallery or profile. Resize the shared width from either half, or resize a side-by-side Game Progress panel from its outer edge. Side-by-side layouts can use Game Progress's 228 px minimum width. Below the game, its content can shrink to 270 px.
 - A panel shared with Game Progress can extend below the game and divides its height evenly when the minimum heights allow it.
 - When starting Anchor Mode with limited horizontal space, ACCT favors the right panel while preserving the gallery's minimum width. It can shift the game sideways without resizing it.
 - Resize the gallery from its left edge. The gallery rearranges its tiles when the drag ends and keeps **Progress Overlay** on the first menu row. It narrows when the game moves left.
 - When only one side touches the screen edge, moving the game away keeps that side's width so the panels can pull away from the edge.
+- When you move the game up, panels at the bottom of the screen keep their height and move away from the edge with it.
 - The column buttons sit at the bottom right of the anchored menu.
 - Docked Game Progress follows the other panels when the game or ACCT is minimized and preserves its dock position and scroll positions on restore.
 - Clicking the gallery search field gives ACCT keyboard focus. Click the game to resume playing.
@@ -71,9 +72,9 @@
 - The panels start at the top of the game's visible frame. Beside shorter games, the gallery and the standalone profile can extend to 500 px when space permits. Automatic extensions stop 8 px above the bottom of the screen's usable area.
 - The profile and Game Progress resize live as you drag their outer edges. When you adjust the height of the gallery or profile, the content stays in view and the scrollbar updates as you drag.
 - Drag the bottom edge of either side panel to adjust its height independently. Double-click the edge to return to the automatic height.
-- Hold **Shift** while dragging either bottom edge to align the gallery and profile panels and resize them together. You can press or release **Shift** mid-drag to switch between joint and independent resizing.
+- Hold **Shift** while dragging a bottom edge to align and resize the gallery, profile, and any Game Progress panel docked beside them or below the game. You can press or release **Shift** mid-drag to switch between joint and independent resizing.
 - Statistics tables redraw more smoothly as you resize the anchored profile. The scrollbar and its arrows follow the right edge as you adjust the panel’s width.
-- A dragged bottom edge snaps into alignment within 10 px of the opposite panel or of Game Progress docked below the game. Drag the bottom edge of Game Progress to align it with either side panel.
+- Bottom edges snap into alignment within 10 px, including when Game Progress is docked beside either panel or below the game.
 - The right panel can narrow to 228 px with either anchoring option. Anchor Mode also detects `Daiteikoku.exe`.
 
 ### Character data

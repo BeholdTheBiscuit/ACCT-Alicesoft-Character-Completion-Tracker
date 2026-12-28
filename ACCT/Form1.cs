@@ -959,6 +959,7 @@ namespace AliceSoftCharacterCompletionTracker
         private string saveFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ProgressSaveFile", "progress.json");
         private string sectionStateFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ProgressSaveFile", "section_state.json");
         private readonly string gameSelectionFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ProgressSaveFile", "game_selection.json");
+        private const string DaiBanchouDisplayName = "DaiBanchou (Big Bang Age)";
         private string charactersDatabasePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GameData", "DaiAkuji", "characters.json");
         private string customGameDatabasePath;
         private string activeGameId = "daiakuji";
@@ -1957,7 +1958,7 @@ namespace AliceSoftCharacterCompletionTracker
             SetCaptionLabels(T);
             GameMenuItem.Text = T("Game");
             GameDaiAkujiMenuItem.Text = T("DaiAkuji");
-            GameDaiBanchouMenuItem.Text = T("DaiBanchou");
+            GameDaiBanchouMenuItem.Text = T(DaiBanchouDisplayName);
             GameDaiTeikokuMenuItem.Text = T("DaiTeikoku");
             GameSengokuRanceMenuItem.Text = T("Sengoku Rance");
             GameCustomMenuItem.Text = T("Custom Game...");
@@ -2225,7 +2226,7 @@ namespace AliceSoftCharacterCompletionTracker
             GameSengokuRanceMenuItem.Checked = activeGameId == "sengokurance";
             GameCustomMenuItem.Checked = activeGameId == "custom";
             string gameName = activeGameId == "daiakuji" ? "DaiAkuji"
-                : activeGameId == "daibanchou" ? "DaiBanchou"
+                : activeGameId == "daibanchou" ? DaiBanchouDisplayName
                 : activeGameId == "daiteikoku" ? "DaiTeikoku"
                 : activeGameId == "sengokurance" ? "Sengoku Rance" : "Custom Game";
             string localizedGameName = activeGameId == "custom"

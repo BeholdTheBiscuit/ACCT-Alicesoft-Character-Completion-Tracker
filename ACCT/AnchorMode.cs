@@ -205,7 +205,20 @@ namespace AliceSoftCharacterCompletionTracker
         private static extern bool SetWindowPos(IntPtr handle, IntPtr insertAfter, int x, int y, int width, int height, uint flags);
 
         [DllImport("user32.dll")]
+        private static extern IntPtr BeginDeferWindowPos(int count);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr DeferWindowPos(IntPtr batch, IntPtr handle, IntPtr insertAfter,
+            int x, int y, int width, int height, uint flags);
+
+        [DllImport("user32.dll")]
+        private static extern bool EndDeferWindowPos(IntPtr batch);
+
+        [DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(IntPtr handle);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetWindow(IntPtr handle, uint command);
 
         [DllImport("user32.dll")]
         private static extern bool ShowWindowAsync(IntPtr handle, int command);
@@ -265,11 +278,11 @@ namespace AliceSoftCharacterCompletionTracker
             private readonly Action<Form, int?> resizeWidth;
             private readonly Func<Form, int, int> constrainWidth;
             private readonly Action<Form, bool> trackResize;
-            private readonly bool resizeFromTop;
             private readonly bool resizeFromLeft;
             private readonly bool deferWidthResize;
             private Point dragStart;
             private int dragStartSize;
+            private int lastHeightDragY;
             private bool resizingWidth;
             private bool trackingResize;
             private bool liveHeightResize;
@@ -297,7 +310,7 @@ namespace AliceSoftCharacterCompletionTracker
 
             public AnchorSideWindow(Action activateGameWindow, Func<IntPtr, bool> allowInputActivation,
                 Action<Form, int?, bool> resizeHeight, Action<Form, int?> resizeWidth, Func<Form, int, int> constrainWidth,
-                Action<Form, bool> trackResize, bool resizeFromTop, bool resizeFromLeft,
+                Action<Form, bool> trackResize, bool resizeFromLeft,
                 bool deferWidthResize)
             {
                 this.activateGameWindow = activateGameWindow;
@@ -306,7 +319,6 @@ namespace AliceSoftCharacterCompletionTracker
                 this.resizeWidth = resizeWidth;
                 this.constrainWidth = constrainWidth;
                 this.trackResize = trackResize;
-                this.resizeFromTop = resizeFromTop;
                 this.resizeFromLeft = resizeFromLeft;
                 this.deferWidthResize = deferWidthResize;
             }
@@ -417,7 +429,7 @@ namespace AliceSoftCharacterCompletionTracker
                     if (message.Msg == WmLeftUp || GetCapture() != IntPtr.Zero) return false;
                     var clientPoint = PointToClient(point);
                     if (!ClientRectangle.Contains(clientPoint)) return false;
-                    int distanceFromEdge = resizeFromTop ? clientPoint.Y : ClientSize.Height - 1 - clientPoint.Y;
+                    int distanceFromEdge = ClientSize.Height - 1 - clientPoint.Y;
                     bool vertical = distanceFromEdge < AnchorVerticalResizeGripHeight;
                     horizontal = !vertical && resizeWidth != null &&
                         (resizeFromLeft ? clientPoint.X < AnchorVerticalResizeGripHeight :
@@ -426,7 +438,7 @@ namespace AliceSoftCharacterCompletionTracker
                 }
 
                 Cursor.Current = horizontal ? Cursors.SizeWE : Cursors.SizeNS;
-                bool synchronize = !horizontal && !resizeFromTop && (message.WParam.ToInt64() & MkShift) != 0;
+                bool synchronize = !horizontal && (message.WParam.ToInt64() & MkShift) != 0;
                 void ResizeAt(int? requested)
                 {
                     if (horizontal) resizeWidth(this, requested);
@@ -436,7 +448,7 @@ namespace AliceSoftCharacterCompletionTracker
                 int RequestedSize()
                 {
                     int delta = horizontal ? (resizeFromLeft ? dragStart.X - point.X : point.X - dragStart.X)
-                        : resizeFromTop ? dragStart.Y - point.Y : point.Y - dragStart.Y;
+                        : point.Y - dragStart.Y;
                     int requested = dragStartSize + delta;
                     return horizontal ? constrainWidth(this, requested) : requested;
                 }
@@ -445,6 +457,7 @@ namespace AliceSoftCharacterCompletionTracker
                     case WmLeftDown:
                         dragStart = point;
                         dragStartSize = size;
+                        lastHeightDragY = point.Y;
                         resizingWidth = horizontal;
                         Capture = true;
                         if (Capture && !(horizontal && deferWidthResize))
@@ -458,7 +471,9 @@ namespace AliceSoftCharacterCompletionTracker
                         if (horizontal && deferWidthResize) Capture = false;
                         try
                         {
-                            if (finalSize != size || (synchronize && point.Y != dragStart.Y)) ResizeAt(finalSize);
+                            // Releasing Shift at a clamped edge must not resize a single pane again.
+                            bool newPosition = horizontal || point.Y != lastHeightDragY;
+                            if (newPosition && (finalSize != size || synchronize)) ResizeAt(finalSize);
                         }
                         finally { Capture = false; }
                         break;
@@ -475,7 +490,7 @@ namespace AliceSoftCharacterCompletionTracker
                                 if (requested == size) ClearWidthGuide();
                                 else ShowWidthGuide(requested);
                             }
-                            else if (requested != size || synchronize)
+                            else if ((horizontal || point.Y != lastHeightDragY) && (requested != size || synchronize))
                             {
                                 ResizeAt(requested);
                                 // Captured mouse moves can starve WM_PAINT outside the native
@@ -483,6 +498,7 @@ namespace AliceSoftCharacterCompletionTracker
                                 if (IsHandleCreated && (horizontal ? Width : Height) != size)
                                     RedrawWindow(Handle, IntPtr.Zero, IntPtr.Zero, RDW_ALLCHILDREN | RDW_UPDATENOW);
                             }
+                            if (!horizontal) lastHeightDragY = point.Y;
                         }
                         break;
                 }
@@ -1536,7 +1552,7 @@ namespace AliceSoftCharacterCompletionTracker
                         ?.SetLiveHeightResize(true);
             }
             Rectangle workArea = Screen.FromRectangle(game.Bounds).WorkingArea;
-            if (synchronize && requestedHeight.HasValue && progressDock == ProgressDock.BelowGame &&
+            if (synchronize && requestedHeight.HasValue && HasStandaloneProgressBottomEdge &&
                 anchorProgressDockWindow?.Visible == true && anchorLeftWindow?.Visible == true &&
                 anchorRightWindow?.Visible == true &&
                 TryAlignThreeBottomEdges(window, requestedHeight.Value, game.Bounds, workArea))
@@ -1569,9 +1585,15 @@ namespace AliceSoftCharacterCompletionTracker
 
         private bool TryAlignThreeBottomEdges(Form source, int requestedHeight, Rectangle game, Rectangle work)
         {
-            // The side panels start at the top of the game, Game Progress at its bottom.
-            // Clamp the shared screen coordinate once, without snapping to a moving neighbor.
-            int minimum = game.Bottom + MinimumProgressHeightOverGameEdge + AnchorVerticalResizeGripHeight;
+            var progressBounds = ProgressDockBounds(progressDock, game);
+            if (progressBounds.IsEmpty) return false;
+
+            // A side dock starts at the game's top, a bottom dock at its bottom.
+            // Clamp one shared screen coordinate so every pane stops at the same edge.
+            int minimumProgressHeight = (progressDock == ProgressDock.BelowGame
+                ? MinimumProgressHeightBelowGame : GameProgressForm.MinimumProgressHeight) + AnchorVerticalResizeGripHeight;
+            int minimum = Math.Max(game.Top + Math.Min(MinimumAnchorPanelHeight, game.Height),
+                progressBounds.Top + minimumProgressHeight);
             int maximum = work.Bottom - LogicalToDeviceUnits(AnchorWorkAreaBottomMargin);
             if (minimum > maximum) return false;
             int bottom = Math.Max(minimum, Math.Min(maximum, source.Top + requestedHeight));
@@ -1582,16 +1604,46 @@ namespace AliceSoftCharacterCompletionTracker
                 gameProgressForm?.SetInteractiveResize(true);
             }
 
-            void Align(Form pane, int top)
+            var oldProgressBounds = anchorProgressDockWindow.Bounds;
+            int sideHeight = bottom - game.Top;
+            progressBounds.Height = bottom - progressBounds.Top;
+            bool galleryChanged = anchorLeftWindow.Height != sideHeight;
+            bool detailsChanged = anchorRightWindow.Height != sideHeight;
+            bool progressChanged = oldProgressBounds != progressBounds;
+            if (galleryChanged || detailsChanged || progressChanged)
             {
-                int previousHeight = pane.Height;
-                ApplyAnchorPanelHeight(pane, bottom - top, game, work, snapBottom: false);
-                if (pane != source && pane.IsHandleCreated && pane.Height != previousHeight)
+                // Submit all three bounds together so window notifications see one bottom edge.
+                var batch = BeginDeferWindowPos(3);
+                void Queue(Form pane, Rectangle bounds, bool changed)
+                {
+                    if (changed && batch != IntPtr.Zero)
+                        batch = DeferWindowPos(batch, pane.Handle, IntPtr.Zero,
+                            bounds.X, bounds.Y, bounds.Width, bounds.Height, SwpNoActivate | SwpNoZOrder);
+                }
+                Queue(anchorLeftWindow, new Rectangle(anchorLeftWindow.Location, new Size(anchorLeftWindow.Width, sideHeight)), galleryChanged);
+                Queue(anchorRightWindow, new Rectangle(anchorRightWindow.Location, new Size(anchorRightWindow.Width, sideHeight)), detailsChanged);
+                Queue(anchorProgressDockWindow, progressBounds, progressChanged);
+                if (batch == IntPtr.Zero) return true;
+
+                bool placed = false;
+                FlowLayoutPanelCharacterGallery.ResizeViewport(() =>
+                    FlowLayoutPanelDetails.ResizeViewport(() => placed = EndDeferWindowPos(batch)));
+                if (!placed) return true;
+                if (progressChanged) InvalidatePreviousProgressGrip(anchorProgressDockWindow, oldProgressBounds);
+            }
+            preferredAnchorGalleryHeight = preferredAnchorDetailsHeight = sideHeight;
+            preferredProgressDockHeight = progressBounds.Height;
+
+            void PaintChangedNeighbor(Form pane, bool heightChanged)
+            {
+                if (heightChanged && pane != source && pane.IsHandleCreated)
                     RedrawWindow(pane.Handle, IntPtr.Zero, IntPtr.Zero, RDW_ALLCHILDREN | RDW_UPDATENOW);
             }
-            Align(anchorLeftWindow, game.Top);
-            Align(anchorRightWindow, game.Top);
-            Align(anchorProgressDockWindow, game.Bottom);
+
+            // Separators rely on two window bounds. Finish sizing the group before flushing paints.
+            PaintChangedNeighbor(anchorLeftWindow, galleryChanged);
+            PaintChangedNeighbor(anchorRightWindow, detailsChanged);
+            PaintChangedNeighbor(anchorProgressDockWindow, progressChanged);
             return true;
         }
 
@@ -1601,10 +1653,14 @@ namespace AliceSoftCharacterCompletionTracker
             int bottom = workArea.Bottom;
             if (window == anchorProgressDockWindow)
             {
-                if (snapBottom && requestedHeight.HasValue && progressDock == ProgressDock.BelowGame)
+                if (snapBottom && requestedHeight.HasValue && HasStandaloneProgressBottomEdge)
+                {
+                    bool belowGame = progressDock == ProgressDock.BelowGame;
                     requestedHeight = SnapAnchorBottomHeight(window, requestedHeight.Value,
-                        MinimumProgressHeightOverGameEdge + AnchorVerticalResizeGripHeight,
-                        bottom - LogicalToDeviceUnits(AnchorWorkAreaBottomMargin) - gameBounds.Bottom);
+                        (belowGame ? MinimumProgressHeightBelowGame : GameProgressForm.MinimumProgressHeight)
+                            + AnchorVerticalResizeGripHeight,
+                        bottom - LogicalToDeviceUnits(AnchorWorkAreaBottomMargin) - (belowGame ? gameBounds.Bottom : gameBounds.Top));
+                }
                 ResizeAnchorProgressDock(gameBounds, requestedHeight);
                 return;
             }
@@ -1667,7 +1723,7 @@ namespace AliceSoftCharacterCompletionTracker
                 Consider(anchorLeftWindow);
                 Consider(anchorRightWindow);
             }
-            if (progressDock == ProgressDock.BelowGame) Consider(anchorProgressDockWindow);
+            if (HasStandaloneProgressBottomEdge) Consider(anchorProgressDockWindow);
             return height;
         }
 
@@ -1863,7 +1919,7 @@ namespace AliceSoftCharacterCompletionTracker
                 ResizeAnchorPanelHeight(pane, pane == anchorLeftWindow ? preferredAnchorGalleryHeight : preferredAnchorDetailsHeight);
         }
 
-        private Form CreateAnchorSideWindow(bool resizeFromTop = false, bool resizeFromRight = false,
+        private Form CreateAnchorSideWindow(bool resizeFromRight = false,
             bool resizeFromLeft = false, bool deferWidthResize = false)
         {
             bool canResizeWidth = resizeFromRight || resizeFromLeft;
@@ -1871,7 +1927,7 @@ namespace AliceSoftCharacterCompletionTracker
                 (window, height, synchronize) => ResizeAnchorPanelHeight(window, height, snapBottom: true, synchronize: synchronize),
                 canResizeWidth ? (Action<Form, int?>)ResizeAnchorPanelWidth : null,
                 canResizeWidth ? (Func<Form, int, int>)ConstrainAnchorPanelWidth : null,
-                TrackAnchorPanelResize, resizeFromTop, resizeFromLeft, deferWidthResize)
+                TrackAnchorPanelResize, resizeFromLeft, deferWidthResize)
             {
                 Font = Font,
                 FormBorderStyle = FormBorderStyle.None,
@@ -1975,14 +2031,36 @@ namespace AliceSoftCharacterCompletionTracker
                 anchorLeftWindow?.IsHandleCreated != true || anchoredGameWindow == IntPtr.Zero ||
                 IsIconic(anchoredGameWindow)) return;
 
+            IntPtr gallery = anchorLeftWindow.Handle;
+            IntPtr details = anchorRightWindow?.Visible == true ? anchorRightWindow.Handle : IntPtr.Zero;
+            IntPtr progress = anchorProgressDockWindow?.Visible == true ? anchorProgressDockWindow.Handle : IntPtr.Zero;
+            if (AnchorGroupIsBehindMenu(gallery, anchoredGameWindow, details, progress)) return;
+
             const uint flags = SwpNoMove | SwpNoSize | SwpNoActivate;
             // The menu keeps focus in the left window. Raise the game and its other
             // companions immediately behind it, without restarting popup activation.
-            if (!SetWindowPos(anchoredGameWindow, anchorLeftWindow.Handle, 0, 0, 0, 0, flags)) return;
-            if (anchorRightWindow?.Visible == true)
-                SetWindowPos(anchorRightWindow.Handle, anchoredGameWindow, 0, 0, 0, 0, flags);
-            if (anchorProgressDockWindow?.Visible == true)
-                SetWindowPos(anchorProgressDockWindow.Handle, anchoredGameWindow, 0, 0, 0, 0, flags);
+            if (!SetWindowPos(anchoredGameWindow, gallery, 0, 0, 0, 0, flags)) return;
+            if (details != IntPtr.Zero)
+                SetWindowPos(details, anchoredGameWindow, 0, 0, 0, 0, flags);
+            if (progress != IntPtr.Zero)
+                SetWindowPos(progress, anchoredGameWindow, 0, 0, 0, 0, flags);
+        }
+
+        private static bool AnchorGroupIsBehindMenu(IntPtr gallery, IntPtr game, IntPtr details, IntPtr progress)
+        {
+            // Reordering a window can call into the game's UI thread before the menu opens.
+            // Skip that call when every companion already sits above the next visible app.
+            const uint nextWindow = 2;
+            for (IntPtr window = GetWindow(gallery, nextWindow); window != IntPtr.Zero; window = GetWindow(window, nextWindow))
+            {
+                if (!IsWindowVisible(window) || IsIconic(window)) continue;
+                if (window == game) game = IntPtr.Zero;
+                else if (window == details) details = IntPtr.Zero;
+                else if (window == progress) progress = IntPtr.Zero;
+                else return false;
+                if (game == IntPtr.Zero && details == IntPtr.Zero && progress == IntPtr.Zero) return true;
+            }
+            return false;
         }
 
         private void AnchorTaskbarWindow_Activated(object sender, EventArgs e)
@@ -2070,7 +2148,10 @@ namespace AliceSoftCharacterCompletionTracker
             Rectangle workArea = Screen.FromRectangle(gameBounds).WorkingArea;
             bool gameIsMoving = IsMovingOrSizingWindow(threadId);
             if (!anchorGameWasMinimized && anchorLeftWindow.Opacity > 0)
+            {
                 PreserveWidthsLeavingScreenEdge(gameBounds, workArea);
+                PreserveHeightsLeavingScreenBottom(gameBounds, workArea);
+            }
             if (!TryFitAnchorPanels(gameBounds, workArea))
             {
                 if (gameIsMoving) return;
@@ -2132,6 +2213,38 @@ namespace AliceSoftCharacterCompletionTracker
                 preferredAnchorDetailsWidth = anchorRightWindow.Width;
                 if (rightDock != null) preferredProgressDockWidth = rightDock.Width;
             }
+        }
+
+        private void PreserveHeightsLeavingScreenBottom(Rectangle gameBounds, Rectangle workArea)
+        {
+            var previous = lastPlacedAnchorGameBounds;
+            if (previous.IsEmpty || gameBounds.Top >= previous.Top || gameBounds.Height != previous.Height ||
+                Screen.FromRectangle(previous).WorkingArea != workArea) return;
+
+            int bottomWithMargin = workArea.Bottom - LogicalToDeviceUnits(AnchorWorkAreaBottomMargin);
+            var split = SplitProgressPane;
+            void PreserveSideHeight(Form pane, ref int? preferredHeight)
+            {
+                if (!pane.Visible) return;
+                if (pane == split)
+                {
+                    if (pane.Bottom >= bottomWithMargin && CombinedAnchorHeight(gameBounds, pane == anchorLeftWindow) > pane.Height)
+                        preferredCombinedAnchorHeight = pane.Height;
+                    return;
+                }
+
+                int limit = preferredHeight.HasValue ? workArea.Bottom : bottomWithMargin;
+                if (pane.Bottom >= limit && GetAnchorPanelHeight(preferredHeight, gameBounds, workArea.Bottom) > pane.Height)
+                    preferredHeight = pane.Height;
+            }
+
+            // Hold the visible height as the game moves away, so newly available space does not stretch a pane back to the edge.
+            PreserveSideHeight(anchorLeftWindow, ref preferredAnchorGalleryHeight);
+            PreserveSideHeight(anchorRightWindow, ref preferredAnchorDetailsHeight);
+            if (HasStandaloneProgressBottomEdge && anchorProgressDockWindow?.Visible == true &&
+                anchorProgressDockWindow.Bottom >= bottomWithMargin &&
+                ProgressDockBounds(progressDock, gameBounds).Height > anchorProgressDockWindow.Height)
+                preferredProgressDockHeight = anchorProgressDockWindow.Height;
         }
 
         private bool ContinueAnchorActivation(IntPtr gameWindow, bool gameMinimized)

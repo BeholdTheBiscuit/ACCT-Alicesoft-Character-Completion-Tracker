@@ -7,7 +7,7 @@ ACCT is a portable Windows tracker for character recruitment, Character Clear, a
 ACCT and the Database Editor require **.NET Framework 4.8 or 4.8.1** on Windows. If it is missing, install the Runtime. [Microsoft .NET Framework 4.8 download](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48)
 
 1. Extract the release folder and run `ACCT.exe`.
-2. Open **Game** and choose DaiAkuji, DaiBanchou, DaiTeikoku, or Sengoku Rance. DaiAkuji opens by default.
+2. Open **Game** and choose DaiAkuji, DaiBanchou (Big Bang Age), DaiTeikoku, or Sengoku Rance. DaiAkuji opens by default.
 3. Select a character and check off objectives as you complete them. Progress is saved automatically.
 
 ![ACCT showing the DaiAkuji character gallery on the left and Aoba Youko’s profile and checklists on the right](docs/acct-screenshot.jpg)
@@ -33,7 +33,7 @@ Open the game in windowed mode. Choose **Options → Anchor to AliceSoft Game** 
 
 ACCT places the gallery and details beside the game and follows it when it moves. The minimum gallery width depends on the column count and how the menu fits. The details panel can narrow to 228 px. With **Anchor to any window**, ACCT can shift the game horizontally to make room while preserving its size. Wide statistics tables stack as the details panel narrows.
 
-In Anchor Mode, drag the handle above the Game Progress tabs to a highlighted area to dock it. You can place it beside or within a side panel, or above or below the game when space allows. Game Progress can also stay in its own window.
+In Anchor Mode, drag the handle above the Game Progress tabs to a highlighted area to dock it. You can place it beside or within a side panel, or below the game when space allows. Game Progress can also stay in its own window.
 
 **Resize both side panels together:** Hold **Shift** while dragging the bottom edge of either side panel. Press or release **Shift** during the drag to switch between resizing both panels and resizing one panel.
 

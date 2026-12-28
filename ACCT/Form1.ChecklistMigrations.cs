@@ -98,6 +98,11 @@ namespace AliceSoftCharacterCompletionTracker
                          "Speak to him in the Conversation Phase to get the 300 BP request. Speak to him again with at least 300 BP " +
                             "to complete the first tank at that cost."));
                     break;
+                case "daibanchou/Takabane Sae":
+                    RenameRewrittenSteps(saved.CaptureRequirements, target.CaptureRequirements,
+                        ("Defeat her and you will be given two choices.",
+                         "Defeat Takabane Sae in the Death Match and choose whether to imprison or release her."));
+                    break;
                 case "daibanchou/Tanzawa Nina":
                     RenameRewrittenSteps(saved.CaptureRequirements, target.CaptureRequirements,
                         ("Buy out ALL the items (last item made available ~turn 55) in the Tantan Shop located in Akibahara.",
