@@ -113,11 +113,9 @@ namespace AliceSoftCharacterCompletionTracker
             int available = PanelStatusFilter.ClientSize.Width - height - statusLabelWidth - scopeLabelWidth - 2 * (labelGap + groupGap);
             if (available < 2) return;
 
-            int StatusTextWidth(string text) => TextRenderer.MeasureText(text, quickStatusButton.Font).Width;
-            int ScopeTextWidth(string text) => TextRenderer.MeasureText(text, quickScopeButton.Font).Width;
             int statusPreferred = AdvancedStates.Select(state => GetQuickStatusLabel(state)).Append(GetQuickStatusLabel(null))
-                .Max(StatusTextWidth) + quickStatusButton.Padding.Horizontal;
-            int scopePreferred = AdvancedScopes.Select(GetQuickScopeButtonLabel).Max(ScopeTextWidth) + quickScopeButton.Padding.Horizontal;
+                .Max(quickStatusButton.MeasureCaptionWidth);
+            int scopePreferred = AdvancedScopes.Select(GetAdvancedScopeLabel).Max(quickScopeButton.MeasureCaptionWidth);
             int preferredTotal = statusPreferred + scopePreferred;
             int statusWidth = available >= preferredTotal
                 ? statusPreferred + (available - preferredTotal) / 2
@@ -128,6 +126,7 @@ namespace AliceSoftCharacterCompletionTracker
             quickScopeLabel.SetBounds(quickStatusButton.Right + groupGap, 0, scopeLabelWidth, height);
             quickScopeButton.SetBounds(quickScopeLabel.Right + labelGap, 0, available - statusWidth, height);
             advancedStatusFilterButton.SetBounds(quickScopeButton.Right + groupGap, 0, height, height);
+            UpdateQuickFilterCaptionsToolTips();
         }
 
         private void UpdateStatusFilterAppearance()
@@ -139,10 +138,9 @@ namespace AliceSoftCharacterCompletionTracker
                 ? (enabled ? Color.FromArgb(229, 235, 243) : Color.FromArgb(163, 177, 195))
                 : (enabled ? Color.FromArgb(48, 60, 66) : SystemColors.GrayText);
             quickStatusButton.Text = GetQuickStatusLabel(galleryFilters.QuickCompletionStatus);
-            quickScopeButton.Text = GetQuickScopeButtonLabel(galleryFilters.QuickCompletionScope);
+            quickScopeButton.Text = GetAdvancedScopeLabel(galleryFilters.QuickCompletionScope);
             quickStatusButton.AccessibleName = quickStatusLabel.Text + " — " + quickStatusButton.Text;
-            quickScopeButton.AccessibleName = quickScopeLabel.Text + " — " + GetAdvancedScopeLabel(galleryFilters.QuickCompletionScope);
-            uiToolTip?.SetToolTip(quickScopeButton, galleryFilters.QuickCompletionScope == CompletionScope.CharacterClear ? GetAdvancedScopeLabel(galleryFilters.QuickCompletionScope) : "");
+            quickScopeButton.AccessibleName = quickScopeLabel.Text + " — " + quickScopeButton.Text;
             foreach (var button in new[] { quickStatusButton, quickScopeButton })
             {
                 if (darkTheme)
@@ -161,13 +159,18 @@ namespace AliceSoftCharacterCompletionTracker
                 }
                 button.Enabled = enabled;
             }
+            UpdateQuickFilterCaptionsToolTips();
             UpdateQuickFilterHint();
             StyleAdvancedFilterButton();
         }
 
-        private string GetQuickScopeButtonLabel(CompletionScope scope)
+        private void UpdateQuickFilterCaptionsToolTips()
         {
-            return scope == CompletionScope.CharacterClear ? "CL" : GetAdvancedScopeLabel(scope);
+            if (uiToolTip == null) return;
+            foreach (var button in new[] { quickStatusButton, quickScopeButton })
+                uiToolTip.SetToolTip(button, button.MeasureCaptionWidth(button.Text) > button.ClientSize.Width
+                    ? button.Text
+                    : "");
         }
 
         private string GetQuickStatusLabel(AdvancedCompletionState? state)
@@ -185,7 +188,8 @@ namespace AliceSoftCharacterCompletionTracker
             }
 
             CloseFilterPopups();
-            var popup = new ContextMenuStrip { AutoClose = false, Renderer = CreateAppMenuCheckRenderer() };
+            var popup = CreateProgressPopupMenu(darkTheme);
+            popup.AutoClose = false;
             quickCompletionPopup = popup;
             popup.Closed += (sender, args) =>
             {
@@ -342,7 +346,8 @@ namespace AliceSoftCharacterCompletionTracker
                 ColumnCount = 5, RowCount = 5, Size = new Size(contentWidth, 136),
                 Padding = new Padding(5, 3, 5, 3), Margin = new Padding(0, 0, 0, 8), BackColor = Color.White
             };
-            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 116));
+            const int scopeColumnWidth = 116;
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, scopeColumnWidth));
             for (int i = 0; i < AdvancedStates.Length; i++)
                 grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
@@ -355,7 +360,7 @@ namespace AliceSoftCharacterCompletionTracker
                     Dock = DockStyle.Fill, Margin = Padding.Empty, UseMnemonic = false
                 }, i + 1, 0);
 
-            bool resetting = false;
+            bool updatingConditions = false;
             var checkBoxes = new Dictionary<ModernCheckBox, (CompletionScope Scope, AdvancedCompletionState State)>();
             var scopesWithNotApplicable = new HashSet<CompletionScope>(AdvancedScopes.Where(scope =>
                 GalleryFilters.HasNotApplicableCompletionState(allCharacters, scope)));
@@ -363,11 +368,14 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 CompletionScope scope = AdvancedScopes[row];
                 string sectionName = GetAdvancedScopeLabel(scope);
+                bool abbreviated = scope != CompletionScope.All && TextRenderer.MeasureText(sectionName, grid.Font).Width > scopeColumnWidth;
                 var sectionLabel = new Label
                 {
-                    Text = sectionName, TextAlign = ContentAlignment.MiddleLeft, Dock = DockStyle.Fill,
+                    Text = abbreviated ? GetCompletionScopeAcronym(scope) : sectionName,
+                    AccessibleName = sectionName, TextAlign = ContentAlignment.MiddleLeft, Dock = DockStyle.Fill,
                     Margin = Padding.Empty, UseMnemonic = false
                 };
+                if (abbreviated) uiToolTip?.SetToolTip(sectionLabel, sectionName);
                 if (scope == CompletionScope.All)
                     uiToolTip?.SetToolTip(sectionLabel,
                         T("Overall follows the gallery status. N/D finds characters with no applicable checklist.") +
@@ -382,17 +390,21 @@ namespace AliceSoftCharacterCompletionTracker
                     AdvancedCompletionState state = AdvancedStates[column];
                     var checkBox = new ModernCheckBox
                     {
-                        Size = new Size(20, 22), Anchor = AnchorStyles.None, Margin = Padding.Empty,
+                        Size = new Size(20, 22), Anchor = AnchorStyles.None, Margin = Padding.Empty, AutoCheck = false,
                         AccessibleName = sectionName + " — " + GetAdvancedStateLabel(state),
                         UseDarkPalette = () => darkTheme,
                         Checked = galleryFilters.AdvancedCompletionConditions.TryGetValue(scope, out var selected) && (selected & state) != 0
                     };
-                    checkBox.CheckedChanged += (sender, args) =>
+                    checkBox.Click += (sender, args) =>
                     {
+                        if ((ModifierKeys & Keys.Control) == Keys.Control)
+                        {
+                            SelectAllExcept(checkBox);
+                            return;
+                        }
+                        checkBox.Checked = !checkBox.Checked;
                         galleryFilters.AdvancedCompletionConditions.TryGetValue(scope, out var current);
-                        current = checkBox.Checked ? current | state : current & ~state;
-                        if (current == 0) galleryFilters.AdvancedCompletionConditions.Remove(scope);
-                        else galleryFilters.AdvancedCompletionConditions[scope] = current;
+                        SetSelectedStates(scope, current ^ state);
                         ApplyConditions();
                     };
                     checkBoxes.Add(checkBox, (scope, state));
@@ -408,21 +420,42 @@ namespace AliceSoftCharacterCompletionTracker
             };
             StyleAdvancedFilterChoice(reset, false);
             content.Controls.Add(reset, 0, 3);
-            string clearScope = GetAdvancedScopeLabel(CompletionScope.CharacterClear);
-            string cgScope = GetAdvancedScopeLabel(CompletionScope.CG);
             string paragraphBreak = Environment.NewLine + Environment.NewLine;
             content.Controls.Add(new Label
             {
-                Text = T("States in one row are alternatives. The match mode combines rows.") + paragraphBreak +
-                    string.Format(T("For example, with “All conditions”, the filter shows characters with {0} completed and {1} either not started or in progress."),
-                        clearScope, cgScope) + " " +
-                    string.Format(T("In this example, tick “{2}” in {0}, and both “{3}” and “{4}” in {1}."),
-                        clearScope, cgScope, GetAdvancedStateLabel(AdvancedCompletionState.Completed),
-                        GetAdvancedStateLabel(AdvancedCompletionState.NotStarted),
-                        GetAdvancedStateLabel(AdvancedCompletionState.InProgress)) + paragraphBreak +
-                    T("N/D is available when at least one character in the profile has no applicable checklist for that category. Starting recruits count as completed for recruitment."),
+                Text = T("Ctrl-click a checkbox to tick every other available checkbox.") + paragraphBreak +
+                    string.Format(T("N/D is available when at least one character in the profile has no applicable checklist for that category. For starting recruits, “{0}” counts as completed."),
+                        GetAdvancedScopeLabel(CompletionScope.Recruitment)),
                 AutoSize = true, MaximumSize = new Size(contentWidth, 0), Margin = Padding.Empty, UseMnemonic = false
             }, 0, 4);
+
+            bool IsStateAvailable(CompletionScope scope, AdvancedCompletionState state) =>
+                state != AdvancedCompletionState.NotApplicable || scopesWithNotApplicable.Contains(scope);
+
+            void SetSelectedStates(CompletionScope scope, AdvancedCompletionState states)
+            {
+                if (states == 0) galleryFilters.AdvancedCompletionConditions.Remove(scope);
+                else galleryFilters.AdvancedCompletionConditions[scope] = states;
+            }
+
+            void SelectAllExcept(ModernCheckBox skipped)
+            {
+                galleryFilters.AdvancedCompletionConditions.Clear();
+                foreach (var cell in checkBoxes)
+                {
+                    var (scope, state) = cell.Value;
+                    cell.Key.Checked = cell.Key != skipped && IsStateAvailable(scope, state);
+                    if (!cell.Key.Checked) continue;
+                    galleryFilters.AdvancedCompletionConditions.TryGetValue(scope, out var states);
+                    SetSelectedStates(scope, states | state);
+                }
+
+                // With "At least one condition", a fully checked row would admit every character.
+                updatingConditions = true;
+                all.Checked = true;
+                updatingConditions = false;
+                ApplyConditions();
+            }
 
             void UpdatePopup()
             {
@@ -435,8 +468,7 @@ namespace AliceSoftCharacterCompletionTracker
                 {
                     var scope = cell.Value.Scope;
                     var state = cell.Value.State;
-                    bool available = state != AdvancedCompletionState.NotApplicable || scopesWithNotApplicable.Contains(scope);
-                    cell.Key.Enabled = cell.Key.Checked || (available &&
+                    cell.Key.Enabled = cell.Key.Checked || (IsStateAvailable(scope, state) &&
                         (matchAny || galleryFilters.CanMatchAllAdvancedConditions(forcedCompletions, scope, state)));
                 }
                 StyleAdvancedFilterChoice(all, all.Checked);
@@ -452,7 +484,7 @@ namespace AliceSoftCharacterCompletionTracker
             }
             void ApplyConditions()
             {
-                if (resetting) return;
+                if (updatingConditions) return;
                 UpdatePopup();
                 UpdateStatusFilterAppearance();
                 UpdateCharacterGalleryAfterProgressChange(refreshTileImages: false);
@@ -461,12 +493,12 @@ namespace AliceSoftCharacterCompletionTracker
             any.CheckedChanged += (sender, args) => { if (any.Checked) { galleryFilters.MatchAnyAdvancedCondition = true; ApplyConditions(); } };
             reset.Click += (sender, args) =>
             {
-                resetting = true;
+                updatingConditions = true;
                 foreach (var checkBox in checkBoxes.Keys) checkBox.Checked = false;
                 galleryFilters.AdvancedCompletionConditions.Clear();
                 galleryFilters.MatchAnyAdvancedCondition = false;
                 all.Checked = true;
-                resetting = false;
+                updatingConditions = false;
                 ApplyConditions();
             };
 

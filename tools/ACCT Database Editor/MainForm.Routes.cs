@@ -18,7 +18,8 @@ namespace AcctDatabaseEditor
 
         private static bool IsCompanionFile(string name)
         {
-            return RouteComparer.Equals(name, "ui.json") || RouteComparer.Equals(name, "routes.json");
+            return RouteComparer.Equals(name, "ui.json") || RouteComparer.Equals(name, "routes.json") ||
+                RouteComparer.Equals(name, GameProgressFileName);
         }
 
         private TabPage BuildRoutesTab()

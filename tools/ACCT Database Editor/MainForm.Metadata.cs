@@ -15,7 +15,7 @@ namespace AcctDatabaseEditor
             DisplayMember = "Value"
         };
         private readonly ListBox metadataFieldsList = new ListBox();
-        private readonly DataGridView metadataValues = new DataGridView();
+        private readonly DataGridView metadataValues = new EditorDataGridView();
         private readonly List<Dictionary<string, object>> metadataDefinitions = new List<Dictionary<string, object>>();
         private bool loadingMetadata;
 
@@ -247,11 +247,16 @@ namespace AcctDatabaseEditor
             using (var dialog = new Form { Text = "Game metadata fields", ClientSize = new Size(760, 450),
                 MinimumSize = new Size(620, 340), StartPosition = FormStartPosition.CenterParent })
             {
-                var grid = new DataGridView { Dock = DockStyle.Fill, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                var grid = new EditorDataGridView { Dock = DockStyle.Fill, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
                     AllowUserToAddRows = false, AllowUserToDeleteRows = true };
                 grid.Columns.Add("Key", "Stable key");
                 grid.Columns.Add("Label", "Label");
                 grid.Columns.Add(new DataGridViewCheckBoxColumn { Name = "Visible", HeaderText = "Show in profile" });
+                grid.Columns.Add(new DataGridViewCheckBoxColumn
+                {
+                    Name = "BoldProfileLabel", HeaderText = "Bold profile label",
+                    ToolTipText = "Bold the field label in the character card."
+                });
                 grid.Columns.Add(new DataGridViewCheckBoxColumn { Name = "Biography", HeaderText = "Show in biography" });
                 grid.Columns.Add(new DataGridViewCheckBoxColumn { Name = "Filter", HeaderText = "Include in Tags" });
                 grid.Columns.Add("FilterGroup", "Tag group key (optional)");
@@ -259,6 +264,7 @@ namespace AcctDatabaseEditor
                 {
                     int row = grid.Rows.Add(GetString(field, "Key"), MetadataLabel(field),
                         !field.ContainsKey("VisibleInProfile") || GetBoolean(field, "VisibleInProfile"),
+                        GetBoolean(field, "BoldProfileLabel"),
                         GetBoolean(field, "VisibleInBiography"),
                         !field.ContainsKey("IncludeInFilters") || GetBoolean(field, "IncludeInFilters"), GetString(field, "FilterGroup"));
                     grid.Rows[row].Tag = field;
@@ -322,6 +328,8 @@ namespace AcctDatabaseEditor
                             labels[language] = text; field["Label"] = labels;
                         }
                         field["VisibleInProfile"] = Equals(row.Cells["Visible"].Value, true);
+                        if (Equals(row.Cells["BoldProfileLabel"].Value, true)) field["BoldProfileLabel"] = true;
+                        else field.Remove("BoldProfileLabel");
                         if (Equals(row.Cells["Biography"].Value, true)) field["VisibleInBiography"] = true;
                         else field.Remove("VisibleInBiography");
                         field["IncludeInFilters"] = Equals(row.Cells["Filter"].Value, true);
@@ -391,6 +399,14 @@ namespace AcctDatabaseEditor
                 var biographyOrderButton = new Button { Text = "Biography order…", AutoSize = true };
                 biographyOrderButton.Click += (sender, args) => EditBiographyOrder(dialog, grid, biographyOrder);
                 order.Controls.Add(biographyOrderButton);
+                var boldAll = new Button { Text = "Bold all labels", AutoSize = true };
+                boldAll.Click += (sender, args) =>
+                {
+                    if (!grid.EndEdit()) return;
+                    foreach (DataGridViewRow row in grid.Rows)
+                        row.Cells["BoldProfileLabel"].Value = true;
+                };
+                order.Controls.Add(boldAll);
                 dialog.Controls.Add(grid); dialog.Controls.Add(order); dialog.Controls.Add(done);
                 dialog.ShowDialog(this);
             }

@@ -10,7 +10,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• If Zanma Rouga dies in combat then it's Game Over.",
+    "OtherNotes": "• If Zanma Rouga dies in combat then it's Game Over.\n• Talk to Kuga Kyouichirou after he joins to learn Wolf Fang.",
     "ImagePath": "images/ZanmaRouga.png",
     "CaptureRequirements": [
       {
@@ -291,7 +291,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "斬真豪"
+            "Text": "斬真 豪"
           }
         ]
       },
@@ -299,7 +299,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "zanma gō"
           }
         ]
       }
@@ -685,7 +685,7 @@
       "CG [6-4-3]: after the gender-change sequence described in Other notes, station female Yuuki in Toukyou and trigger \"Shopping with Yuuki\". Then speak to her a couple of times in the Conversation Phase for the H-scene."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Yuuki is in reality a girl posing as a guy. In order to have him (her) change into her female self for the rest of the game, observe the following as it is complicated:\n• Talk to him three to four times during the Conversation Phase (can be done during school/district chapter - basically exhaust all his conversation topics until he starts repeating himself).\n• Station Yuuki along with Jinnai Heita in any region during the Nation chapter for 2 turns for 2 separate beginning-of-turn events (second one is food related). They don't need to be stationed together for two consecutive turns. You must clear Heita's 3rd star first.\n• Once Yuuki's experience bar is at /74 or higher, station him again with Jinnai Heita in any region. An event should trigger at the beginning of turn (peeping related). (Note: I was able to trigger this event immediately after Yuuki levelled up to 70.)\n• Next, station Yuuki and Francine in any region. An event should trigger where Francine tries to examine him.\n• 5-6 turns later, station Yuuki and Francine together again in any region. It will then be revealed that Yuuki is actually a girl. You can stop here if you don't care about seeing female Yuuki's epilogue scene.\n• For the determined, station female Yuuki along with Hibiki Sanae and an event should trigger at the beginning of the turn.\n• Finally, station Yuuki and Himenomiya Kaen in the same region to trigger another beginning-of-turn event (make-up related). This final scene is required to see female Yuuki's ending.\n• Note that these gender changing events will not trigger if you have already cleared Yuuki's 1st star. Likewise, none of Yuuki's stars can be cleared once Yuuki is revealed as a girl.\n• Yuuki's Stamina will increase by 1 every 30 levels. Caution: Stamina is reverted back to 3 once Yuuki is revealed as a girl (other stats remain the same however) so you may not want to level Yuuki more than 29 times before you reveal Yuuki's real gender.\n• Naruse Yuuki is needed for character clears of Tenrou Kunagi, Jinnai Heita and Ijuuin Tamari.",
+    "OtherNotes": "• Yuuki is in reality a girl posing as a guy. In order to have him (her) change into her female self for the rest of the game, observe the following as it is complicated:\n• Talk to him three to four times during the Conversation Phase (can be done during school/district chapter - basically exhaust all his conversation topics until he starts repeating himself).\n• In the Nation Chapter, station Yuuki with Jinnai Heita after clearing Heita's third star for the start-of-turn food event. At least five turns later, station them together again for the second event. They can be stationed apart in between.\n• Next, station Yuuki and Francine in any region. An event should trigger where Francine tries to examine him.\n• At least five turns after Francine examines Yuuki, station them together again for the reveal. Other start-of-turn events can delay it. The remaining events are only needed for Yuuki's alternate epilogue.\n• For the determined, station female Yuuki along with Hibiki Sanae and an event should trigger at the beginning of the turn.\n• Finally, station Yuuki and Himenomiya Kaen in the same region to trigger another beginning-of-turn event (make-up related). This final scene is required to see female Yuuki's ending.\n• Note that these gender changing events will not trigger if you have already cleared Yuuki's 1st star. Likewise, none of Yuuki's stars can be cleared once Yuuki is revealed as a girl.\n• Yuuki's Stamina will increase by 1 every 30 levels. Caution: Stamina is reverted back to 3 once Yuuki is revealed as a girl (other stats remain the same however) so you may not want to level Yuuki more than 29 times before you reveal Yuuki's real gender.\n• Naruse Yuuki is needed for character clears of Tenrou Kunagi, Hibiki Sanae, Jinnai Heita and Ijuuin Tamari.",
     "ImagePath": "images/NaruseYuuki.png",
     "CaptureRequirements": [
       {
@@ -1678,7 +1678,7 @@
       "CG [6-1-3] is obtained by clearing her first star."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Francine is needed for character clears of Mouri Sonken (blue) and Igarashi Koumi.\n• Francine is needed for Naruse Yuuki's gender change.\n• If you deploy Francine in Kyou after the NPI has fallen, there will be a beginning of turn event where she tries to seduce Yoshitsune but is then stopped by Benkei.",
+    "OtherNotes": "• Francine is needed for character clears of Mouri Sonken (blue) and Igarashi Koumi.\n• Francine is needed for Naruse Yuuki's gender change.\n• If you deploy Francine in Kyou after the NPI has fallen, there will be a beginning of turn event where she tries to seduce Yoshitsune but is then stopped by Benkei.\n• Her fourth star upgrades her skill to Capture Rate +4.",
     "ImagePath": "images/Francine.png",
     "CaptureRequirements": [
       {
@@ -1692,11 +1692,15 @@
         "IsDone": false,
         "IsNote": true,
         "IsAlternative": false
+      },
+      {
+        "Description": "Francine cannot join while Ijuuin Tamari is in your party.",
+        "IsNote": true
       }
     ],
     "Requirements": [
       {
-        "Description": "If you wish to clear her 5th star, make sure to recruit Sion before you capture Tsukiomi Kibito. Tsukiomi Kibito is necessary for Francine's 5th star clear, and if he is captured without Shion on your team, he will die.",
+        "Description": "If you wish to clear her 5th star, make sure to recruit Sion before you capture Tsukiomi Kibito. Tsukiomi Kibito is necessary for Francine's 5th star clear, and if he is captured without Sion on your team, he will die.",
         "IsNote": true
       },
       {
@@ -1720,7 +1724,7 @@
         "IsDone": false
       },
       {
-        "Description": "Station her in the same region all of the following: Gyver Mac, Benishibuki Daimon, Watari Hanzou, Kongoumaru Sanzou, and Tsukiomi Kibito. The next turn, an event will trigger where they all make chicken soup for Francine and Francine loses all her stamina. After that, place one of the above characters together with her and she will fire him from your team permanently. If multiple of them are stationed in the same place with her, the priority order for firing is as written above.",
+        "Description": "Station her in the same region all of the following: Gyver Mac, Benishibuki Daimon, Watari Hanzou, Kongomaru Sanzou, and Tsukiomi Kibito. The next turn, an event will trigger where they all make chicken soup for Francine and Francine loses all her stamina. After that, place one of the above characters together with her and she will fire him from your team permanently. If multiple of them are stationed in the same place with her, the priority order for firing is as written above.",
         "IsDone": false
       }
     ],
@@ -1913,7 +1917,7 @@
         "IsDone": false
       },
       {
-        "Description": "Station him in the same region along with Yuuki Naruse, Senpuuji Yuuna, Cleo Aripa, Sion and Ninjacaptor Zakuro. An event should auto-trigger on the next turn. (No, Yuuki doesn't have to be a girl. Heck, you can't even make Yuuki a girl if you have this guy, since you need Francine.)",
+        "Description": "Station him in the same region along with Naruse Yuuki, Senpuuji Yuuna, Cleo Aripa, Sion and Ninjacaptor Zakuro. An event should auto-trigger on the next turn. (No, Yuuki doesn't have to be a girl. Heck, you can't even make Yuuki a girl if you have this guy, since you need Francine.)",
         "IsDone": false
       }
     ],
@@ -2276,7 +2280,7 @@
       "CG [6-2-3] is obtained as a start-of-turn event after clearing the third floor of the dungeon in Oosaka with Nanana in your team (part of her fourth-star events)."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• When you clear her 4th star she'll give you the \"Bag of Spirit\" item.\n• Her Ally Attack skill will power up (to +10 and +15) with the second and fourth stars that you clear, but only if she has the skill when you clear those stars. Thus if you want Ally Attack +15, you must get her H scene before clearing more than one star.\n• Negishi Nanana is needed to clear Abao Akuu and is an option for clearing Kongoumaru Sanzou.",
+    "OtherNotes": "• When you clear her 4th star she'll give you the \"Bag of Spirit\" item.\n• Her Ally Attack skill will power up (to +10 and +15) with the second and fourth stars that you clear, but only if she has the skill when you clear those stars. Thus if you want Ally Attack +15, you must get her H scene before clearing more than one star.\n• Negishi Nanana is needed to clear Abao Akuu and is an option for clearing Kongomaru Sanzou.",
     "ImagePath": "images/NegishiNanana.png",
     "CaptureRequirements": [
       {
@@ -2466,13 +2470,13 @@
     "HowToObtain": "",
     "Skills": [
       {
-        "Name": "Perfect Dodge",
+        "Name": "Swift Dodge",
         "Description": "2 Stamina. Delivers a normal attack but raises EVA to the max."
       }
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• He will lose all his stamina after the Kyou event for his 4th star.\n• Yamamoto Burai can be optionally for character clears of Naruse Yuuki and Kongoumaru Sanzou.\n• The Tange Dog (Tanganu) is obtained with his second star.",
+    "OtherNotes": "• He will lose all his stamina after the Kyou event for his 4th star.\n• Yamamoto Burai can be optionally for character clears of Naruse Yuuki and Kongomaru Sanzou.\n• The Tange Dog (Tanganu) is obtained with his second star.",
     "ImagePath": "images/YamamotoBulai.png",
     "CaptureRequirements": [
       {
@@ -2986,7 +2990,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "shōko"
           }
         ]
       },
@@ -3148,7 +3152,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "saki"
           }
         ]
       },
@@ -3179,7 +3183,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Sanzou is needed to clear Francine and Mori Sonken (blue) and is an option for clearing Naruse Yuuki.\n• His Iron Wall skill, similar to Youki's, is helpful in dealing with short- and mid-ranged enemies with high attack who would otherwise be dangerous to fight directly.\n• While having Sanzou in the team, you can recruit a generic pep squad unit by choosing the event Recruit:Sensouji Academy in Toukyou during the Nation Chapter.",
+    "OtherNotes": "• Sanzou is needed to clear Francine and Mouri Sonken (blue) and is an option for clearing Naruse Yuuki.\n• His Iron Wall skill, similar to Youki's, is helpful in dealing with short- and mid-ranged enemies with high attack who would otherwise be dangerous to fight directly.\n• While having Sanzou in the team, you can recruit a generic pep squad unit by choosing the event Recruit:Sensouji Academy in Toukyou during the Nation Chapter.",
     "ImagePath": "images/KongoumaruSanzou.png",
     "CaptureRequirements": [
       {
@@ -3209,11 +3213,11 @@
         "IsDone": false
       },
       {
-        "Description": "Station him with one of: Negishi Nanana, Doumoto Mizuki, or Morisawa Marine for a start of turn event. You need to have Kakurai Jun and Nikaido Mitsuhiro in your team.",
+        "Description": "Station him with one of: Negishi Nanana, Doumoto Mizuki, or Morisawa Marine for a start of turn event. You need to have Kakurai Jun and Nikaidou Mitsuhiro in your team.",
         "IsDone": false
       },
       {
-        "Description": "Station him with one of: Yamamoto Burai, Nakanishi Kendou, or Nakanishi Kyoudou for a start of turn event. You need to have Kakurai Jun and Nikaido Mitsuhiro in your team.",
+        "Description": "Station him with one of: Yamamoto Burai, Nakanishi Kendo, or Nakanishi Kyudo for a start of turn event. You need to have Kakurai Jun and Nikaidou Mitsuhiro in your team.",
         "IsDone": false
       },
       {
@@ -3337,7 +3341,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "金剛丸三蔵"
+            "Text": "金剛丸 三蔵"
           }
         ]
       },
@@ -3345,7 +3349,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "kongōmaru sanzō"
           }
         ]
       },
@@ -3422,19 +3426,25 @@
         "IsDone": false
       },
       {
-        "Description": "Start of turn event when you have less than 99 BP and her loyalty is at 90% or above. You will gain 300 BP. This event has incredibly low priority, so if you're trying to clear her, you might need to purposefully clear out other start of turn events to make space for this one.",
+        "Description": "In the Nation Chapter, after speaking to Aya twice in the Conversation Phase, start a turn with 99 BP or less and her loyalty at 90% or higher. The event grants 300 BP.",
+        "IsDone": false,
+        "SubNotes": [
+          "Other start-of-turn events can take priority and delay this one."
+        ]
+      },
+      {
+        "Description": "In the Nation Chapter, after speaking to Aya twice in the Conversation Phase, station her with normal Hotta Daigo for a start-of-turn event.",
+        "IsDone": false,
+        "SubNotes": [
+          "Devil Daigo does not count."
+        ]
+      },
+      {
+        "Description": "In the Nation Chapter, start a turn with at least 2,000 BP and no debt.",
         "IsDone": false
       },
       {
-        "Description": "Start of turn event during the Nation Chapter. You must have Hotta Daigo in your team (might need to station her with Daigo).",
-        "IsDone": false
-      },
-      {
-        "Description": "Start of turn event during the Nation Chapter when you have over 2000 BP and 0 debt.",
-        "IsDone": false
-      },
-      {
-        "Description": "Start of turn event during the Nation Chapter when you have over 5000 BP and 0 debt.",
+        "Description": "In the Nation Chapter, start a turn with at least 5,000 BP and no debt.",
         "IsDone": false
       }
     ],
@@ -3552,7 +3562,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "金剛丸彩"
+            "Text": "金剛丸 彩"
           }
         ]
       },
@@ -3560,7 +3570,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "kongōmaru aya"
           }
         ]
       },
@@ -3595,7 +3605,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Station him in Saporo in the Nation Chapter and he will go missing. Station Zanma Gou to make the event \"探索：氷穴\" appear. Trigger it and go down to the 6th floor of the dungeon. Daigo will then change to Devil Daigo in a beginning turn event though it doesn't necessarily have to be the next turn. He'll return to normal after about 20 over-ground battles. Once he return to normal he will lost Daigo Beam and never regain Prevail. This's hardly matter anyway because by that time his stats will be high enough for the rest of the game and Prevail is hard to utilize in batlle thus it's quite a useless skill.\n• Hotta Daigo is needed for a character of Kongomaru Aya and indirect for Hiouguu Kaguya; the latter one requiring Daigo to be killed.\n• If Daigo is in his devil form and you also have Hiouguu Kaguya in your team, he will be automatically killed in the beginning of the next turn.",
+    "OtherNotes": "• Daigo's transformation follows reaching floor 6 of the Ice Cave. Other start-of-turn events can delay it. When he becomes normal again, he loses Daigo Beam and never regains Prevail.\n• Hotta Daigo is needed for a character of Kongomaru Aya and indirect for Hiouguu Kaguya; the latter one requiring Daigo to be killed.\n• If Daigo is in his devil form and you also have Hiouguu Kaguya in your team, he will be automatically killed in the beginning of the next turn.",
     "ImagePath": "images/HottaDaigo.png",
     "CaptureRequirements": [
       {
@@ -3642,8 +3652,11 @@
         "IsDone": false
       },
       {
-        "Description": "After the 3rd star, Devil Daigo will turn back into the normal Daigo after about 20~ fights, regardless of victory or defeat. Special event battles and dungeon battles do not count.",
-        "IsDone": false
+        "Description": "After the third star, deploy Devil Daigo in 20 qualifying field battles and have him survive each one. He then returns to normal.",
+        "IsDone": false,
+        "SubNotes": [
+          "Retreat counts and the outcome of the battle does not matter. Scripted invasions and rebellions fought as ordinary field battles count. Battles on the special event screen and dungeon battles do not."
+        ]
       }
     ],
     "IsCompleted": false,
@@ -3835,7 +3848,7 @@
       {
         "Description": "Similarly, Ren cannot be recruited if you challenge Sanzou and enter Senna's route.",
         "IsDone": false,
-        "IsNote": false,
+        "IsNote": true,
         "IsAlternative": false
       }
     ],
@@ -4020,7 +4033,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• His skill \"Flashy\" can only be obtained by speaking to him in Hard Mode.\n• After seeing his event in Saporo, a Hokkaido Male student called Black will join you (his stats are identical to a generic Hokkaido Male Student).",
+    "OtherNotes": "• On Hard Mode, Mario learns Flashy on his third conversation. That event takes the place of the first star, which he gets on the fourth conversation.\n• Each of the three events for Mario's third star recruits a named generic unit with ordinary stats. The Saporo event recruits Black, a Hokkaido Male Student.",
     "ImagePath": "images/HitaniMario.png",
     "CaptureRequirements": [
       {
@@ -4036,7 +4049,7 @@
     ],
     "Requirements": [
       {
-        "Description": "Speak to him 3 times in the Conversation Phase.",
+        "Description": "Speak to him three times in the Conversation Phase on Normal Mode, or four times on Hard Mode.",
         "IsDone": false
       },
       {
@@ -4413,7 +4426,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Sennpuuji Yuuna is needed for a character clear of Senpuuji Kyouko and Ijuuin Tamari.",
+    "OtherNotes": "• Senpuuji Yuuna is needed for a character clear of Senpuuji Kyouko and Ijuuin Tamari.",
     "ImagePath": "images/Yuuna.png",
     "CaptureRequirements": [
       {
@@ -4423,11 +4436,14 @@
     ],
     "Requirements": [
       {
-        "Description": "Speak to her 3 times in the Conversation Phase.",
-        "IsDone": false
+        "Description": "Speak to her three times in the Conversation Phase.",
+        "IsDone": false,
+        "SubNotes": [
+          "If she already has ten level-ups, the level-up event takes the third conversation and she gets the first star on the fourth."
+        ]
       },
       {
-        "Description": "Speak to her in the Conversation Phase after her level has been raised about 10 times (Value on right side should be at or above 149).",
+        "Description": "Speak to her in the Conversation Phase after at least ten level-ups. The EXP value on the right must be at least 149.",
         "IsDone": false
       },
       {
@@ -4557,7 +4573,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "旋風寺ゆうな"
+            "Text": "旋風寺 ゆうな"
           }
         ]
       },
@@ -4565,7 +4581,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "senpūji yūna"
           }
         ]
       },
@@ -4602,7 +4618,7 @@
       "CG [2-4-4] is obtained by getting her ending."
     ],
     "OtherEvents": "",
-    "OtherNotes": "",
+    "OtherNotes": "• Visiting Senna for an H scene restores 50% of Zanma Rouga's HP.\n• She leaves your team on Tenrou Kunagi's route.",
     "ImagePath": "images/KyoodouSenna.png",
     "CaptureRequirements": [
       {
@@ -4752,7 +4768,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "京堂扇奈"
+            "Text": "京堂 扇奈"
           }
         ]
       },
@@ -4760,7 +4776,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "kyōdō senna"
           }
         ]
       }
@@ -4793,7 +4809,7 @@
         "IsAlternative": false
       },
       {
-        "Description": "Then buy the \"Legendary Croquette Bread\".",
+        "Description": "Then buy the \"Legendary Croquette Bread\" for 999 BP.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
@@ -4822,8 +4838,11 @@
         "IsDone": false
       },
       {
-        "Description": "Speak to her several times in the Conversation Phase (around 5 usually).",
-        "IsDone": false
+        "Description": "After the first star, speak to any member of the trio five more times in the Conversation Phase (six conversations total).",
+        "IsDone": false,
+        "SubNotes": [
+          "Boss Bayashi, Fuumin, and Mogue Megumi share the count. It advances only while all three are in your party."
+        ]
       },
       {
         "Description": "Recruit Takakura Kana by going to the bottom of the Umeda Undercity dungeon in Oosaka with her, Fuumin and Mogue Megumi in the party.",
@@ -4965,7 +4984,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "bosu bayashi"
           }
         ]
       },
@@ -5004,7 +5023,7 @@
         "IsNote": true
       },
       {
-        "Description": "Trigger \"Shopping at Tantan\" in Chou and buy the \"Legendary Croquette Bread\".",
+        "Description": "Trigger \"Shopping at Tantan\" in Chou and buy the \"Legendary Croquette Bread\" for 999 BP.",
         "IsDone": false
       },
       {
@@ -5018,8 +5037,11 @@
         "IsDone": false
       },
       {
-        "Description": "Speak to her several times in the Conversation Phase (around 5 usually).",
-        "IsDone": false
+        "Description": "After the first star, speak to any member of the trio five more times in the Conversation Phase (six conversations total).",
+        "IsDone": false,
+        "SubNotes": [
+          "Boss Bayashi, Fuumin, and Mogue Megumi share the count. It advances only while all three are in your party."
+        ]
       },
       {
         "Description": "Recruit Takakura Kana by going to the bottom of the Umeda Undercity dungeon in Oosaka with her, Boss Bayashi and Mogue Megumi in the party.",
@@ -5161,7 +5183,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "fūmin"
           }
         ]
       },
@@ -5200,7 +5222,7 @@
         "IsNote": true
       },
       {
-        "Description": "Trigger \"Shopping at Tantan\" in Chou and buy the \"Legendary Croquette Bread\".",
+        "Description": "Trigger \"Shopping at Tantan\" in Chou and buy the \"Legendary Croquette Bread\" for 999 BP.",
         "IsDone": false
       },
       {
@@ -5214,8 +5236,11 @@
         "IsDone": false
       },
       {
-        "Description": "Speak to her several times in the Conversation Phase (around 5 usually).",
-        "IsDone": false
+        "Description": "After the first star, speak to any member of the trio five more times in the Conversation Phase (six conversations total).",
+        "IsDone": false,
+        "SubNotes": [
+          "Boss Bayashi, Fuumin, and Mogue Megumi share the count. It advances only while all three are in your party."
+        ]
       },
       {
         "Description": "Recruit Takakura Kana by going to the bottom of the Umeda Undercity dungeon in Oosaka with her, Boss Bayashi and Fuumin in the party.",
@@ -5357,7 +5382,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mogue"
           }
         ]
       },
@@ -5380,7 +5405,11 @@
   {
     "Name": "Kakurai Jun",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "• Kakurai Jun along with Nikaidou Mitsuhiro are needed for Kongomaru Sanzou's character clears.",
@@ -5510,7 +5539,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "加倉井潤"
+            "Text": "加倉井 潤"
           }
         ]
       },
@@ -5518,7 +5547,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "kakurai jun"
           }
         ]
       }
@@ -5527,7 +5556,11 @@
   {
     "Name": "Nikaidou Mitsuhiro",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "• Nikaidou Mitsuhiro along with Kakurai Jun are needed for Kongomaru Sanzou's character clears.",
@@ -5652,13 +5685,33 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "二階堂 光弘"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "nikaidō mitsuhiro"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Zakimura Ryuuji",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "• Every 9 levels he gains +1 Stamina.",
@@ -5788,7 +5841,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "崎村竜二"
+            "Text": "崎村 竜二"
           }
         ]
       },
@@ -5796,7 +5849,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "zakimura ryūji"
           }
         ]
       }
@@ -5915,7 +5968,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -5956,6 +6009,22 @@
         "Values": [
           {
             "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "久我 匡一郎"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "kuga kyōichirō"
           }
         ]
       }
@@ -6102,7 +6171,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -6301,7 +6370,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -6349,7 +6418,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "二十六木遊"
+            "Text": "二十六木 遊"
           }
         ]
       },
@@ -6357,7 +6426,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "todoroki yū"
           }
         ]
       },
@@ -6391,7 +6460,7 @@
       "CG [7-2-2] is automatically obtained a few turns after suppressing the World Tree in Forestland (station Zanma Gou there to discover it)."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• She will die if she stays outside Forestland or Shin Juku for too long.\n• Her loyalty decreases significantly if she is stationed outside of Forestland or Shin Juku or if stationed separate from Yuu.\n• Her ability will power up (to 20% and 30%) with the second and fourth stars that you clear.",
+    "OtherNotes": "• Outside Forestland and Shin Juku, low loyalty can trigger illness and a later fatal event. See the fourth-star note for the thresholds.\n• Her loyalty decreases significantly if she is stationed outside of Forestland or Shin Juku or if stationed separate from Yuu.\n• Her ability will power up (to 20% and 30%) with the second and fourth stars that you clear.",
     "ImagePath": "images/Sonnet.png",
     "CaptureRequirements": [
       {
@@ -6413,7 +6482,7 @@
     ],
     "Requirements": [
       {
-        "Description": "The fourth star has no turn deadline. Outside Forestland and Shin Juku, a separate illness scene can take priority if Sonnet is stationed and her loyalty is below 70. Below 50, a follow-up event can cause her death.",
+        "Description": "The fourth star has no turn deadline and does not require either character to be stationed in Forestland or Shin Juku on the preceding turn. Outside those regions, Sonnet's illness scene can take priority below 70 loyalty. A separate follow-up can cause her death below 50 loyalty.",
         "IsNote": true
       },
       {
@@ -6503,7 +6572,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -6559,7 +6628,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "sonetto"
           }
         ]
       },
@@ -6604,7 +6673,7 @@
         "IsNote": true
       },
       {
-        "Description": "After fighting with the PGG for a while, they will start using tanks.",
+        "Description": "Fight the PGG until Gou's start-of-turn reports about their tanks have played.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
@@ -6716,7 +6785,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -6907,7 +6976,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -7104,7 +7173,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -7152,7 +7221,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "凱場マック"
+            "Text": "凱場 マック"
           }
         ]
       },
@@ -7160,7 +7229,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "gaiba makku"
           }
         ]
       },
@@ -7197,16 +7266,14 @@
     "ImagePath": "images/TanzawaNina.png",
     "CaptureRequirements": [
       {
-        "Description": "Buy out ALL the items (last item made available ~turn 55) in the Tantan Shop located in Akibahara.",
+        "Description": "Buy all the items at the Tantan Shop in Akibahara.",
         "IsDone": false,
         "IsNote": false,
-        "IsAlternative": false
-      },
-      {
-        "Description": "After you buy the last item, she'll kick you out.",
-        "IsDone": false,
-        "IsNote": false,
-        "IsAlternative": false
+        "IsAlternative": false,
+        "SubNotes": [
+          "New stock appears on shop visits when you control at least 6, 12, and 18 regions. It does not depend on the turn number.",
+          "Nina sends you out after you buy the last item."
+        ]
       },
       {
         "Description": "Visit the store again and a new item (herself) should be present that costs 13 BP.",
@@ -7321,7 +7388,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -7369,7 +7436,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "丹沢丹奈"
+            "Text": "丹沢 丹奈"
           }
         ]
       },
@@ -7377,7 +7444,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "tanzawa nina"
           }
         ]
       },
@@ -7516,7 +7583,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -7603,11 +7670,11 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Since it's practically impossible to recruit him without having defeated the PGG yet, you can go down to the 5th floor of the Umeda Undercity dungeon in Oosaka with him in your party. You can find two of the necessary targets there. You can also find two PGG soldiers on the 3rd floor of the Hirasaka Underworld dungeon in Shiname.",
+    "OtherNotes": "• Vandain joins only after the PGG is defeated. With him in the party, you can find two of the relevant targets on floor 5 of Umeda Undercity in Oosaka. Two PGG soldiers also appear on floor 3 of Hirasaka Underworld in Shiname.",
     "ImagePath": "images/Vandain.png",
     "CaptureRequirements": [
       {
-        "Description": "Suppress Forestland and then the Huge Magnet. After defeating PGG, trigger \"The Master of Forestland\".",
+        "Description": "Suppress Forestland and then the Giant Magnet. Defeat the PGG and trigger \"The Master of Forestland\".",
         "IsDone": false
       },
       {
@@ -7719,7 +7786,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -7775,7 +7842,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "vandain"
           }
         ]
       },
@@ -7798,46 +7865,53 @@
   {
     "Name": "Shinoda Kansuke",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "• He is needed for the character clear of Idagawa Ren. Thus, if you're planning on clearing Idagawa Ren, it's safer to hire Kansuke with BP because of the turn limit on Ren's events.\n• The last tank he creates is stronger than the previous ones.",
     "ImagePath": "images/ShinodaKansuke.png",
     "CaptureRequirements": [
       {
-        "Description": "After defeating PGG, have more than 500 BP and hire Kansuke for 500 BP at the start-of-turn event.",
+        "Description": "After defeating the PGG, have at least 500 BP and hire Kansuke for 500 BP at his start-of-turn event.",
         "IsDone": false
       },
       {
-        "Description": "If you decline the payment or defeat PGG late, wait for Kansuke to defend Nihon Bridge. Capture him there and persuade him twice.",
+        "Description": "If you do not hire him, capture Kansuke at Nihon Bridge and persuade him twice. For this method, Asakura Yuma must weaken a PGG tank in battle before the PGG falls so Kansuke can steal the blueprints.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
-        "IsDone": false
+        "IsDone": false,
+        "SubNotes": [
+          "Once the blueprints are stolen, Kansuke deploys to Nihon Bridge during the Independents' phase while the NPI still exists. He defends it with four tanks of 113 HP each."
+        ]
       },
       {
-        "Description": "If you reach Nihon Bridge before he appears, leave the region alone until his deployment event during the Independents’ turn. A late transition can occur around turn 33.",
+        "Description": "If you reach Nihon Bridge before Kansuke deploys, leave the region alone until he appears.",
         "IsNote": true
       },
       {
-        "Description": "If you attack NPI right after PGG, there is a chance he will go to Nihon Bridge before you have a chance to hire/turn him down.",
+        "Description": "If the blueprints have been stolen and the NPI is active, his deployment can happen before the next chance to hire him.",
         "IsNote": true
       },
       {
-        "Description": "He may not appear in Nihon Bridge if you attack Kyou through Sangoku instead of normally advancing through Narra and Oosaka.",
+        "Description": "Kansuke will not deploy if the tank-blueprint theft never happened before the PGG fell, or if the NPI is destroyed before he defects.",
         "IsNote": true
       }
     ],
     "Requirements": [
       {
-        "Description": "Speak to him a few times in the Conversation Phase until he completes a tank. This costs you 300 BP.",
+        "Description": "Speak to him in the Conversation Phase to get the 300 BP request. Speak to him again with at least 300 BP to complete the first tank at that cost.",
         "IsDone": false
       },
       {
-        "Description": "After suppressing Akibahara, trigger the event Kansube Goes Shopping.",
+        "Description": "After suppressing Akibahara, trigger \"Kansuke Goes Shopping\".",
         "IsDone": false
       },
       {
-        "Description": "After suppressing Nihon Bridge, trigger the event Kansube Goes Shopping.",
+        "Description": "After suppressing Nihon Bridge, trigger \"Kansuke Goes Shopping\".",
         "IsDone": false
       },
       {
@@ -7845,7 +7919,7 @@
         "IsDone": false
       },
       {
-        "Description": "Speak to him in the Conversation Phase 5 times until he makes the strongest tank.",
+        "Description": "After the initial request, speak to him five times with at least 300 BP each time. The fifth tank is the strongest.",
         "IsDone": false
       }
     ],
@@ -7915,7 +7989,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -7963,7 +8037,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "篠田勘助"
+            "Text": "篠田 勘助"
           }
         ]
       },
@@ -7971,7 +8045,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "shinoda kansuke"
           }
         ]
       },
@@ -7990,6 +8064,163 @@
         ]
       }
     ]
+  },
+  {
+    "Name": "Shoutoku Taishi",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "Kansuke's special fifth tank. It has 200 HP, 8 STA, 60 ATK and 140 HIT. The regular Tank #5 has 110 HP, 5 STA, 40 ATK and 110 HIT.",
+    "ImagePath": "images/Shoutoku_Taishi.png",
+    "CaptureRequirements": [
+      {
+        "Description": "Recruit Shinoda Kansuke after the fall of PGG.",
+        "IsDone": false
+      },
+      {
+        "Description": "Talk to Kansuke in the Conversation Phase until he has built four regular tanks. Have 300 BP available for each tank.",
+        "IsDone": false
+      },
+      {
+        "Description": "Talk to Kansuke again with at least 300 BP. He spends 300 BP and Shoutoku Taishi joins your roster as his fifth tank.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [],
+    "IsCompleted": false,
+    "Thumbnail": {
+      "CropOffsetX": 5,
+      "CropOffsetY": -20,
+      "CropSize": 168
+    },
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "Ctr",
+          "EVA"
+        ],
+        "Rows": [
+          [
+            "200",
+            "8",
+            "60",
+            "140",
+            "0%",
+            "0"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "25",
+            "20",
+            "40"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Character Type",
+          "Type Advantage"
+        ],
+        "Rows": [
+          [
+            "Machine",
+            "Machine"
+          ]
+        ]
+      }
+    ],
+    "AvailableRoutes": [],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "PGG"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Long"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Event"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Friend"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "Tank #5"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "聖徳太子"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "shōtoku taishi"
+          }
+        ]
+      }
+    ],
+    "StartsRecruited": false,
+    "StartsCompleted": false
   },
   {
     "Name": "Tennouji Mio",
@@ -8128,7 +8359,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -8176,7 +8407,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "天王子ミオ"
+            "Text": "天王子 ミオ"
           }
         ]
       },
@@ -8184,7 +8415,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "tennōji mio"
           }
         ]
       },
@@ -8321,7 +8552,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -8377,7 +8608,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "komēto-san"
           }
         ]
       },
@@ -8410,7 +8641,7 @@
       "CG [7-3-3] is obtained by doing her 3rd star clear."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• The item \"Strange Quick Bug\" can be randomly obtained by talking to her.\n• Her events have very low priority.\n• With the exception of Shin juku (maybe others, haven't found one yet), she will get recalled at the beginning of turn with a low priority event.",
+    "OtherNotes": "• The item \"Strange Quick Bug\" can be randomly obtained by talking to her.\n• Her events have very low priority.\n• The \"dries up\" event only triggers in Hawaii, Tottori, Saporo, Ika, Oosaka, or Oka Yama. In Hawaii, Tottori, and Oosaka her specific one-time event takes priority. She stays deployed elsewhere, including Shin Juku after its own event.",
     "ImagePath": "images/MummyShiruabiruHassei.png",
     "CaptureRequirements": [
       {
@@ -8430,8 +8661,11 @@
         "IsDone": false
       },
       {
-        "Description": "Station her in Tottori. She'll be recalled in a start-of-turn event. Then, station her in Tottori again. She'll be recalled again. Station her in Tottori once more and she'll be recalled yet again. Afterwards, speak to her once in the Conversation Phase.",
-        "IsDone": false
+        "Description": "Let the start-of-turn \"dries up\" event remove her from deployment three times in total. Then speak to her once in the Conversation Phase.",
+        "IsDone": false,
+        "SubNotes": [
+          "Any of the regions listed in Other Notes works."
+        ]
       },
       {
         "Description": "Station her in Akibahara. An event should auto-trigger on the next turn.",
@@ -8508,7 +8742,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -8564,7 +8798,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mamī shiruabiru hassei"
           }
         ]
       },
@@ -8587,7 +8821,11 @@
   {
     "Name": "Kirihara Takeshi",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "• His initial ATK stat is perfect for capturing Tsukiomi Kibito.",
@@ -8669,7 +8907,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Panzergruppe Ginjou (PGG)"
+            "Text": "PGG"
           }
         ]
       },
@@ -8717,7 +8955,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "桐原武士"
+            "Text": "桐原 武士"
           }
         ]
       },
@@ -8725,7 +8963,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "kirihara takeshi"
           }
         ]
       }
@@ -8750,7 +8988,7 @@
       }
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Whenever you H with her, the loyalty of ALL your companions increase a bit.",
+    "OtherNotes": "• Each visit to Sion in the Harem Phase raises the loyalty of all companions slightly.\n• To add Sion to the Harem Phase, speak to her three times in total in the Conversation Phase. These talks can happen before Nightmare Eyes falls. After its defeat and the three conversations, her first H event occurs at the start of a turn.",
     "ImagePath": "images/Shion.png",
     "CaptureRequirements": [
       {
@@ -8772,19 +9010,24 @@
         "IsDone": false
       },
       {
-        "Description": "Trigger the event \"Date with Sion\" in Aomory. Her love level must be above 7 for this one.",
+        "Description": "Trigger \"Date with Sion\" in Aomory when her love level is exactly 7.",
         "IsDone": false
       },
       {
-        "Description": "Obtain her ending.",
-        "IsDone": false
+        "Description": "Obtain Sion's ending. She must have the highest love level among the heroines when you enter the Demon World in Shin Juku.",
+        "IsDone": false,
+        "SubNotes": [
+          "After her first H event, the first two Harem Phase visits raise her love level automatically. Later visits raise it by one when she has three affection points.",
+          "After her first H event, each Conversation Phase talk gives one affection point. Harem Phase visits also give one point at love levels 2 through 5. At levels 6 and 7, only Conversation Phase talks grant affection.",
+          "To raise her love from 7 to 8, also complete \"Date with Sion\" in Aomory."
+        ]
       },
       {
         "Description": "First, clear Tsukiomi Kibito's fifth star and then station Sion along with Zanma Rouga on the same region. An event should auto-trigger on the next turn.",
         "IsDone": false
       },
       {
-        "Description": "After clearing the previous star, station Sion along with Zanma Rouga on Aomory for an event. Then station them together in any region for a second event.",
+        "Description": "After the fourth star, station Sion in Aomory for an event. Then station her with Zanma Rouga in any region for a second event.",
         "IsDone": false
       }
     ],
@@ -8854,7 +9097,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Nightmare Eyes"
+            "Text": "Nightmare Eyes"
           }
         ]
       },
@@ -8910,7 +9153,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "shion"
           }
         ]
       }
@@ -8927,7 +9170,7 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Every 33 levels he gets +1 to his Stamina.\n• The 5th star Death Match need at least 4 Stamina, so if Cat Banchou cant even manage that, don't bother to activate it. If he lose it he will leave.(Equip Cat Bancho with Button of Terror before the fight and you should have not much problem at all. If he still loses, give him physical training during the Conversation Phase.)",
+    "OtherNotes": "• Every 33 levels he gets +1 to his Stamina.\n• The 5th star Death Match need at least 4 Stamina, so if Cat Banchou cant even manage that, don't bother to activate it. If he lose it he will leave.(Equip Cat Banchou with Button of Terror before the fight and you should have not much problem at all. If he still loses, give him physical training during the Conversation Phase.)",
     "ImagePath": "images/Neko.png",
     "CaptureRequirements": [
       {
@@ -8960,25 +9203,25 @@
         "IsAlternative": false
       },
       {
-        "Description": "Afterwards, buy any 3 items in Akibahara by triggering the event \"Shopping: Tantan HQ\". (You can buy more) These 3 items cannot be the last 3 items, for what you are aiming for is a good customer lucky draw by Tanzawa Nina.",
+        "Description": "Trigger \"Shopping: Tantan HQ\" in Akibahara and buy at least three items.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
       },
       {
-        "Description": "After at least 3 draws, when you leave, Tanzawa Nina will give you cat food as a frequent customer reward.",
+        "Description": "Leave the shop after your third purchase to receive cat food from Tanzawa Nina.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
       },
       {
-        "Description": "Do also note that if you have the Hawaiian vacation ticket from interrogation/Idagawa Ren's ability, you won't enter the lottery and thus can't recruit the cat.",
+        "Description": "If you already have the Hawaiian vacation ticket, the shop skips the lucky draw. You can still receive cat food from Nina. You can get the ticket from the lucky draw, interrogation, or Idagawa Ren's ability.",
         "IsDone": false,
         "IsNote": true,
         "IsAlternative": false
       },
       {
-        "Description": "Once you have the cat food persuade him in the Prison Phase. (Not true, you still can get the cat food even after you get Hawaiian vacation ticket from Idagawa Ren's ability and 2 persuasion required) (You can also get the cat food from Interrogation)",
+        "Description": "Persuade him twice in the Prison Phase once you have the cat food. The first attempt plays his refusal scene.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
@@ -8998,7 +9241,7 @@
         "IsDone": false
       },
       {
-        "Description": "Event auto-triggered at the beginning of a turn if his HP is at or below 6.",
+        "Description": "Wait for the start-of-turn event while Cat Banchou's current HP is 9 or lower.",
         "IsDone": false
       },
       {
@@ -9074,7 +9317,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Nightmare Eyes"
+            "Text": "Nightmare Eyes"
           }
         ]
       },
@@ -9265,7 +9508,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Nightmare Eyes"
+            "Text": "Nightmare Eyes"
           }
         ]
       },
@@ -9313,7 +9556,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "月臣鬼人"
+            "Text": "月臣 鬼人"
           }
         ]
       },
@@ -9321,7 +9564,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "tsukiomi kibito"
           }
         ]
       },
@@ -9375,13 +9618,10 @@
         "Description": "Fight and capture him in combat then persuade him twice in the Prison Phase.",
         "IsDone": false,
         "IsNote": false,
-        "IsAlternative": false
-      },
-      {
-        "Description": "Sion must be with you to persuade him.",
-        "IsDone": false,
-        "IsNote": false,
-        "IsAlternative": false
+        "IsAlternative": false,
+        "SubNotes": [
+          "Sion must be with you to persuade him."
+        ]
       }
     ],
     "Requirements": [
@@ -9476,7 +9716,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Nightmare Eyes"
+            "Text": "Nightmare Eyes"
           }
         ]
       },
@@ -9591,7 +9831,7 @@
         "IsDone": false
       },
       {
-        "Description": "Start of turn event after clearing Camilla's 2nd star.",
+        "Description": "Start-of-turn event after clearing Camilla's 2nd star, with Camilla still in your roster. This star can only be cleared in Tenrou Kunagi's route, where Camilla can be recruited.",
         "IsDone": false
       },
       {
@@ -9669,7 +9909,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Nightmare Eyes"
+            "Text": "Nightmare Eyes"
           }
         ]
       },
@@ -9776,7 +10016,7 @@
     ],
     "Requirements": [
       {
-        "Description": "Station her along with Ulruka in the same region. An event should auto-trigger on the next turn. Other conditions may apply.",
+        "Description": "With Camilla and Ulruka in your party, speak to Camilla once in the Conversation Phase. Wait for the start-of-turn event.",
         "IsDone": false
       },
       {
@@ -9864,7 +10104,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Nightmare Eyes"
+            "Text": "Nightmare Eyes"
           }
         ]
       },
@@ -9965,8 +10205,12 @@
         "IsDone": false
       },
       {
-        "Description": "Trigger \"The Hunted Girl\" in Aomory. After the event with Kaguya and Daigo, trigger \"Search for Daigo?\" in Saporo.",
-        "IsDone": false
+        "Description": "Wait for the start-of-turn event where Kaguya kills Daigo, then trigger \"Search for Daigo?\" in Saporo.",
+        "IsDone": false,
+        "SubNotes": [
+          "The kill can occur from the seventh turn after Daigo goes missing. Other start-of-turn events can delay it.",
+          "\"The Hunted Girl\" in Aomory is optional and becomes unavailable once Kaguya joins."
+        ]
       },
       {
         "Description": "After defeating Nightmare Eyes, trigger \"Vampire Hunter Girl\" in Transylvania.",
@@ -10067,7 +10311,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Nightmare Eyes"
+            "Text": "Nightmare Eyes"
           }
         ]
       },
@@ -10115,7 +10359,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "緋皇宮神耶"
+            "Text": "緋皇宮 神耶"
           }
         ]
       },
@@ -10123,7 +10367,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "hiōgū kaguya"
           }
         ]
       },
@@ -10153,10 +10397,14 @@
       }
     ],
     "CGList": [
-      "CG [8-3-3] is obtained by stationing Marine in Narra after receiving the task to capture Yarashidou, but before capturing him."
+      "CG [8-3-3]: Station Marine in Narra before Yarashidou is captured and wait for the start-of-turn event.",
+      {
+        "Description": "Narra is the only valid region. The SU capture mission can still be pending or may not have started.",
+        "IsNote": true
+      }
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Her base skill is Ally Hit +10. It upgrades to Ally Hit +20 when she joins and receives her second star.",
+    "OtherNotes": "• Her base skill is Ally Hit +10. She joins with two stars already cleared, so her skill is Ally Hit +20 on recruitment.",
     "ImagePath": "images/Morizawa_Marine.png",
     "CaptureRequirements": [
       {
@@ -10260,7 +10508,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Nightmare Eyes"
+            "Text": "Nightmare Eyes"
           }
         ]
       },
@@ -10466,7 +10714,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -10553,7 +10801,7 @@
     ],
     "CGList": [
       "CGs [4-3-1] through [5-1-2] are obtained through normal H events.",
-      "CG [5-1-3] is obtained by letting her go after the Death Match.",
+      "CG [5-1-3]: Release Sae after the Death Match and see her later start-of-turn event before suppressing Iga.",
       "CG [5-1-4] is obtained with her ending.",
       {
         "Description": "To add her as a H option, talk to her once for a start of turn event.",
@@ -10575,22 +10823,18 @@
         "IsAlternative": false
       },
       {
-        "Description": "Defeat her and you will be given two choices.",
+        "Description": "Defeat Takabane Sae in the Death Match and choose whether to imprison or release her.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
       },
       {
-        "Description": "The first option will recruit her after some start of turn events, and the second option will give you a CG after a few turns.",
+        "Description": "Suppress Iga after the duel, then wait for Sae to join at the start of a turn.",
         "IsDone": false,
-        "IsNote": false,
-        "IsAlternative": false
-      },
-      {
-        "Description": "If you let Sae go after the duel, the Iga sequence can trigger her rescue. She can then join through a later event.",
-        "IsDone": false,
-        "IsNote": false,
-        "IsAlternative": false
+        "SubNotes": [
+          "If you imprison her, two start-of-turn scenes must play, one per turn. Each has a one-in-three chance per turn before Iga is suppressed and is guaranteed afterward.",
+          "If you release her, suppressing Iga rescues her after the battle. Her separate CG event must occur before Iga is suppressed."
+        ]
       }
     ],
     "Requirements": [
@@ -10607,7 +10851,7 @@
         "IsDone": false
       },
       {
-        "Description": "Station her with Zanma Rouga for a start of turn event when her love level is at least 5. You must have Ninjacaptor Zakuro and Watari Hanzou in your team.",
+        "Description": "Station her with Zanma Rouga for a start-of-turn event when her love level is at least 5. Ninjacaptor Zakuro and Watari Hanzou must be in your roster. This star can only be obtained in Kyoudou Senna's route, where Hanzou can be recruited.",
         "IsDone": false
       },
       {
@@ -10681,7 +10925,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -10729,7 +10973,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "高羽沙枝"
+            "Text": "高羽 沙枝"
           }
         ]
       },
@@ -10737,7 +10981,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "takabane sae"
           }
         ]
       }
@@ -10756,7 +11000,7 @@
       "CG [7-2-3] is obtained by clearing her 5th star."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• Easily the easiest and fastest character to Clear in the entire game bar none.\n• Since her recruitment gives her first star, her HP after recruitment will be 245.\n• It seems that if you conquer Kyou by going through Sangoku without invading Narra (thus skipping some events), a Benkei unit will appear that can be captured in battle and recruited from prison. This unit has the same stats as an uncleared Kei but otherwise behaves like an eyeless unit - when you defeat NPI, you will still get Yunazawa Kei like normal.",
+    "OtherNotes": "• Easily the easiest and fastest character to Clear in the entire game bar none.\n• Since her recruitment gives her first star, her HP after recruitment will be 245.\n• Benkei deploys with three Demonfolk if you hold Kyou at the end of a turn before the Academy meeting that authorizes deploying the Demonfolk. If the NPI was already at war with you when you took Kyou, fight Benkei there on a later turn, capture him, and persuade him in prison. Capture odds depend on his remaining HP, and capture-boosting items help. If he dies in battle, he is lost. He normally takes one to three persuasion attempts; katsudon can reduce this.\n• Benkei has the same stats as an uncleared Kei and no personal events. Recruiting or killing him does not affect Kei's recruitment. Going through Sangoku and avoiding Narra is optional. Some one-time events can delay his deployment.",
     "ImagePath": "images/Kei.png",
     "CaptureRequirements": [
       {
@@ -10852,7 +11096,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -10951,7 +11195,7 @@
       {
         "Description": "She is only available in Tenrou Kunagi's route.",
         "IsDone": false,
-        "IsNote": false,
+        "IsNote": true,
         "IsAlternative": false
       },
       {
@@ -10963,7 +11207,7 @@
       {
         "Description": "Because of the pact Igarashi made with Rouga, Koube will be left untouched and will become its own faction with color purple.",
         "IsDone": false,
-        "IsNote": false,
+        "IsNote": true,
         "IsAlternative": false
       },
       {
@@ -10973,13 +11217,13 @@
         "IsAlternative": false
       },
       {
-        "Description": "After a few turns, Igarashi's subordinate will ask you to retake Koube and rescue Igarashi.",
+        "Description": "Wait for Igarashi's subordinate to ask you to retake Koube and rescue her.",
         "IsDone": false,
         "IsNote": true,
         "IsAlternative": false
       },
       {
-        "Description": "Retake Koube from the Holy Flame to recruit Igarashi.",
+        "Description": "Retake Koube from the Holy Flame and wait for Igarashi to join at the start of a turn after the rescue request.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
@@ -10991,7 +11235,7 @@
         "IsAlternative": false
       },
       {
-        "Description": "Also note that this event either has some ridiculously low priority (literally less than everything else, such as generic mummy removal event, I had to remove every remotely possible events to get it) or it has some other condition to make it higher priority.",
+        "Description": "Both the rescue request and the joining scene occur late in the start-of-turn event order, so other events may delay them.",
         "IsDone": false,
         "IsNote": true,
         "IsAlternative": false
@@ -11087,7 +11331,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -11135,7 +11379,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "五十嵐紅美"
+            "Text": "五十嵐 紅美"
           }
         ]
       },
@@ -11143,7 +11387,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "igarashi kōmi"
           }
         ]
       },
@@ -11208,7 +11452,7 @@
         "IsDone": false
       },
       {
-        "Description": "Station him in Kyou and trigger the event \"A Ninja's Feelings\", followed after a few turns by \"A Ninja's Feelings 2\". The second event will not appear immediately - unclear what the conditions are.",
+        "Description": "Station him in Kyou and trigger \"A Shinobi's Feelings\". Keep him there and trigger \"A Shinobi's Feelings 2\" from the seventh turn after the first event.",
         "IsDone": false
       },
       {
@@ -11284,7 +11528,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -11332,7 +11576,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "渡半蔵"
+            "Text": "渡 半蔵"
           }
         ]
       },
@@ -11340,7 +11584,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "watari hanzō"
           }
         ]
       },
@@ -11389,7 +11633,7 @@
         "IsDone": false
       },
       {
-        "Description": "Defeat the NPI before turn 60 so Akito joins the Igarashi Sect. In Senna's route, defeat Igarashi, capture Akito in combat and persuade him twice.",
+        "Description": "Defeat the NPI before turn 60 so Akito joins the Igarashi Force. In Senna's route, defeat Igarashi, capture Akito in combat and persuade him twice.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
         "IsDone": false
@@ -11483,7 +11727,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -11534,7 +11778,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "闇崎アキト"
+            "Text": "闇崎 アキト"
           }
         ]
       },
@@ -11542,7 +11786,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "yamizaki akito"
           }
         ]
       },
@@ -11599,8 +11843,11 @@
         "IsDone": false
       },
       {
-        "Description": "After the previous star, station Abao Akuu in Shisuoka for a start of turn event. Then station him in Okayama and trigger the event \"To Space... Abao\" for him to go into space. About 6 turns later, station Negishi Nanana in Okayama as well and trigger the event \"Back to Earth... Abao\" for him to return and clear the star.",
-        "IsDone": false
+        "Description": "Station Abao in Shisuoka for a start-of-turn event. With Himenomiya Kaen in the party, station Abao in Okayama and trigger \"To Space... Abao\". Six turns later, station Negishi Nanana in Okayama or Shisuoka and trigger \"Back to Earth... Abao\".",
+        "IsDone": false,
+        "SubNotes": [
+          "Abao leaves the party temporarily when he goes into space."
+        ]
       }
     ],
     "IsCompleted": false,
@@ -11669,7 +11916,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -11717,7 +11964,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "アバオ亜空"
+            "Text": "アバオ 亜空"
           }
         ]
       },
@@ -11725,7 +11972,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "abao akū"
           }
         ]
       },
@@ -11758,7 +12005,7 @@
       "CG [8-1-2] is obtained while clearing her 5th star"
     ],
     "OtherEvents": "",
-    "OtherNotes": "• IMPORTANT! After you talk to her the first time, every few turns she will capture a Ninja from your team (and playing weird \"games\" with him/her, prompting them to leave). If you can't provide a Ninja to her, she disappears unless you clear her 5th star. (Note: She begins taking ninjas regardless if you spoke to her or not after turn 80) (Edit: She can capture a ninja every turn, but the event has extremely low priority, and may not trigger even if no other beginning of turn events fire. Reloading may help.)\n• Every 24 levels she gains +1 Stamina.\n• Also, the White Ninja you need is quite rare. He only appears at the beginning when you start fighting the Academy, so be sure to capture him.\n• When NC Zakuro starts capturing ninjas, Takabane Sae will always be her first victim. Unlike others, she won't leave since NC Zakuro refuses to capture her.\n• It seems regular black/blue/brown ninjas will take priority over Watari Hanzou, Aoi Gamon and the white ninja you need to clear her stars when she captures a ninja at the start of a turn, basically, she won't capture Hanzou, Gamon and the white ninja until you run out of black/blue/brown ninjas\n• Since her weird games beginning of turn event has very low priority, you can control it easily.\n  ◦ If you want her event to be triggered, prepare your ninja (Watari, Gomon, White, etc...) and make sure there will be no other event that push her event back.\n  ◦ If you do not want to clear her star and also not want your ninja (Watari, Gomon, White, etc...) to leave, just arrange any event, it should push her event back.\n  ◦ Re-load your save can help.\n• Her name is probably a reference to Cardcaptor Sakura.",
+    "OtherNotes": "• Once recruited, Zakuro has a 25% chance per turn to capture a ninja from your party, even before you speak to her. Earlier start-of-turn events can delay this check. You can try reloading if the 25% roll fails. She takes at most one ninja per turn. If her check triggers with no eligible ninja, she leaves unless her fifth star is complete.\n• Target order: Takabane Sae (once only; she escapes), Black Ninja, Brown Ninja, Blue Ninja, Watari Hanzou, Aoi Gamon, then White Ninja. To target a specific ninja, keep higher-priority targets out of your roster.\n• Every 24 levels she gains one Stamina.\n• The recruitable White Ninja appears early in the fight against the Academy.\n• Her name may be a reference to Cardcaptor Sakura.",
     "ImagePath": "images/NinjaCaptorZakuro.png",
     "CaptureRequirements": [
       {
@@ -11792,12 +12039,15 @@
         "IsDone": false
       },
       {
-        "Description": "Event will auto trigger when there's a White Ninja (eyeless unit) in your team. NC Zakuro will capture him at the beginning of a turn (and you lose him from your team of course). There is only one White Nina in the game that you can recruit and he appears soon after you start fighting the NPI, so get ready to capture him.",
+        "Description": "Event will auto trigger when there's a White Ninja (eyeless unit) in your team. NC Zakuro will capture him at the beginning of a turn (and you lose him from your team of course). There is only one White Ninja in the game that you can recruit and he appears soon after you start fighting the NPI, so get ready to capture him.",
         "IsDone": false
       },
       {
-        "Description": "After clearing the first star, speak to her in the Conversation Phase and if she has captured over 4 ninjas, her 5th star will clear and she won't capture any more ninjas. (Edit: I cleared this star after she captured only a regular ninja, Watari Hanzou, and Aoi Gamon.)",
-        "IsDone": false
+        "Description": "After clearing her first star and having Zakuro capture at least four ninjas in total, speak to her in the Conversation Phase. Her fifth star stops further captures.",
+        "IsDone": false,
+        "SubNotes": [
+          "The Black Ninja captured in Ika before she joins counts toward the total. Takabane Sae does not."
+        ]
       }
     ],
     "IsCompleted": false,
@@ -11866,7 +12116,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -11914,7 +12164,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "ＮＣざくろ"
+            "Text": "ＮＣ ざくろ"
           }
         ]
       },
@@ -11922,7 +12172,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "ninja kyaputā zakuro"
           }
         ]
       },
@@ -12002,7 +12252,7 @@
         "IsDone": false
       },
       {
-        "Description": "After leveling her 5 times (exp value at or above 76), station her in Yoko Hama. An event should auto-trigger on the next turn. May need to suppress antique shop first.",
+        "Description": "After five level-ups (EXP value at least 76), station her in Yoko Hama and wait for the start-of-turn event.",
         "IsDone": false
       },
       {
@@ -12076,7 +12326,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -12124,7 +12374,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "真田なむ"
+            "Text": "真田 なむ"
           }
         ]
       },
@@ -12132,7 +12382,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "sanada namu"
           }
         ]
       },
@@ -12165,7 +12415,7 @@
       "CG [8-3-4] is obtained while clearing her 3rd star."
     ],
     "OtherEvents": "",
-    "OtherNotes": "• The item \"Banzai Squirrel\" can be obtained by talking to her.\n• Ariake Harami is needed for character clear of Nakanishi Kyoudo.",
+    "OtherNotes": "• The item \"Banzai Squirrel\" can be obtained by talking to her.\n• Ariake Harami is needed for character clear of Nakanishi Kyudo.",
     "ImagePath": "images/AriakeHarami.png",
     "CaptureRequirements": [
       {
@@ -12199,7 +12449,7 @@
         "IsDone": false
       },
       {
-        "Description": "After clearing the previous star, talk to her again in Conversation Phase. About 5 turns after talking to her, trigger the event \"Harami's Exhibition\" in Dream Island.",
+        "Description": "After clearing the previous star, speak to her in the Conversation Phase. Five turns later, trigger \"Harami's Exhibition\" in Dream Island.",
         "IsDone": false
       },
       {
@@ -12273,7 +12523,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -12439,7 +12689,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -12495,7 +12745,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "maō"
+            "Text": "daimaō"
           }
         ]
       }
@@ -12612,7 +12862,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -12660,7 +12910,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "高倉仮名"
+            "Text": "高倉 仮名"
           }
         ]
       },
@@ -12668,19 +12918,23 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "takakura kana"
           }
         ]
       }
     ]
   },
   {
-    "Name": "Aio Gamon",
+    "Name": "Aoi Gamon",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• Necessary for one of Ninjacaptor Zakuro's stars.\n• His ending happened even if you just leave him in prison.\n• He may be kick out from your team if you station him with Takabane Sae",
+    "OtherNotes": "• Necessary for one of Ninjacaptor Zakuro's stars.\n• His ending happened even if you just leave him in prison.\n• Gamon is expelled in a one-time start-of-turn event if stationed with Takabane Sae after her post-release scene while Iga was unsuppressed. Otherwise they can be stationed together safely.",
     "ImagePath": "images/Gamon.png",
     "CaptureRequirements": [
       {
@@ -12759,7 +13013,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: National Protectorate Institute (NPI)"
+            "Text": "NPI"
           }
         ]
       },
@@ -12807,7 +13061,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "葵我門"
+            "Text": "葵 我門"
           }
         ]
       },
@@ -12815,11 +13069,164 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "aoi gamon"
           }
         ]
       }
     ]
+  },
+  {
+    "Name": "White Ninja",
+    "HowToObtain": "",
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
+    "CGList": [],
+    "OtherEvents": "",
+    "OtherNotes": "The game generates his personal name. He is the specific ninja required for Ninjacaptor Zakuro's fourth star. That event removes him from your roster.",
+    "ImagePath": "images/White_Ninja.png",
+    "CaptureRequirements": [
+      {
+        "Description": "At Kyou during the Nation Chapter, win an NPI battle with the White Ninja still alive. Leave him at low HP to improve the odds of capture.",
+        "IsDone": false
+      },
+      {
+        "Description": "Select Recruit during the Prison Phase and keep persuading him until he joins.",
+        "IsDone": false
+      }
+    ],
+    "Requirements": [],
+    "IsCompleted": false,
+    "Thumbnail": {
+      "CropOffsetX": -8,
+      "CropOffsetY": -20,
+      "CropSize": 174
+    },
+    "StatisticsContent": [
+      {
+        "Type": "table",
+        "Title": "Stats",
+        "Columns": [
+          "HP",
+          "STA",
+          "ATK",
+          "HIT",
+          "Ctr",
+          "EVA"
+        ],
+        "Rows": [
+          [
+            "64",
+            "9",
+            "52",
+            "138",
+            "64%",
+            "48"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Territory control",
+        "Columns": [
+          "Law",
+          "Inc",
+          "Pay"
+        ],
+        "Rows": [
+          [
+            "10",
+            "10",
+            "75"
+          ]
+        ]
+      },
+      {
+        "Type": "table",
+        "Title": "Types",
+        "Columns": [
+          "Character Type",
+          "Type Advantage"
+        ],
+        "Rows": [
+          [
+            "Dark",
+            "Normal"
+          ]
+        ]
+      }
+    ],
+    "AvailableRoutes": [],
+    "Metadata": [
+      {
+        "Key": "area",
+        "Values": [
+          {
+            "Text": "NPI"
+          }
+        ]
+      },
+      {
+        "Key": "range",
+        "Values": [
+          {
+            "Text": "Short"
+          }
+        ]
+      },
+      {
+        "Key": "brothelAvailability",
+        "Values": [
+          {
+            "Text": ""
+          }
+        ]
+      },
+      {
+        "Key": "captureRegion",
+        "Values": [
+          {
+            "Text": "Kyou"
+          }
+        ]
+      },
+      {
+        "Key": "loyaltyType",
+        "Values": [
+          {
+            "Text": "Normal"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Class",
+        "Values": [
+          {
+            "Text": "White Ninja"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "白忍者"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "shiro ninja"
+          }
+        ]
+      }
+    ],
+    "StartsRecruited": false,
+    "StartsCompleted": false
   },
   {
     "Name": "Iori",
@@ -12857,10 +13264,6 @@
     ],
     "Requirements": [
       {
-        "Description": "Exact XP threshold for her 4th star is unclear. Japanese wiki reports 113 XP, but I was not able to trigger it at 117 with no other available start of turn events. Levelling her further helped.",
-        "IsNote": true
-      },
-      {
         "Description": "Speak to her in the Conversation Phase.",
         "IsDone": false
       },
@@ -12869,12 +13272,15 @@
         "IsDone": false
       },
       {
-        "Description": "Event auto-triggered at the beginning of a turn after her XP is at or above 109.",
+        "Description": "With Kyoudou Senna in the army, wait for the start-of-turn event once Iori's EXP needed for the next level reaches 109 (two level-ups).",
         "IsDone": false
       },
       {
-        "Description": "Event auto-triggered at the beginning of a turn after she levels several time more.",
-        "IsDone": false
+        "Description": "See the intermediate start-of-turn events at EXP 113 and 117, then the fourth-star event at EXP 121 (five level-ups).",
+        "IsDone": false,
+        "SubNotes": [
+          "Only one event can play per turn. Earlier start-of-turn events can delay the sequence."
+        ]
       },
       {
         "Description": "An event should auto-trigger at the beginning of a turn if Watari Hanzou's 4th star has be cleared.",
@@ -12949,7 +13355,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Kyuushuu"
+            "Text": "Kyuushuu"
           }
         ]
       },
@@ -13005,7 +13411,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "iori"
           }
         ]
       },
@@ -13035,7 +13441,7 @@
       }
     ],
     "CGList": [
-      "CG [8-1-3] is obtained if you don't rescue her. Can only be obtained in the Tenrou Kanagi route."
+      "CG [8-1-3] is obtained if you don't rescue her. Can only be obtained in the Tenrou Kunagi route."
     ],
     "OtherEvents": "",
     "OtherNotes": "• When you clear her 3rd star, you obtain 1000 BP.",
@@ -13070,8 +13476,11 @@
         "IsDone": false
       },
       {
-        "Description": "Station her in Nagazaki and an event should auto-trigger on the next turn. You may need to clear some of the other stars first. You do not need to defeat the Holy Flame first.",
-        "IsDone": false
+        "Description": "After her first star, station her in Nagazaki and wait for the start-of-turn event.",
+        "IsDone": false,
+        "SubNotes": [
+          "The Shiname and Hawaii stars are optional for this event. The Holy Flame can still be active."
+        ]
       },
       {
         "Description": "Station her in Forestland and then trigger the event \"Marishia's Song\".",
@@ -13144,7 +13553,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Kyuushuu"
+            "Text": "Kyuushuu"
           }
         ]
       },
@@ -13200,7 +13609,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "marīshia"
           }
         ]
       },
@@ -13223,12 +13632,20 @@
   {
     "Name": "Kagao Takaomi",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• None",
+    "OtherNotes": "",
     "ImagePath": "images/Kagao_Takaomi.png",
     "CaptureRequirements": [
+      {
+        "Description": "Kyoudou Senna's route only.",
+        "IsNote": true
+      },
       {
         "Description": "Capture him while fighting the Skull Serpents.",
         "IsDone": false
@@ -13307,7 +13724,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Kyuushuu"
+            "Text": "Kyuushuu"
           }
         ]
       },
@@ -13355,7 +13772,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "加ヶ尾高臣"
+            "Text": "加々尾 高臣"
           }
         ]
       },
@@ -13363,7 +13780,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "kagao takaomi"
           }
         ]
       }
@@ -13372,12 +13789,20 @@
   {
     "Name": "Unumaru",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• None",
+    "OtherNotes": "",
     "ImagePath": "images/Unamuru.png",
     "CaptureRequirements": [
+      {
+        "Description": "Kyoudou Senna's route only.",
+        "IsNote": true
+      },
       {
         "Description": "Capture him while fighting the Skull Serpents.",
         "IsDone": false
@@ -13456,7 +13881,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Kyuushuu"
+            "Text": "Kyuushuu"
           }
         ]
       },
@@ -13512,7 +13937,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "unamuru"
           }
         ]
       }
@@ -13561,6 +13986,10 @@
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
+      },
+      {
+        "Description": "Trigger \"Visit Sparn\" before Sonnet dies. Her death removes the event.",
+        "IsNote": true
       }
     ],
     "Requirements": [
@@ -13573,7 +14002,7 @@
         "IsDone": false
       },
       {
-        "Description": "After Sonnet died (automatic event), station Sparn in Shizuoka and an event should auto-trigger at the beginning of a turn. Do note the public order will drop 2 levels.",
+        "Description": "After Sonnet died (automatic event), station Sparn in Shisuoka and an event should auto-trigger at the beginning of a turn. Do note the public order will drop 2 levels.",
         "IsDone": false
       },
       {
@@ -13651,7 +14080,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -13784,8 +14213,11 @@
         "IsDone": false
       },
       {
-        "Description": "About 20-30 turns after speaking to her for the second time, speak to her again. To avoid a game over at this point, you must have the \"Defense God\" that is obtained by stationing Zanma Gou in Shinjuku. (I've gotten this star on turn 30 after recruiting her on turn 26.)",
-        "IsDone": false
+        "Description": "From turn 30 onward, after her first two conversations, speak to Youki and accept her proposition. Have the \"Defense God\", obtained by stationing Zanma Gou in Shin Juku, to survive the event and clear the star.",
+        "IsDone": false,
+        "SubNotes": [
+          "Without the Defense God, accepting causes a Game Over. Refusing permanently prevents this star."
+        ]
       }
     ],
     "IsCompleted": false,
@@ -13854,7 +14286,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -13902,7 +14334,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "魂塚妖姫"
+            "Text": "魂塚 妖姫"
           }
         ]
       },
@@ -13910,7 +14342,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mitamazuka yōki"
           }
         ]
       },
@@ -13936,7 +14368,7 @@
     "Skills": [
       {
         "Name": "Ally Experience +10%",
-        "Description": "Passive. Increases the experienced gained by 10% for all allies participating in the same battle."
+        "Description": "Passive. Increases the experience gained by allies participating in the same battle by 10%."
       }
     ],
     "CGList": [],
@@ -13953,13 +14385,13 @@
       {
         "Description": "During the fights, you will encounter Mitamazuka Youki, but you won't be able to capture her at this point.",
         "IsDone": false,
-        "IsNote": false,
+        "IsNote": true,
         "IsAlternative": false
       },
       {
         "Description": "Once you conquer the region, Youki can be killed or captured, but note that Kanata's second star event requires her to still be on the map until the events have triggered automatically.",
         "IsDone": false,
-        "IsNote": false,
+        "IsNote": true,
         "IsAlternative": false
       },
       {
@@ -13971,7 +14403,7 @@
       {
         "Description": "Once you have conqured Shin Juku once, the \"Visit Rice Cracker Store\" event will still be available even if you lose control of it.",
         "IsDone": false,
-        "IsNote": false,
+        "IsNote": true,
         "IsAlternative": false
       },
       {
@@ -13987,13 +14419,11 @@
         "IsDone": false
       },
       {
-        "Description": "This character clear is obtained before recruiting Touma. While fighting in the Shin Juku region, Zanma Gou will provide information about him. Then two events should happen between Touma and Mitamazuka Youki during the Independent's turn. Do not capture or kill Youki before both events or you will miss this star.",
-        "IsDone": false
-      },
-      {
-        "Description": "Note: Triggering the event \"Visit Rice Cracker Store\" and having Youki turn you away may increase the priority of these events.",
+        "Description": "Before recruiting Touma, hear Zanma Gou's report while fighting in Shin Juku. Once Touma appears at his shop, wait for the two Touma and Mitamazuka Youki events during the Independents' turns.",
         "IsDone": false,
-        "IsNote": true
+        "SubNotes": [
+          "The events occur on separate turns and may be delayed. Capturing or killing Youki before both events prevents this star."
+        ]
       },
       {
         "Description": "Note: Youki cannot be killed or captured as long as Shin Juku has not been conquered, so focus on capturing other territories while waiting for the events.",
@@ -14079,7 +14509,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -14127,7 +14557,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "冬摩彼方"
+            "Text": "冬摩 彼方"
           }
         ]
       },
@@ -14135,7 +14565,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "tōma kanata"
           }
         ]
       },
@@ -14280,7 +14710,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -14328,7 +14758,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "毛利尊賢"
+            "Text": "毛利 尊賢"
           }
         ]
       },
@@ -14336,7 +14766,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mōri sonken"
           }
         ]
       },
@@ -14477,7 +14907,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -14525,7 +14955,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "毛利尊賢"
+            "Text": "毛利 尊拳"
           }
         ]
       },
@@ -14533,7 +14963,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mōri sonken"
           }
         ]
       },
@@ -14592,7 +15022,7 @@
         "IsDone": false
       },
       {
-        "Description": "Station her in the same region with one of the following (any) for an event to trigger on the next turn; Hibiki Sanae, or Ijuuin Tamari, or Saki, or Kongoumaru Aya, or Ginjou Tomoka, or Tsukiomi Kibito, or Ulruka, or Vandain, or Neko Banchou. You can do this multiple times, each time the character trained will gain +10 to LAW and INC.",
+        "Description": "Station her in the same region with one of the following (any) for an event to trigger on the next turn; Hibiki Sanae, or Ijuuin Tamari, or Saki, or Kongomaru Aya, or Ginjou Tomoka, or Tsukiomi Kibito, or Ulruka, or Vandain, or Cat Banchou. You can do this multiple times, each time the character trained will gain +10 to LAW and INC.",
         "IsDone": false
       },
       {
@@ -14666,7 +15096,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -14714,7 +15144,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "項明みちる"
+            "Text": "項明 みちる"
           }
         ]
       },
@@ -14722,7 +15152,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "kōmei michiru"
           }
         ]
       },
@@ -14745,10 +15175,14 @@
   {
     "Name": "Emperor Moo",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• After speaking to him twice, you will be able to build an structure called \"Moo Land\" (worth 2000 BP at income turn) which raises the Loyalty of units stationed in the same region.\n• It's a good thing he's actually good in battle, otherwise leveling him up THAT much would suck.\n• Great Emperor MOO! is needed for a character clear of Hitani Mario.",
+    "OtherNotes": "• After speaking to him twice, you will be able to build an structure called \"Moo Land\" (worth 2000 BP at income turn) which raises the Loyalty of units stationed in the same region.\n• It's a good thing he's actually good in battle, otherwise leveling him up THAT much would suck.\n• Emperor Moo is needed for a character clear of Hitani Mario.",
     "ImagePath": "images/GreatEmperorMu.png",
     "CaptureRequirements": [
       {
@@ -14792,7 +15226,7 @@
         "IsDone": false
       },
       {
-        "Description": "Station him in Nara along with Misugi Ryoutarou, then trigger the event \"Naked Manly Hot Spring Party\".",
+        "Description": "Station him in Narra along with Misugi Ryoutarou, then trigger the event \"Naked Manly Hot Spring Party\".",
         "IsDone": false
       }
     ],
@@ -14862,7 +15296,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -14918,7 +15352,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mū taitei"
           }
         ]
       },
@@ -14969,7 +15403,7 @@
         "IsDone": false
       },
       {
-        "Description": "After the previous star, station him is one of the following regions for a chance of having the same event as the previous star appear: Nakoya, or Oosaka, or Yoko Hama or Shisuoka. If it doesn't appear in the Region Phase after you stationed him there, try stationing him in another one of the listed above until it appears.",
+        "Description": "After the previous star, station Misugi at the randomly selected venue and trigger \"Wow! Misugi-sama!\". Check Nakoya, Oosaka, Yoko Hama, and Shisuoka until the event appears.",
         "IsDone": false
       },
       {
@@ -15047,7 +15481,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -15095,7 +15529,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "美杉良太郎"
+            "Text": "美杉 良太郎"
           }
         ]
       },
@@ -15103,7 +15537,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "misugi ryōtarō"
           }
         ]
       },
@@ -15246,7 +15680,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -15294,7 +15728,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "姫乃宮華苑"
+            "Text": "姫乃宮 華苑"
           }
         ]
       },
@@ -15302,7 +15736,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "himenomiya kaen"
           }
         ]
       }
@@ -15337,7 +15771,7 @@
     ],
     "Requirements": [
       {
-        "Description": "Francine's 4th star will prevent you from getting Saito's 4th star. If you want to clear both characters, you must do Saito's events first.",
+        "Description": "Francine's fourth star blocks Saito's remaining Camilla events and National Tournament chain, preventing both his fourth and fifth stars. Finish Saito's events first if you want to clear both characters.",
         "IsNote": true
       },
       {
@@ -15431,7 +15865,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -15517,8 +15951,11 @@
       }
     ],
     "CGList": [
-      "CG [8-4-1] is obtained by stationing her in Narra before you capture Yarashidou.",
-      "It might be possible to obtain the CG even after capturing Yarashidou."
+      "CG [8-4-1]: Station Shimiko in Narra and wait for her event.",
+      {
+        "Description": "The event can occur after Yarashidou is captured as long as it has not already played.",
+        "IsNote": true
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• Every 18 levels she gets +1 Stamina.",
@@ -15531,7 +15968,7 @@
         "IsAlternative": false
       },
       {
-        "Description": "There will be a start-of-turn event in the Nation Chapter if you ever start a turn with Zanma Rouga's HP under 19 where she will challenge you to a Deathmatch.",
+        "Description": "There will be a start-of-turn event in the Nation Chapter if you ever start a turn with Zanma Rouga's HP under 20 where she will challenge you to a Deathmatch.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
@@ -15610,7 +16047,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -15658,7 +16095,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "針山紙魚子"
+            "Text": "針山 紙魚子"
           }
         ]
       },
@@ -15666,7 +16103,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "hariyama shimiko"
           }
         ]
       }
@@ -15699,11 +16136,11 @@
         "IsDone": false
       },
       {
-        "Description": "In the Nation Chapter, start a turn with Zanma Rouga below 19 HP to trigger Sayuri’s recruitment.",
+        "Description": "In the Nation Chapter, start a turn with Zanma Rouga below 20 HP to trigger Sayuri’s recruitment.",
         "IsDone": false
       },
       {
-        "Description": "It is possible that her recruitment event cannot be triggered after turn 80.",
+        "Description": "The turn-80 limit applies to \"Sayuri's Hospital Training\" in Shin Juku only. Her recruitment event has no turn limit.",
         "IsNote": true
       }
     ],
@@ -15803,7 +16240,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -15851,7 +16288,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "白百合小百合"
+            "Text": "白百合 小百合"
           }
         ]
       },
@@ -15859,7 +16296,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "shirayuri sayuri"
           }
         ]
       },
@@ -15973,7 +16410,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -16021,7 +16458,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "無銘まさかり"
+            "Text": "無銘 まさかり"
           }
         ]
       },
@@ -16029,7 +16466,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mumei masakari"
           }
         ]
       }
@@ -16125,7 +16562,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -16173,7 +16610,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "無銘あいくち"
+            "Text": "無銘 あいくち"
           }
         ]
       },
@@ -16181,7 +16618,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mumei aikuchi"
           }
         ]
       }
@@ -16281,7 +16718,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -16337,7 +16774,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "uchū no teiō"
           }
         ]
       }
@@ -16433,7 +16870,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -16489,7 +16926,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "mahō shōjo"
           }
         ]
       }
@@ -16585,7 +17022,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -16641,7 +17078,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "henshin hīrō"
           }
         ]
       }
@@ -16737,7 +17174,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -16793,7 +17230,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "chikoku pengin"
           }
         ]
       }
@@ -16802,10 +17239,18 @@
   {
     "Name": "Haniwa Soldier",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
-      "CG [9-1-3] is obtained when you visit the Haniwa Banquet a couple of times.",
-      "CG [9-1-4] is obtained when you visit the Haniwa Banquet an additional couple of times."
+      "CG [9-1-3]: Attend the eighth Haniwa Banquet.",
+      "CG [9-1-4]: Attend the sixteenth Haniwa Banquet.",
+      {
+        "Description": "The fourth and twelfth banquets are special events with no CG.",
+        "IsNote": true
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• Tenko might give you a Hanny Zippo, because she is worried about the recruited Hanny.\n• For beginners recruiting and using the haniwas might be a more easy way to get used to the game mechanics in the Nation Chapter without worrying too much about payment and loyality.\n• That said, possible events during Rougas teams phase AKA beginning of turn phase (When Tenko comes to warn you about not visiting the banquet) and Territory phase (When actually going to the banquet) will be wasted, since those two events are top priority (due to the reason listed below), so keep that in mind before joining the Religion.\n• If you don't visit the banquet after the Haniwa Priestess Maeda Tenko asks you to, which you have to on a regular basis as a follower of the Haniwa Religion, you will get a game over!\n• Haniho!",
@@ -16901,7 +17346,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -16944,13 +17389,33 @@
             "Text": "Haniwa"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ハニワ戦士"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "haniwa senshi"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Doctor Ravi",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [
       {
         "Description": "Only available in Hard Mode. CGs [9-2-1] through [9-4-3] belong to the obscene-dream treatment sequence.",
@@ -16970,14 +17435,14 @@
       "CG [9-3-4] — Obscene-dream treatment scene; unlock through the treatment sequence.",
       "CG [9-4-1] — Obscene-dream treatment scene; unlock through the treatment sequence.",
       "CG [9-4-2] — Obscene-dream treatment scene; unlock through the treatment sequence.",
-      "CG [9-4-3] — Final obscene-dream CG: cure all the girls, wait for the automatic event, follow the story and complete the starred event in Saporo.",
+      "CG [9-4-3] — Final treatment: cure all ten girls and fully repay BS Finance. After the start-of-turn events, get the dream-treatment device at the Saporo research institute. Win the final treatment battle at the hospital on a later turn.",
       {
-        "Description": "Unconfirmed: all debts may need to be repaid before the automatic event after curing all girls can trigger.",
+        "Description": "Pay off BS Finance before the final sequence. The debt cancellation at the end of the battle comes too late to unlock it.",
         "IsNote": true
       }
     ],
     "OtherEvents": "",
-    "OtherNotes": "Warning!\nThe monsters in the obscene dreams are challenging to say the least unless weakened.\nAttempt the compulsory treatment without waiting for the infection level to drop and you might hit a Game Over.\nHowever, Sanzou, Youki, and some who has reflect-type skills can work wonder on this demon class.\nPre-emptive strikes can also work, but not as elegant as the above tactic.\nAlternatively, use Sion's Tea Party, Amon/Saki and Ginjou.\nWith all these boosts, Rouga and/or Kuga should have an EVA high enough to just not get hit, if you leveled them up a bit.\nYou can easily clear 95%+ infection levels that way.\nAnother strategy, since all the enemies only have 3 stamina each, waste their stamina male Yuuki's Boom and Yamamoto's Swift Dodge work great for early on, and when you get Takabane Sae her ability (avoid combat, all enemies -1 stamina) can really make it easy, especially if you five star her beforehand, then it's just a matter of between 5 characters having enough stamina/attack to deal about 600 damage (since enemies without stamina cannot evade or retaliate)",
+    "OtherNotes": "Warning!\nThe monsters in the obscene dreams are challenging to say the least unless weakened.\nAttempt the compulsory treatment without waiting for the infection level to drop and you might hit a Game Over.\nHowever, Sanzou, Youki, and some who has reflect-type skills can work wonder on this demon class.\nPre-emptive strikes can also work, but not as elegant as the above tactic.\nAlternatively, use Sion\u0027s Tea Service, Amon/Saki and Ginjou.\nWith all these boosts, Rouga and/or Kuga should have an EVA high enough to just not get hit, if you leveled them up a bit.\nYou can easily clear 95%+ infection levels that way.\nAnother strategy, since all the enemies only have 3 stamina each, waste their stamina male Yuuki\u0027s Boom and Yamamoto\u0027s Swift Dodge work great for early on, and when you get Takabane Sae her ability (avoid combat, all enemies -1 stamina) can really make it easy, especially if you five star her beforehand, then it\u0027s just a matter of between 5 characters having enough stamina/attack to deal about 600 damage (since enemies without stamina cannot evade or retaliate)\n\nObscene Dream Monsters (example at 80% infection):\n• 5 × MID: HP 90–100, ATK 120–140, EVA 90–110, HIT 70–80, CTR 0.\n• 1 × LNG: HP 80–90, ATK 50–60, EVA 0, HIT 120–130, CTR 0.",
     "ImagePath": "images/BBA_Doctor_Ravi_.png",
     "CaptureRequirements": [
       {
@@ -16995,6 +17460,10 @@
       {
         "Description": "Visit BS Finance again to recruit Doctor Ravi.",
         "IsDone": false
+      },
+      {
+        "Description": "Recruit Ravi before repaying your debt in full. BS Finance is accessible only while you still owe money.",
+        "IsNote": true
       }
     ],
     "Requirements": [],
@@ -17064,7 +17533,7 @@
         "Key": "area",
         "Values": [
           {
-            "Text": "Nation Chapter: Independent"
+            "Text": "Independent"
           }
         ]
       },
@@ -17112,7 +17581,7 @@
         "Key": "custom:Japanese name~excluded",
         "Values": [
           {
-            "Text": "ラヴィ"
+            "Text": "淫夢Ｄｒ 裸美"
           }
         ]
       },
@@ -17120,7 +17589,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "inmu dokutā rabi"
           }
         ]
       }

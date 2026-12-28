@@ -27,7 +27,6 @@ namespace AliceSoftCharacterCompletionTracker
     {
         private readonly Timer dismissTimer = new Timer { Interval = 120 };
         private readonly Control anchor;
-        private readonly PrototypeFont.ProfileFont profileFont;
         private readonly Font bodyFont;
         private readonly Font titleFont;
         private readonly Func<Point, bool> isOverLinkedText;
@@ -48,7 +47,8 @@ namespace AliceSoftCharacterCompletionTracker
         private readonly Color dividerColor;
 
         public RichMetadataPopup(Control anchor, IEnumerable<TooltipBlock> source, Func<Point, bool> isOverLinkedText,
-            string preferredFontFamily, string fontFile, Func<bool> keepOpenWithoutActiveOwner = null, bool dark = false)
+            string preferredFontFamily, string fontFile, Func<bool> keepOpenWithoutActiveOwner = null, bool dark = false,
+            ProfileFonts interfaceFonts = null)
         {
             this.anchor = anchor;
             this.isOverLinkedText = isOverLinkedText;
@@ -63,9 +63,11 @@ namespace AliceSoftCharacterCompletionTracker
             Padding = new Padding(2);
             DoubleBuffered = true;
             ForeColor = dark ? Color.FromArgb(229, 235, 243) : Color.FromArgb(42, 53, 63);
-            profileFont = PrototypeFont.ProfileFont.TryOpen(fontFile);
-            bodyFont = profileFont?.Create(9f, FontStyle.Regular) ?? PrototypeFont.Create(9f, FontStyle.Regular, preferredFontFamily);
-            titleFont = profileFont?.Create(10.5f, FontStyle.Bold) ?? PrototypeFont.Create(10.5f, FontStyle.Bold, preferredFontFamily);
+            var popupFonts = fontFile != null || !string.IsNullOrWhiteSpace(preferredFontFamily)
+                ? ProfileFonts.ForProfile(preferredFontFamily, fontFile, ProfileFonts.TooltipDefault)
+                : interfaceFonts == ProfileFonts.Default || interfaceFonts == null ? ProfileFonts.TooltipDefault : interfaceFonts;
+            bodyFont = popupFonts.Get(9f);
+            titleFont = popupFonts.Get(10.5f, FontStyle.Bold);
             Font = bodyFont;
             var screen = Screen.FromControl(anchor).WorkingArea;
             var owner = anchor.FindForm();
@@ -152,9 +154,6 @@ namespace AliceSoftCharacterCompletionTracker
                     backdrop.RemoveOwnedForm(this);
                     backdrop.Dispose();
                 }
-                titleFont.Dispose();
-                bodyFont.Dispose();
-                profileFont?.Dispose();
             };
         }
 

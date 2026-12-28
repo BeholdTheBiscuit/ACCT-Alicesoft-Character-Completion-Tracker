@@ -39,9 +39,11 @@ namespace AliceSoftCharacterCompletionTracker
             this.ValidateJsonFilesMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.OpenDataFolderMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.OpenProgressFolderMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.GameProgressMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.HelpMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ThumbnailGuideMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.CustomGameGuideMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.ChangelogMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.AboutMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.AffiliationFilterButton = new System.Windows.Forms.Button();
             this.MetadataFilterButton = new System.Windows.Forms.Button();
@@ -119,6 +121,7 @@ namespace AliceSoftCharacterCompletionTracker
             this.OptionsMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.ValidateJsonFilesMenuItem,
             this.OpenDataFolderMenuItem,
+            this.GameProgressMenuItem,
             this.OpenProgressFolderMenuItem});
             this.OptionsMenuItem.Name = "OptionsMenuItem";
             this.OptionsMenuItem.Size = new System.Drawing.Size(61, 20);
@@ -141,12 +144,19 @@ namespace AliceSoftCharacterCompletionTracker
             this.OpenProgressFolderMenuItem.Name = "OpenProgressFolderMenuItem";
             this.OpenProgressFolderMenuItem.Size = new System.Drawing.Size(202, 22);
             this.OpenProgressFolderMenuItem.Text = "Open Progress Folder";
+            //
+            // GameProgressMenuItem
+            //
+            this.GameProgressMenuItem.Name = "GameProgressMenuItem";
+            this.GameProgressMenuItem.Size = new System.Drawing.Size(202, 22);
+            this.GameProgressMenuItem.Text = "Game Progress";
             // 
             // HelpMenuItem
             // 
             this.HelpMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.ThumbnailGuideMenuItem,
             this.CustomGameGuideMenuItem,
+            this.ChangelogMenuItem,
             this.AboutMenuItem});
             this.HelpMenuItem.Name = "HelpMenuItem";
             this.HelpMenuItem.Size = new System.Drawing.Size(44, 20);
@@ -164,6 +174,12 @@ namespace AliceSoftCharacterCompletionTracker
             this.CustomGameGuideMenuItem.Size = new System.Drawing.Size(217, 22);
             this.CustomGameGuideMenuItem.Text = "Custom Game Setup Guide";
             // 
+            // ChangelogMenuItem
+            //
+            this.ChangelogMenuItem.Name = "ChangelogMenuItem";
+            this.ChangelogMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.ChangelogMenuItem.Text = "Changelog";
+            //
             // AboutMenuItem
             // 
             this.AboutMenuItem.Name = "AboutMenuItem";
@@ -229,7 +245,7 @@ namespace AliceSoftCharacterCompletionTracker
             this.FlowLayoutPanelCharacterGallery.AutoScroll = true;
             this.FlowLayoutPanelCharacterGallery.Location = new System.Drawing.Point(13, 91);
             this.FlowLayoutPanelCharacterGallery.Name = "FlowLayoutPanelCharacterGallery";
-            this.FlowLayoutPanelCharacterGallery.Size = new System.Drawing.Size(295, 428);
+            this.FlowLayoutPanelCharacterGallery.Size = new System.Drawing.Size(295, 441);
             this.FlowLayoutPanelCharacterGallery.TabIndex = 6;
             // 
             // TextBoxSearch
@@ -298,9 +314,11 @@ namespace AliceSoftCharacterCompletionTracker
         private System.Windows.Forms.ToolStripMenuItem ValidateJsonFilesMenuItem;
         private System.Windows.Forms.ToolStripMenuItem OpenDataFolderMenuItem;
         private System.Windows.Forms.ToolStripMenuItem OpenProgressFolderMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem GameProgressMenuItem;
         private System.Windows.Forms.ToolStripMenuItem HelpMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ThumbnailGuideMenuItem;
         private System.Windows.Forms.ToolStripMenuItem CustomGameGuideMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem ChangelogMenuItem;
         private System.Windows.Forms.ToolStripMenuItem AboutMenuItem;
         private System.Windows.Forms.Panel PanelStatusFilter;
         private System.Windows.Forms.Button AffiliationFilterButton;
@@ -308,7 +326,7 @@ namespace AliceSoftCharacterCompletionTracker
         private System.Windows.Forms.ComboBox RouteFilterComboBox;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel Panel2;
-        private ScrollableFlowPanel FlowLayoutPanelDetails;
+        private CompositedDetailsPanel FlowLayoutPanelDetails;
         private ThemeSearchBox TextBoxSearch;
         private ScrollableFlowPanel FlowLayoutPanelCharacterGallery;
     }

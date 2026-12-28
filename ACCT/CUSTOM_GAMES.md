@@ -1,11 +1,12 @@
 # Custom Game Setup Guide
 
-Create a profile with **File → New custom game…** in **ACCT Database Editor**. Enter a game name and choose a folder. Add a character with a **Name**, import a portrait from **Images & extras** if you have one, and choose **Save profile**. In ACCT, choose **Game → Custom Game…** and select the saved `characters.json` or its companion `ui.json`.
+Create a profile with **File → New custom game…** in **ACCT Database Editor**. Enter a game name and choose a folder. Add a character with a **Name**, import a portrait from **Images & extras** if you have one, and choose **Save profile**. In ACCT, choose **Game → Custom Game…** and select the saved `characters.json` or a companion file such as `ui.json` or `game_progress.json`.
 
-Use the sections below when editing JSON directly or looking up a setting.
+Use the sections below to configure your profile in the editor or look up a JSON setting.
 
 - [Profile files and image paths](#suggested-folder-layout)
-- [Checklists and alternative methods](#checkable-alternative-methods)
+- [Game Progress counters and personal statistics](#game-progress-counters-and-personal-statistics)
+- [Checklists and alternative methods](#checkable-alternative-methods) and [linked checkboxes](#linked-checkboxes)
 - [Interface labels and translations](#customizing-the-custom-games-interface-labels)
 - [Character metadata](#character-metadata) and [statistics](#adding-statistics-notes-and-multiple-tables)
 - [Validation](#validating-profile-files) and [skills and tooltips](#skills-and-tooltip-descriptions)
@@ -20,16 +21,20 @@ My Custom Game/
   characters.json
   ui.json                 (optional)
   routes.json             (optional)
+  game_progress.json      (optional)
   images/
     Example_Character.jpg
     alternate-name-icon.png   (optional)
-  thumbnails/
+  thumbnails/             (optional)
     Example_Character.jpg
+  fonts/                  (optional)
 ```
 
-In each character record, set `ImagePath` to a path relative to the folder containing `characters.json`, for example `images/Example_Character.jpg`. ACCT automatically looks for a thumbnail with the same filename in the `thumbnails` folder, for example `thumbnails/Example_Character.jpg`. If found, that file is used for the gallery icon; otherwise ACCT generates the icon from the full-size image using the optional `Thumbnail` crop settings. You can override the automatic location for an individual character with `ThumbnailPath`, also relative to the folder containing `characters.json` (or an absolute path). If an image is missing, ACCT uses its unknown-character placeholder.
+In each character record, set `ImagePath` to a path relative to the folder containing `characters.json`, for example `images/Example_Character.jpg`. ACCT automatically looks for a thumbnail with the same filename in the `thumbnails` folder, for example `thumbnails/Example_Character.jpg`. If found, that file is used for the gallery icon; otherwise ACCT generates the icon from the full-size image using the optional `Thumbnail` crop settings. You can override the automatic location for an individual character with `ThumbnailPath`, also relative to the folder containing `characters.json` (or an absolute path). If an image is missing, ACCT uses its unknown-character placeholder. Under **Images & extras**, set **Details image** (`DetailImagePath`) to use a separate image in the right panel.
 
 When you use **Save profile as…** in the editor, it asks before linking matching files already in the destination's `images/` or `thumbnails/` folders for images missing from the original profile.
+
+If the source has no Game Progress, **Save profile as…** can keep the destination's `game_progress.json`. Every link in that file must point to a character and checklist entry available in the profile being copied. If the editor lists missing targets, choose an empty folder or open the destination profile and use **Game Progress Workspace…** to revise or remove the listed links. Apply and save those changes, then retry **Save profile as…** from the source profile.
 
 `characters.json` is an array of character objects. Start with `[{ "Name": "Example Character" }]` and add the fields you need from this guide. See the [Thumbnail Settings Guide](THUMBNAILS.md) for crop settings, separate details portraits, and the crop tool.
 
@@ -37,6 +42,40 @@ Text fields display ampersands (`&`) as written. In JSON, `&` has no special mea
 
 Set `"StartsRecruited": true` for a character who is already in the roster when a new run begins. ACCT treats that character as recruited without requiring a recruitment checkbox; any `CaptureRequirements` are shown as information only. Character-clear and CG progress remain separate.
 
+## Game Progress counters and personal statistics
+
+1. In the Database Editor, open **File → Game Progress Workspace…**. Select a tab and section, such as **Campaign → Personal statistics**.
+2. In **Contents**, use **Add… → Counter** below **Objectives**. Give the counter a **Title** and add a **Description** if the player needs a reminder.
+3. Choose **This run** for a value that clears with **Reset current playthrough**, or **Ever** for a value that survives the reset. A current week counter is a **This run** value. A highest weekly income record is an **Ever** value.
+4. With the counter selected, open **Number settings…** above **Title**. Turn on **Leave blank until a value is entered** to display an empty field for an unset value. In Game Progress, clearing the field or entering zero clears an optional value.
+
+### Separate records by category or setup
+
+Use the selectors in **Number settings…** to give the same counter a separate **Ever** value for each category, or for each combination of category and setup.
+
+| Setting | Choose a profile source | Enter your own values |
+| --- | --- | --- |
+| **Category source** | Select a section to use its objective names. | Choose **Custom values** and enter one unique label per row under **Custom category values**. |
+| **Setup menu** | Select an existing setup menu to reuse its choices. | Choose **Custom values** and enter one unique label per row under **Custom setup values**. |
+
+Use **Category caption** and **Setup caption** to name the selectors in Game Progress. Leave **Setup menu** on **None** to save one record per category. Leave both sources on **None** for a single numeric field.
+
+For example, create a **Best victory week** counter. Set **Category source** to the section that lists your endings, then choose **Custom values** in **Setup menu** and enter `Standard` and `Challenge` on separate rows. Name the selectors `Ending` and `Mode`. In Game Progress, choosing an ending and mode retrieves the number for that combination. Enter a new value when you improve the record. To rename a custom value while keeping its saved number, edit its label in the existing row.
+
+In the built-in DaiAkuji profile, **Game Course** uses the **Route endings** section and the **New game mode** setup menu for **Best victory week**. **Highest weekly income** has one historical value, and **Current week** has a separate value for the active run with the reminder for King Binonon at Kofun 12F.
+
+Choose **Apply** in **Number settings…**, then **Apply workspace** and **File → Save profile** to write the configuration to `game_progress.json` next to `characters.json`. Enter the numbers in **Options → Game Progress** in ACCT.
+
+
+## Linked checkboxes
+
+In the character's Recruitment, Character Clear, or CG checklist, select a checkable entry and choose **Link step…**. Select the target character, checklist, and entry. ACCT shares the checkmark across the group. In JSON, linked profile entries have the same `SharedStepId`. When you use **Duplicate** in the roster, the copied checklist entries start with independent checkmarks. Use **Link step…** to link an entry in the copy.
+
+The **Game Progress Workspace** can link objectives through prerequisites and reward rules. For a dungeon, use **Reward links…** and choose a floor. **Automatic recruitment…** can target recruitment, and **Automatic CG / Clear…** can target those profile checklist steps.
+
+A reward linked to a counter milestone needs that milestone to keep a positive **Threshold**. To make the milestone manual, change or remove its reward link in **Reward links…** before applying the workspace with a threshold of zero.
+
+Players can choose **Options → Don't update linked checkboxes** in ACCT to edit linked checkboxes independently. The profile keeps its link definitions. Turning the option off restores their automatic behavior.
 
 ## Checkable alternative methods
 
@@ -150,6 +189,8 @@ The `gameName` is shown in the application window title. The `sectionLabels` key
 
 In **ACCT Database Editor**, choose **Metadata → Edit game fields…** to define fields and set whether each one appears on the character card or in **Tags**. Select a field in the **Metadata** tab and add one row per value. Each value can have a tooltip description. ACCT displays the values on one line separated by commas when space permits and opens one shared tooltip when you click the underlined value.
 
+Enable **Bold profile label** for a field, or use **Bold all labels** to apply it to all fields. This affects labels on the character card. In JSON, set `BoldProfileLabel` to `true` in the field definition.
+
 In `ui.json`, define each field in `MetadataFields`:
 
 ```json
@@ -222,7 +263,7 @@ ACCT stores progress, collapsible-section preferences, the selected game, and it
 
 ## Validating profile files
 
-After loading a game, choose **Options → Validate JSON Files** to check `characters.json` and any `ui.json` and `routes.json` beside it. The report includes file paths, line and column where available, and a summary.
+After loading a game, choose **Options → Validate JSON Files** to check `characters.json` and any `ui.json`, `routes.json`, and `game_progress.json` beside it. Game Progress validation reports invalid field types and missing or ambiguous links to character checklists. The report includes file paths, line and column where available, and a summary.
 
 A duplicate key anywhere in `characters.json`, `routes.json`, or `ui.json` blocks loading and is reported as an error by the validator. Keys in the same object count as duplicates even if they differ only in casing, such as `Name` and `name` or `Routes` and `routes`. This includes nested objects such as **Metadata**. The message identifies the key path and the line and column of both occurrences. Keep the intended value and remove the other occurrence before reopening the profile.
 
@@ -231,7 +272,7 @@ A duplicate key anywhere in `characters.json`, `routes.json`, or `ui.json` block
 - **INFO** messages describe optional data. For example, `ui.json` is optional, so its absence is not an error.
 - **CHECKED** means the file was read and inspected. It does not mean that the file passed validation; use the listed errors and the summary to determine the result.
 
-The validator checks JSON syntax and the supported character and UI data structure. It also checks for duplicate character names, expected field types, and missing files referenced by explicit `ImagePath` or `ThumbnailPath` values. It does not require optional game-specific fields or images to be present.
+The validator checks JSON syntax and the supported character and UI data structure. It also checks for duplicate character names, expected field types, and missing files referenced by explicit `ImagePath`, `DetailImagePath`, or `ThumbnailPath` values. It does not require optional game-specific fields or images to be present.
 
 ## Skills and tooltip descriptions
 
@@ -370,6 +411,14 @@ In **Game settings (ui.json) → Affiliations field**, choose an existing metada
 
 ACCT uses each value in the configured field as a separate affiliation. Characters with an empty or missing value appear under **General**. The field's card visibility and inclusion in **Tags** are independent of its use here. Omit `AffiliationFieldKey` to use the default Area grouping.
 
+## ACCT interface font
+
+In **Game settings (ui.json) → ACCT interface font**, choose an installed font or select **Import font…** to bundle a TrueType or OpenType file. The editor copies an imported file into the profile’s `fonts` folder. **Save As** copies it with the profile. Share the entire folder, including `fonts`, so others can open the profile without installing the font separately. Include only files you have permission to redistribute.
+
+In JSON, use `"InterfaceFontFamily": "Tahoma"` for an installed family or `"InterfaceFontPath": "fonts/MyFont.ttf"` for a bundled font. ACCT tries the file first if both are set. Choose **ACCT default** to restore the usual interface font. A missing or unreadable bundled file falls back to the configured family or the default. You can still configure rich tooltips separately.
+
+**Performance.** Fonts with very large glyph sets can add noticeable lag, especially while resizing the window. In the same DaiAkuji test on Windows, Tahoma (about 4,450 glyphs) took about **38–39 ms** per resize step, including when loaded from a file. Go Noto Kurrent Regular (about 65,000 glyphs) took about **217–220 ms**. Use a font that covers your profile’s text and test resizing and character selection before sharing it.
+
 ## Tooltip font
 
 In **Game settings (ui.json) → Tooltip font**, choose the bundled GoNotoKurrent font, the Windows interface font, or an installed font family that covers your profile's text. The setting applies to the titles, descriptions, and notes in the rich tooltips for skills, metadata, and alternate names.
@@ -386,6 +435,8 @@ The setting preserves the `Skills` data. To present ability details elsewhere, a
 
 ## Custom gallery indicators
 
-In **Game settings**, use **Edit badges…** for indicators below or beside thumbnails and **Edit thumbnail markers…** for indicators drawn over thumbnails. Each category accepts short text of up to three characters and an optional image. **Import image…** copies the image into the profile folder. A missing or unreadable image uses the configured text or the built-in label. The editor saves the two sets independently in `ui.json` as `GalleryMarkers` and `OverlayMarkers`.
+In **Game settings**, use **Edit badges…** for indicators below or beside thumbnails and **Edit thumbnail markers…** for indicators drawn over thumbnails. Set an acronym of up to two characters even if you use an image. ACCT uses it in narrow controls and tooltips, and when an image is unavailable. **Import image…** copies the image into the profile folder. The editor saves the acronym as `Text` in the relevant marker set, `GalleryMarkers` or `OverlayMarkers`. ACCT prefers a valid acronym from the current marker layout, then checks the other set and finally uses the built-in default. Shorten any longer acronyms in existing profiles to use them again.
+
+The full names in the completion menus, filters, progress overlays, and reset prompts come from `sectionLabels.howToObtain`, `sectionLabels.characterClear`, and `sectionLabels.cgList`. Use the default title or set translations for the languages supported by your profile.
 
 In **Edit badges…**, **Import Dark image…** adds an optional image for Dark. Clear its path to use the main image in both themes. ACCT also falls back to the main image if the Dark file is missing or unreadable. The editor stores the optional path as `GalleryMarkers.<category>.DarkImagePath` and includes its file when saving a copy of the profile.

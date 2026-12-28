@@ -34,7 +34,7 @@ public static class StructuredMetadataValidation
             if (!field.TryGetValue("Key", out object key) || !(key is string text) || string.IsNullOrWhiteSpace(text))
                 errors.Add(location + ".Key must be non-empty text.");
             else if (!keys.Add(text)) errors.Add(location + ".Key duplicates another field.");
-            foreach (string flag in new[] { "VisibleInProfile", "VisibleInBiography", "IncludeInFilters" })
+            foreach (string flag in new[] { "VisibleInProfile", "BoldProfileLabel", "VisibleInBiography", "IncludeInFilters" })
                 if (field.TryGetValue(flag, out object value) && !(value is bool)) errors.Add(location + "." + flag + " must be true or false.");
             if (!field.TryGetValue("Label", out object labels) || !(labels is Dictionary<string, object> translations) ||
                 translations.Count == 0 || translations.Values.Any(v => !(v is string)))

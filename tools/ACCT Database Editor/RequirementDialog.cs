@@ -17,15 +17,21 @@ namespace AcctDatabaseEditor
         private const string SectionAlternative = "Alternative to the entire checklist: ";
         private enum EntryKind { Step, Note, Alternative, PreviousStep, WholeSection }
         private readonly ComboBox entryType = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+        private readonly Button linkStep = new Button { Text = "Link step…", Location = new Point(557, 172), Size = new Size(181, 27) };
+        private readonly Action<Dictionary<string, object>> editLink;
+        private readonly Func<Dictionary<string, object>, bool> canLink;
         private bool loading;
 
-        public RequirementDialog(string title, List<Dictionary<string, object>> source)
+        public RequirementDialog(string title, List<Dictionary<string, object>> source,
+            Action<Dictionary<string, object>> editLink, Func<Dictionary<string, object>, bool> canLink)
         {
             Text = title;
             items = source;
+            this.editLink = editLink;
+            this.canLink = canLink;
             StartPosition = FormStartPosition.CenterParent;
             ClientSize = new Size(760, 470);
-            MinimumSize = new Size(640, 400);
+            MinimumSize = new Size(760, 400);
             FormBorderStyle = FormBorderStyle.Sizable;
 
             list.Location = new Point(12, 12); list.Size = new Size(230, 380); list.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
@@ -56,6 +62,13 @@ namespace AcctDatabaseEditor
                 else
                     item.Remove("AlternativeScope");
                 SaveSelected();
+                if (!IsCheckable(item)) item.Remove("SharedStepId");
+                UpdateLinkButton();
+            };
+            linkStep.Click += (sender, args) =>
+            {
+                editLink(items[list.SelectedIndex]);
+                UpdateLinkButton();
             };
             LabelAt("Check either method to satisfy the step or the whole checklist.", 258, 199);
             AddTextHeader("Additional bullets for this step (one per line)", subNotes, 215);
@@ -63,7 +76,7 @@ namespace AcctDatabaseEditor
             subNotes.ScrollBars = ScrollBars.Vertical; subNotes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             subNotes.TextChanged += (s, e) => SaveSelected();
             var done = ButtonAt("Done", 653, 418); done.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; done.DialogResult = DialogResult.OK;
-            Controls.AddRange(new Control[] { list, add, remove, up, down, description, entryType, subNotes, done });
+            Controls.AddRange(new Control[] { list, add, remove, up, down, description, entryType, linkStep, subNotes, done });
             AcceptButton = done;
             ReloadList();
         }
@@ -128,6 +141,7 @@ namespace AcctDatabaseEditor
             }
             else { description.Clear(); subNotes.Clear(); entryType.SelectedIndex = -1; }
             loading = false;
+            UpdateLinkButton();
         }
         private void SaveSelected()
         {
@@ -135,6 +149,7 @@ namespace AcctDatabaseEditor
             var item = items[list.SelectedIndex];
             item["Description"] = ScopePrefix((EntryKind)entryType.SelectedIndex) + description.Text;
             item["SubNotes"] = subNotes.Lines.Where(line => line.Length > 0).Cast<object>().ToList();
+            UpdateLinkButton();
             int selected = list.SelectedIndex;
             string caption = Preview(item);
             if (Equals(list.Items[selected], caption)) return;
@@ -142,6 +157,19 @@ namespace AcctDatabaseEditor
             try { list.Items[selected] = caption; }
             finally { loading = false; }
         }
+
+        private void UpdateLinkButton()
+        {
+            var item = list.SelectedIndex < 0 ? null : items[list.SelectedIndex];
+            linkStep.Enabled = item != null && canLink(item);
+            linkStep.Text = item != null && item.ContainsKey("SharedStepId") ? "Linked step…" : "Link step…";
+        }
+        internal static bool IsCheckable(Dictionary<string, object> item)
+        {
+            var kind = GetKind(item);
+            return kind == EntryKind.Step || kind == EntryKind.PreviousStep || kind == EntryKind.WholeSection;
+        }
+
         private static EntryKind GetKind(Dictionary<string, object> item)
         {
             if (item.TryGetValue("AlternativeScope", out object scope))

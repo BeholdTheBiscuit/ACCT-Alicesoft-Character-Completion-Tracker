@@ -15,10 +15,23 @@ namespace AliceSoftCharacterCompletionTracker
     public class CharacterRequirement
     {
         public string Description { get; set; } = "";
-        public bool IsDone { get; set; }
+        private bool manuallyDone;
+        internal bool? RecruitmentOverride { get; set; }
+        internal SharedChecklistStep SharedStep { get; set; }
+        internal bool ManuallyDone => SharedStep?.Checked ?? manuallyDone;
+        public bool IsDone
+        {
+            get => SharedStep?.HasActiveReward == true || (RecruitmentOverride ?? ManuallyDone);
+            set
+            {
+                if (SharedStep == null) manuallyDone = value;
+                else SharedStep.Checked = value;
+            }
+        }
         public bool IsNote { get; set; }
         public bool IsAlternative { get; set; }
         public string AlternativeScope { get; set; }
+        public string SharedStepId { get; set; }
 
         internal bool ReplacesStep => HasScope("previousStep", "Alternative to the preceding step: ");
         internal bool ReplacesSection => HasScope("wholeSection", "Alternative to the entire checklist: ");
@@ -61,6 +74,20 @@ namespace AliceSoftCharacterCompletionTracker
         public CharacterRequirement(string description, bool isDone = false) { Description = description; IsDone = isDone; }
     }
 
+    internal sealed class SharedChecklistStep
+    {
+        internal List<(Character Character, CharacterRequirement Step)> Members { get; }
+        internal bool Checked { get; set; }
+        internal bool HasActiveReward => Members.Any(member => member.Step.RecruitmentOverride == true);
+
+        internal SharedChecklistStep(List<(Character Character, CharacterRequirement Step)> members)
+        {
+            Members = members;
+            Checked = members.Any(member => member.Step.ManuallyDone);
+            foreach (var member in members) member.Step.SharedStep = this;
+        }
+    }
+
     // A skill name and its hover definition, stored separately from its tooltip description.
     public class CharacterSkill
     {
@@ -100,6 +127,7 @@ namespace AliceSoftCharacterCompletionTracker
         public string Key { get; set; } = "";
         public Dictionary<string, string> Label { get; set; } = new Dictionary<string, string>();
         public bool VisibleInProfile { get; set; } = true;
+        public bool BoldProfileLabel { get; set; }
         public bool VisibleInBiography { get; set; }
         public bool IncludeInFilters { get; set; } = true;
         internal int BiographyOrder { get; set; } = int.MaxValue;

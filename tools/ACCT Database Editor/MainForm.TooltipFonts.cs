@@ -24,32 +24,32 @@ namespace AcctDatabaseEditor
             var preview = new Button { Text = "Preview…", AutoSize = true };
             var import = new Button { Text = "Import font…", AutoSize = true };
             preview.Click += (sender, args) => PreviewTooltipFont();
-            import.Click += (sender, args) => ImportTooltipFont();
+            import.Click += (sender, args) => ImportProfileFont(forInterface: false);
             row.Controls.Add(tooltipFontCombo, 0, 0);
             row.Controls.Add(preview, 1, 0);
             row.Controls.Add(import, 2, 0);
             return row;
         }
 
-        private void ImportTooltipFont()
+        private void ImportProfileFont(bool forInterface)
         {
+            string title = forInterface ? "Import an ACCT interface font" : "Import a tooltip font";
             if (string.IsNullOrEmpty(filePath))
             {
-                EditorDialogs.Notice(this, "Open or save a game profile first.", "Import tooltip font");
+                EditorDialogs.Notice(this, "Open or save a game profile first.", title);
                 return;
             }
 
             using (var picker = new OpenFileDialog
             {
-                Title = "Import a tooltip font",
-                Filter = "Font files|*.ttf;*.otf",
-                CheckFileExists = true
+                Title = title,
+                Filter = "Font files|*.ttf;*.otf"
             })
             {
-                if (picker.ShowDialog(this) != DialogResult.OK) return;
+                if (EditorDialogs.ChooseFile(this, picker, requireFile: true) != DialogResult.OK) return;
                 try
                 {
-                    SaveImportedTooltipFont(picker.FileName);
+                    SaveImportedFont(picker.FileName, forInterface);
                 }
                 catch (Exception ex)
                 {
@@ -58,18 +58,20 @@ namespace AcctDatabaseEditor
             }
         }
 
-        private void SaveImportedTooltipFont(string source)
+        private void SaveImportedFont(string source, bool forInterface)
         {
             if (PrototypeFont.ResolveProfileFontPath(source, Path.GetFileName(source)) == null)
                 throw new InvalidDataException("Choose a .ttf or .otf font file.");
 
             using (var font = PrototypeFont.ProfileFont.TryOpen(source))
-                if (font == null) throw new InvalidDataException("Windows could not load this font file.");
+                if (font == null) throw new InvalidDataException("ACCT could not load this font file.");
 
-            string relativePath = CopyProfileAsset(source, "fonts");
-            RemoveInsensitive(uiSettings, "TooltipFontFamily");
-            SetInsensitive(uiSettings, "TooltipFontPath", relativePath);
-            PopulateTooltipFonts();
+            string relativePath = CopyProfileAsset(source, "fonts").Replace(Path.DirectorySeparatorChar, '/');
+            string setting = forInterface ? "InterfaceFont" : "TooltipFont";
+            RemoveInsensitive(uiSettings, setting + "Family");
+            SetInsensitive(uiSettings, setting + "Path", relativePath);
+            if (forInterface) PopulateInterfaceFonts();
+            else PopulateTooltipFonts();
             MarkDirty();
             uiStatus.Text = "Unsaved ui.json edits";
         }

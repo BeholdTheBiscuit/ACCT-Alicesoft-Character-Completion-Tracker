@@ -13,23 +13,37 @@ namespace AliceSoftCharacterCompletionTracker
     {
         private bool affiliationHeadersEnabled = true;
         private bool ShowAffiliationHeaders => !alphabeticalGallerySort && affiliationHeadersEnabled;
+        private ProfileFonts GalleryFonts => interfaceFonts == ProfileFonts.Default ? ProfileFonts.GalleryDefault : interfaceFonts;
 
         private void UpdateGalleryFilterLayout()
         {
-            bool showFilter = !ShowAffiliationHeaders;
-            AffiliationFilterButton.Visible = showFilter;
-            int left = AffiliationFilterButton.Left;
-            int right = RouteFilterComboBox.Right;
-            int gap = (right - left - 2 * AffiliationFilterButton.Width - RouteFilterComboBox.Width) / 2;
-            MetadataFilterButton.Left = showFilter ? AffiliationFilterButton.Right + gap : left;
-            MetadataFilterButton.Width = showFilter ? AffiliationFilterButton.Width : (right - left - gap) / 2;
-            routeFilterButton.Left = MetadataFilterButton.Right + gap;
-            routeFilterButton.Width = right - routeFilterButton.Left;
+            bool showAffiliations = !ShowAffiliationHeaders;
+            bool showRoutes = availableRoutes.Count > 0;
+            int remainingButtons = 1 + (showAffiliations ? 1 : 0) + (showRoutes ? 1 : 0);
+            const int gap = 5;
+            int left = PanelStatusFilter.Left;
+            int remainingWidth = Math.Max(0, PanelStatusFilter.Width - gap * (remainingButtons - 1));
+
+            if (showAffiliations) PlaceButton(AffiliationFilterButton);
+            PlaceButton(MetadataFilterButton);
+            if (showRoutes) PlaceButton(routeFilterButton);
+            AffiliationFilterButton.Visible = showAffiliations;
+            routeFilterButton.Visible = showRoutes;
+
+            void PlaceButton(Button button)
+            {
+                int width = remainingWidth / remainingButtons;
+                button.SetBounds(left, button.Top, width, button.Height);
+                left += width + gap;
+                remainingWidth -= width;
+                remainingButtons--;
+            }
         }
 
         private sealed class GalleryAffiliationHeaderControl : Control
         {
             public string HeaderText { get; set; }
+            public ProfileFonts HeaderFonts { get; set; } = ProfileFonts.GalleryDefault;
 
             public GalleryAffiliationHeaderControl()
             {
@@ -44,29 +58,26 @@ namespace AliceSoftCharacterCompletionTracker
             public void FitToText(int maximumWidth)
             {
                 const TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
+                int minimumVisibleFrame = LogicalToDeviceUnits(12);
                 for (fontSize = 8.25f; ; fontSize = Math.Max(6.5f, fontSize - 0.5f))
                 {
-                    using (var font = new Font("Segoe UI", fontSize, FontStyle.Bold))
+                    var font = HeaderFonts.Get(fontSize, FontStyle.Bold);
+                    int desiredWidth = TextRenderer.MeasureText(HeaderText, font, Size.Empty, flags).Width + 8;
+                    if (desiredWidth <= maximumWidth || fontSize <= 6.5f)
                     {
-                        int desiredWidth = TextRenderer.MeasureText(HeaderText, font, Size.Empty, flags).Width + 8;
-                        if (desiredWidth <= maximumWidth || fontSize <= 6.5f)
-                        {
-                            Width = Math.Min(maximumWidth, desiredWidth);
-                            return;
-                        }
+                        Width = maximumWidth - desiredWidth <= minimumVisibleFrame ? maximumWidth : desiredWidth;
+                        return;
                     }
                 }
             }
 
             protected override void OnPaint(PaintEventArgs e)
             {
-                using (var font = new Font("Segoe UI", Math.Max(6.5f, fontSize), FontStyle.Bold))
-                {
-                    TextRenderer.DrawText(e.Graphics, HeaderText, font,
-                        new Rectangle(4, 0, Math.Max(1, Width - 8), Height),
-                        (BackColor.GetBrightness() < .35f ? ForeColor : Color.FromArgb(75, 84, 94)), TextFormatFlags.Left | TextFormatFlags.VerticalCenter
-                        | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
-                }
+                var font = HeaderFonts.Get(Math.Max(6.5f, fontSize), FontStyle.Bold);
+                TextRenderer.DrawText(e.Graphics, HeaderText, font,
+                    new Rectangle(4, 0, Math.Max(1, Width - 8), Height),
+                    (BackColor.GetBrightness() < .35f ? ForeColor : Color.FromArgb(75, 84, 94)), TextFormatFlags.Left | TextFormatFlags.VerticalCenter
+                    | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
             }
         }
 
@@ -136,7 +147,10 @@ namespace AliceSoftCharacterCompletionTracker
                 using (var outlineBrush = new SolidBrush(Color.FromArgb(145, 160, 173)))
                 {
                     Rectangle content = FlowLayoutPanelCharacterGallery.DisplayRectangle;
-                    content.Width = Math.Min(content.Width, FlowLayoutPanelCharacterGallery.ClientSize.Width);
+                    // DisplayRectangle starts at the padding and can temporarily include the scrollbar gutter.
+                    int right = Math.Min(GalleryContentWidth, FlowLayoutPanelCharacterGallery.ClientSize.Width);
+                    content = Rectangle.FromLTRB(content.Left, content.Top, Math.Min(content.Right, right), content.Bottom);
+                    if (content.Width < 2 || content.Height < 2) return;
                     void DrawEdge(int x1, int y1, int x2, int y2)
                     {
                         Point Clamp(int x, int y) => new Point(
@@ -208,8 +222,8 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not load gallery group preferences: " + ex.Message,
-                    "Settings Error", MessageBoxIcon.Warning);
+                ShowErrorDialog(T("Could not load gallery group preferences:") + " " + ex.Message,
+                    T("Settings Error"), MessageBoxIcon.Warning);
             }
         }
 
@@ -222,8 +236,8 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not save gallery group preferences: " + ex.Message,
-                    "Settings Error", MessageBoxIcon.Warning);
+                ShowErrorDialog(T("Could not save gallery group preferences:") + " " + ex.Message,
+                    T("Settings Error"), MessageBoxIcon.Warning);
             }
         }
 
@@ -260,6 +274,7 @@ namespace AliceSoftCharacterCompletionTracker
 
             affiliationHeader.Tag = collapse;
             affiliationHeader.HeaderText = text;
+            affiliationHeader.HeaderFonts = GalleryFonts;
             affiliationHeader.FitToText(tile.Width);
             affiliationHeader.Invalidate();
             tile.RefreshChildSurfaces();

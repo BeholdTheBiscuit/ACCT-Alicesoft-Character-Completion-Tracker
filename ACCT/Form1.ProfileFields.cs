@@ -12,19 +12,26 @@ namespace AliceSoftCharacterCompletionTracker
         {
             public readonly string Label, Value, Text;
             public readonly List<TooltipBlock> Details;
+            public readonly bool BoldLabel;
 
-            public ProfileField(string label, string value, List<TooltipBlock> details)
+            public ProfileField(string label, string value, List<TooltipBlock> details, bool boldLabel = false)
             {
                 Label = label.Trim();
                 Value = value.Trim();
                 Text = FormatDetail(Label, Value);
                 Details = details;
+                BoldLabel = boldLabel;
             }
         }
 
         private const int ProfilePagerHeight = 23;
         private const int ProfileHeaderBottomInset = 5;
-        private const TextFormatFlags ProfileFieldWrap = TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix;
+        private const int CompactProfileFieldRightInset = 4;
+        private const float ProfileFieldFontSize = 8f;
+        private const float CompactProfileFieldFontSize = 7.5f;
+        // Match WinForms Label when a word itself is wider than the field.
+        private const TextFormatFlags ProfileFieldWrap =
+            TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.TextBoxControl;
 
         private readonly Timer profileFieldsResizeTimer = new Timer { Interval = 110 };
         private List<ProfileField> profileFields = new List<ProfileField>();
@@ -40,10 +47,12 @@ namespace AliceSoftCharacterCompletionTracker
         private void CreateProfileFieldsPager()
         {
             if (profileFieldFont == null)
-                profileFieldFont = new Font(FlowLayoutPanelDetails.Font.FontFamily, 8f);
+                profileFieldFont = interfaceFonts.Get(ProfileFieldFontSize);
 
-            profileFieldsHost = new Panel { Name = "ProfileFields", BackColor = Color.Transparent };
-            profilePager = new Panel { Name = "ProfileFieldsPager", BackColor = Color.Transparent, Visible = false };
+            // Both panels sit inside the rounded border. Inherit the solid card color
+            // so resizing the empty area never replays the header's background and border.
+            profileFieldsHost = new Panel { Name = "ProfileFields" };
+            profilePager = new Panel { Name = "ProfileFieldsPager", Visible = false };
             previousProfilePageButton = CreateActionButton("‹");
             nextProfilePageButton = CreateActionButton("›");
             previousProfilePageButton.Name = "PreviousProfilePage";
@@ -68,7 +77,8 @@ namespace AliceSoftCharacterCompletionTracker
             int bottom = PanelCharacterHeader.Height - ProfileHeaderBottomInset;
             int width = Math.Max(1, LabelCharacterName.Width);
             int fieldBottom = profilePageStarts.Count > 1 ? bottom - ProfilePagerHeight : bottom;
-            profileFieldsHost.SetBounds(left, top, width, Math.Max(0, fieldBottom - top));
+            int compactWidth = Math.Max(width, PanelCharacterHeader.ClientSize.Width - left - CompactProfileFieldRightInset);
+            profileFieldsHost.SetBounds(left, top, compactWidth, Math.Max(0, fieldBottom - top));
             profilePager.SetBounds(left, bottom - ProfilePagerHeight, width, ProfilePagerHeight);
             int arrowWidth = Math.Min(23, width / 3);
             int pagerWidth = Math.Min(width, 100);
@@ -78,25 +88,54 @@ namespace AliceSoftCharacterCompletionTracker
             profilePageCounter.SetBounds(pagerLeft + arrowWidth, 0, Math.Max(0, pagerWidth - 2 * arrowWidth), ProfilePagerHeight);
         }
 
-        private int MeasureProfileField(string text, int width)
+        private int MeasureProfileField(string text, int width, int horizontalInset = 8, Font font = null)
         {
-            return Math.Max(16, TextRenderer.MeasureText(text, profileFieldFont,
-                new Size(Math.Max(1, width - 8), 10000), ProfileFieldWrap).Height + 2);
+            return Math.Max(16, TextRenderer.MeasureText(text, font ?? profileFieldFont,
+                new Size(Math.Max(1, width - horizontalInset), 10000), ProfileFieldWrap).Height + 2);
         }
 
-        private int MeasureProfileFieldUpTo(string text, int width, int limit)
+        private int MeasureProfileFieldUpTo(string text, int width, int limit, int horizontalInset = 8, Font font = null)
         {
             // A field taller than the card gets a preview. Measuring its remaining
             // lines cannot change its page, so grow the measured prefix only until it overflows.
             int length = Math.Min(192, text.Length);
             while (length < text.Length)
             {
-                if (MeasureProfileField(text.Substring(0, length), width) > limit)
+                if (MeasureProfileField(text.Substring(0, length), width, horizontalInset, font) > limit)
                     return limit + 1;
                 length += Math.Min(length, text.Length - length);
             }
-            return Math.Min(limit + 1, MeasureProfileField(text, width));
+            return Math.Min(limit + 1, MeasureProfileField(text, width, horizontalInset, font));
         }
+
+        private Rectangle GetBoldProfileValueBounds(ProfileField field, int width, int height, Font labelFont, Font valueFont)
+        {
+            string label = field.Label + ":";
+            int labelWidth = TextRenderer.MeasureText(label, labelFont, Size.Empty,
+                TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width;
+            int labelHeight = Math.Max(16, labelFont.Height + 2);
+            int valueWidth = width - labelWidth;
+            // A short value can stay inline even when the label uses most of the row.
+            bool fitsInline = valueWidth >= labelWidth ||
+                (valueWidth > 0 && MeasureProfileFieldUpTo(field.Value, valueWidth, labelHeight, horizontalInset: 0, font: valueFont) <= labelHeight);
+            if (fitsInline) return new Rectangle(labelWidth, 0, valueWidth, height);
+
+            int wrappedLabelHeight = Math.Max(labelHeight, TextRenderer.MeasureText(label, labelFont,
+                new Size(width, 10000), ProfileFieldWrap).Height + 2);
+            return new Rectangle(0, wrappedLabelHeight, width, Math.Max(0, height - wrappedLabelHeight));
+        }
+
+        private int MeasureProfileFieldUpTo(ProfileField field, int width, int limit)
+        {
+            if (!field.BoldLabel) return MeasureProfileFieldUpTo(field.Text, width, limit);
+            var labelFont = interfaceFonts.Get(ProfileFieldFontSize, FontStyle.Bold);
+            var value = GetBoldProfileValueBounds(field, width, limit, labelFont, profileFieldFont);
+            return MeasureBoldProfileFieldUpTo(field, value, labelFont, profileFieldFont);
+        }
+
+        private int MeasureBoldProfileFieldUpTo(ProfileField field, Rectangle value, Font labelFont, Font valueFont) =>
+            Math.Max(labelFont.Height + 2, value.Top +
+                MeasureProfileFieldUpTo(field.Value, value.Width, value.Height, horizontalInset: 0, font: valueFont));
 
         private void ReflowProfileFields()
         {
@@ -104,8 +143,8 @@ namespace AliceSoftCharacterCompletionTracker
             if (profileFieldsHost == null || profileFieldsHost.IsDisposed || LabelCompletionStatus == null) return;
 
             int width = Math.Max(1, LabelCharacterName.Width);
-            int space = Math.Max(16, PanelCharacterHeader.Height - ProfileHeaderBottomInset - LabelCompletionStatus.Bottom - 2);
-            measuredProfileFieldHeights = profileFields.Select(field => MeasureProfileFieldUpTo(field.Text, width, space)).ToArray();
+            int space = Math.Max(16, CharacterHeaderHeight - ProfileHeaderBottomInset - LabelCompletionStatus.Bottom - 2);
+            measuredProfileFieldHeights = profileFields.Select(field => MeasureProfileFieldUpTo(field, width, space)).ToArray();
             var heights = measuredProfileFieldHeights;
             profilePageStarts.Clear();
             if (heights.Length > 0)
@@ -167,7 +206,47 @@ namespace AliceSoftCharacterCompletionTracker
                     ProfileField field = profileFields[i];
                     int height = measuredProfileFieldHeights[i];
                     bool shortened = height > profileFieldsHost.Height;
-                    string text = shortened ? CreateProfileFieldPreview(field) : field.Text;
+                    int rowHeight = Math.Min(height, profileFieldsHost.Height);
+                    var valueBounds = new Rectangle(0, 0, LabelCharacterName.Width, rowHeight);
+                    Font valueFont = profileFieldFont;
+                    bool splitLabel = field.BoldLabel;
+                    if (splitLabel)
+                    {
+                        var labelFont = interfaceFonts.Get(ProfileFieldFontSize, FontStyle.Bold);
+                        var bounds = GetBoldProfileValueBounds(field, valueBounds.Width, valueBounds.Height, labelFont, valueFont);
+                        if (shortened)
+                        {
+                            var compactLabel = interfaceFonts.Get(CompactProfileFieldFontSize, FontStyle.Bold);
+                            var compactValue = interfaceFonts.Get(CompactProfileFieldFontSize);
+                            int compactWidth = profileFieldsHost.Width;
+                            var compactBounds = GetBoldProfileValueBounds(field, compactWidth, rowHeight, compactLabel, compactValue);
+                            if (compactBounds.Height >= 16 &&
+                                MeasureBoldProfileFieldUpTo(field, compactBounds, compactLabel, compactValue) <= rowHeight)
+                            {
+                                labelFont = compactLabel;
+                                valueFont = compactValue;
+                                bounds = compactBounds;
+                                valueBounds.Width = compactWidth;
+                                shortened = false;
+                            }
+                        }
+                        splitLabel = bounds.Height >= 16;
+                        if (splitLabel)
+                        {
+                            var label = new Label
+                            {
+                                Text = field.Label + ":", Font = labelFont,
+                                ForeColor = FlowLayoutPanelDetails.ForeColor, BackColor = Color.Transparent,
+                                UseMnemonic = false
+                            };
+                            label.SetBounds(0, top, bounds.X > 0 ? bounds.X : valueBounds.Width,
+                                bounds.Y > 0 ? bounds.Y : rowHeight);
+                            profileFieldsHost.Controls.Add(label);
+                            valueBounds = bounds;
+                        }
+                    }
+                    string content = splitLabel ? field.Value : field.Text;
+                    string text = shortened ? CreateProfileFieldPreview(content, valueBounds.Width, valueBounds.Height) : content;
                     List<TooltipBlock> blocks = field.Details;
                     if (shortened)
                     {
@@ -179,7 +258,7 @@ namespace AliceSoftCharacterCompletionTracker
                     Label row;
                     if (blocks?.Count > 0)
                     {
-                        int linkStart = shortened ? 0 : field.Label.Length + 2;
+                        int linkStart = shortened || splitLabel ? 0 : field.Label.Length + 2;
                         var link = new SkillTooltipLinkLabel
                         {
                             Text = text, LinkArea = new LinkArea(linkStart, text.Length - linkStart), LinkBehavior = LinkBehavior.AlwaysUnderline,
@@ -192,13 +271,13 @@ namespace AliceSoftCharacterCompletionTracker
                     else
                         row = new Label { ForeColor = FlowLayoutPanelDetails.ForeColor };
                     row.Text = text;
-                    row.Font = profileFieldFont;
+                    row.Font = valueFont;
                     row.UseMnemonic = false;
                     row.AutoSize = false;
                     row.BackColor = Color.Transparent;
-                    row.SetBounds(0, top, profileFieldsHost.Width, Math.Min(height, profileFieldsHost.Height));
+                    row.SetBounds(valueBounds.X, top + valueBounds.Y, valueBounds.Width, valueBounds.Height);
                     profileFieldsHost.Controls.Add(row);
-                    top += row.Height;
+                    top += rowHeight;
                 }
 
                 bool canGoBack = page > 0;
@@ -226,28 +305,24 @@ namespace AliceSoftCharacterCompletionTracker
             finally { profileFieldsHost.ResumeLayout(false); }
         }
 
-        private string CreateProfileFieldPreview(ProfileField field)
+        private string CreateProfileFieldPreview(string text, int width, int height)
         {
             string readMore = T("Read more");
-            int width = profileFieldsHost.Width;
-            int previewHeight = profileFieldsHost.Height - MeasureProfileField(readMore, width);
-            return previewHeight < 16 ? readMore
-                : ShortenProfileField(field.Text, width, previewHeight) + Environment.NewLine + readMore;
-        }
-
-        private string ShortenProfileField(string text, int width, int height)
-        {
             string inline = text.Substring(0, Math.Min(text.Length, 1500)).Replace("\r", " ").Replace("\n", " ");
+            string Preview(int length) => length == 0 ? readMore :
+                inline.Substring(0, length).TrimEnd() + "…" + Environment.NewLine + readMore;
+
             int low = 0;
             int high = inline.Length;
             while (low < high)
             {
                 int middle = (low + high + 1) / 2;
-                if (MeasureProfileField(inline.Substring(0, middle) + "…", width) <= height) low = middle;
+                // The preview and its link share one control, with no horizontal inset.
+                if (MeasureProfileField(Preview(middle), width, horizontalInset: 0) <= height) low = middle;
                 else high = middle - 1;
             }
             if (low > 0 && char.IsHighSurrogate(inline[low - 1])) low--;
-            return inline.Substring(0, low).TrimEnd() + "…";
+            return Preview(low);
         }
     }
 }

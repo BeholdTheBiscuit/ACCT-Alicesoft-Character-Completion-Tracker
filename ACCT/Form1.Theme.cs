@@ -1,6 +1,8 @@
 using System;
 using System.Drawing;
 using System.ComponentModel;
+using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -11,6 +13,9 @@ namespace AliceSoftCharacterCompletionTracker
 {
     internal static class ThemePalette
     {
+        public static readonly Color DarkSectionHeader = Color.FromArgb(49, 62, 79);
+        public static Color SectionInset(bool dark) => dark ? Color.FromArgb(36, 44, 55) : Color.White;
+
         public static Color Surface(Color color)
         {
             if (color.A == 0 || color == SystemColors.Highlight) return color;
@@ -27,6 +32,9 @@ namespace AliceSoftCharacterCompletionTracker
 
     internal sealed class ThemeToolTip : ToolTip
     {
+        private const int WrappedTextWidth = 340;
+        private readonly Dictionary<Control, string> wrappedCaptions = new Dictionary<Control, string>();
+
         public ThemeToolTip()
         {
             Draw += DrawDarkToolTip;
@@ -40,6 +48,66 @@ namespace AliceSoftCharacterCompletionTracker
             OwnerDraw = dark;
             BackColor = background;
             ForeColor = foreground;
+        }
+
+        public void SetWrappedToolTip(Control control, string caption)
+        {
+            if (string.IsNullOrEmpty(caption))
+            {
+                if (wrappedCaptions.Remove(control)) SetToolTip(control, null);
+                return;
+            }
+            if (wrappedCaptions.TryGetValue(control, out string previous) && previous == caption) return;
+            wrappedCaptions[control] = caption;
+            SetToolTip(control, WrapCaption(caption));
+        }
+
+        private static string WrapCaption(string caption)
+        {
+            const TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix;
+            var result = new StringBuilder();
+            using (var font = SystemFonts.StatusFont)
+            foreach (string paragraph in caption.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
+            {
+                if (TextRenderer.MeasureText(paragraph, font, Size.Empty, flags).Width <= WrappedTextWidth)
+                {
+                    result.AppendLine(paragraph);
+                    continue;
+                }
+
+                int[] characters = StringInfo.ParseCombiningCharacters(paragraph);
+                for (int first = 0; first < characters.Length;)
+                {
+                    int low = first + 1;
+                    int high = characters.Length;
+                    while (low < high)
+                    {
+                        int middle = (low + high + 1) / 2;
+                        int end = middle == characters.Length ? paragraph.Length : characters[middle];
+                        string candidate = paragraph.Substring(characters[first], end - characters[first]);
+                        if (TextRenderer.MeasureText(candidate, font, Size.Empty, flags).Width <= WrappedTextWidth)
+                            low = middle;
+                        else
+                            high = middle - 1;
+                    }
+
+                    // Prefer a space. Fall back to a character boundary for long words and unspaced languages.
+                    int next = low;
+                    if (low < characters.Length && !char.IsWhiteSpace(paragraph[characters[low]]))
+                        for (int index = low - 1; index > first; index--)
+                            if (char.IsWhiteSpace(paragraph[characters[index]]))
+                            {
+                                next = index;
+                                break;
+                            }
+                    int endOfLine = next == characters.Length ? paragraph.Length : characters[next];
+                    result.AppendLine(paragraph.Substring(characters[first], endOfLine - characters[first]).TrimEnd());
+                    first = next;
+                    while (first < characters.Length && char.IsWhiteSpace(paragraph[characters[first]])) first++;
+                }
+            }
+            result.Length -= Environment.NewLine.Length;
+            return result.ToString();
         }
 
         private static void DrawDarkToolTip(object sender, DrawToolTipEventArgs e)
@@ -59,32 +127,65 @@ namespace AliceSoftCharacterCompletionTracker
 
     public partial class Form1
     {
-        private sealed class ThemeSearchBox : TextBox
+        internal sealed class ThemeSearchBox : TextBox
         {
             private string hint;
             private bool dark;
+            internal bool BufferEmptyHint { get; private set; }
+
+            internal void EnableBufferedHint()
+            {
+                BufferEmptyHint = true;
+                DoubleBuffered = true;
+            }
 
             public void SetHint(string text, bool darkMode)
             {
                 hint = text;
                 dark = darkMode;
-                SendMessage(Handle, EM_SETCUEBANNER, (IntPtr)1, dark ? "" : text);
+                if (IsHandleCreated) UpdateNativeHint();
                 Invalidate();
+            }
+
+            protected override void OnHandleCreated(EventArgs e)
+            {
+                base.OnHandleCreated(e);
+                UpdateNativeHint();
+            }
+
+            private void UpdateNativeHint() =>
+                SendMessage(Handle, EM_SETCUEBANNER, (IntPtr)1, dark ? "" : hint ?? "");
+
+            private void DrawHint(Graphics graphics) =>
+                TextRenderer.DrawText(graphics, hint, Font, ClientRectangle,
+                    Color.FromArgb(176, 190, 208), TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix
+                        | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.VerticalCenter);
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                if (BufferEmptyHint && dark && !Focused && TextLength == 0) DrawHint(e.Graphics);
             }
 
             protected override void WndProc(ref Message message)
             {
-                base.WndProc(ref message);
                 const int WM_PAINT = 0x000F;
+                // Buffer only the idle placeholder. Keep native editing, selection and caret painting.
+                if (message.Msg == WM_PAINT && BufferEmptyHint && dark && !Focused && TextLength == 0)
+                {
+                    SetStyle(ControlStyles.UserPaint, true);
+                    try { base.WndProc(ref message); }
+                    finally { SetStyle(ControlStyles.UserPaint, false); }
+                    return;
+                }
+                base.WndProc(ref message);
                 if (message.Msg != WM_PAINT || !dark || TextLength != 0 || !IsHandleCreated) return;
                 using (var graphics = Graphics.FromHwnd(Handle))
-                    TextRenderer.DrawText(graphics, hint, Font, ClientRectangle,
-                        Color.FromArgb(176, 190, 208), TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix
-                            | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.VerticalCenter);
+                    DrawHint(graphics);
             }
         }
 
-        private static readonly Color DarkControlBorder = Color.FromArgb(74, 84, 98);
+        internal static readonly Color DarkControlBorder = Color.FromArgb(74, 84, 98);
 
         private bool darkTheme;
         private readonly ThemeToolTip menuToolTip = new ThemeToolTip { ShowAlways = true };
@@ -93,7 +194,7 @@ namespace AliceSoftCharacterCompletionTracker
         private ToolStripMenuItem lightThemeItem;
         private ToolStripMenuItem darkThemeItem;
         private ToolStripRenderer lightMenuRenderer;
-        private ContextMenuStrip titleBarMenu;
+        private TitleBarSystemMenu titleBarMenu;
         private readonly ConditionalWeakTable<Control, ThemeColors> themeColors =
             new ConditionalWeakTable<Control, ThemeColors>();
 
@@ -105,7 +206,7 @@ namespace AliceSoftCharacterCompletionTracker
             public Color Link, ActiveLink, VisitedLink;
         }
 
-        private sealed class DarkMenuColors : ProfessionalColorTable
+        internal sealed class DarkMenuColors : ProfessionalColorTable
         {
             private static readonly Color Surface = Color.FromArgb(34, 39, 46);
             private static readonly Color ImageMargin = Color.FromArgb(43, 49, 58);
@@ -129,9 +230,16 @@ namespace AliceSoftCharacterCompletionTracker
         {
             private readonly Color checkSurface;
             private readonly Color checkInk;
+            private static readonly Color LightPopupSurface = Color.FromArgb(232, 238, 244);
+            private static readonly Color LightPopupImageMargin = Color.FromArgb(248, 250, 252);
+            private static readonly Color LightOpenMenuOutline = Color.FromArgb(142, 170, 197);
+            private static readonly Color DarkOpenMenuOutline = Color.FromArgb(111, 131, 154);
             private static readonly Color HoverSurface = Color.FromArgb(56, 61, 69);
             private readonly ToolStripMenuItem[] checkedMenus;
             private readonly bool dark;
+            private Color OpenMenuOutline => dark ? DarkOpenMenuOutline : LightOpenMenuOutline;
+            public bool UsePopupTextPalette { get; set; }
+            public bool UseFlatPopupStyle { get; set; }
 
             public AppMenuCheckRenderer(ProfessionalColorTable colors, bool dark, params ToolStripMenuItem[] checkedMenus)
                 : base(colors)
@@ -150,8 +258,36 @@ namespace AliceSoftCharacterCompletionTracker
                         : Array.IndexOf(checkedMenus, dropdown.OwnerItem) >= 0);
             }
 
+            private static bool IsMenuBarPopup(ToolStrip strip)
+            {
+                if (!(strip is ToolStripDropDown)) return false;
+                while (strip is ToolStripDropDown menu)
+                    strip = menu.OwnerItem?.Owner;
+                return strip is MenuStrip;
+            }
+
+            private bool UsesFlatPopupStyle(ToolStrip strip) =>
+                strip is ToolStripDropDown && (UseFlatPopupStyle || IsMenuBarPopup(strip));
+
             protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
             {
+                if (e.Item.Owner is MenuStrip && e.Item.Enabled && (e.Item.Selected || e.Item.Pressed))
+                {
+                    var bounds = new Rectangle(Point.Empty, e.Item.Size);
+                    if (bounds.IsEmpty) return;
+                    using (var fill = new SolidBrush(ColorTable.MenuItemSelected))
+                        e.Graphics.FillRectangle(fill, bounds);
+                    if (e.Item.Pressed)
+                        ControlPaint.DrawBorder(e.Graphics, bounds, OpenMenuOutline, ButtonBorderStyle.Solid);
+                    return;
+                }
+                if (UsesFlatPopupStyle(e.Item.Owner) && (e.Item.Selected || e.Item.Pressed))
+                {
+                    if (e.Item.Enabled)
+                        using (var fill = new SolidBrush(dark ? HoverSurface : ColorTable.MenuItemSelected))
+                            e.Graphics.FillRectangle(fill, new Rectangle(Point.Empty, e.Item.Size));
+                    return;
+                }
                 if (!dark || !UsesCompactCheckStyle(e.Item) || !e.Item.Selected)
                 {
                     base.OnRenderMenuItemBackground(e);
@@ -162,11 +298,50 @@ namespace AliceSoftCharacterCompletionTracker
                     e.Graphics.FillRectangle(hover, 1, 0, e.Item.Width - 2, e.Item.Height);
             }
 
+            protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+            {
+                if (IsMenuBarPopup(e.ToolStrip))
+                    ControlPaint.DrawBorder(e.Graphics, e.ToolStrip.ClientRectangle, OpenMenuOutline, ButtonBorderStyle.Solid);
+                else
+                    base.OnRenderToolStripBorder(e);
+            }
+
+            protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+            {
+                if (!dark && UsesFlatPopupStyle(e.ToolStrip))
+                {
+                    using (var fill = new SolidBrush(LightPopupSurface))
+                        e.Graphics.FillRectangle(fill, e.AffectedBounds);
+                    return;
+                }
+                base.OnRenderToolStripBackground(e);
+            }
+
+            protected override void OnRenderImageMargin(ToolStripRenderEventArgs e)
+            {
+                if (!dark && UsesFlatPopupStyle(e.ToolStrip))
+                {
+                    using (var fill = new SolidBrush(LightPopupImageMargin))
+                        e.Graphics.FillRectangle(fill, e.AffectedBounds);
+                    return;
+                }
+                base.OnRenderImageMargin(e);
+            }
+
             protected override void OnRenderArrow(ToolStripArrowRenderEventArgs e)
             {
                 if (dark && e.Item is ToolStripMenuItem item)
                     e.ArrowColor = item.Enabled ? Color.WhiteSmoke : Color.FromArgb(140, 153, 170);
                 base.OnRenderArrow(e);
+            }
+
+            protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+            {
+                if (UsePopupTextPalette)
+                    e.TextColor = dark
+                        ? (e.Item.Enabled ? Color.WhiteSmoke : Color.FromArgb(163, 177, 195))
+                        : (e.Item.Enabled ? Color.FromArgb(48, 60, 66) : SystemColors.GrayText);
+                base.OnRenderItemText(e);
             }
 
             protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
@@ -206,37 +381,27 @@ namespace AliceSoftCharacterCompletionTracker
         private void InstallThemeMenu()
         {
             lightMenuRenderer = AppMenuStrip.Renderer;
-            lightThemeItem = new ToolStripMenuItem("Light", null, (sender, args) => SelectTheme(false));
-            darkThemeItem = new ToolStripMenuItem("Dark", null, (sender, args) => SelectTheme(true));
-            themeMenuItem = new ToolStripMenuItem("Theme");
+            titleBarMenu = new TitleBarSystemMenu(this, () => CreateAppMenuCheckRenderer(), () => darkTheme);
+            lightThemeItem = new ToolStripMenuItem(T("Light"), null, (sender, args) => SelectTheme(false));
+            darkThemeItem = new ToolStripMenuItem(T("Dark"), null, (sender, args) => SelectTheme(true));
+            themeMenuItem = new ToolStripMenuItem(T("Theme"));
             themeMenuItem.DropDownItems.AddRange(new ToolStripItem[] { lightThemeItem, darkThemeItem });
             OptionsMenuItem.DropDownItems.Add(themeMenuItem);
         }
 
-        private const int GWL_EXSTYLE = -20;
+        private void UpdateThemeMenuText()
+        {
+            themeMenuItem.Text = T("Theme");
+            lightThemeItem.Text = T("Light");
+            darkThemeItem.Text = T("Dark");
+        }
+
         private const int WS_EX_COMPOSITED = 0x02000000;
-
-        [DllImport("user32.dll", EntryPoint = "GetWindowLongW")]
-        private static extern int GetWindowExStyle(IntPtr window, int index);
-
-        [DllImport("user32.dll", EntryPoint = "SetWindowLongW")]
-        private static extern int SetWindowExStyle(IntPtr window, int index, int style);
 
         private void SelectTheme(bool dark)
         {
             if (darkTheme == dark) return;
-            // Paint the window containing Tags once, after all theme updates are ready.
-            Form redrawOwner = MetadataFilterButton.FindForm() ?? this;
-            IntPtr redrawHandle = redrawOwner.IsHandleCreated && IsWindowVisible(redrawOwner.Handle)
-                ? redrawOwner.Handle : IntPtr.Zero;
-            int originalStyle = 0;
-            if (redrawHandle != IntPtr.Zero)
-            {
-                SendWindowMessage(redrawHandle, WM_SETREDRAW, IntPtr.Zero, IntPtr.Zero);
-                originalStyle = GetWindowExStyle(redrawHandle, GWL_EXSTYLE);
-                SetWindowExStyle(redrawHandle, GWL_EXSTYLE, originalStyle | WS_EX_COMPOSITED);
-            }
-            try
+            void UpdateTheme()
             {
                 darkTheme = dark;
                 CloseFilterPopups();
@@ -251,24 +416,68 @@ namespace AliceSoftCharacterCompletionTracker
                 }
                 UpdateGalleryCountLabel(GetCharactersToDisplay().Count);
             }
-            finally
+
+            PaintThemeTransition(UpdateTheme);
+            SaveGameSelection();
+        }
+
+        protected override bool BufferWindowFrame => !isAnchorModeActive;
+        protected override IDisposable CaptureZoomFrame() =>
+            GalleryTransitionFrame.ShowOver(this, independent: true);
+
+        protected override void FinishRestoreFrame()
+        {
+            try
             {
-                if (redrawHandle != IntPtr.Zero && redrawOwner.IsHandleCreated && redrawOwner.Handle == redrawHandle)
+                if (IsHandleCreated && IsWindowVisible(Handle))
                 {
-                    SendWindowMessage(redrawHandle, WM_SETREDRAW, (IntPtr)1, IntPtr.Zero);
-                    try
+                    // Finish the deferred metadata layout before exposing the restored card.
+                    if (!isAnchorModeActive && profileFieldsResizeTimer.Enabled)
                     {
-                        RedrawWindow(redrawHandle, IntPtr.Zero, IntPtr.Zero,
-                            RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW);
+                        profileFieldsResizeTimer.Stop();
+                        ReflowProfileFields();
                     }
-                    finally
-                    {
-                        // Use the window-wide buffer only for this paint, leaving normal scrolling unchanged.
-                        SetWindowExStyle(redrawHandle, GWL_EXSTYLE, originalStyle);
-                    }
+                    RedrawWindow(Handle, IntPtr.Zero, IntPtr.Zero,
+                        RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW);
                 }
             }
-            SaveGameSelection();
+            finally { ReleaseRestoreFrame(); }
+        }
+
+        private void PaintThemeTransition(Action update)
+        {
+            // Embedded progress is painted by its host. Only capture each top-level window once.
+            var windows = new Form[] { isAnchorModeActive ? anchorLeftWindow : this,
+                anchorRightWindow, anchorProgressDockWindow, gameProgressForm }
+                .Where(w => w != null && w.TopLevel && w.Visible && w.IsHandleCreated &&
+                    !IsIconic(w.Handle)).ToArray();
+            var frames = new List<GalleryTransitionFrame>();
+            var held = new List<IntPtr>();
+            try
+            {
+                foreach (var window in windows)
+                {
+                    var frame = GalleryTransitionFrame.ShowOver(window, independent: true);
+                    if (frame == null) continue;
+                    frames.Add(frame);
+                    // Keep a floating progress window behind anything that covered it.
+                    SetWindowPos(frame.Handle, window.Handle, 0, 0, 0, 0,
+                        SwpNoMove | SwpNoSize | SwpNoActivate);
+                    if (SetFrameCloaked(window.Handle, true)) held.Add(window.Handle);
+                }
+                update();
+                ApplyMainCaptionTheme();
+                FinishAnchorProfileLayout();
+                if (gameProgressForm?.Visible == true && !IsIconic(gameProgressForm.Handle))
+                    gameProgressForm.PrepareAnchorRepaint();
+                foreach (var window in windows)
+                    if (window.IsHandleCreated && window.Visible) PaintAnchorTransition(window);
+            }
+            finally
+            {
+                foreach (var handle in held) SetFrameCloaked(handle, false);
+                foreach (var frame in frames) frame.Dispose();
+            }
         }
 
         private AppMenuCheckRenderer CreateAppMenuCheckRenderer(params ToolStripMenuItem[] checkedMenus)
@@ -282,87 +491,120 @@ namespace AliceSoftCharacterCompletionTracker
             };
         }
 
-        private const int WmSysCommand = 0x0112;
-        private const int ScSize = 0xF000, ScMove = 0xF010, ScMinimize = 0xF020, ScMaximize = 0xF030;
-        private const int ScClose = 0xF060, ScMouseMenu = 0xF090, ScKeyMenu = 0xF100, ScRestore = 0xF120;
+        private static AppMenuCheckRenderer CreateFlatPopupCheckRenderer(bool dark)
+        {
+            ProfessionalColorTable colors = dark ? (ProfessionalColorTable)new DarkMenuColors() : new DarkerMenuColorTable();
+            return new AppMenuCheckRenderer(colors, dark) { RoundedEdges = true, UseFlatPopupStyle = true };
+        }
 
-        [DllImport("user32.dll")]
-        private static extern IntPtr GetSystemMenu(IntPtr window, bool revert);
-
-        [DllImport("user32.dll", EntryPoint = "GetMenuStringW", CharSet = CharSet.Unicode)]
-        private static extern int GetWindowMenuText(IntPtr menu, uint command, StringBuilder text, int capacity, uint flags);
+        internal static ContextMenuStrip CreateProgressPopupMenu(bool dark)
+        {
+            var renderer = CreateFlatPopupCheckRenderer(dark);
+            renderer.UsePopupTextPalette = true;
+            return new ContextMenuStrip
+            {
+                BackColor = renderer.ColorTable.ToolStripDropDownBackground,
+                ForeColor = dark ? Color.WhiteSmoke : Color.FromArgb(48, 60, 66),
+                Renderer = renderer
+            };
+        }
 
         protected override void WndProc(ref Message message)
         {
-            const int rightButtonDownOnFrame = 0x00A4, rightButtonUpOnFrame = 0x00A5;
-            const int caption = 2, systemMenu = 3, space = 0x20;
-            bool rightClickOnTitle = (message.Msg == rightButtonDownOnFrame || message.Msg == rightButtonUpOnFrame) &&
-                (message.WParam == (IntPtr)caption || message.WParam == (IntPtr)systemMenu);
-            if ((rightClickOnTitle || message.Msg == WmSysCommand) && ControlBox &&
-                lightMenuRenderer != null && !SystemInformation.HighContrast)
+            if (titleBarMenu?.TryHandle(ref message) != true) base.WndProc(ref message);
+        }
+
+        internal sealed class TitleBarSystemMenu
+        {
+            private const int WmSysCommand = 0x0112;
+            private const int ScSize = 0xF000, ScMove = 0xF010, ScMinimize = 0xF020, ScMaximize = 0xF030;
+            private const int ScClose = 0xF060, ScMouseMenu = 0xF090, ScKeyMenu = 0xF100, ScRestore = 0xF120;
+            private readonly Form owner;
+            private readonly Func<ToolStripRenderer> createRenderer;
+            private readonly Func<bool> useDarkPalette;
+            private ContextMenuStrip menu;
+
+            public TitleBarSystemMenu(Form owner, Func<ToolStripRenderer> createRenderer, Func<bool> useDarkPalette)
             {
+                this.owner = owner;
+                this.createRenderer = createRenderer;
+                this.useDarkPalette = useDarkPalette;
+                owner.Disposed += (sender, args) => menu?.Dispose();
+            }
+
+            [DllImport("user32.dll")]
+            private static extern IntPtr GetSystemMenu(IntPtr window, bool revert);
+
+            [DllImport("user32.dll", EntryPoint = "GetMenuStringW", CharSet = CharSet.Unicode)]
+            private static extern int GetWindowMenuText(IntPtr menu, uint command, StringBuilder text, int capacity, uint flags);
+
+            public bool TryHandle(ref Message message)
+            {
+                const int rightButtonDownOnFrame = 0x00A4, rightButtonUpOnFrame = 0x00A5;
+                const int caption = 2, systemMenu = 3, space = 0x20;
+                bool rightClickOnTitle = (message.Msg == rightButtonDownOnFrame || message.Msg == rightButtonUpOnFrame) &&
+                    (message.WParam == (IntPtr)caption || message.WParam == (IntPtr)systemMenu);
+                if ((!rightClickOnTitle && message.Msg != WmSysCommand) || !owner.ControlBox || SystemInformation.HighContrast)
+                    return false;
+
                 // The default press starts Windows' own mouse tracking for the system menu.
-                if (rightClickOnTitle && message.Msg == rightButtonDownOnFrame)
-                {
-                    message.Result = IntPtr.Zero;
-                    return;
-                }
                 int command = (int)(message.WParam.ToInt64() & 0xFFF0);
                 bool keyboard = message.Msg == WmSysCommand && command == ScKeyMenu && message.LParam == (IntPtr)space;
                 bool mouse = rightClickOnTitle || (message.Msg == WmSysCommand && command == ScMouseMenu);
-                if ((keyboard || mouse) && ShowTitleBarMenu(keyboard ? PointToScreen(Point.Empty) : Cursor.Position))
-                {
-                    message.Result = IntPtr.Zero;
-                    return;
-                }
+                if ((!keyboard && !mouse) || (message.Msg != rightButtonDownOnFrame &&
+                    !Show(keyboard ? owner.PointToScreen(Point.Empty) : Cursor.Position)))
+                    return false;
+                message.Result = IntPtr.Zero;
+                return true;
             }
-            base.WndProc(ref message);
-        }
 
-        private bool ShowTitleBarMenu(Point location)
-        {
-            IntPtr systemMenu = GetSystemMenu(Handle, false);
-            if (systemMenu == IntPtr.Zero) return false;
-            if (titleBarMenu == null)
+            private bool Show(Point location)
             {
-                titleBarMenu = new ContextMenuStrip { ShowImageMargin = false };
-                Disposed += (sender, args) => titleBarMenu.Dispose();
+                IntPtr systemMenu = GetSystemMenu(owner.Handle, false);
+                if (systemMenu == IntPtr.Zero) return false;
+                if (menu == null) CreateMenu(systemMenu);
+                if (menu.Items.Count == 0) return false;
+
+                menu.Renderer = createRenderer();
+                bool dark = useDarkPalette();
+                foreach (ToolStripMenuItem item in menu.Items.OfType<ToolStripMenuItem>())
+                {
+                    switch ((int)item.Tag)
+                    {
+                        case ScRestore: item.Enabled = owner.WindowState != FormWindowState.Normal; break;
+                        case ScMove: item.Enabled = owner.WindowState == FormWindowState.Normal; break;
+                        case ScSize: item.Enabled = owner.WindowState == FormWindowState.Normal &&
+                            (owner.FormBorderStyle == FormBorderStyle.Sizable || owner.FormBorderStyle == FormBorderStyle.SizableToolWindow); break;
+                        case ScMinimize: item.Enabled = owner.MinimizeBox && owner.WindowState != FormWindowState.Minimized; break;
+                        case ScMaximize: item.Enabled = owner.MaximizeBox && owner.WindowState != FormWindowState.Maximized; break;
+                    }
+                    item.ForeColor = !dark ? SystemColors.MenuText
+                        : item.Enabled ? Color.FromArgb(229, 235, 243) : Color.FromArgb(140, 153, 170);
+                }
+                menu.Show(owner, owner.PointToClient(location));
+                return true;
+            }
+
+            private void CreateMenu(IntPtr systemMenu)
+            {
+                menu = new ContextMenuStrip { ShowImageMargin = false };
                 var text = new StringBuilder(128);
                 foreach (int command in new[] { ScRestore, ScMove, ScSize, ScMinimize, ScMaximize, ScClose })
                 {
                     text.Clear();
                     if (GetWindowMenuText(systemMenu, (uint)command, text, text.Capacity, 0) <= 0) continue;
-                    if (command == ScClose) titleBarMenu.Items.Add(new ToolStripSeparator());
+                    if (command == ScClose) menu.Items.Add(new ToolStripSeparator());
                     string[] label = text.ToString().Split(new[] { '\t' }, 2);
                     var item = new ToolStripMenuItem(label[0]) { Tag = command };
                     if (label.Length > 1) item.ShortcutKeyDisplayString = label[1];
-                    item.Click += (sender, args) => BeginInvoke(new Action(() =>
+                    item.Click += (sender, args) => owner.BeginInvoke(new Action(() =>
                     {
-                        if (!IsDisposed && IsHandleCreated)
-                            SendWindowMessage(Handle, WmSysCommand, (IntPtr)command, IntPtr.Zero);
+                        if (!owner.IsDisposed && owner.IsHandleCreated)
+                            SendWindowMessage(owner.Handle, WmSysCommand, (IntPtr)command, IntPtr.Zero);
                     }));
-                    titleBarMenu.Items.Add(item);
+                    menu.Items.Add(item);
                 }
             }
-            if (titleBarMenu.Items.Count == 0) return false;
-
-            titleBarMenu.Renderer = CreateAppMenuCheckRenderer();
-            foreach (ToolStripMenuItem item in titleBarMenu.Items.OfType<ToolStripMenuItem>())
-            {
-                switch ((int)item.Tag)
-                {
-                    case ScRestore: item.Enabled = WindowState != FormWindowState.Normal; break;
-                    case ScMove: item.Enabled = WindowState == FormWindowState.Normal; break;
-                    case ScSize: item.Enabled = WindowState == FormWindowState.Normal &&
-                        (FormBorderStyle == FormBorderStyle.Sizable || FormBorderStyle == FormBorderStyle.SizableToolWindow); break;
-                    case ScMinimize: item.Enabled = MinimizeBox && WindowState != FormWindowState.Minimized; break;
-                    case ScMaximize: item.Enabled = MaximizeBox && WindowState != FormWindowState.Maximized; break;
-                }
-                item.ForeColor = !darkTheme ? SystemColors.MenuText
-                    : item.Enabled ? Color.FromArgb(229, 235, 243) : Color.FromArgb(140, 153, 170);
-            }
-            titleBarMenu.Show(this, PointToClient(location));
-            return true;
         }
 
         private void ApplyTheme()
@@ -370,15 +612,28 @@ namespace AliceSoftCharacterCompletionTracker
             lightThemeItem.Checked = !darkTheme;
             darkThemeItem.Checked = darkTheme;
             AppMenuStrip.Renderer = CreateAppMenuCheckRenderer(
-                GameMenuItem, themeMenuItem, sortingMenuItem, markerLayoutMenu,
-                progressOverlayMenu, progressOverlayCombinationMenu, languageMenuItem);
+                GameMenuItem, OptionsMenuItem, themeMenuItem, sortingMenuItem, markerLayoutMenu,
+                automaticBottomMenu, progressOverlayMenu, progressOverlayCombinationMenu, languageMenuItem);
             HideMenuToolTip();
             uiToolTip.SetDarkPalette(darkTheme);
             quickFilterHint.SetDarkPalette(darkTheme);
             menuToolTip.SetDarkPalette(darkTheme);
+            gameProgressForm?.SetTheme(darkTheme);
             AppMenuStrip.ShowItemToolTips = !darkTheme;
             ApplyMenuInk(AppMenuStrip.Items);
             ThemeControlTree(this);
+            if (anchorLeftWindow != null) ThemeControlTree(anchorLeftWindow);
+            if (anchorRightWindow != null) ThemeControlTree(anchorRightWindow);
+            // Favorite has a state-specific palette and is skipped by ThemeControlTree.
+            if (selectedCharacter != null) UpdateFavoriteButtonState(selectedCharacter);
+            if (anchorProgressSplitter != null) anchorProgressSplitter.BackColor = AppMenuStrip.BackColor;
+            if (anchorProgressHost != null && gameProgressForm != null) anchorProgressHost.BackColor = gameProgressForm.BackColor;
+            if (anchorProgressDockWindow != null && gameProgressForm != null)
+            {
+                anchorProgressDockWindow.BackColor = gameProgressForm.BackColor;
+                anchorProgressDockWindow.Invalidate(true);
+            }
+            UpdateAnchorGalleryColumnColors();
             if (affiliationDropDown != null)
             {
                 affiliationDropDown.Renderer = new FilterPopupRenderer(darkTheme);
@@ -390,29 +645,19 @@ namespace AliceSoftCharacterCompletionTracker
             Invalidate(true);
         }
 
-        private void ApplyReportDialogTheme(Form dialog, Button closeButton)
-        {
-            if (!darkTheme) return;
-            closeButton.FlatStyle = FlatStyle.Flat;
-            ThemeControlTree(dialog);
-            dialog.HandleCreated += (sender, args) =>
-            {
-                const int captionColorAttribute = 35, textColorAttribute = 36;
-                int captionColor = ColorTranslator.ToWin32(dialog.BackColor);
-                int textColor = ColorTranslator.ToWin32(dialog.ForeColor);
-                if (DwmSetWindowAttribute(dialog.Handle, captionColorAttribute, ref captionColor, sizeof(int)) == 0)
-                    DwmSetWindowAttribute(dialog.Handle, textColorAttribute, ref textColor, sizeof(int));
-                else
-                {
-                    const int immersiveDarkModeAttribute = 20;
-                    int enabled = 1;
-                    DwmSetWindowAttribute(dialog.Handle, immersiveDarkModeAttribute, ref enabled, sizeof(int));
-                }
-            };
-        }
+        private void ApplyMainCaptionTheme() => SetCaptionTheme(darkTheme);
 
-        [DllImport("dwmapi.dll")]
-        private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
+        private void ApplyReportDialogTheme(AcctWindow dialog, params Button[] actionButtons)
+        {
+            if (darkTheme)
+            {
+                foreach (Button button in actionButtons)
+                    button.FlatStyle = FlatStyle.Flat;
+                ThemeControlTree(dialog);
+            }
+            dialog.SetCaptionLabels(T);
+            dialog.SetCaptionTheme(darkTheme);
+        }
 
         private void ApplyMenuInk(ToolStripItemCollection items)
         {
@@ -456,7 +701,41 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ThemeControlTree(Control control)
         {
-            foreach (Control child in control.Controls) ThemeControlTree(child);
+            List<EmphasizedText> captions = null;
+            ApplyTree(control);
+
+            if (captions != null)
+                foreach (EmphasizedText caption in captions)
+                    for (Control surface = caption.Parent; surface != null; surface = surface.Parent)
+                    {
+                        if (surface.BackColor.A == 0) continue;
+                        caption.BackColor = surface.BackColor;
+                        caption.ForeColor = surface.ForeColor;
+                        break;
+                    }
+
+            void ApplyTree(Control current)
+            {
+                // These hosts handle their own theme even when docked in the main window.
+                if (ReferenceEquals(current, gameProgressForm) ||
+                    ReferenceEquals(current, anchorGalleryColumnHost?.Control)) return;
+
+                // A rich-text caption is opaque. Match its painted surface after the
+                // parent has been themed, skipping transparent checkbox backgrounds.
+                if (current is EmphasizedText caption)
+                {
+                    if (captions == null) captions = new List<EmphasizedText>();
+                    captions.Add(caption);
+                    return;
+                }
+
+                foreach (Control child in current.Controls) ApplyTree(child);
+                ApplyControlTheme(current);
+            }
+        }
+
+        private void ApplyControlTheme(Control control)
+        {
             if (control is ProgressScrollBar bar)
             {
                 bar.SetLightPalette(!darkTheme);
@@ -470,14 +749,10 @@ namespace AliceSoftCharacterCompletionTracker
                 return;
             }
             if (control is Gallery.GalleryCharacterNameLabel galleryName) galleryName.Dark = darkTheme;
+            if (control is RoundedAvatarPictureBox avatar) avatar.Dark = darkTheme;
             if (control is CollapsedGalleryGroupButton collapsedGroup) collapsedGroup.Dark = darkTheme;
             if (control is Gallery.RoundedThumbnailPictureBox portrait && portrait.Dark != darkTheme)
-            {
                 portrait.Dark = darkTheme;
-                if (galleryMarkerLayout != Gallery.MarkerLayout.Overlay && galleryMarkerLayout != Gallery.MarkerLayout.None &&
-                    galleryMarkers.Values.Any(marker => marker.LoadedImage == null && marker.LoadedDarkImage != null))
-                    uiToolTip?.SetToolTip(portrait, GetGalleryMarkerTooltip());
-            }
             if (!darkTheme)
             {
                 if (!themeColors.TryGetValue(control, out ThemeColors original)) return;
@@ -523,14 +798,33 @@ namespace AliceSoftCharacterCompletionTracker
             if (colors.AppliedBack != control.BackColor) colors.Back = control.BackColor;
             if (colors.AppliedFore != control.ForeColor) colors.Fore = control.ForeColor;
             bool sectionSurface = control is DetailsSectionSurface || ReferenceEquals(control, PanelCompletionActions);
-            if (colors.InheritsBack && !sectionSurface)
-                for (Control parent = control.Parent; parent != null && !sectionSurface; parent = parent.Parent)
-                    sectionSurface = parent is DetailsSectionSurface;
-            colors.AppliedBack = sectionSurface && colors.Back.A != 0
-                ? themeColors.TryGetValue(FlowLayoutPanelDetails, out ThemeColors details)
-                    ? details.AppliedBack
-                    : ThemeSurface(FlowLayoutPanelDetails.BackColor)
-                : ThemeSurface(colors.Back);
+            bool statisticsSurface = control is StatisticsSectionBody;
+            if (!sectionSurface && !statisticsSurface && (colors.InheritsBack || colors.Back == ThemePalette.SectionInset(false)))
+                for (Control parent = control.Parent; parent != null; parent = parent.Parent)
+                {
+                    if (parent is StatisticsSectionBody)
+                    {
+                        statisticsSurface = true;
+                        break;
+                    }
+                    if (parent is DetailsSectionSurface)
+                    {
+                        sectionSurface = colors.InheritsBack;
+                        break;
+                    }
+                }
+            bool profileAction = PanelCompletionActions != null && control is ButtonBase &&
+                ReferenceEquals(control.Parent, PanelCompletionActions);
+            if (control is DetailsSectionHeader || profileAction)
+                colors.AppliedBack = ThemePalette.DarkSectionHeader;
+            else if (statisticsSurface && colors.Back.A != 0)
+                colors.AppliedBack = ThemePalette.SectionInset(true);
+            else
+                colors.AppliedBack = sectionSurface && colors.Back.A != 0
+                    ? themeColors.TryGetValue(FlowLayoutPanelDetails, out ThemeColors details)
+                        ? details.AppliedBack
+                        : ThemeSurface(FlowLayoutPanelDetails.BackColor)
+                    : ThemeSurface(colors.Back);
             colors.AppliedFore = ThemeInk(colors.Fore);
             if (control is ButtonBase themedButton)
             {

@@ -17,7 +17,7 @@ namespace AcctDatabaseEditor
         private readonly TextBox title = new TextBox();
         private readonly TextBox text = new TextBox();
         private readonly CheckBox shadeFirstColumn = new CheckBox { Text = "Shade first column like the header", AutoSize = true };
-        private sealed class StatisticsGrid : DataGridView
+        private sealed class StatisticsGrid : EditorDataGridView
         {
             protected override void OnMouseDown(MouseEventArgs e)
             {

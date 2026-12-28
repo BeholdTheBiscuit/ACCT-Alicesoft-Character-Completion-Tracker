@@ -7,7 +7,7 @@ using System.Web.Script.Serialization;
 
 namespace AliceSoftCharacterCompletionTracker.Validation
 {
-    internal sealed class GameDataValidator
+    internal sealed partial class GameDataValidator
     {
         private readonly Func<string, string> T;
 
@@ -34,6 +34,10 @@ namespace AliceSoftCharacterCompletionTracker.Validation
                 ValidateJsonFile(uiPath, expectCharacterArray: false, results);
             else
                 results.Add("INFO: " + uiPath + " — " + T("Optional UI settings file is not present."));
+
+            string gameProgressPath = Path.Combine(databaseFolder, "game_progress.json");
+            if (File.Exists(gameProgressPath))
+                ValidateGameProgressFile(gameProgressPath, databasePath, results);
 
             results.ApplyDisplayLimit();
             hasErrors = results.HasErrors;
@@ -344,6 +348,19 @@ namespace AliceSoftCharacterCompletionTracker.Validation
                     if (TryGetJsonProperty(settings, "TooltipFontFamily", out object fontFamily) &&
                         (!(fontFamily is string family) || string.IsNullOrWhiteSpace(family)))
                         results.Add("ERROR: " + label + " TooltipFontFamily — " + T("Expected non-empty text."));
+                    if (TryGetJsonProperty(settings, "InterfaceFontFamily", out object interfaceFont) &&
+                        (!(interfaceFont is string interfaceFamily) || string.IsNullOrWhiteSpace(interfaceFamily)))
+                        results.Add("ERROR: " + label + " InterfaceFontFamily — " + T("Expected non-empty text."));
+                    if (TryGetJsonProperty(settings, "InterfaceFontPath", out object interfacePath))
+                    {
+                        string resolved = PrototypeFont.ResolveProfileFontPath(path, (interfacePath as string)?.Trim());
+                        if (resolved == null)
+                            results.Add("ERROR: " + label + " InterfaceFontPath — " + T("Expected a relative .ttf or .otf path inside the game folder."));
+                        else
+                            using (var profileFont = PrototypeFont.ProfileFont.TryOpen(resolved))
+                                if (profileFont == null)
+                                    results.Add("WARNING: " + label + " InterfaceFontPath — ACCT will use the fallback font. " + resolved);
+                    }
                     if (TryGetJsonProperty(settings, "TooltipFontPath", out object fontPath))
                     {
                         string resolved = PrototypeFont.ResolveProfileFontPath(path, fontPath as string);
@@ -827,31 +844,6 @@ namespace AliceSoftCharacterCompletionTracker.Validation
             }
         }
 
-        private void ValidateStringArray(Dictionary<string, object> character, string field,
-            string fileName, string item, ValidationResults results, string objectStringProperty = null)
-        {
-            if (!TryGetJsonProperty(character, field, out object value) || value == null)
-                return;
-
-            var entries = value as object[];
-            if (entries == null)
-            {
-                results.Add("ERROR: " + fileName + " " + item + " — " + field + " " + T("must be a JSON array."));
-                return;
-            }
-
-            for (int i = 0; i < entries.Length && !results.HasReachedErrorLimit; i++)
-            {
-                bool valid = objectStringProperty == null
-                    ? entries[i] is string
-                    : entries[i] is Dictionary<string, object> entry &&
-                      TryGetJsonProperty(entry, objectStringProperty, out object property) && property is string;
-                if (!valid)
-                    results.Add("ERROR: " + fileName + " " + item + "." + field + "[" + i + "] — " +
-                        T(objectStringProperty == null ? "Expected text." : "Expected an object with text values."));
-            }
-        }
-
         private void ValidateUiTranslations(Dictionary<string, object> settings, string field,
             string fileName, ValidationResults results, bool valuesAreNested)
         {
@@ -931,8 +923,11 @@ namespace AliceSoftCharacterCompletionTracker.Validation
                 if (TryGetJsonProperty(marker, "Text", out object text))
                 {
                     if (!(text is string)) results.Add("ERROR: " + location + ".Text — Expected text.");
-                    else if (((string)text).Trim().Length > 3) results.Add("ERROR: " + location + ".Text — Use at most 3 characters.");
+                    else if (((string)text).Trim().Length > 2) results.Add("ERROR: " + location + ".Text — " + T("Use at most 2 characters."));
                 }
+                if (imageFields.Any(field => TryGetJsonProperty(marker, field, out object image) &&
+                    image is string path && !string.IsNullOrWhiteSpace(path)) && string.IsNullOrWhiteSpace(text as string))
+                    results.Add("WARNING: " + location + " — " + T("Add an acronym of up to 2 characters for this badge image."));
                 foreach (string field in imageFields)
                 {
                     if (!TryGetJsonProperty(marker, field, out object imagePath)) continue;

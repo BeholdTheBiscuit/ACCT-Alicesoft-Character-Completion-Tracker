@@ -6,7 +6,8 @@ Open the [Thumbnail Crop Tool](ThumbnailCropTool.html) in a browser. Load `chara
 
 - **`ImagePath`** supplies the gallery image and, by default, the details portrait. To use a separate portrait on the right, set **`DetailImagePath`**.
 - **`ThumbnailPath`** overrides the gallery thumbnail. If it is omitted, ACCT looks for an image with the same filename as `ImagePath` in the `thumbnails` folder beside `characters.json`. If the selected thumbnail is missing, ACCT generates one from `ImagePath`.
-- Relative paths start at the folder containing `characters.json`. Use relative paths and keep the images in the profile folder so they travel with it.
+- Relative paths start at the folder containing `characters.json`. Use relative paths and keep the images in the profile folder so they travel with it. In the Database Editor, the **Images & extras** tab lets you set the gallery, details, and thumbnail paths.
+- At 100% display scaling, the details portrait usually fills a 110 × 180 px box. Prepare the image at that aspect ratio, for example 220 × 360 px, to avoid stretching. Some built-in DaiTeikoku portraits use a 102 × 180 px box.
 
 ## Cropping a generated thumbnail
 
@@ -23,5 +24,7 @@ All values are in source-image pixels. Positive offsets move the crop right or d
 ## Portrait backgrounds
 
 Set `"ImageBackground": "blueGrid"` for a blue grid or `"ImageBackground": "greenGradient"` for a green gradient. An omitted or unrecognized value uses a plain white background. ACCT draws the background behind transparent pixels in both the portrait and the thumbnail, including custom thumbnails. The original images stay unchanged.
+
+For a custom pattern or frame, compose it into the image you assign to `DetailImagePath`. Keep `ImagePath` separate if the gallery should show a different composition.
 
 If you edit an image while ACCT is running, reload the game or restart ACCT to refresh the displayed image.

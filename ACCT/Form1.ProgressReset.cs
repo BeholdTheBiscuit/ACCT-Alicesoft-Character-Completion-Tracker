@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using AliceSoftCharacterCompletionTracker.Gallery;
@@ -9,8 +10,6 @@ namespace AliceSoftCharacterCompletionTracker
 {
     public partial class Form1
     {
-        private const string ResetRecruitmentTitle = "Reset recruitment";
-        private const string ResetPartialCharacterClearTitle = "Reset unfinished Character Clears";
         private ToolStripMenuItem resetRecruitmentMenuItem;
         private ToolStripMenuItem resetPartialCharacterClearMenuItem;
 
@@ -35,9 +34,13 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void UpdateProgressResetMenuText()
         {
-            resetRecruitmentMenuItem.Text = T(ResetRecruitmentTitle) + "…";
-            resetPartialCharacterClearMenuItem.Text = T(ResetPartialCharacterClearTitle) + "…";
+            resetRecruitmentMenuItem.Text = GetChecklistResetTitle(CompletionScope.Recruitment) + "…";
+            resetPartialCharacterClearMenuItem.Text = GetChecklistResetTitle(CompletionScope.CharacterClear) + "…";
         }
+
+        private string GetChecklistResetTitle(CompletionScope scope) =>
+            string.Format(T(scope == CompletionScope.Recruitment ? "Reset “{0}”" : "Reset unfinished “{0}”"),
+                GetCompletionScopeLabel(scope));
 
         private static IEnumerable<CharacterRequirement> GetChecklistStepsToReset(Character character, CompletionScope scope)
         {
@@ -49,27 +52,32 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ResetChecklistProgress(CompletionScope scope)
         {
-            var changes = allCharacters.Select(character => new
-            {
-                Character = character,
-                WasCompleted = character.IsCompleted,
-                CheckedSteps = GetChecklistStepsToReset(character, scope).ToList()
-            }).Where(change => change.CheckedSteps.Count > 0).ToList();
-            if (changes.Count == 0) return;
+            var selected = allCharacters.SelectMany(character => GetChecklistStepsToReset(character, scope)
+                .Select(step => (Character: character, Step: step))).ToList();
+            if (selected.Count == 0) return;
+            var affected = selected.SelectMany(member => ChecklistMembers(member.Character, member.Step)).Distinct().ToList();
+            var previousSteps = affected.ToDictionary(member => member.Step, member => member.Step.ManuallyDone);
+            var previousCompletion = affected.Select(member => member.Character).Distinct()
+                .ToDictionary(character => character, character => character.IsCompleted);
 
             bool isRecruitment = scope == CompletionScope.Recruitment;
-            string message = Text + Environment.NewLine + Environment.NewLine + T(isRecruitment
-                ? "Clear every recruitment checkmark in the current profile? Characters who start recruited will stay recruited. Character Clear and CG or event progress will be kept."
-                : "Clear checkmarks from every unfinished Character Clear in the current profile? Completed Character Clears, recruitment, and CG or event progress will be kept.");
-            if (ShowMessageDialog(message, T(isRecruitment ? ResetRecruitmentTitle : ResetPartialCharacterClearTitle),
-                MessageBoxIcon.Warning, T("Reset")) != DialogResult.OK)
-                return;
-
-            foreach (var change in changes)
+            var otherScope = isRecruitment ? CompletionScope.CharacterClear : CompletionScope.Recruitment;
+            string message = string.Format(T(isRecruitment
+                    ? "Clear all checkmarks in “{0}”? Characters who start recruited will stay recruited. Progress in “{1}” and “{2}” will be kept."
+                    : "Clear checkmarks in every unfinished “{0}” checklist? Finished checklists and progress in “{1}” and “{2}” will be kept."),
+                GetCompletionScopeLabel(scope), GetCompletionScopeLabel(otherScope), GetCompletionScopeLabel(CompletionScope.CG));
+            if (affected.Count > selected.Count)
+                message += Environment.NewLine + Environment.NewLine + T("Shared checkmarks will also be cleared in their linked checklists.");
+            using (var dialog = CreateResetConfirmationDialog(
+                GetChecklistResetTitle(scope), Text, message))
             {
-                foreach (var step in change.CheckedSteps) step.IsDone = false;
-                change.Character.IsCompleted = change.Character.StartsCompleted || ApplicableSectionsComplete(change.Character);
+                if (ShowWithAnchorOwner(owner => dialog.ShowDialog(owner)) != DialogResult.OK)
+                    return;
             }
+
+            foreach (var member in affected) member.Step.IsDone = false;
+            foreach (var character in previousCompletion.Keys)
+                character.IsCompleted = character.StartsCompleted || ApplicableSectionsComplete(character);
 
             try
             {
@@ -77,29 +85,68 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                foreach (var change in changes)
-                {
-                    foreach (var step in change.CheckedSteps) step.IsDone = true;
-                    change.Character.IsCompleted = change.WasCompleted;
-                }
-                ShowErrorDialog("Could not save progress: " + ex.Message, "Save Error");
+                foreach (var previous in previousSteps) previous.Key.IsDone = previous.Value;
+                foreach (var previous in previousCompletion) previous.Key.IsCompleted = previous.Value;
+                ShowErrorDialog(T("Could not save progress:") + " " + ex.Message, T("Save Error"));
                 return;
             }
 
-            var selectedChange = changes.FirstOrDefault(change => ReferenceEquals(change.Character, selectedCharacter));
-            if (selectedChange != null)
+            if (selectedCharacter != null && previousCompletion.ContainsKey(selectedCharacter))
             {
-                isApplyingBulkCompletion = true;
-                try
-                {
-                    foreach (var checkBox in GetDetailCheckBoxes())
-                        if (checkBox.Tag is CharacterRequirement step && selectedChange.CheckedSteps.Contains(step))
-                            checkBox.Checked = false;
-                }
-                finally { isApplyingBulkCompletion = false; }
+                RefreshLinkedChecklistControls(affected.Select(member => member.Step));
                 UpdateCharacterCompletionFromRequirements(selectedCharacter);
             }
             UpdateCharacterGalleryAfterProgressChange(refreshAllTileImages: true);
+        }
+
+        private Form CreateResetConfirmationDialog(string title, string profile, string message)
+        {
+            const int dialogWidth = 400;
+            const int padding = 20;
+            const int contentWidth = dialogWidth - 2 * padding;
+            var dialog = CreateCompactDialog(title);
+            var headingFont = interfaceFonts.Get(dialog.Font.SizeInPoints, FontStyle.Bold);
+            var heading = new Label
+            {
+                AutoEllipsis = true,
+                UseMnemonic = false,
+                Text = profile,
+                Font = headingFont,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Location = new Point(padding, 16),
+                Size = new Size(contentWidth, 28)
+            };
+            int messageHeight = TextRenderer.MeasureText(message, dialog.Font, new Size(contentWidth, int.MaxValue),
+                TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height + 4;
+            var description = new Label
+            {
+                UseMnemonic = false,
+                Text = message,
+                Location = new Point(padding, heading.Bottom + 8),
+                Size = new Size(contentWidth, messageHeight)
+            };
+            int buttonTop = description.Bottom + 12;
+            var cancelButton = new Button
+            {
+                Text = T("Cancel"),
+                DialogResult = DialogResult.Cancel,
+                Size = new Size(86, 28),
+                Location = new Point(dialogWidth - padding - 86, buttonTop)
+            };
+            var resetButton = new Button
+            {
+                Text = T("Reset"),
+                DialogResult = DialogResult.OK,
+                Size = cancelButton.Size,
+                Location = new Point(cancelButton.Left - cancelButton.Width - 8, buttonTop)
+            };
+            dialog.BodySize = new Size(dialogWidth, cancelButton.Bottom + 13);
+            dialog.Body.Controls.AddRange(new Control[] { heading, description, cancelButton, resetButton });
+            dialog.AcceptButton = cancelButton;
+            dialog.CancelButton = cancelButton;
+            dialog.ActiveControl = cancelButton;
+            ApplyReportDialogTheme(dialog, cancelButton, resetButton);
+            return dialog;
         }
 
         private IEnumerable<CheckBox> GetDetailCheckBoxes()

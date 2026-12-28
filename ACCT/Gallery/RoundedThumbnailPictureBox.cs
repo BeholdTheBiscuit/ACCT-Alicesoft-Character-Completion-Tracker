@@ -9,19 +9,32 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
     {
         public const int BadgeStripHeight = 14;
         public bool Dark { get; set; }
+        public ProfileFonts MarkerFonts { get; set; } = ProfileFonts.GalleryDefault;
         private const int BadgeWidth = 17;
         private const int BadgeHeight = 12;
-        private const int SideBadgeWidth = 16;
+        private const int SideBadgeWidth = 14;
+        private const int SideBadgePadding = 1;
         private const int PhotoBadgeGap = 1;
+        internal const int SideBadgeAreaWidth = SideBadgeWidth + 2 * SideBadgePadding + PhotoBadgeGap;
         private const int SideGap = 2;
         public MarkerLayout LayoutMode { get; set; }
         public Dictionary<string, GalleryMarkerSetting> Markers { get; set; }
+        public string RecruitmentAcronym { get; set; } = "R";
+        public string CharacterClearAcronym { get; set; } = "CL";
+        public string CgAcronym { get; set; } = "CG";
         private const int OverlayMarkerWidth = 16;
         private const int OverlayMarkerHeight = 12;
         private bool isRecruited;
         private bool isCgComplete;
         private bool isCharacterClearComplete;
         private bool isOverallComplete;
+        private bool dimmed;
+
+        public bool Dimmed
+        {
+            get => dimmed;
+            set { if (dimmed == value) return; dimmed = value; Invalidate(); }
+        }
 
         public int CornerRadius { get; set; } = 8;
         public Color FrameColor { get; set; } = Color.FromArgb(38, 43, 47);
@@ -63,12 +76,22 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
             graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
 
             bool beside = LayoutMode == MarkerLayout.Beside;
-            int imageAreaWidth = Width - (beside ? SideBadgeWidth + PhotoBadgeGap : 0);
+            int imageAreaWidth = Width - (beside ? SideBadgeAreaWidth : 0);
             int imageAreaHeight = Height - (LayoutMode == MarkerLayout.Below ? BadgeStripHeight : 0);
             RectangleF frame = new RectangleF(0.5f, 0.5f, Math.Max(0, imageAreaWidth - 1f), Math.Max(0, imageAreaHeight - 1f));
             using (var clip = CreateRoundedPath(frame, CornerRadius))
             {
-                if (Image != null && imageAreaWidth > 0 && imageAreaHeight > 0)
+                if (Dark && PortraitPlaceholder.IsPlaceholder(Image) && imageAreaWidth > 0 && imageAreaHeight > 0)
+                {
+                    var state = graphics.Save();
+                    try
+                    {
+                        graphics.SetClip(clip, System.Drawing.Drawing2D.CombineMode.Intersect);
+                        PortraitPlaceholder.DrawDark(graphics, new Rectangle(0, 0, imageAreaWidth, imageAreaHeight), Image);
+                    }
+                    finally { graphics.Restore(state); }
+                }
+                else if (Image != null && imageAreaWidth > 0 && imageAreaHeight > 0)
                 {
                     float widthScale = imageAreaWidth / (float)Image.Width;
                     float heightScale = imageAreaHeight / (float)Image.Height;
@@ -81,12 +104,18 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
                     {
                         graphics.SetClip(clip, System.Drawing.Drawing2D.CombineMode.Intersect);
                         graphics.DrawImage(Image, imageBounds);
+                        if (ThumbnailRenderer.HasCompletionOverlay(Image))
+                            ThumbnailRenderer.DrawOverlay(graphics, imageBounds, ThumbnailOverlay.Completed, Dark);
                     }
                     finally
                     {
                         graphics.Restore(graphicsState);
                     }
                 }
+
+                if (dimmed)
+                    using (var shade = new SolidBrush(Color.FromArgb(49, 12, 17, 25)))
+                        graphics.FillPath(shade, clip);
 
                 using (var framePen = new Pen(FrameColor, 1.25f))
                     graphics.DrawPath(framePen, clip);
@@ -95,7 +124,7 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
             if (LayoutMode == MarkerLayout.None) return;
             if (LayoutMode != MarkerLayout.Overlay)
             {
-                int badgeX = imageAreaWidth + PhotoBadgeGap;
+                int badgeX = imageAreaWidth + PhotoBadgeGap + SideBadgePadding;
                 int badgeY = beside ? (Height - (3 * BadgeHeight + 2 * SideGap)) / 2 : Height - 13;
                 int step = BadgeHeight + SideGap;
                 if (isOverallComplete)
@@ -103,9 +132,9 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
                     DrawMarker(graphics, "Complete", "✓", new Point(beside ? badgeX : (Width - BadgeWidth) / 2, beside ? (Height - BadgeHeight) / 2 : badgeY), Color.FromArgb(91, 101, 111));
                     return;
                 }
-                if (isRecruited) DrawMarker(graphics, "Recruitment", "R", new Point(beside ? badgeX : 2, badgeY + (beside ? 0 * step : 0)), Color.FromArgb(25, 90, 54));
-                if (isCharacterClearComplete) DrawMarker(graphics, "CharacterClear", "CL", new Point(beside ? badgeX : 21, badgeY + (beside ? 1 * step : 0)), Color.FromArgb(29, 74, 119));
-                if (isCgComplete) DrawMarker(graphics, "CG", "CG", new Point(beside ? badgeX : 40, badgeY + (beside ? 2 * step : 0)), Color.FromArgb(75, 43, 111));
+                if (isRecruited) DrawMarker(graphics, "Recruitment", RecruitmentAcronym, new Point(beside ? badgeX : 2, badgeY), Color.FromArgb(25, 90, 54));
+                if (isCharacterClearComplete) DrawMarker(graphics, "CharacterClear", CharacterClearAcronym, new Point(beside ? badgeX : 21, badgeY + (beside ? step : 0)), Color.FromArgb(29, 74, 119));
+                if (isCgComplete) DrawMarker(graphics, "CG", CgAcronym, new Point(beside ? badgeX : 40, badgeY + (beside ? 2 * step : 0)), Color.FromArgb(75, 43, 111));
                 return;
             }
 
@@ -119,9 +148,9 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
                 return;
             }
 
-            if (isRecruited) DrawOverlayMarker(graphics, "Recruitment", "R", Color.FromArgb(51, 133, 91), ref y);
-            if (isCharacterClearComplete) DrawOverlayMarker(graphics, "CharacterClear", "CL", Color.FromArgb(65, 116, 163), ref y);
-            if (isCgComplete) DrawOverlayMarker(graphics, "CG", "CG", Color.FromArgb(112, 83, 153), ref y);
+            if (isRecruited) DrawOverlayMarker(graphics, "Recruitment", RecruitmentAcronym, Color.FromArgb(51, 133, 91), ref y);
+            if (isCharacterClearComplete) DrawOverlayMarker(graphics, "CharacterClear", CharacterClearAcronym, Color.FromArgb(65, 116, 163), ref y);
+            if (isCgComplete) DrawOverlayMarker(graphics, "CG", CgAcronym, Color.FromArgb(112, 83, 153), ref y);
         }
 
         private void DrawOverlayMarker(Graphics graphics, string key, string fallback, Color color, ref int y)
@@ -130,11 +159,10 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
             using (var path = CreateRoundedPath(bounds, 3))
             using (var fill = new SolidBrush(Color.FromArgb(204, color)))
             using (var border = new Pen(key == "Complete" ? Color.FromArgb(211, 218, 223) : Color.White, 1f))
-            using (var font = new Font("Segoe UI", 6.1f, FontStyle.Bold))
             {
                 graphics.FillPath(fill, path);
                 graphics.DrawPath(border, path);
-                DrawMarkerContent(graphics, key, fallback, Rectangle.Round(bounds), Color.White, font);
+                DrawMarkerContent(graphics, key, fallback, Rectangle.Round(bounds), Color.White, MarkerFonts.Get(6.1f, FontStyle.Bold));
 
             }
             y += OverlayMarkerHeight + 2;
@@ -154,8 +182,7 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
                     default: color = Color.FromArgb(208, 221, 231); break;
                 }
             }
-            using (var font = new Font("Segoe UI", 10f, FontStyle.Bold, GraphicsUnit.Pixel))
-                DrawMarkerContent(graphics, key, fallback, bounds, color, font);
+            DrawMarkerContent(graphics, key, fallback, bounds, color, MarkerFonts.Get(10f, FontStyle.Bold, GraphicsUnit.Pixel));
         }
 
         private void DrawMarkerContent(Graphics graphics, string key, string fallback, Rectangle bounds, Color color, Font font)
@@ -171,9 +198,18 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
                 return;
             }
             string text = string.IsNullOrWhiteSpace(marker?.Text) ? fallback : marker.Text;
-            TextRenderer.DrawText(graphics, text, font, bounds, color,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
-                TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+            const TextFormatFlags textFlags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+            if (LayoutMode != MarkerLayout.Overlay)
+            {
+                const int minimumBadgeFontSize = 7;
+                var measureBounds = new Size(int.MaxValue, bounds.Height);
+                for (int size = (int)font.Size; size > minimumBadgeFontSize &&
+                    TextRenderer.MeasureText(graphics, text, font, measureBounds, textFlags).Width > bounds.Width; size--)
+                    font = MarkerFonts.Get(size - 1, FontStyle.Bold, GraphicsUnit.Pixel);
+            }
+
+            TextRenderer.DrawText(graphics, text, font, bounds, color, textFlags |
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
 
         private static System.Drawing.Drawing2D.GraphicsPath CreateRoundedPath(RectangleF bounds, int radius)

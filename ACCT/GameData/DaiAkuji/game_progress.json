@@ -1,0 +1,1670 @@
+{
+  "Tabs": [
+    {
+      "Id": "objectives",
+      "Title": "Objectives",
+      "Sections": [
+        {
+          "Id": "migration-section-objectives-zoo-milestones",
+          "Title": "Zoo milestones",
+          "Objectives": [
+            {
+              "Id": "zoo-10-animals",
+              "Title": "11 animals",
+              "TrackEver": true,
+              "Description": "Mitsuko awards the Jade Fish after the 11th animal.",
+              "Badges": [
+                "Jade Fish"
+              ],
+              "Threshold": 11,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "zoo-30-animals",
+              "Title": "31 animals",
+              "TrackEver": true,
+              "Description": "Mitsuko awards the Exclusive Nurse item after the 31st animal.",
+              "Badges": [
+                "Exclusive Nurse"
+              ],
+              "Threshold": 31,
+              "TrackCurrentPlaythrough": true
+            }
+          ],
+          "Counter": {
+            "Id": "zoo",
+            "Label": "Animals sent this run",
+            "Unit": "animals"
+          },
+          "ColumnHeading": "Milestone"
+        },
+        {
+          "Id": "migration-section-objectives-nuclear-power-plant",
+          "Title": "Nuclear Power Plant",
+          "Objectives": [
+            {
+              "Id": "nuclear-plant-available",
+              "Title": "Nuclear Power Plant available",
+              "Description": "Choose Generator Fuel after capturing Aohime on floor 12 of Blue Cave.",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "nuclear-plant-built",
+              "Title": "Build the Nuclear Power Plant",
+              "Description": "Generates 20,000 per month and grants a CG. Only one can be built.",
+              "Badges": [
+                "Cost 2,000",
+                "CG"
+              ],
+              "Warning": "If the reactor is destroyed, the game ends.",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "PrerequisiteObjectiveId": "nuclear-plant-available"
+            }
+          ],
+          "ColumnHeading": "Milestone",
+          "ShowEverAndRunCounts": true
+        },
+        {
+          "Id": "migration-section-objectives-special-buildings",
+          "Title": "Special buildings",
+          "Objectives": [
+            {
+              "Id": "training-hall-built",
+              "Title": "Training Hall",
+              "TrackEver": true,
+              "Description": "Trains working girls and generates no income.\nAvailable: Hire Tamanegi and his team.",
+              "Badges": [
+                "Cost 500"
+              ],
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "brothel-built",
+              "Title": "Brothel",
+              "TrackEver": true,
+              "Description": "Holds two working girls. Each earns her value × customers served.\nAvailable: Build the Training Hall.",
+              "Badges": [
+                "Cost 100",
+                "Needs Training Hall"
+              ],
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "gal-burger-built",
+              "Title": "Gal Burger",
+              "TrackEver": true,
+              "Description": "Income per store is 10 × popularity, up to 400.\nAvailable: Marry Minka without hiring Tamanegi and his team.",
+              "Badges": [
+                "Cost 300",
+                "Conflicts with Training Hall"
+              ],
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "gal-burger-koharu-epilogue",
+              "Title": "Koharu's epilogue",
+              "Description": "Keep a GAL Burger open with at least 300 sales through the end of the game to see Koharu's epilogue. Kohara describes this target as three million yen in monthly sales.",
+              "Badges": [
+                "300 sales"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            }
+          ],
+          "ColumnHeading": "Milestone",
+          "ShowEverAndRunCounts": true
+        }
+      ]
+    },
+    {
+      "Id": "exploration",
+      "Title": "Exploration",
+      "Sections": [
+        {
+          "Id": "migration-section-exploration-dungeons",
+          "Title": "Dungeons",
+          "Objectives": [
+            {
+              "Id": "dried-up-well-cleared",
+              "Title": "Dried up well",
+              "Description": "Rewards: 4F: Suicide Bomb item.",
+              "Badges": [
+                "Hakua"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 4,
+              "ProgressTicks": [
+                4
+              ]
+            },
+            {
+              "Id": "dog-cave-cleared",
+              "Title": "Dog cave",
+              "Description": "Rewards: 6F: Tange Dog item.",
+              "Badges": [
+                "Hinode"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 6,
+              "ProgressTicks": [
+                6
+              ]
+            },
+            {
+              "Id": "red-cave-cleared",
+              "Title": "Red cave",
+              "Description": "Rewards: 7F: Char joins.\nA random subordinate turns into Char during the independent forces turn.",
+              "Badges": [
+                "Itami"
+              ],
+              "FloorRecruitments": [
+                {
+                  "Floor": 7,
+                  "Character": "Char",
+                  "ConfirmRecruitmentLoss": true
+                }
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 7,
+              "ProgressTicks": [
+                7
+              ]
+            },
+            {
+              "Id": "osaka-barrows-cleared",
+              "Title": "Osaka barrows",
+              "Description": "12F reward (with Morita Ai’s event active): use the total weeks elapsed. Multiples of 10 (e.g. week 10 or 20): King Binonon joins. Other even weeks (e.g. 12): Morita Ai returns. Odd weeks (e.g. 13): Rocket Engine.",
+              "Badges": [
+                "Kofun",
+                "Either/or"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 12,
+              "ProgressTicks": [
+                12
+              ],
+              "ExclusiveReward": {
+                "Floor": 12,
+                "RewardIds": [
+                  "osaka-king-binonon",
+                  "osaka-morita-ai",
+                  "item-rocket-engine"
+                ],
+                "MenuOnlyOptions": {
+                  "osaka-king-binonon": {
+                    "Title": "King Binonon joins"
+                  },
+                  "osaka-morita-ai": {
+                    "Title": "Morita Ai returns"
+                  }
+                },
+                "OptionLabels": {},
+                "ProfileLinks": {
+                  "osaka-king-binonon": [
+                    {
+                      "Character": "King Binonon",
+                      "ConfirmRecruitmentLoss": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Id": "mysterious-karst-cave-cleared",
+              "Title": "Mysterious karst cave",
+              "Description": "Rewards: 11F: Sonosheet item.",
+              "Badges": [
+                "Kaneshita"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 11,
+              "ProgressTicks": [
+                11
+              ]
+            },
+            {
+              "Id": "underground-mall-cleared",
+              "Title": "Underground mall",
+              "Description": "Rewards: 8F: Housewife. 12F: Housewife. 16F: Housewife. 20F: Schoolgirl. 26F: Schoolgirl. 28F: Schoolgirl. 30F: Pooh Hammer item.\nThe captives are sent to prison.",
+              "Badges": [
+                "Umeda"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 30,
+              "ProgressTicks": [
+                8,
+                12,
+                16,
+                20,
+                26,
+                28,
+                30
+              ]
+            },
+            {
+              "Id": "netherworld-cleared",
+              "Title": "Netherworld",
+              "Description": "Rewards: 5F: Emperor of Space joins. 7F: Protection God item or marriage to Henri.",
+              "Badges": [
+                "Koube",
+                "Either/or"
+              ],
+              "FloorRecruitments": [
+                {
+                  "Floor": 5,
+                  "Character": "Emperor of Space"
+                }
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 7,
+              "ProgressTicks": [
+                5,
+                7
+              ],
+              "ExclusiveReward": {
+                "Floor": 7,
+                "RewardIds": [
+                  "item-protection-god",
+                  "netherworld-henri"
+                ],
+                "MenuOnlyOptions": {
+                  "netherworld-henri": {
+                    "Title": "Marry Henri"
+                  }
+                },
+                "OptionLabels": {},
+                "ProfileLinks": {
+                  "netherworld-henri": [
+                    {
+                      "Character": "Henri Pelori",
+                      "ProfileCg": "Marry Henri."
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Id": "maid-cemetery-cleared",
+              "Title": "Maid cemetery",
+              "Description": "Rewards: 12F: Fiend-ish Pot item.",
+              "Badges": [
+                "Shin-Koube"
+              ],
+              "FloorRecruitments": [
+                {
+                  "Floor": 12,
+                  "Character": "Archfriend",
+                  "ConfirmRecruitmentLoss": true,
+                  "CaptureStep": "Clear floor 12 of the Maid Cemetery in New Shin-Koube to obtain the Fiend-ish Pot."
+                }
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 12,
+              "ProgressTicks": [
+                12
+              ]
+            },
+            {
+              "Id": "tsuchinoko-shrine-cleared",
+              "Title": "Tsuchinoko shrine",
+              "Description": "Rewards: 5F: Powawa Gun item. 10F: Gold Turtle item.",
+              "Badges": [
+                "Rokkou"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 10,
+              "ProgressTicks": [
+                5,
+                10
+              ]
+            },
+            {
+              "Id": "octopus-well-cleared",
+              "Title": "Octopus well",
+              "Description": "Rewards: 50F: Defeat Gunagan to unlock Mysterious Painting in CG mode.\nKeep Small Dead Bird to reach floors 46–50 and encounter Gunagan.",
+              "Badges": [
+                "Phnom Penh"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 50,
+              "ProgressTicks": [
+                50
+              ]
+            },
+            {
+              "Id": "strawberry-farm-cleared",
+              "Title": "Strawberry farm",
+              "Description": "Rewards: 8F: Lightwing DX item. 12F: Silver Ring item.",
+              "Badges": [
+                "Kusakata"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 12,
+              "ProgressTicks": [
+                8,
+                12
+              ]
+            },
+            {
+              "Id": "blue-cave-cleared",
+              "Title": "Blue Cave",
+              "Description": "Rewards: 12F: Capture Aohime if her conditions are met.\nOn floors 3–12, Ton☆nura can appear and join when defeated.",
+              "Badges": [
+                "Ooana"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ProgressMaximum": 12,
+              "ProgressTicks": [
+                12
+              ],
+              "ExclusiveReward": {
+                "Floor": 12,
+                "RewardIds": [
+                  "blue-cave-aohime-captured",
+                  "nuclear-plant-available",
+                  "blue-cave-aohime-kill",
+                  "blue-cave-aohime-training"
+                ],
+                "MenuOnlyOptions": {
+                  "blue-cave-aohime-captured": {
+                    "Title": "Aohime captured (decision pending)",
+                    "HideEverSuffix": true
+                  },
+                  "blue-cave-aohime-kill": {
+                    "Title": "Kill"
+                  },
+                  "blue-cave-aohime-training": {
+                    "Title": "Send to Training Hall"
+                  }
+                },
+                "OptionLabels": {
+                  "nuclear-plant-available": "Generator Fuel"
+                },
+                "ProfileLinks": {}
+              }
+            },
+            {
+              "Id": "eden-true-cleared",
+              "Title": "Eden",
+              "Description": "Rewards: CGs in the green and blue first-floor rooms, the red first- and second-floor rooms, and the red third-floor corridor.\nClear the command room to finish. Eden uses areas instead of numbered floors.",
+              "Badges": [
+                "True route"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "eden-ehavilla-cleared",
+              "Title": "Eden",
+              "Description": "Rewards: CGs in the green and blue first-floor rooms, the red second-floor room and the command room.\nClear the command room to finish. Eden uses areas instead of numbered floors.",
+              "Badges": [
+                "Ehavilla route"
+              ],
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            }
+          ],
+          "ShowFloorCaption": true,
+          "ColumnHeading": "Dungeon",
+          "ShowEverAndRunCounts": true,
+          "IncludeHeaderTotal": true
+        }
+      ]
+    },
+    {
+      "Id": "collection",
+      "Title": "Collection",
+      "Sections": [
+        {
+          "Id": "migration-section-items-items",
+          "Title": "Items",
+          "Objectives": [
+            {
+              "Id": "item-tange-dog",
+              "Title": "Tange Dog",
+              "Description": "Passes the stamina check for acting after being hit (player combat).",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Hinode 「犬洞窟」 6F",
+              "EarnedAtDungeonId": "dog-cave-cleared",
+              "EarnedAtFloor": 6,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-small-dead-bird",
+              "Title": "Small Dead Bird",
+              "Description": "Unlocks floors 46–50 of the Octopus Well in Punonpen while owned.",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Harukaze twice. Select Harukaze in Obtained via to keep this acquisition recorded if you later correct the dungeon floor.",
+              "EarnedAtDungeonId": "octopus-well-cleared",
+              "EarnedAtFloor": 46,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true,
+              "ManualSources": [
+                "Harukaze"
+              ]
+            },
+            {
+              "Id": "item-banzai-squirrel",
+              "Title": "Banzai Squirrel",
+              "Description": "Max HP +30.",
+              "Badges": [
+                "Shop"
+              ],
+              "Source": "Shop",
+              "Acquisition": "Ikoma 「たんたん」: 500K (250K if you control the business)",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-mysterious-dog",
+              "Title": "Mysterious Dog",
+              "Description": "Weekly loyalty loss becomes a random 1–2 for a Lustful or Greedy wearer.",
+              "Badges": [
+                "Torture"
+              ],
+              "Source": "Torture",
+              "Acquisition": "Torture #2",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-puss-in-boots",
+              "Title": "Puss in Boots",
+              "Description": "Prevents the weekly loyalty loss; events still apply.",
+              "Badges": [
+                "Torture"
+              ],
+              "Source": "Torture",
+              "Acquisition": "Torture #3",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-healthy-catfish",
+              "Title": "Healthy Catfish",
+              "Description": "Full HP at weekly recovery, even while stationed.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Kitahama 「なまずぴちぴち」",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-horned-owl",
+              "Title": "Horned Owl",
+              "Description": "At battle start, one enemy loses 1/5 of max HP (min 1 HP left).",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Kofun 「農協祭り」",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-strange-quick-bug",
+              "Title": "Strange Quick Bug",
+              "Description": "Evasion +30.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Arrange White Wolf Dan in Kusakata; 2 start-of-turn events",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-giant-candy",
+              "Title": "Giant Candy",
+              "Description": "Restores 10 HP to the surviving wearer at battle end.",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Nobi Hikari after marrying Kikuko",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-suicide-bomb",
+              "Title": "Suicide Bomb",
+              "Description": "Skill Cherry Blossoms: strikes first, deals the target's current HP, user self-destructs.",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Hakua 「枯れ井戸」 4F",
+              "EarnedAtDungeonId": "dried-up-well-cleared",
+              "EarnedAtFloor": 4,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-nicotine",
+              "Title": "Nicotine",
+              "Description": "Hit and Stamina consumption ×2.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Nankou 「海に浮かぶ物体」",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-genius-ocarina",
+              "Title": "Genius Ocarina",
+              "Description": "Halves the EXP threshold for level-ups.",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Dr. Suteki three times",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-gold-turtle",
+              "Title": "Gold Turtle",
+              "Description": "Income +300 for the equipped unit.",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Rokkou 「つちのこ祠」 10F",
+              "EarnedAtDungeonId": "tsuchinoko-shrine-cleared",
+              "EarnedAtFloor": 10,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-medicine-case",
+              "Title": "Medicine Case",
+              "Description": "Skill Sukekaku: 20 damage, never lethal, enemy does not attack.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Danjiri 「オオサカ神社（宝）」 after controlling the shrine and torturing for treasure info",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-bag-of-guts",
+              "Title": "Bag of Guts",
+              "Description": "Max Stamina +3.",
+              "Badges": [
+                "Shop"
+              ],
+              "Source": "Shop",
+              "Acquisition": "Ikoma 「たんたん」: 2,800K (1,400K if you control the business)",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-lightwing-dx",
+              "Title": "Lightwing DX",
+              "Description": "All participating allies: Evasion +10.",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Kusakata 「いちご農園」 8F",
+              "EarnedAtDungeonId": "strawberry-farm-cleared",
+              "EarnedAtFloor": 8,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-pearl-ring",
+              "Title": "Pearl Ring",
+              "Description": "Equipped unit works for free.",
+              "Badges": [
+                "Event",
+                "Either/or"
+              ],
+              "Source": "Event",
+              "Acquisition": "Ashia 「乃木屋敷（喜久子の恋）」: Wakame and Nago suppressed, Akuji unmarried; ring or Kikuko",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-silver-ring",
+              "Title": "Silver Ring",
+              "Description": "Halves the wearer's pay (displayed 50 becomes 20).",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Kusakata 「いちご農園」 12F",
+              "EarnedAtDungeonId": "strawberry-farm-cleared",
+              "EarnedAtFloor": 12,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-ide-necklace",
+              "Title": "Ide Necklace",
+              "Description": "Wearer becomes Devoted with 99 Loyalty.",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Satsu twice",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-hydroponics-set",
+              "Title": "Hydroponics Set",
+              "Description": "After equipping, Tadayama Ichizu can find a lover (start-of-turn event).",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Panaji 「水栽培セット」",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-pooh-hammer",
+              "Title": "Pooh Hammer",
+              "Description": "33% chance to double damage before skill modifiers.",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Umeda 「地下街」 30F",
+              "EarnedAtDungeonId": "underground-mall-cleared",
+              "EarnedAtFloor": 30,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-super-spy",
+              "Title": "Super Spy",
+              "Description": "Always shows which enemy attacks next.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Shirahama 「砂浜で散歩」 twice",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-usa-mask-usa",
+              "Title": "Usa Mask Usa",
+              "Description": "Halves enemy Attack in the enemy response branch.",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Ichihashi Ran, then a start-of-turn event",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-powawa-gun",
+              "Title": "Powawa Gun",
+              "Description": "Adds or subtracts 1/3 of the damage value with equal odds.",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Rokkou 「つちのこ祠」 5F",
+              "EarnedAtDungeonId": "tsuchinoko-shrine-cleared",
+              "EarnedAtFloor": 5,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-treasure-chest",
+              "Title": "Treasure Chest",
+              "Description": "Grants 5 EXP at each end-of-turn level-up check.",
+              "Badges": [
+                "Torture"
+              ],
+              "Source": "Torture",
+              "Acquisition": "Torture Noyama Meguru three times",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-jack-in-the-box",
+              "Title": "Jack-in-the-Box",
+              "Description": "33% chance of striking first when the wearer attacks.",
+              "Badges": [
+                "Shop"
+              ],
+              "Source": "Shop",
+              "Acquisition": "Ikoma 「たんたん」: 1,200K (600K if you control the business)",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-jade-fish",
+              "Title": "Jade Fish",
+              "Description": "HP, Attack, Hit, Evasion +20. Heroine only.",
+              "Badges": [
+                "Zoo"
+              ],
+              "Source": "Zoo",
+              "Acquisition": "Reward for the 11-animal Secret Zoo milestone.",
+              "EarnedAtMilestoneId": "zoo-10-animals",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-exclusive-nurse",
+              "Title": "Exclusive Nurse",
+              "Description": "Skill Pink Lady: after the enemy's attack, restores 50 HP to all participating allies.",
+              "Badges": [
+                "Zoo"
+              ],
+              "Source": "Zoo",
+              "Acquisition": "Reward for the 31-animal Secret Zoo milestone.",
+              "EarnedAtMilestoneId": "zoo-30-animals",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-sonosheet",
+              "Title": "Sonosheet",
+              "Description": "Restores 1 extra Stamina at weekly recovery.",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Kaneshita 「鍾乳洞」 11F",
+              "EarnedAtDungeonId": "mysterious-karst-cave-cleared",
+              "EarnedAtFloor": 11,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-shiitake",
+              "Title": "Shiitake",
+              "Description": "Class change: Yume's manservant becomes Yume's manservant SF. Cannot be removed.",
+              "Badges": [
+                "Torture"
+              ],
+              "Source": "Torture",
+              "Acquisition": "Torture #5",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-room-air-freshner",
+              "Title": "Room Air Freshner",
+              "Description": "Hit +30.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Koube 「水陸両用」 after the election (Minka route only)",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-casette-recorder",
+              "Title": "Casette Recorder",
+              "Description": "All participating allies: Hit +10.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Start-of-turn event after suppressing PM; needs full control of Hanny Engineering Works first",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-kuriripu",
+              "Title": "Kuriripu",
+              "Description": "Kako Mirai equipping it learns Tenjin Matsuri: strikes first, removes 1/5 of each enemy's HP.",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Takayama Rikupechi",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-fiend-ish-pot",
+              "Title": "Fiend-ish Pot",
+              "Description": "Daimao joins on the next turn.",
+              "Badges": [
+                "Dungeon"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Shin-Koube 「メイド墓地」 12F",
+              "EarnedAtDungeonId": "maid-cemetery-cleared",
+              "EarnedAtFloor": 12,
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-calabash",
+              "Title": "Calabash",
+              "Description": "Max Luck +3.",
+              "Badges": [
+                "Torture"
+              ],
+              "Source": "Torture",
+              "Acquisition": "Torture #6",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-marimo",
+              "Title": "Marimo",
+              "Description": "Class change: a generic woman becomes a Magical Girl and her stats reset. Train her after the transformation. A glasses girl is a good choice if you want Mental Focus. Cannot be removed.",
+              "Badges": [
+                "Torture"
+              ],
+              "Source": "Torture",
+              "Acquisition": "Torture #7",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-protection-god",
+              "Title": "Protection God",
+              "Description": "Removes the character's type weakness.",
+              "Badges": [
+                "Dungeon",
+                "Either/or"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Koube 「魔界」 7F; item or Henri",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-devil",
+              "Title": "Devil",
+              "Description": "Wearer as attacker gets an extra 10% capture roll on eligible targets.",
+              "Badges": [
+                "Shop"
+              ],
+              "Source": "Shop",
+              "Acquisition": "Ikoma 「たんたん」: 3,000K (1,500K if you control the business)",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-kitty-gold-coin",
+              "Title": "Kitty Gold Coin",
+              "Description": "Income +100 for the equipped unit.",
+              "Badges": [
+                "Torture"
+              ],
+              "Source": "Torture",
+              "Acquisition": "Torture #4",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-cube",
+              "Title": "Cube",
+              "Description": "Class change: a generic man becomes Cat Costume. Cannot be removed.",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Kikuko twice after marriage",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-bossman-ball",
+              "Title": "Bossman Ball",
+              "Description": "Type advantage against all types.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Make Isuzu Imari a prostitute after full control of Hanny Engineering Works",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-yellow-bird",
+              "Title": "Yellow Bird?",
+              "Description": "Class change: a generic animal becomes Yellow Bird. Cannot be removed.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Start-of-turn event after suppressing PM; needs full control of Hanny Engineering Works first",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-rocket-engine",
+              "Title": "Rocket Engine",
+              "Description": "Law +3.",
+              "Badges": [
+                "Dungeon",
+                "Either/or"
+              ],
+              "Source": "Dungeon",
+              "Acquisition": "Kofun 「オオサカ古墳」 12F; Engine, Morita Ai or King Binonon depending on the total weeks elapsed",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-dx-mechamonkey",
+              "Title": "DX Mechamonkey",
+              "Description": "All participating allies: Attack +10.",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Kikuko after marriage",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-hanny-zippo",
+              "Title": "Hanny Zippo",
+              "Description": "Consumable: restores HP, Stamina and Luck when a hit would drop the wearer to 0 HP. Not for Yuuko or Satsu.",
+              "Badges": [
+                "Torture"
+              ],
+              "Source": "Torture",
+              "Acquisition": "Torture #1",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-secret-diary",
+              "Title": "Secret Diary",
+              "Description": "No equip needed. Shimamoto can reduce salary by 40万; one-time 100000万 yen from torturing a generic character.",
+              "Badges": [
+                "Event"
+              ],
+              "Source": "Event",
+              "Acquisition": "Panaji, 'Mystery Item On Shore' after 50+ marine creatures have come ashore",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-toilet-brush-set",
+              "Title": "Toilet Brush Set",
+              "Description": "Law +1.",
+              "Badges": [
+                "Auto"
+              ],
+              "Source": "Auto",
+              "Acquisition": "Automatic after marrying Minka",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "item-gacha-gacha",
+              "Title": "Gacha Gacha",
+              "Description": "After equipping, Kaneda Sakatarou becomes a woman (start-of-turn event).",
+              "Badges": [
+                "Talk"
+              ],
+              "Source": "Talk",
+              "Acquisition": "Talk to Rou Baisei, then a start-of-turn event",
+              "TrackEver": true,
+              "TrackCurrentPlaythrough": true
+            }
+          ],
+          "ListOptions": {
+            "ColumnTitle": "Item",
+            "FilterByCategory": true,
+            "FilterByStatus": true,
+            "Search": true
+          }
+        },
+        {
+          "Id": "migration-section-collection-global-cgs",
+          "Title": "Global CGs",
+          "Objectives": [
+            {
+              "Id": "cg-mysterious-painting",
+              "Title": "Mysterious Painting",
+              "Description": "Defeat Gunagan on floor 50 of Octopus Well to unlock this entry in CG mode. The Small Dead Bird is required to reach the last floors.",
+              "Badges": [
+                "Dungeon"
+              ],
+              "EarnedAtDungeonId": "octopus-well-cleared",
+              "EarnedAtFloor": 50,
+              "TrackEver": true
+            },
+            {
+              "Id": "cg-congratulations",
+              "Title": "Congratulations",
+              "Description": "Clear the Satsu route.",
+              "Badges": [
+                "Unlock"
+              ],
+              "MirrorsObjectiveId": "ending-satsu",
+              "TrackEver": true
+            },
+            {
+              "Id": "cg-a-billion",
+              "Title": "A Billion",
+              "Description": "Reach 100M cash during the playthrough, then clear the game. The unlock uses the highest recorded balance.",
+              "Badges": [
+                "Challenge"
+              ],
+              "TrackEver": true
+            },
+            {
+              "Id": "cg-1000-don",
+              "Title": "1000 DON",
+              "Description": "Clear the game with a power level of at least 1,000 DON.",
+              "Badges": [
+                "Challenge"
+              ],
+              "TrackEver": true
+            },
+            {
+              "Id": "cg-wife-game",
+              "Title": "Wife Game?",
+              "Description": "Unlocks on the first clear. Mark this to count a separate campaign clear.",
+              "Badges": [
+                "Unlock"
+              ],
+              "TrackEver": true,
+              "CounterLinks": [
+                {
+                  "CounterId": "daiakuji-campaign-clears",
+                  "RaisesMinimum": false
+                }
+              ]
+            },
+            {
+              "Id": "cg-penguins-song",
+              "Title": "Penguin's Song",
+              "Description": "Trigger the Late Penguin's appearance.",
+              "Badges": [
+                "Event"
+              ],
+              "TrackEver": true
+            },
+            {
+              "Id": "cg-standing",
+              "Title": "Standing CGs",
+              "Description": "Clear the Satsu route.",
+              "Badges": [
+                "Unlock"
+              ],
+              "MirrorsObjectiveId": "ending-satsu",
+              "TrackEver": true
+            },
+            {
+              "Id": "cg-survey",
+              "Title": "Survey",
+              "Description": "The original online survey has closed.",
+              "Badges": [
+                "Unavailable"
+              ],
+              "IsInformation": true
+            },
+            {
+              "Id": "cg-unfinished-collection",
+              "Title": "Unfinished Collection",
+              "Description": "Follows the numbered images. Mark it here if the gallery is unlocked and you don't remember which image you saw.",
+              "Badges": [
+                "Challenge"
+              ],
+              "TrackEver": true
+            },
+            {
+              "Id": "cg-joke-box",
+              "Title": "Joke Box",
+              "Description": "Visit the Hanny Building in Umeda a second time and finish the event to receive the Joke Box.",
+              "Badges": [
+                "Event"
+              ],
+              "TrackEver": true
+            }
+          ],
+          "ColumnHeading": "CG",
+          "ShowEverCountAsTotal": true
+        },
+        {
+          "Id": "migration-section-collection-unfinished-collection",
+          "Title": "Unfinished Collection",
+          "Objectives": [
+            {
+              "Id": "cg-unfinished-01",
+              "Title": "No. 1",
+              "TrackEver": true,
+              "Description": "For example, Akuji dies or loses to the Punishment Police.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-02",
+              "Title": "No. 2",
+              "TrackEver": true,
+              "Description": "For example, Akuji loses his heroine or Ippatsu takes his wife.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-03",
+              "Title": "No. 3",
+              "TrackEver": true,
+              "Description": "Bankruptcy, or losing headquarters or disbanding without Satsu in the roster.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-04",
+              "Title": "No. 4",
+              "TrackEver": true,
+              "Description": "Lose headquarters or disband with Satsu in the roster.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-05",
+              "Title": "No. 5",
+              "TrackEver": true,
+              "Description": "The reactor explodes, or a new type of bomb is dropped.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-06",
+              "Title": "No. 6",
+              "TrackEver": true,
+              "Description": "Run out of time at Eden and lose to the Wimean Army.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-07",
+              "Title": "No. 7",
+              "TrackEver": true,
+              "Description": "Take too long, or trigger the Game Over for losing Takega Satsu or Priscilla.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-08",
+              "Title": "No. 8",
+              "TrackEver": true,
+              "Description": "Get the Game Over where Akuji goes to live with Minka.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-09",
+              "Title": "No. 9",
+              "TrackEver": true,
+              "Description": "Dedicate everything to Nakogami-sama.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            },
+            {
+              "Id": "cg-unfinished-10",
+              "Title": "No. 10",
+              "TrackEver": true,
+              "Description": "Get Yuuko's world-collapse Game Over.",
+              "UnlocksEverObjectiveId": "cg-unfinished-collection"
+            }
+          ],
+          "ColumnHeading": "Image",
+          "ShowEverCount": true
+        }
+      ]
+    },
+    {
+      "Id": "game-course",
+      "Title": "Game Course",
+      "Sections": [
+        {
+          "Id": "daiakuji-personal-statistics",
+          "Title": "Personal statistics",
+          "Objectives": [
+            {
+              "Id": "daiakuji-current-week",
+              "Title": "Current week",
+              "Description": "King Binonon: reach Kofun 12F on a multiple of 10 with Morita Ai's event active.",
+              "IsNumber": true,
+              "OptionalNumber": true,
+              "TrackCurrentPlaythrough": true
+            },
+            {
+              "Id": "daiakuji-highest-weekly-income",
+              "Title": "Highest weekly income",
+              "IsNumber": true,
+              "OptionalNumber": true,
+              "TrackEver": true
+            },
+            {
+              "Id": "daiakuji-victory-week",
+              "Title": "Best victory week",
+              "IsNumber": true,
+              "OptionalNumber": true,
+              "NumberRecord": {
+                "CategorySectionId": "migration-section-routes-route-endings",
+                "SetupObjectiveId": "ng-mode",
+                "CategoryLabel": "Ending",
+                "SetupLabel": "Mode"
+              },
+              "TrackEver": true
+            }
+          ]
+        },
+        {
+          "Id": "migration-section-routes-route-endings",
+          "Title": "Route endings",
+          "Objectives": [
+            {
+              "Id": "ending-true",
+              "Title": "True Route",
+              "TrackEver": true,
+              "CounterLinks": [
+                {
+                  "CounterId": "daiakuji-campaign-clears",
+                  "RaisesMinimum": true
+                }
+              ]
+            },
+            {
+              "Id": "ending-ehavilla",
+              "Title": "Ehavilla",
+              "TrackEver": true,
+              "CounterLinks": [
+                {
+                  "CounterId": "daiakuji-campaign-clears",
+                  "RaisesMinimum": true
+                }
+              ]
+            },
+            {
+              "Id": "ending-minka",
+              "Title": "Minka",
+              "TrackEver": true,
+              "CounterLinks": [
+                {
+                  "CounterId": "daiakuji-campaign-clears",
+                  "RaisesMinimum": true
+                }
+              ]
+            },
+            {
+              "Id": "ending-kikuko",
+              "Title": "Kikuko",
+              "TrackEver": true,
+              "CounterLinks": [
+                {
+                  "CounterId": "daiakuji-campaign-clears",
+                  "RaisesMinimum": true
+                }
+              ]
+            },
+            {
+              "Id": "ending-motoko",
+              "Title": "Motoko",
+              "TrackEver": true,
+              "CounterLinks": [
+                {
+                  "CounterId": "daiakuji-campaign-clears",
+                  "RaisesMinimum": true
+                }
+              ]
+            },
+            {
+              "Id": "ending-henri",
+              "Title": "Henri",
+              "TrackEver": true,
+              "CounterLinks": [
+                {
+                  "CounterId": "daiakuji-campaign-clears",
+                  "RaisesMinimum": true
+                }
+              ]
+            },
+            {
+              "Id": "ending-satsu",
+              "Title": "Satsu",
+              "TrackEver": true,
+              "CounterLinks": [
+                {
+                  "CounterId": "daiakuji-campaign-clears",
+                  "RaisesMinimum": true
+                }
+              ]
+            }
+          ],
+          "ColumnHeading": "Route",
+          "ShowEverCountAsTotal": true
+        },
+        {
+          "Id": "migration-section-setup-new-game-setup",
+          "Title": "New Game+ setup",
+          "Objectives": [
+            {
+              "Id": "daiakuji-campaign-clears",
+              "Title": "Campaign clears",
+              "IsNumber": true,
+              "TrackEver": true
+            },
+            {
+              "Id": "ng-mode",
+              "Title": "New game mode",
+              "SetupOptions": [
+                {
+                  "Id": "mix",
+                  "Title": "Mix things up",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1
+                },
+                {
+                  "Id": "no",
+                  "Title": "Standard game (No)",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1
+                },
+                {
+                  "Id": "madness",
+                  "Title": "Madness Mode",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-mode-unlocked"
+                }
+              ]
+            },
+            {
+              "Id": "ng-mode-unlocked",
+              "Title": "Madness Mode unlocked",
+              "Description": "Clear the Satsu route. Earliest unlock: 3 campaign clears.",
+              "TrackEver": true,
+              "CheckboxBesideTitle": true,
+              "MirrorsObjectiveId": "ending-satsu"
+            },
+            {
+              "Id": "ng-friends",
+              "Title": "A familiar face",
+              "SetupOptions": [
+                {
+                  "Id": "appear",
+                  "Title": "Make them appear",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1
+                },
+                {
+                  "Id": "no",
+                  "Title": "No",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1
+                }
+              ],
+              "SetupBlockedBy": {
+                "ng-mode": [
+                  "no",
+                  "madness"
+                ]
+              }
+            },
+            {
+              "Id": "ng-pirates",
+              "Title": "Girl Pirates",
+              "SetupOptions": [
+                {
+                  "Id": "face",
+                  "Title": "Face the Girl Pirates",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1
+                },
+                {
+                  "Id": "no",
+                  "Title": "No",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1
+                }
+              ],
+              "SetupBlockedBy": {
+                "ng-mode": [
+                  "no",
+                  "madness"
+                ]
+              }
+            },
+            {
+              "Id": "ng-shrine",
+              "Title": "Osaka Shrine",
+              "SetupOptions": [
+                {
+                  "Id": "haguro",
+                  "Title": "Haguro-chan",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-shrine-unlocked"
+                },
+                {
+                  "Id": "sourin",
+                  "Title": "Sourin The Pretty Boy Priest",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-shrine-unlocked"
+                }
+              ],
+              "SetupBlockedBy": {
+                "ng-mode": [
+                  "no",
+                  "madness"
+                ]
+              }
+            },
+            {
+              "Id": "ng-shrine-unlocked",
+              "Title": "Shrine choice unlocked",
+              "Description": "Clear with Kujou Sourin in your roster.",
+              "TrackEver": true,
+              "CheckboxBesideTitle": true
+            },
+            {
+              "Id": "ng-fighters",
+              "Title": "Additional fighters",
+              "SetupOptions": [
+                {
+                  "Id": "4",
+                  "Title": "4 fighters",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1
+                },
+                {
+                  "Id": "5",
+                  "Title": "5 fighters",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1
+                },
+                {
+                  "Id": "6",
+                  "Title": "6 fighters",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 2
+                },
+                {
+                  "Id": "7",
+                  "Title": "7 fighters",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 3
+                }
+              ],
+              "SetupBlockedBy": {
+                "ng-mode": [
+                  "no",
+                  "madness"
+                ]
+              }
+            },
+            {
+              "Id": "ng-satsu",
+              "Title": "Satsu's wish",
+              "SetupOptions": [
+                {
+                  "Id": "grant",
+                  "Title": "I will",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-satsu-unlocked"
+                },
+                {
+                  "Id": "no",
+                  "Title": "No",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-satsu-unlocked"
+                }
+              ],
+              "SetupBlockedBy": {
+                "ng-mode": [
+                  "no",
+                  "madness"
+                ]
+              }
+            },
+            {
+              "Id": "ng-satsu-unlocked",
+              "Title": "Satsu's wish unlocked",
+              "Description": "Clear the Ehavilla route. Earliest unlock: 2 campaign clears.",
+              "TrackEver": true,
+              "CheckboxBesideTitle": true,
+              "MirrorsObjectiveId": "ending-ehavilla"
+            },
+            {
+              "Id": "ng-heroine",
+              "Title": "Heroine",
+              "SetupOptions": [
+                {
+                  "Id": "minka",
+                  "Title": "Minka",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-heroine-unlocked"
+                },
+                {
+                  "Id": "henri",
+                  "Title": "Henri",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-heroine-unlocked"
+                }
+              ],
+              "SetupBlockedBy": {
+                "ng-mode": [
+                  "no",
+                  "madness"
+                ],
+                "ng-satsu": [
+                  "grant"
+                ]
+              }
+            },
+            {
+              "Id": "ng-heroine-unlocked",
+              "Title": "Minka / Henri choice unlocked",
+              "Description": "Clear the game with Minka's ending.",
+              "TrackEver": true,
+              "CheckboxBesideTitle": true,
+              "MirrorsObjectiveId": "ending-minka"
+            },
+            {
+              "Id": "ng-ehavilla",
+              "Title": "Ehavilla",
+              "SetupOptions": [
+                {
+                  "Id": "face",
+                  "Title": "Settle things with Ehavilla",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-ehavilla-unlocked"
+                },
+                {
+                  "Id": "no",
+                  "Title": "No",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-ehavilla-unlocked"
+                }
+              ],
+              "SetupBlockedBy": {
+                "ng-mode": [
+                  "no",
+                  "madness"
+                ],
+                "ng-satsu": [
+                  "grant"
+                ]
+              }
+            },
+            {
+              "Id": "ng-ehavilla-unlocked",
+              "Title": "Face Ehavilla unlocked",
+              "Description": "Clear with Yume in your roster.",
+              "TrackEver": true,
+              "CheckboxBesideTitle": true
+            },
+            {
+              "Id": "ng-takayama",
+              "Title": "Takayama Group",
+              "SetupOptions": [
+                {
+                  "Id": "fight",
+                  "Title": "Fight Takayama",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-takayama-unlocked"
+                },
+                {
+                  "Id": "no",
+                  "Title": "No",
+                  "RequiredCounterId": "daiakuji-campaign-clears",
+                  "CounterMinimum": 1,
+                  "RequiresEverId": "ng-takayama-unlocked"
+                }
+              ],
+              "SetupBlockedBy": {
+                "ng-mode": [
+                  "no",
+                  "madness"
+                ],
+                "ng-satsu": [
+                  "grant"
+                ],
+                "ng-ehavilla": [
+                  "face"
+                ]
+              }
+            },
+            {
+              "Id": "ng-takayama-unlocked",
+              "Title": "Fight Takayama unlocked",
+              "Description": "Clear by week 90.",
+              "TrackEver": true,
+              "CheckboxBesideTitle": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

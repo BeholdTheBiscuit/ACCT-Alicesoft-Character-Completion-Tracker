@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -20,26 +22,53 @@ namespace AliceSoftCharacterCompletionTracker
     internal sealed class ActivationAwareMenuStrip : MenuStrip
     {
         private const int WmMouseActivate = 0x0021;
+        private const int WmLeftButtonDown = 0x0201;
         private const int MaActivate = 1;
+        private const int MaNoActivate = 3;
+        public Func<Point, bool> IsGameBackground { get; set; }
         public event EventHandler MouseActivationRequested;
+        public event EventHandler PointerPressed;
+        public event EventHandler GameBackgroundPressed;
 
         protected override void WndProc(ref Message message)
         {
             if (message.Msg == WmMouseActivate)
             {
+                if ((message.LParam.ToInt64() >> 16) == WmLeftButtonDown &&
+                    IsGameBackground?.Invoke(PointToClient(Cursor.Position)) == true)
+                {
+                    message.Result = (IntPtr)MaNoActivate;
+                    return;
+                }
                 MouseActivationRequested?.Invoke(this, EventArgs.Empty);
                 message.Result = (IntPtr)MaActivate;
                 return;
             }
 
+            if (message.Msg == WmLeftButtonDown)
+            {
+                long location = message.LParam.ToInt64();
+                var point = new Point(unchecked((short)location), unchecked((short)(location >> 16)));
+                if (IsGameBackground?.Invoke(point) == true)
+                {
+                    GameBackgroundPressed?.Invoke(this, EventArgs.Empty);
+                    return;
+                }
+                PointerPressed?.Invoke(this, EventArgs.Empty);
+            }
             base.WndProc(ref message);
         }
     }
 
-    public partial class Form1 : Form
+    public partial class Form1 : AcctWindow
     {
         private class ScrollableFlowPanel : FlowLayoutPanel
         {
+            public bool SuppressFocusScroll { get; set; }
+
+            protected override Point ScrollToControl(Control activeControl) =>
+                SuppressFocusScroll ? AutoScrollPosition : base.ScrollToControl(activeControl);
+
             protected override CreateParams CreateParams
             {
                 get
@@ -55,6 +84,32 @@ namespace AliceSoftCharacterCompletionTracker
             private ProgressScrollBar bar;
             private ProgressScrollBar horizontalBar;
             private Control scrollAnchor;
+            private bool resizingViewport;
+
+            public ProgressScrollBar VerticalBar => bar;
+
+            public void ResizeViewport(Action resize)
+            {
+                var previousPosition = AutoScrollPosition;
+                bool previousSuppression = SuppressFocusScroll;
+                SuppressFocusScroll = true;
+                resizingViewport = true;
+                try
+                {
+                    resize();
+                    var position = new Point(
+                        Math.Min(-previousPosition.X, Math.Max(0, DisplayRectangle.Width + Padding.Horizontal - ClientSize.Width)),
+                        Math.Min(-previousPosition.Y, Math.Max(0, DisplayRectangle.Height + Padding.Vertical - ClientSize.Height)));
+                    if (AutoScrollPosition != new Point(-position.X, -position.Y))
+                        AutoScrollPosition = position;
+                }
+                finally
+                {
+                    resizingViewport = false;
+                    SuppressFocusScroll = previousSuppression;
+                    SyncBar(this, EventArgs.Empty);
+                }
+            }
 
             public void InstallScrollBar(Action moved = null)
             {
@@ -75,14 +130,16 @@ namespace AliceSoftCharacterCompletionTracker
 
             private void SyncBar(object sender, EventArgs args)
             {
-                bar.Sync();
-                horizontalBar.Sync();
+                if (resizingViewport) return;
+                bar?.Sync();
+                horizontalBar?.Sync();
             }
 
             private void SyncPosition(object sender, EventArgs args)
             {
-                bar.UpdateThumb();
-                horizontalBar.UpdateThumb();
+                if (resizingViewport) return;
+                bar?.UpdateThumb();
+                horizontalBar?.UpdateThumb();
             }
 
             private void UpdateScrollAnchor(object sender, EventArgs args)
@@ -102,6 +159,26 @@ namespace AliceSoftCharacterCompletionTracker
 
         private sealed class CompositedDetailsPanel : ScrollableFlowPanel
         {
+            public Action ReflowContent { get; set; }
+
+            protected override void SetBoundsCore(int x, int y, int width, int height, BoundsSpecified specified)
+            {
+                // Windows can paint the native gutter directly during a resize.
+                // Clip before shrinking and expand only after the new client area exists.
+                bool clip = VerticalBar?.DragSurfaceActive == true;
+                if (clip && width < Width)
+                    Region = new Region(new Rectangle(0, 0, Math.Max(0, width - (Width - ClientSize.Width)), ClientSize.Height));
+                base.SetBoundsCore(x, y, width, height, specified);
+                if (clip) Region = new Region(ClientRectangle);
+            }
+
+            protected override void OnSizeChanged(EventArgs e)
+            {
+                // Fit the profile to the new width before WinForms measures its scroll range.
+                ReflowContent?.Invoke();
+                base.OnSizeChanged(e);
+            }
+
             protected override CreateParams CreateParams
             {
                 get
@@ -166,6 +243,8 @@ namespace AliceSoftCharacterCompletionTracker
             public object ShowSkillsOnCharacterCard { get; set; }
             public object TooltipFontFamily { get; set; }
             public object TooltipFontPath { get; set; }
+            public string InterfaceFontFamily { get; set; }
+            public string InterfaceFontPath { get; set; }
             public object AffiliationFieldKey { get; set; }
             public Dictionary<string, Dictionary<string, string>> AffiliationFilterLabels { get; set; }
             public Dictionary<string, Dictionary<string, string>> SectionLabels { get; set; }
@@ -190,7 +269,7 @@ namespace AliceSoftCharacterCompletionTracker
             public bool ShowTrueValue { get; set; } = true;
         }
 
-        private sealed class DarkerMenuColorTable : ProfessionalColorTable
+        internal sealed class DarkerMenuColorTable : ProfessionalColorTable
         {
             public override Color MenuStripGradientBegin { get { return Color.FromArgb(216, 222, 228); } }
             public override Color MenuStripGradientEnd { get { return Color.FromArgb(216, 222, 228); } }
@@ -252,7 +331,7 @@ namespace AliceSoftCharacterCompletionTracker
         }
 
         // Paint a compact rounded indicator while retaining normal CheckBox input and accessibility.
-        private sealed class ModernCheckBox : CheckBox
+        internal sealed class ModernCheckBox : CheckBox
         {
             private bool isHovered;
             public Func<bool> UseDarkPalette { get; set; }
@@ -307,10 +386,12 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 OnPaintBackground(e);
                 const int boxSize = 14;
-                int boxTop = TextAlign == ContentAlignment.TopLeft
+                bool centeredIndicator = Text.Length == 0 && CheckAlign == ContentAlignment.MiddleCenter;
+                int boxLeft = centeredIndicator ? (Width - boxSize) / 2 : 2;
+                int boxTop = centeredIndicator ? (Height - boxSize) / 2 : TextAlign == ContentAlignment.TopLeft
                     ? 0
                     : Math.Max(1, (Math.Min(Height, 24) - boxSize) / 2 - 1);
-                var box = new Rectangle(2, boxTop, boxSize, boxSize);
+                var box = new Rectangle(boxLeft, boxTop, boxSize, boxSize);
                 Color indicator = Color.FromArgb(57, 151, 105);
                 bool dark = UseDarkPalette?.Invoke() == true;
                 Color disabledFill = dark ? Color.FromArgb(40, 47, 57) : Color.FromArgb(241, 243, 245);
@@ -334,7 +415,8 @@ namespace AliceSoftCharacterCompletionTracker
                         tick.EndCap = System.Drawing.Drawing2D.LineCap.Round;
                         e.Graphics.DrawLines(tick, new[]
                         {
-                            new Point(5, boxTop + 7), new Point(8, boxTop + 10), new Point(13, boxTop + 4)
+                            new Point(boxLeft + 3, boxTop + 7), new Point(boxLeft + 6, boxTop + 10),
+                            new Point(boxLeft + 11, boxTop + 4)
                         });
                     }
                 }
@@ -363,10 +445,54 @@ namespace AliceSoftCharacterCompletionTracker
         }
 
 
-        private sealed class SingleClickButton : Button
+        internal class SingleClickButton : Button
         {
+            private const int CaptionHorizontalInset = 4;
+
             public bool SingleLineCaption { get; set; }
+            public bool WrapCaption { get; set; }
+            public bool AllowTwoLineCaption { get; set; }
+            public int CaptionVerticalInset { get; set; } = 2;
             public bool DrawDropDownArrow { get; set; }
+            public bool DrawCaptionBorder { get; set; } = true;
+
+            public int MeasureCaptionWidth(string caption)
+            {
+                int textWidth = TextRenderer.MeasureText(caption, Font, Size.Empty,
+                    TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width;
+                return textWidth + 2 * CaptionHorizontalInset + (DrawDropDownArrow ? Padding.Right : 0);
+            }
+
+            private const TextFormatFlags WrappedCaptionFlags = TextFormatFlags.WordBreak | TextFormatFlags.HorizontalCenter |
+                TextFormatFlags.NoPrefix | TextFormatFlags.TextBoxControl;
+
+            public int MeasureCaptionHeight(int width)
+            {
+                int textWidth = Math.Max(1, width - 2 * CaptionHorizontalInset);
+                return TextRenderer.MeasureText(Text, Font, new Size(textWidth, int.MaxValue), WrappedCaptionFlags).Height;
+            }
+
+            public bool TryGetTwoLineCaption(out string firstLine, out string secondLine)
+            {
+                firstLine = secondLine = null;
+                return Height - 2 * CaptionVerticalInset >= 2 * Font.Height &&
+                    TrySplitCaption(Width, out firstLine, out secondLine);
+            }
+
+            public bool TrySplitCaption(int width, out string firstLine, out string secondLine)
+            {
+                firstLine = secondLine = null;
+                if (!AllowTwoLineCaption || MeasureCaptionWidth(Text) <= width)
+                    return false;
+
+                string[] words = Text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+                if (words.Length != 2 || MeasureCaptionWidth(words[0]) > width || MeasureCaptionWidth(words[1]) > width)
+                    return false;
+
+                firstLine = words[0];
+                secondLine = words[1];
+                return true;
+            }
 
             protected override void WndProc(ref Message message)
             {
@@ -388,10 +514,11 @@ namespace AliceSoftCharacterCompletionTracker
                     : hovered ? FlatAppearance.MouseOverBackColor : BackColor;
                 using (var brush = new SolidBrush(background))
                     e.Graphics.FillRectangle(brush, ClientRectangle);
-                using (var outline = new Pen(FlatAppearance.BorderColor))
-                    e.Graphics.DrawRectangle(outline, 0, 0, Width - 1, Height - 1);
+                if (DrawCaptionBorder)
+                    using (var outline = new Pen(FlatAppearance.BorderColor))
+                        e.Graphics.DrawRectangle(outline, 0, 0, Width - 1, Height - 1);
 
-                var textBounds = Rectangle.Inflate(ClientRectangle, -4, -2);
+                var textBounds = Rectangle.Inflate(ClientRectangle, -CaptionHorizontalInset, -CaptionVerticalInset);
                 Color ink = Enabled ? ForeColor : (BackColor.GetBrightness() < .35f ? Color.FromArgb(163, 177, 195) : SystemColors.GrayText);
                 if (DrawDropDownArrow)
                 {
@@ -399,10 +526,30 @@ namespace AliceSoftCharacterCompletionTracker
                     textBounds.Offset(0, -1);
                     DrawArrow(e.Graphics, ink);
                 }
-                TextRenderer.DrawText(e.Graphics, Text, Font, textBounds, ink,
-                    TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix |
-                    (DrawDropDownArrow ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter) |
-                    TextFormatFlags.VerticalCenter | TextFormatFlags.PreserveGraphicsClipping);
+                if (WrapCaption)
+                {
+                    int textHeight = MeasureCaptionHeight(Width);
+                    textBounds.Y = Math.Max(2, (Height - textHeight) / 2);
+                    textBounds.Height = Math.Max(1, Height - textBounds.Y - 2);
+                    TextRenderer.DrawText(e.Graphics, Text, Font, textBounds, ink,
+                        WrappedCaptionFlags | TextFormatFlags.PreserveGraphicsClipping);
+                }
+                else
+                {
+                    TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix |
+                        (DrawDropDownArrow || TextAlign == ContentAlignment.MiddleLeft ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter) |
+                        TextFormatFlags.VerticalCenter | TextFormatFlags.PreserveGraphicsClipping;
+                    if (TryGetTwoLineCaption(out string firstLine, out string secondLine))
+                    {
+                        textBounds.Y += (textBounds.Height - 2 * Font.Height) / 2;
+                        textBounds.Height = Font.Height;
+                        TextRenderer.DrawText(e.Graphics, firstLine, Font, textBounds, ink, flags);
+                        textBounds.Offset(0, Font.Height);
+                        TextRenderer.DrawText(e.Graphics, secondLine, Font, textBounds, ink, flags);
+                    }
+                    else
+                        TextRenderer.DrawText(e.Graphics, Text, Font, textBounds, ink, flags);
+                }
 
                 if (Focused && ShowFocusCues)
                     ControlPaint.DrawFocusRectangle(e.Graphics, Rectangle.Inflate(ClientRectangle, -3, -3),
@@ -445,6 +592,8 @@ namespace AliceSoftCharacterCompletionTracker
 
             private ProgressScrollBar scrollBar;
 
+            public bool AllowDoubleClick { get; set; }
+
             public void InstallScrollBar()
             {
                 if (SystemInformation.HighContrast) return;
@@ -479,7 +628,7 @@ namespace AliceSoftCharacterCompletionTracker
                     message.Result = IntPtr.Zero;
                     return;
                 }
-                if (message.Msg == 0x0203) message.Msg = 0x0201;
+                if (message.Msg == 0x0203 && !AllowDoubleClick) message.Msg = 0x0201;
                 base.WndProc(ref message);
                 switch (message.Msg)
                 {
@@ -513,7 +662,6 @@ namespace AliceSoftCharacterCompletionTracker
                     ControlStyles.SupportsTransparentBackColor, true);
                 SetStyle(ControlStyles.Selectable, false);
                 BackColor = Color.Transparent;
-                AccessibleName = "Show alternate name information";
                 AccessibleRole = AccessibleRole.PushButton;
             }
 
@@ -578,9 +726,9 @@ namespace AliceSoftCharacterCompletionTracker
                     float diameter = Math.Min(Height - 4, Width - 8);
                     var circle = new RectangleF((Width - diameter) / 2f, (Height - diameter) / 2f, diameter, diameter);
                     using (var brush = new SolidBrush(Color.FromArgb(49, 112, 181))) graphics.FillEllipse(brush, circle);
-                    using (var font = new Font(Font.FontFamily, 9f, FontStyle.Bold))
-                        TextRenderer.DrawText(graphics, "i", font, Rectangle.Round(circle), Color.White,
-                            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                    var fonts = (FindForm() as Form1)?.interfaceFonts ?? ProfileFonts.Default;
+                    TextRenderer.DrawText(graphics, "i", fonts.Get(9f, FontStyle.Bold), Rectangle.Round(circle), Color.White,
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
                 }
             }
 
@@ -655,7 +803,12 @@ namespace AliceSoftCharacterCompletionTracker
 
             protected override void OnPaint(PaintEventArgs e)
             {
-                base.OnPaint(e);
+                var caption = new Rectangle(Padding.Left, Padding.Top,
+                    ClientSize.Width - Padding.Horizontal, ClientSize.Height - Padding.Vertical);
+                if (caption.Width > 0 && caption.Height > 0)
+                    TextRenderer.DrawText(e.Graphics, Text, Font, caption, ForeColor,
+                        TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter |
+                        TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
 
                 if (VisualState == CompletionVisualState.NotStarted && Width > 1 && Height > 1)
                 {
@@ -709,8 +862,34 @@ namespace AliceSoftCharacterCompletionTracker
         private static extern bool RedrawWindow(IntPtr hWnd, IntPtr updateRectangle, IntPtr updateRegion, uint flags);
 
         private const int WM_SETREDRAW = 0x000B;
-        private const uint RDW_INVALIDATE = 0x0001, RDW_ERASE = 0x0004, RDW_ALLCHILDREN = 0x0080,
+        private const uint RDW_INVALIDATE = 0x0001, RDW_ERASE = 0x0004, RDW_NOERASE = 0x0020, RDW_ALLCHILDREN = 0x0080,
             RDW_UPDATENOW = 0x0100, RDW_FRAME = 0x0400;
+
+        internal static void RedrawAfterUpdate(Control container, Action update)
+        {
+            if (!container.IsHandleCreated || !IsWindowVisible(container.Handle))
+            {
+                update();
+                return;
+            }
+
+            IntPtr handle = container.Handle;
+            SendWindowMessage(handle, WM_SETREDRAW, IntPtr.Zero, IntPtr.Zero);
+            try
+            {
+                update();
+            }
+            finally
+            {
+                if (container.IsHandleCreated && container.Handle == handle)
+                {
+                    SendWindowMessage(handle, WM_SETREDRAW, (IntPtr)1, IntPtr.Zero);
+                    RedrawWindow(handle, IntPtr.Zero, IntPtr.Zero,
+                        RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN);
+                }
+            }
+        }
+
         private const int EM_SETCUEBANNER = 0x1501;
         private List<Character> allCharacters = new List<Character>();
         private Character selectedCharacter = null;
@@ -740,6 +919,7 @@ namespace AliceSoftCharacterCompletionTracker
         private Image customAlternateNameIcon;
         private bool showSkillsOnCharacterCard = true;
         private string tooltipFontFamily;
+        private ProfileFonts interfaceFonts = ProfileFonts.Default;
         private string tooltipFontPath;
         private List<string> affiliationGroups = new List<string>();
         private List<string> availableRoutes = new List<string>();
@@ -782,6 +962,9 @@ namespace AliceSoftCharacterCompletionTracker
         private string charactersDatabasePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GameData", "DaiAkuji", "characters.json");
         private string customGameDatabasePath;
         private string activeGameId = "daiakuji";
+        private GameProgressForm gameProgressForm;
+        private readonly Dictionary<string, List<GameProgressForm.ProfileRewardState>> linkedRecruitments =
+            new Dictionary<string, List<GameProgressForm.ProfileRewardState>>(StringComparer.OrdinalIgnoreCase);
         private string uiLanguage = "en";
         private bool alphabeticalGallerySort;
         private ToolStripMenuItem languageMenuItem;
@@ -796,6 +979,8 @@ namespace AliceSoftCharacterCompletionTracker
         private ToolStripMenuItem progressOverlayMenu;
         private ToolStripMenuItem progressOverlayCombinationMenu;
         private ToolStripMenuItem hideProgressOverlaysItem;
+        private ToolStripMenuItem dimAutomaticallySortedItem;
+        private ToolStripMenuItem dimManuallySortedItem;
         private bool hideProgressOverlays;
         private ToolStripMenuItem affiliationSortMenuItem;
         private ToolStripMenuItem alphabeticalSortMenuItem;
@@ -812,7 +997,6 @@ namespace AliceSoftCharacterCompletionTracker
         private sealed class SearchFocusReleaseMessageFilter : IMessageFilter
         {
             private const int WmLeftButtonDown = 0x0201;
-            private const int WmLeftButtonDoubleClick = 0x0203;
             private const int WmRightButtonDown = 0x0204;
             private const int WmMiddleButtonDown = 0x0207;
             private readonly Func<bool> isSearchFocused;
@@ -879,12 +1063,13 @@ namespace AliceSoftCharacterCompletionTracker
                 return true;
             }
         }
-        private sealed class PopupOutsideClickMessageFilter : IMessageFilter
+        internal sealed class PopupOutsideClickMessageFilter : IMessageFilter
         {
             private const int WmLeftButtonDown = 0x0201;
             private const int WmLeftButtonDoubleClick = 0x0203;
             private const int WmRightButtonDown = 0x0204;
             private const int WmMiddleButtonDown = 0x0207;
+            private const int WmMouseWheel = 0x020A;
             private const int WmMouseActivate = 0x0021;
             private readonly Func<bool> isPopupVisible;
             private readonly Func<Rectangle> getPopupBounds;
@@ -892,10 +1077,12 @@ namespace AliceSoftCharacterCompletionTracker
             private readonly Func<Rectangle> getMenuBarBounds;
             private readonly Action closePopup;
             private readonly Action<IntPtr> handleOwnerClick;
+            private readonly bool closeOnOutsideWheel;
 
             public PopupOutsideClickMessageFilter(Func<bool> isPopupVisible,
                 Func<Rectangle> getPopupBounds, Func<IntPtr, bool> isOwnerHit,
-                Func<Rectangle> getMenuBarBounds, Action closePopup, Action<IntPtr> handleOwnerClick)
+                Func<Rectangle> getMenuBarBounds, Action closePopup, Action<IntPtr> handleOwnerClick,
+                bool closeOnOutsideWheel = false)
             {
                 this.isPopupVisible = isPopupVisible;
                 this.getPopupBounds = getPopupBounds;
@@ -903,6 +1090,7 @@ namespace AliceSoftCharacterCompletionTracker
                 this.getMenuBarBounds = getMenuBarBounds;
                 this.closePopup = closePopup;
                 this.handleOwnerClick = handleOwnerClick;
+                this.closeOnOutsideWheel = closeOnOutsideWheel;
             }
 
             public bool PreFilterMessage(ref Message message)
@@ -918,6 +1106,12 @@ namespace AliceSoftCharacterCompletionTracker
                 }
 
                 if (!isPopupVisible()) return false;
+
+                if (closeOnOutsideWheel && message.Msg == WmMouseWheel && !getPopupBounds().Contains(mousePosition))
+                {
+                    closePopup();
+                    return false;
+                }
 
                 if ((message.Msg == WmMouseActivate || message.Msg == WmLeftButtonDown) &&
                     getMenuBarBounds().Contains(mousePosition) && !isOwnerHit(message.HWnd))
@@ -969,13 +1163,19 @@ namespace AliceSoftCharacterCompletionTracker
         }
 
         private readonly GameDataValidator gameDataValidator;
+        internal const int MinimumDetailsPanelWidth = 228;
+        private const int CharacterHeaderHeight = 190;
+        private const int DefaultCompletionActionsHeight = 34;
 
         public Form1()
         {
             gameDataValidator = new GameDataValidator(T);
             InitializeComponent();
+            ClientSize = new Size(ClientSize.Width, ClientSize.Height + CaptionHeight);
+            Icon = new Icon(typeof(Form1), "Program.ico");
             InstallThemeMenu();
-            MinimumSize = new Size(Width - ClientSize.Width + panel1.Width + 228, MinimumSize.Height);
+            MinimumSize = new Size(Width - ClientSize.Width + panel1.Width + MinimumDetailsPanelWidth, MinimumSize.Height);
+            UpdateMinimumMainWindowHeight();
             profileFieldsResizeTimer.Tick += (sender, args) =>
             {
                 profileFieldsResizeTimer.Stop();
@@ -990,7 +1190,6 @@ namespace AliceSoftCharacterCompletionTracker
             Disposed += (sender, args) =>
             {
                 profileFieldsResizeTimer.Dispose();
-                profileFieldFont?.Dispose();
             };
             uiToolTip = new ThemeToolTip
             {
@@ -1012,6 +1211,7 @@ namespace AliceSoftCharacterCompletionTracker
                 ShowAlternateNamePopup);
             Application.AddMessageFilter(alternateNameButtonClickFilter);
             InitializeAnchorMode();
+            InitializeLinkedCheckboxOption();
             InitializeProgressReset();
             KeyPreview = true;
             KeyDown += Form1_KeyDown;
@@ -1026,6 +1226,7 @@ namespace AliceSoftCharacterCompletionTracker
             CreateSortingMenu();
             CreateMarkerLayoutMenu();
             CreateProgressOverlayMenu();
+            InitializeGalleryColumnControls();
             AttachAffiliationPopupDismissalHandlers(AppMenuStrip.Items);
             AppMenuStrip.MenuActivate += CloseAffiliationPopupOnMenuActivation;
             AppMenuStrip.MouseDown += CloseAffiliationPopupOnMenuStripMouseDown;
@@ -1056,7 +1257,7 @@ namespace AliceSoftCharacterCompletionTracker
             AffiliationFilterButton.KeyDown += AffiliationFilterButton_KeyDown;
             LocationChanged += Form1_LocationChanged;
             SizeChanged += Form1_SizeChanged;
-            FlowLayoutPanelDetails.SizeChanged += FlowLayoutPanelDetails_SizeChanged;
+            FlowLayoutPanelDetails.ReflowContent = ReflowDetailsContent;
             FormClosed += Form1_FormClosed;
         }
 
@@ -1066,7 +1267,7 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 Location = TextBoxSearch.Location,
                 Size = new Size(TextBoxSearch.Width, 24),
-                Anchor = TextBoxSearch.Anchor
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
             };
             galleryCountLabel = new Label
             {
@@ -1091,6 +1292,7 @@ namespace AliceSoftCharacterCompletionTracker
             TextBoxSearch.RightToLeft = RightToLeft.No;
             TextBoxSearch.Dock = DockStyle.Fill;
             borderPanel.Controls.Add(TextBoxSearch);
+            borderPanel.MouseDown += (sender, args) => TextBoxSearch.Focus();
             borderPanel.Paint += (sender, args) =>
             {
                 using (var border = new Pen(darkTheme ? DarkControlBorder : Color.FromArgb(213, 222, 226)))
@@ -1098,6 +1300,7 @@ namespace AliceSoftCharacterCompletionTracker
             };
             searchRow.Controls.Add(borderPanel);
             searchRow.Controls.Add(galleryCountLabel);
+            searchRow.SizeChanged += (sender, args) => searchRow.Invalidate(true);
             panel1.Controls.Add(searchRow);
             searchRow.BringToFront();
             return searchRow;
@@ -1127,10 +1330,12 @@ namespace AliceSoftCharacterCompletionTracker
             };
             header.Paint += MainContentPanel_Paint;
             panel1.Controls.Add(header);
+            PanelStatusFilter.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             header.Controls.AddRange(new Control[]
             {
                 PanelStatusFilter, searchRow, AffiliationFilterButton, MetadataFilterButton, routeFilterButton
             });
+            PanelStatusFilter.SizeChanged += (sender, args) => UpdateGalleryFilterLayout();
             header.BringToFront();
         }
 
@@ -1149,6 +1354,7 @@ namespace AliceSoftCharacterCompletionTracker
                 TextAlign = ContentAlignment.MiddleLeft
             };
             routeFilterButton.TabStop = false;
+            routeFilterButton.AutoEllipsis = true;
             routeFilterButton.FlatStyle = FlatStyle.Flat;
             routeFilterButton.FlatAppearance.BorderSize = 1;
             routeFilterButton.FlatAppearance.BorderColor = Color.FromArgb(213, 222, 226);
@@ -1210,6 +1416,7 @@ namespace AliceSoftCharacterCompletionTracker
             AffiliationFilterButton.BackColor = Color.White;
             AffiliationFilterButton.ForeColor = Color.FromArgb(48, 60, 66);
             AffiliationFilterButton.TextAlign = ContentAlignment.MiddleLeft;
+            AffiliationFilterButton.AutoEllipsis = true;
             AffiliationFilterButton.UseVisualStyleBackColor = false;
 
             MetadataFilterButton.FlatStyle = FlatStyle.Flat;
@@ -1220,21 +1427,25 @@ namespace AliceSoftCharacterCompletionTracker
             MetadataFilterButton.BackColor = Color.White;
             MetadataFilterButton.ForeColor = Color.FromArgb(48, 60, 66);
             MetadataFilterButton.TextAlign = ContentAlignment.MiddleLeft;
+            MetadataFilterButton.AutoEllipsis = true;
             MetadataFilterButton.UseVisualStyleBackColor = false;
         }
 
+        private Color MainPanelDividerColor => darkTheme ? Color.FromArgb(60, 69, 82) : Color.FromArgb(213, 222, 226);
+
         private void Panel2_Paint(object sender, PaintEventArgs e)
         {
-            using (var divider = new Pen(darkTheme ? Color.FromArgb(60, 69, 82) : Color.FromArgb(213, 222, 226), 1f))
+            using (var divider = new Pen(MainPanelDividerColor))
             {
-                e.Graphics.DrawLine(divider, 0, 0, 0, Panel2.ClientSize.Height);
+                if (Panel2.Parent != anchorRightWindow)
+                    e.Graphics.DrawLine(divider, 0, 0, 0, Panel2.ClientSize.Height);
                 e.Graphics.DrawLine(divider, 0, 0, Panel2.ClientSize.Width, 0);
             }
         }
 
         private void MainContentPanel_Paint(object sender, PaintEventArgs e)
         {
-            using (var divider = new Pen(darkTheme ? Color.FromArgb(60, 69, 82) : Color.FromArgb(213, 222, 226), 1f))
+            using (var divider = new Pen(MainPanelDividerColor))
                 e.Graphics.DrawLine(divider, 0, 0, panel1.ClientSize.Width, 0);
         }
 
@@ -1242,6 +1453,7 @@ namespace AliceSoftCharacterCompletionTracker
         {
             LoadGameSelection();
             ApplyTheme();
+            ApplyMainCaptionTheme();
             ApplyUiLanguage();
             if (!gameDataValidator.TryReadCharacterDatabase(charactersDatabasePath, out List<Character> startupCharacters, out string startupError))
             {
@@ -1281,6 +1493,8 @@ namespace AliceSoftCharacterCompletionTracker
 
             // 4. Load saved user progress from the portable data folder.
             LoadProgress();
+            InitializeSharedChecklistSteps();
+            LoadGameProgressRecruitment();
             ApplyNoCharacterClearDefaults();
             LoadSectionStates();
 
@@ -1293,13 +1507,23 @@ namespace AliceSoftCharacterCompletionTracker
             GameCustomMenuItem.Click += GameCustomMenuItem_Click;
             OpenDataFolderMenuItem.Click += OpenDataFolderMenuItem_Click;
             OpenProgressFolderMenuItem.Click += OpenProgressFolderMenuItem_Click;
+            GameProgressMenuItem.Click += GameProgressMenuItem_Click;
             ValidateJsonFilesMenuItem.Click += ValidateJsonFilesMenuItem_Click;
             ThumbnailGuideMenuItem.Click += ThumbnailGuideMenuItem_Click;
             CustomGameGuideMenuItem.Click += CustomGameGuideMenuItem_Click;
+            ChangelogMenuItem.Click += ChangelogMenuItem_Click;
             AboutMenuItem.Click += AboutMenuItem_Click;
             UpdateGameMenuState();
 
             // 6. Fill the gallery using the loaded data and active filters.
+            if (mainGalleryWidthAboveMinimum.HasValue)
+            {
+                // Set the saved width before the first tile layout so startup needs only one pass.
+                galleryColumnCount = mainGalleryColumnsForWidth;
+                preferredAnchorGalleryWidth = GalleryWidthFromPreference(anchorGalleryWidthAboveMinimum);
+                ApplyMainGalleryWidth(ConstrainMainGalleryWidth(GalleryWidthFromPreference(mainGalleryWidthAboveMinimum)));
+                UpdateAnchorGalleryColumnAvailability();
+            }
             RefreshCharacterGallery();
             ActiveControl = FlowLayoutPanelCharacterGallery;
         }
@@ -1320,6 +1544,15 @@ namespace AliceSoftCharacterCompletionTracker
                     uiLanguage = savedLanguage;
                 if (settings != null && settings.TryGetValue("GallerySortMode", out string sortMode))
                     alphabeticalGallerySort = string.Equals(sortMode, "alphabetical", StringComparison.OrdinalIgnoreCase);
+                if (settings != null && settings.TryGetValue("MainGalleryWidthAboveMinimum", out string savedGalleryWidth)
+                    && int.TryParse(savedGalleryWidth, NumberStyles.None, CultureInfo.InvariantCulture, out int widthAboveMinimum)
+                    && settings.TryGetValue("MainGalleryColumnsForWidth", out string savedGalleryColumns)
+                    && int.TryParse(savedGalleryColumns, NumberStyles.None, CultureInfo.InvariantCulture, out int columns)
+                    && columns >= 2 && columns <= 4)
+                {
+                    mainGalleryWidthAboveMinimum = widthAboveMinimum;
+                    mainGalleryColumnsForWidth = columns;
+                }
                 if (settings != null && settings.TryGetValue("SmartSorting", out string savedSmartSorting)
                     && bool.TryParse(savedSmartSorting, out bool enabled))
                     smartSortingEnabled = enabled;
@@ -1343,6 +1576,10 @@ namespace AliceSoftCharacterCompletionTracker
                 if (settings != null && settings.TryGetValue("HideProgressOverlays", out string savedOverlayVisibility)
                     && bool.TryParse(savedOverlayVisibility, out bool hidden))
                     hideProgressOverlays = hidden;
+                if (settings != null && settings.TryGetValue("PauseLinkedCheckboxUpdates", out string savedLinkedUpdates)
+                    && bool.TryParse(savedLinkedUpdates, out bool pauseLinkedUpdates))
+                    pauseLinkedCheckboxUpdates = pauseLinkedUpdates;
+                if (settings != null) LoadAutomaticBottomSettings(settings);
                 string savedGame = null;
                 if (settings != null && settings.TryGetValue("ActiveGame", out savedGame)
                     && (savedGame == "daiakuji" || savedGame == "daibanchou" || savedGame == "daiteikoku" || savedGame == "sengokurance"))
@@ -1361,7 +1598,7 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not load the saved game selection: " + ex.Message, "Game Selection", MessageBoxIcon.Warning);
+                ShowErrorDialog(T("Could not load the saved game selection:") + " " + ex.Message, T("Game Selection"), MessageBoxIcon.Warning);
             }
         }
 
@@ -1518,6 +1755,7 @@ namespace AliceSoftCharacterCompletionTracker
             };
             sortingMenuItem.DropDownItems.Add(new ToolStripSeparator());
             sortingMenuItem.DropDownItems.Add(smartSortingMenuItem);
+            CreateAutomaticBottomMenu();
             affiliationHeadersMenuItem = new ToolStripMenuItem();
             affiliationHeadersMenuItem.Click += (sender, e) =>
             {
@@ -1568,6 +1806,9 @@ namespace AliceSoftCharacterCompletionTracker
             if (galleryMarkerLayout == layout) return;
             galleryMarkerLayout = layout;
             UpdateMarkerLayoutMenu();
+            UpdateProgressOverlayMenu();
+            UpdateStatusFilterAppearance();
+            UpdateCompletionButtonState(selectedCharacter);
             RefreshCharacterGallery();
             SaveGameSelection();
         }
@@ -1602,6 +1843,19 @@ namespace AliceSoftCharacterCompletionTracker
                 SaveGameSelection();
             };
             progressOverlayMenu.DropDownItems.Add(new ToolStripSeparator());
+            dimAutomaticallySortedItem = new ToolStripMenuItem { CheckOnClick = true };
+            dimManuallySortedItem = new ToolStripMenuItem { CheckOnClick = true };
+            void ApplyDimmingOptions(object sender, EventArgs args)
+            {
+                dimAutomaticallySortedPortraits = dimAutomaticallySortedItem.Checked;
+                dimManuallySortedPortraits = dimManuallySortedItem.Checked;
+                UpdateCharacterGalleryAfterProgressChange(refreshTileImages: false);
+                SaveGameSelection();
+            }
+            dimAutomaticallySortedItem.Click += ApplyDimmingOptions;
+            dimManuallySortedItem.Click += ApplyDimmingOptions;
+            progressOverlayMenu.DropDownItems.Add(dimAutomaticallySortedItem);
+            progressOverlayMenu.DropDownItems.Add(dimManuallySortedItem);
             progressOverlayMenu.DropDownItems.Add(hideProgressOverlaysItem);
             AppMenuStrip.Items.Insert(AppMenuStrip.Items.IndexOf(markerLayoutMenu) + 1, progressOverlayMenu);
             UpdateProgressOverlayMenu();
@@ -1610,27 +1864,36 @@ namespace AliceSoftCharacterCompletionTracker
         private void UpdateProgressOverlayMenu()
         {
             if (progressOverlayMenu == null) return;
-            progressOverlayMenu.Text = T("Progress overlay");
             progressOverlayCombinationMenu.Text = T("Combination");
             hideProgressOverlaysItem.Text = T("Hide status overlays");
             hideProgressOverlaysItem.Checked = hideProgressOverlays;
+            dimAutomaticallySortedItem.Text = T("Dim automatically sorted portraits");
+            dimAutomaticallySortedItem.Checked = dimAutomaticallySortedPortraits;
+            dimAutomaticallySortedItem.Enabled = !hideProgressOverlays;
+            dimManuallySortedItem.Text = T("Dim manually sorted portraits");
+            dimManuallySortedItem.Checked = dimManuallySortedPortraits;
+            dimManuallySortedItem.Enabled = !hideProgressOverlays;
+            string recruitment = GetCompletionScopeLabel(CompletionScope.Recruitment);
+            string clear = GetCompletionScopeLabel(CompletionScope.CharacterClear);
+            string cg = GetCompletionScopeLabel(CompletionScope.CG);
             var combinations = progressOverlayCombinationMenu.DropDownItems.OfType<ToolStripMenuItem>();
             foreach (var item in progressOverlayMenu.DropDownItems.OfType<ToolStripMenuItem>().Concat(combinations))
             {
                 if (!(item.Tag is ProgressOverlayScope scope)) continue;
                 switch (scope)
                 {
-                    case ProgressOverlayScope.CG: item.Text = "CG"; break;
-                    case ProgressOverlayScope.CharacterClear: item.Text = "CL — " + T("Character Clear"); break;
-                    case ProgressOverlayScope.Recruitment: item.Text = "R — " + T("Recruitment"); break;
-                    case ProgressOverlayScope.RecruitmentAndCharacterClear: item.Text = "R + CL"; break;
-                    case ProgressOverlayScope.RecruitmentAndCG: item.Text = "R + CG"; break;
-                    case ProgressOverlayScope.CharacterClearAndCG: item.Text = "CL + CG"; break;
+                    case ProgressOverlayScope.CG: item.Text = cg; break;
+                    case ProgressOverlayScope.CharacterClear: item.Text = clear; break;
+                    case ProgressOverlayScope.Recruitment: item.Text = recruitment; break;
+                    case ProgressOverlayScope.RecruitmentAndCharacterClear: item.Text = recruitment + " + " + clear; break;
+                    case ProgressOverlayScope.RecruitmentAndCG: item.Text = recruitment + " + " + cg; break;
+                    case ProgressOverlayScope.CharacterClearAndCG: item.Text = clear + " + " + cg; break;
                     default: item.Text = T("All"); break;
                 }
                 item.Checked = progressOverlayScope == scope;
             }
             progressOverlayCombinationMenu.Checked = combinations.Any(item => item.Checked);
+
         }
 
         private void SetProgressOverlayScope(ProgressOverlayScope scope)
@@ -1658,7 +1921,6 @@ namespace AliceSoftCharacterCompletionTracker
             if (sortingMenuItem == null) return;
             UpdateMarkerLayoutMenu();
             UpdateProgressOverlayMenu();
-            sortingMenuItem.Text = T("Sorting");
             affiliationSortMenuItem.Text = T("Affiliation");
             alphabeticalSortMenuItem.Text = T("Alphabetical");
             sortingMenuItem.ToolTipText = T("Choose the gallery's base order. Favorites and filters still take priority.");
@@ -1667,8 +1929,9 @@ namespace AliceSoftCharacterCompletionTracker
             affiliationSortMenuItem.Checked = !alphabeticalGallerySort;
             alphabeticalSortMenuItem.Checked = alphabeticalGallerySort;
             smartSortingMenuItem.Text = T("Smart sorting");
-            smartSortingMenuItem.ToolTipText = T("Turning this off stops automatic reordering. Progress overlays, favorites and Send to bottom still work.");
+            smartSortingMenuItem.ToolTipText = T("Bring in-progress characters to the top.");
             smartSortingMenuItem.Checked = smartSortingEnabled;
+            UpdateAutomaticBottomMenu();
             affiliationHeadersMenuItem.Text = T("Show affiliation headers");
             affiliationHeadersMenuItem.Enabled = !alphabeticalGallerySort;
             affiliationHeadersMenuItem.Checked = ShowAffiliationHeaders;
@@ -1691,6 +1954,7 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ApplyUiLanguage()
         {
+            SetCaptionLabels(T);
             GameMenuItem.Text = T("Game");
             GameDaiAkujiMenuItem.Text = T("DaiAkuji");
             GameDaiBanchouMenuItem.Text = T("DaiBanchou");
@@ -1698,15 +1962,20 @@ namespace AliceSoftCharacterCompletionTracker
             GameSengokuRanceMenuItem.Text = T("Sengoku Rance");
             GameCustomMenuItem.Text = T("Custom Game...");
             OptionsMenuItem.Text = T("Options");
+            UpdateThemeMenuText();
+            UpdateLinkedCheckboxOption();
             UpdateProgressResetMenuText();
             UpdateAnchorModeMenuLabel();
             OpenDataFolderMenuItem.Text = T("Open Active Data Folder");
             OpenProgressFolderMenuItem.Text = T("Open Progress Folder");
+            GameProgressMenuItem.Text = T("Game Progress");
+            gameProgressForm?.RefreshLanguage();
             ValidateJsonFilesMenuItem.Text = T("Validate JSON Files");
             UpdateUiToolTips();
             HelpMenuItem.Text = T("Help");
             ThumbnailGuideMenuItem.Text = T("Thumbnail Settings Guide");
             CustomGameGuideMenuItem.Text = T("Custom Game Setup Guide");
+            ChangelogMenuItem.Text = T("Changelog");
             AboutMenuItem.Text = T("About ACCT");
             languageMenuItem.Text = T("Language");
             UpdateGallerySortingMenuText();
@@ -1721,6 +1990,7 @@ namespace AliceSoftCharacterCompletionTracker
             UpdateAffiliationFilterButtonText();
             UpdateRouteFilterButtonText();
             UpdateMetadataButtonText();
+            UpdateGalleryMenuMetrics();
             if (selectedCharacter != null)
             {
                 Character current = selectedCharacter;
@@ -1742,15 +2012,25 @@ namespace AliceSoftCharacterCompletionTracker
                     { "GallerySortMode", alphabeticalGallerySort ? "alphabetical" : "affiliation" },
                     { "SmartSorting", smartSortingEnabled.ToString() },
                     { "AffiliationHeaders", affiliationHeadersEnabled.ToString() },
+                    { "PauseLinkedCheckboxUpdates", pauseLinkedCheckboxUpdates.ToString() },
                     { "GalleryMarkerLayout", galleryMarkerLayout == MarkerLayout.Overlay ? "circles" : galleryMarkerLayout.ToString().ToLowerInvariant() },
                     { "ProgressOverlayScope", progressOverlayScope.ToString() },
-                    { "HideProgressOverlays", hideProgressOverlays.ToString() }
+                    { "HideProgressOverlays", hideProgressOverlays.ToString() },
+                    { "DimAutomaticallySortedPortraits", dimAutomaticallySortedPortraits.ToString() },
+                    { "DimManuallySortedPortraits", dimManuallySortedPortraits.ToString() }
                 };
+                if (mainGalleryWidthAboveMinimum.HasValue)
+                {
+                    settings.Add("MainGalleryWidthAboveMinimum", mainGalleryWidthAboveMinimum.Value.ToString(CultureInfo.InvariantCulture));
+                    settings.Add("MainGalleryColumnsForWidth", mainGalleryColumnsForWidth.ToString(CultureInfo.InvariantCulture));
+                }
+                foreach (var condition in automaticBottomConditions)
+                    settings.Add("AutomaticBottom" + condition.Key, condition.Value.ToString());
                 WriteJsonAtomically(gameSelectionFilePath, settings);
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not save the game selection: " + ex.Message, "Game Selection", MessageBoxIcon.Warning);
+                ShowErrorDialog(T("Could not save the game selection:") + " " + ex.Message, T("Game Selection"), MessageBoxIcon.Warning);
             }
         }
 
@@ -1779,6 +2059,7 @@ namespace AliceSoftCharacterCompletionTracker
             if (activeGameId == gameId)
                 return;
 
+            gameProgressForm?.Close();
 
             activeGameId = gameId;
             customGameDatabasePath = null;
@@ -1812,12 +2093,15 @@ namespace AliceSoftCharacterCompletionTracker
                     return;
 
                 string databasePath = Path.GetFullPath(dialog.FileName);
-                if (string.Equals(Path.GetFileName(databasePath), "ui.json", StringComparison.OrdinalIgnoreCase))
+                string selectedFileName = Path.GetFileName(databasePath);
+                if (string.Equals(selectedFileName, "ui.json", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(selectedFileName, GameProgressDefinition.FileName, StringComparison.OrdinalIgnoreCase))
                 {
                     string adjacentDatabasePath = Path.Combine(Path.GetDirectoryName(databasePath), "characters.json");
                     if (!File.Exists(adjacentDatabasePath))
                     {
-                        ShowErrorDialog("The selected ui.json has no characters.json beside it.", T("Custom Game..."));
+                        ShowNoticeDialog(string.Format(T("The selected {0} has no characters.json beside it."), selectedFileName),
+                            T("Custom Game..."));
                         return;
                     }
                     databasePath = adjacentDatabasePath;
@@ -1863,6 +2147,7 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ReloadActiveGame()
         {
+            gameProgressForm?.Close();
             if (!gameDataValidator.TryReadCharacterDatabase(charactersDatabasePath, out List<Character> loadedCharacters, out string loadError))
             {
                 ShowErrorDialog(T("Loading was stopped because the character data has critical problems:") +
@@ -1897,6 +2182,8 @@ namespace AliceSoftCharacterCompletionTracker
                 LoadRouteDefinitions();
                 PopulateAffiliationFilter();
                 LoadProgress();
+                InitializeSharedChecklistSteps();
+                LoadGameProgressRecruitment();
                 ApplyNoCharacterClearDefaults();
                 LoadSectionStates();
                 advancedCompletionPopup?.Close();
@@ -1959,13 +2246,160 @@ namespace AliceSoftCharacterCompletionTracker
             OpenFolder(folder);
         }
 
+        private void LoadGameProgressRecruitment()
+        {
+            linkedRecruitments.Clear();
+            if (pauseLinkedCheckboxUpdates) return;
+            string definition = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(charactersDatabasePath)), "game_progress.json");
+            if (!File.Exists(definition)) return;
+            try
+            {
+                string progress = Path.Combine(Path.GetDirectoryName(saveFilePath), "game_progress.json");
+                var state = GameProgressForm.ReadRecruitment(definition, progress);
+                // Older profiles could record the acquisition step before it was linked to the dungeon.
+                var recordedSteps = allCharacters.SelectMany(character => state.TryGetValue(character.Name, out var links)
+                    ? links.Where(link => link.CaptureStep != null && link.Current != true &&
+                        ProfileSteps(character, link).Any(step => step.ManuallyDone))
+                    : Enumerable.Empty<GameProgressForm.ProfileRewardState>()).ToList();
+                if (recordedSteps.Count > 0)
+                {
+                    using (var tracker = new GameProgressForm(definition, progress, null))
+                        foreach (var link in recordedSteps)
+                            tracker.RecordProfileReward(link);
+                    state = GameProgressForm.ReadRecruitment(definition, progress);
+                }
+                ApplyGameProgressRecruitment(state, false);
+            }
+            catch (Exception ex) when (ex is InvalidDataException || ex is IOException || ex is ArgumentException ||
+                ex is InvalidOperationException || ex is UnauthorizedAccessException)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+            }
+        }
+
+        private void ApplyGameProgressRecruitment(Dictionary<string, List<GameProgressForm.ProfileRewardState>> state, bool refresh, bool reset = false)
+        {
+            if (pauseLinkedCheckboxUpdates) return;
+            foreach (var pair in state) linkedRecruitments[pair.Key] = pair.Value;
+            bool changed = false;
+            bool clearedManualSteps = false;
+            var linkedStepsChanged = new HashSet<SharedChecklistStep>();
+            foreach (var character in allCharacters)
+            {
+                if (!state.TryGetValue(character.Name, out var links)) continue;
+                bool profileChanged = false;
+                bool wasRecruited = refresh && IsRecruitmentComplete(character);
+                foreach (var link in links)
+                {
+                    bool? recruited = link.Current;
+                    var steps = ProfileSteps(character, link);
+                    if (steps.Count == 0) continue;
+                    bool lostRecruitment = link.ConfirmRecruitmentLoss && recruited != true &&
+                        steps.Any(step => step.RecruitmentOverride == true) && wasRecruited;
+                    var manualStepsToClear = (reset && link.CaptureStep != null) || lostRecruitment
+                        ? (character.CaptureRequirements ?? Enumerable.Empty<CharacterRequirement>()).Where(step => step != null && step.IsCheckable)
+                        : steps;
+                    bool clearSteps = (reset || lostRecruitment ||
+                        ((link.CaptureStep != null || link.CgDescription != null || link.ClearDescription != null) && recruited == true)) &&
+                        manualStepsToClear.Any(step => step.ManuallyDone);
+                    if (refresh && !clearSteps && steps.All(step => step.RecruitmentOverride == recruited)) continue;
+                    if (clearSteps)
+                    {
+                        foreach (var step in manualStepsToClear)
+                        {
+                            step.IsDone = false;
+                            if (step.SharedStep != null) linkedStepsChanged.Add(step.SharedStep);
+                        }
+                        clearedManualSteps = true;
+                    }
+                    foreach (var step in steps)
+                    {
+                        step.RecruitmentOverride = recruited;
+                        if (step.SharedStep != null) linkedStepsChanged.Add(step.SharedStep);
+                    }
+                    profileChanged = true;
+                }
+                if (!profileChanged) continue;
+                UpdateCharacterCompletionFromRequirements(character);
+                if (refresh && ReferenceEquals(character, selectedCharacter)) DisplayCharacterDetails(character);
+                changed = true;
+            }
+            var linkedMembers = linkedStepsChanged.SelectMany(group => group.Members).ToList();
+            foreach (var character in linkedMembers.Select(member => member.Character).Distinct())
+                UpdateCharacterCompletionFromRequirements(character);
+            if (refresh && linkedMembers.Count > 0) RefreshLinkedChecklistControls(linkedMembers.Select(member => member.Step));
+            if (refresh && clearedManualSteps) SaveProgress();
+            if (refresh && changed) UpdateCharacterGalleryAfterProgressChange(refreshAllTileImages: linkedMembers.Count > 0);
+        }
+
+        private void GameProgressMenuItem_Click(object sender, EventArgs e)
+        {
+            string definitionPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(charactersDatabasePath)), "game_progress.json");
+            if (!File.Exists(definitionPath))
+            {
+                using (var dialog = CreateNoticeDialog(T("This game profile does not define Game Progress objectives."), T("Game Progress")))
+                    ShowWithAnchorOwner(owner => dialog.ShowDialog(owner));
+                return;
+            }
+            if (gameProgressForm == null || gameProgressForm.IsDisposed)
+            {
+                string statePath = Path.Combine(Path.GetDirectoryName(saveFilePath), "game_progress.json");
+                try
+                {
+                    gameProgressForm = new GameProgressForm(definitionPath, statePath, T, darkTheme, interfaceFonts, pauseLinkedCheckboxUpdates);
+                }
+                catch (Exception ex)
+                {
+                    ShowErrorDialog(T("Game Progress data could not be loaded:") + Environment.NewLine + ex.Message,
+                        T("Game Progress"), MessageBoxIcon.Warning);
+                    return;
+                }
+                gameProgressForm.InstallTitleBarMenu(() => CreateAppMenuCheckRenderer());
+                gameProgressForm.RecruitmentChanged = (state, reset) => ApplyGameProgressRecruitment(state, true, reset);
+                gameProgressForm.ConfirmRecruitmentRemoval = ConfirmRecruitmentRemoval;
+                gameProgressForm.FormClosed += (s, args) =>
+                {
+                    CloseAnchorGameProgress();
+                    gameProgressForm = null;
+                };
+                ConfigureAnchorProgressDragHandle();
+                PositionGameProgressWindow(gameProgressForm);
+                if (!TryDockAnchorGameProgress(gameProgressForm)) gameProgressForm.Show();
+            }
+            else if (anchorProgressHost == null && !TryDockAnchorGameProgress(gameProgressForm))
+            {
+                if (gameProgressForm.WindowState == FormWindowState.Minimized) gameProgressForm.WindowState = FormWindowState.Normal;
+                gameProgressForm.Activate();
+            }
+        }
+
+        private void PositionGameProgressWindow(Form progressWindow)
+        {
+            Form referenceWindow = isAnchorModeActive ? anchorRightWindow : this;
+            Rectangle workArea = Screen.FromControl(referenceWindow).WorkingArea;
+            Rectangle mainBounds = referenceWindow.Bounds;
+            const int gap = 8;
+            int width = progressWindow.Width;
+            int height = Math.Min(Math.Max(mainBounds.Height, progressWindow.MinimumSize.Height), workArea.Height);
+            int top = Math.Max(workArea.Top, Math.Min(mainBounds.Top, workArea.Bottom - height));
+            int right = mainBounds.Right + gap;
+            int left = mainBounds.Left - gap - width;
+            bool fitsRight = right >= workArea.Left && right + width <= workArea.Right;
+            bool fitsLeft = left >= workArea.Left && left + width <= workArea.Right;
+            int x = fitsRight ? right : fitsLeft ? left : Math.Max(workArea.Left,
+                Math.Min(mainBounds.Left + (mainBounds.Width - width) / 2, workArea.Right - width));
+            progressWindow.StartPosition = FormStartPosition.Manual;
+            progressWindow.Size = new Size(width, height);
+            progressWindow.Location = new Point(x, top);
+        }
+
         private void ValidateJsonFilesMenuItem_Click(object sender, EventArgs e)
         {
             var results = gameDataValidator.ValidateProfile(charactersDatabasePath, out bool hasErrors);
             ShowJsonValidationResults(results, hasErrors);
         }
 
-        private sealed class ValidationReportBox : RichTextBox
+        private sealed class ReportTextBox : RichTextBox
         {
             private ProgressScrollBar verticalBar;
             private ProgressScrollBar horizontalBar;
@@ -1982,16 +2416,20 @@ namespace AliceSoftCharacterCompletionTracker
                 }
             }
 
-            public void InstallScrollBars(bool light)
+            public void InstallScrollBars(bool light, bool showHorizontal = true)
             {
                 if (SystemInformation.HighContrast) return;
 
                 verticalBar = new ProgressScrollBar(this, light, horizontal: false);
-                horizontalBar = new ProgressScrollBar(this, light, horizontal: true);
-                corner = new Panel { BackColor = verticalBar.BackColor, TabStop = false };
-                Parent.Controls.AddRange(new Control[] { verticalBar, horizontalBar, corner });
-                corner.BringToFront();
-                horizontalBar.BringToFront();
+                Parent.Controls.Add(verticalBar);
+                if (showHorizontal)
+                {
+                    horizontalBar = new ProgressScrollBar(this, light, horizontal: true);
+                    corner = new Panel { BackColor = verticalBar.BackColor, TabStop = false };
+                    Parent.Controls.AddRange(new Control[] { horizontalBar, corner });
+                    corner.BringToFront();
+                    horizontalBar.BringToFront();
+                }
                 verticalBar.BringToFront();
                 SizeChanged += (sender, args) => SyncScrollBars();
                 VisibleChanged += (sender, args) => SyncScrollBars();
@@ -2001,6 +2439,7 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 if (verticalBar == null || verticalBar.IsDisposed) return;
                 verticalBar.Sync();
+                if (horizontalBar == null) return;
                 horizontalBar.Sync();
                 if (horizontalBar.Visible && verticalBar.Visible)
                     corner.Bounds = new Rectangle(verticalBar.Left, horizontalBar.Top, verticalBar.Width, horizontalBar.Height);
@@ -2017,8 +2456,8 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ShowJsonValidationResults(List<string> results, bool hasErrors)
         {
-            using (var dialog = new Form())
-            using (var output = new ValidationReportBox())
+            using (var dialog = new CaptionDialog())
+            using (var output = new ReportTextBox())
             using (var closeButton = new SingleClickButton())
             {
                 dialog.Text = T("Validate JSON Files");
@@ -2027,7 +2466,8 @@ namespace AliceSoftCharacterCompletionTracker
                 dialog.MinimizeBox = false;
                 dialog.MaximizeBox = true;
                 dialog.ShowInTaskbar = false;
-                dialog.ClientSize = new Size(760, 480);
+                dialog.Font = Font;
+                dialog.BodySize = new Size(760, 480);
                 dialog.MinimumSize = new Size(620, 420);
                 dialog.BackColor = Color.FromArgb(244, 246, 248);
 
@@ -2050,8 +2490,8 @@ namespace AliceSoftCharacterCompletionTracker
                 closeButton.Location = new Point(658, 440);
                 closeButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
                 StyleAffiliationActionButton(closeButton, true);
-                dialog.Controls.Add(output);
-                dialog.Controls.Add(closeButton);
+                dialog.Body.Controls.Add(output);
+                dialog.Body.Controls.Add(closeButton);
                 dialog.AcceptButton = closeButton;
                 ApplyReportDialogTheme(dialog, closeButton);
                 output.InstallScrollBars(light: !darkTheme);
@@ -2069,39 +2509,52 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not open the folder: " + ex.Message, "ACCT");
+                ShowErrorDialog(T("Could not open the folder:") + " " + ex.Message, "ACCT");
             }
         }
 
         private void ThumbnailGuideMenuItem_Click(object sender, EventArgs e)
         {
-            OpenGuide("THUMBNAILS.md", "The thumbnail guide could not be found next to the application.");
+            OpenHelpDocument("THUMBNAILS.md", "The thumbnail guide could not be found next to the application.");
         }
 
         private void CustomGameGuideMenuItem_Click(object sender, EventArgs e)
         {
-            OpenGuide("CUSTOM_GAMES.md", "The Custom Game setup guide could not be found next to the application.");
+            OpenHelpDocument("CUSTOM_GAMES.md", "The Custom Game setup guide could not be found next to the application.");
         }
 
-        private void OpenGuide(string fileName, string missingMessage)
+        private void ChangelogMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenHelpDocument("CHANGELOG.md", "The changelog could not be found next to the application.");
+        }
+
+        private void OpenHelpDocument(string fileName, string missingMessage)
         {
             string localizedName = uiLanguage == "en" ? fileName : Path.GetFileNameWithoutExtension(fileName) + "." + uiLanguage + ".md";
             string localizedPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, localizedName);
             if (File.Exists(localizedPath)) fileName = localizedName;
-            string guidePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
-            if (!File.Exists(guidePath))
+            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+            if (!File.Exists(path))
             {
-                ShowErrorDialog(missingMessage, "Help", MessageBoxIcon.Information);
+                ShowNoticeDialog(T(missingMessage), T("Help"));
                 return;
             }
 
             try
             {
-                Process.Start(new ProcessStartInfo(guidePath) { UseShellExecute = true });
+                try
+                {
+                    Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+                }
+                catch (Win32Exception ex) when (ex.NativeErrorCode == 1155) // No file association
+                {
+                    string notepad = Path.Combine(Environment.SystemDirectory, "notepad.exe");
+                    Process.Start(new ProcessStartInfo(notepad, "\"" + path + "\"") { UseShellExecute = false });
+                }
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not open the guide: " + ex.Message, T("Help"));
+                ShowErrorDialog(T("Could not open the document:") + " " + ex.Message, T("Help"));
             }
         }
 
@@ -2115,23 +2568,14 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 if (isAnchorModeActive)
                     anchorLeftWindow.Activate();
-                using (var aboutDialog = new Form
+                using (var aboutDialog = CreateCompactDialog(T("About ACCT") + " " + Application.ProductVersion))
                 {
-                    Text = T("About ACCT") + " " + Application.ProductVersion,
-                    FormBorderStyle = FormBorderStyle.FixedDialog,
-                    StartPosition = FormStartPosition.CenterParent,
-                    ClientSize = new Size(400, 142),
-                    MinimizeBox = false,
-                    MaximizeBox = false,
-                    ShowInTaskbar = false,
-                    ShowIcon = false
-                })
-                {
+                    aboutDialog.BodySize = new Size(400, 142);
                     var productName = new Label
                     {
                         AutoSize = false,
                         Text = T("AliceSoft Character Completion Tracker (ACCT)"),
-                        Font = new Font(Font, FontStyle.Bold),
+                        Font = interfaceFonts.Get(Font.SizeInPoints, FontStyle.Bold),
                         Location = new Point(20, 22),
                         Size = new Size(360, 28),
                         TextAlign = ContentAlignment.MiddleLeft
@@ -2152,9 +2596,9 @@ namespace AliceSoftCharacterCompletionTracker
                         Location = new Point(294, 101),
                         Anchor = AnchorStyles.Right | AnchorStyles.Bottom
                     };
-                    aboutDialog.Controls.Add(productName);
-                    aboutDialog.Controls.Add(description);
-                    aboutDialog.Controls.Add(closeButton);
+                    aboutDialog.Body.Controls.Add(productName);
+                    aboutDialog.Body.Controls.Add(description);
+                    aboutDialog.Body.Controls.Add(closeButton);
                     aboutDialog.AcceptButton = closeButton;
                     aboutDialog.CancelButton = closeButton;
                     ApplyReportDialogTheme(aboutDialog, closeButton);
@@ -2167,75 +2611,128 @@ namespace AliceSoftCharacterCompletionTracker
             }
         }
 
-        private void ShowErrorDialog(string message, string title, MessageBoxIcon icon = MessageBoxIcon.Error)
+        private CaptionDialog CreateCompactDialog(string title)
         {
-            ShowMessageDialog(message, title, icon);
+            var dialog = new CaptionDialog
+            {
+                Text = title,
+                Font = Font,
+                FormBorderStyle = FormBorderStyle.FixedSingle,
+                StartPosition = FormStartPosition.CenterParent,
+                MinimizeBox = false,
+                MaximizeBox = false,
+                ShowInTaskbar = false
+            };
+            dialog.SetCaptionLabels(T);
+            dialog.SetCaptionTheme(darkTheme);
+            return dialog;
         }
 
-        private DialogResult ShowMessageDialog(string message, string title, MessageBoxIcon icon, string confirmText = null)
+        private void ShowNoticeDialog(string message, string title)
         {
-            using (var dialog = new Form())
-            using (var output = new TextBox())
-            using (var closeButton = new Button())
-            using (var font = new Font("Consolas", 9F))
+            using (var dialog = CreateNoticeDialog(message, title))
+                ShowWithAnchorOwner(owner => dialog.ShowDialog(owner));
+        }
+
+        private Form CreateNoticeDialog(string message, string title, string continueText = null)
+        {
+            const int width = 400;
+            const int padding = 20;
+            const int contentWidth = width - 2 * padding;
+            var dialog = CreateCompactDialog(title);
+            int messageHeight = TextRenderer.MeasureText(message, dialog.Font, new Size(contentWidth, int.MaxValue),
+                TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height + 4;
+            var description = new Label
             {
-                dialog.Text = title;
-                dialog.StartPosition = FormStartPosition.CenterParent;
-                switch (icon)
-                {
-                    case MessageBoxIcon.Information: dialog.Icon = SystemIcons.Information; break;
-                    case MessageBoxIcon.Warning: dialog.Icon = SystemIcons.Warning; break;
-                    default: dialog.Icon = SystemIcons.Error; break;
-                }
-                dialog.FormBorderStyle = FormBorderStyle.Sizable;
-                dialog.MinimizeBox = false;
-                dialog.MaximizeBox = true;
-                dialog.ShowInTaskbar = false;
-                Rectangle workArea = Screen.FromControl(this).WorkingArea;
-                int width = Math.Min(message.Length > 220 ? 800 : 510, Math.Max(240, workArea.Width - 36));
-                int outputHeight = TextRenderer.MeasureText(message, font, new Size(width - 52, int.MaxValue),
-                    TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height + 22;
-                int height = Math.Min(Math.Max(124, outputHeight + 64), Math.Min(520, Math.Max(124, workArea.Height - 70)));
-                dialog.ClientSize = new Size(width, height);
-                dialog.MinimumSize = new Size(260, 155);
-                dialog.BackColor = Color.FromArgb(244, 246, 248);
+                Text = message,
+                UseMnemonic = false,
+                Location = new Point(padding, padding),
+                Size = new Size(contentWidth, messageHeight)
+            };
+            var closeButton = new Button
+            {
+                Text = T(continueText == null ? "OK" : "Cancel"),
+                DialogResult = continueText == null ? DialogResult.OK : DialogResult.Cancel,
+                Size = new Size(86, 28),
+                Location = new Point(width - padding - 86, description.Bottom + 12)
+            };
+            dialog.BodySize = new Size(width, closeButton.Bottom + 13);
+            dialog.Body.Controls.AddRange(new Control[] { description, closeButton });
+            var continueButton = continueText == null ? null : new Button
+            {
+                Text = continueText, DialogResult = DialogResult.OK, Size = closeButton.Size,
+                Location = new Point(closeButton.Left - closeButton.Width - 8, closeButton.Top)
+            };
+            if (continueButton != null) dialog.Body.Controls.Add(continueButton);
+            dialog.AcceptButton = closeButton;
+            dialog.CancelButton = closeButton;
+            dialog.ActiveControl = closeButton;
+            if (continueButton == null) ApplyReportDialogTheme(dialog, closeButton);
+            else ApplyReportDialogTheme(dialog, closeButton, continueButton);
+            return dialog;
+        }
 
-                output.Multiline = true;
-                output.ReadOnly = true;
-                output.WordWrap = true;
-                output.ScrollBars = ScrollBars.Vertical;
-                output.BorderStyle = BorderStyle.FixedSingle;
-                output.Font = font;
-                output.Text = message;
-                output.Location = new Point(12, 12);
-                output.Size = new Size(dialog.ClientSize.Width - 24, dialog.ClientSize.Height - 64);
-                output.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        private void ShowErrorDialog(string message, string title, MessageBoxIcon icon = MessageBoxIcon.Error)
+        {
+            Rectangle workArea = Screen.FromControl(this).WorkingArea;
+            using (var dialog = CreateErrorDialog(message, title, icon, workArea))
+                ShowWithAnchorOwner(owner => dialog.ShowDialog(owner));
+        }
 
-                closeButton.Text = T(confirmText == null ? "Done" : "Cancel");
-                closeButton.DialogResult = confirmText == null ? DialogResult.OK : DialogResult.Cancel;
-                closeButton.Size = new Size(90, 30);
-                closeButton.Location = new Point(dialog.ClientSize.Width - 102, dialog.ClientSize.Height - 42);
-                closeButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        private Form CreateErrorDialog(string message, string title, MessageBoxIcon icon, Rectangle workArea)
+        {
+            var dialog = CreateCompactDialog(title);
+            dialog.Icon = icon == MessageBoxIcon.Information ? SystemIcons.Information
+                : icon == MessageBoxIcon.Warning ? SystemIcons.Warning : SystemIcons.Error;
+            dialog.FormBorderStyle = FormBorderStyle.Sizable;
+            dialog.MaximizeBox = true;
+            dialog.BackColor = Color.FromArgb(244, 246, 248);
+            var font = new Font("Consolas", 9F);
+            dialog.Disposed += (sender, args) => font.Dispose();
+            int width = Math.Min(message.Length > 220 ? 800 : 510, Math.Max(260, workArea.Width - 36));
+            int outputHeight = TextRenderer.MeasureText(message, font, new Size(width - 52, int.MaxValue),
+                TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height + 22;
+            int height = Math.Min(Math.Max(124, outputHeight + 64), Math.Min(520, Math.Max(124, workArea.Height - 70)));
+            dialog.BodySize = new Size(width, height);
+            dialog.MinimumSize = new Size(260, 155);
 
-                dialog.Controls.Add(output);
-                dialog.Controls.Add(closeButton);
-                if (confirmText != null)
-                {
-                    var confirmButton = new Button
-                    {
-                        Text = confirmText,
-                        DialogResult = DialogResult.OK,
-                        Size = closeButton.Size,
-                        Location = new Point(closeButton.Left - 98, closeButton.Top),
-                        Anchor = AnchorStyles.Bottom | AnchorStyles.Right
-                    };
-                    dialog.Controls.Add(confirmButton);
-                }
-                dialog.AcceptButton = closeButton;
-                dialog.CancelButton = closeButton;
-                dialog.ActiveControl = closeButton;
-                return ShowWithAnchorOwner(owner => dialog.ShowDialog(owner));
-            }
+            var reportFrame = new Panel
+            {
+                Bounds = new Rectangle(12, 12, width - 24, height - 64),
+                Padding = new Padding(1),
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right
+            };
+            var output = new ReportTextBox
+            {
+                Multiline = true,
+                ReadOnly = true,
+                WordWrap = true,
+                ScrollBars = RichTextBoxScrollBars.Vertical,
+                DetectUrls = false,
+                BorderStyle = BorderStyle.None,
+                BackColor = Color.White,
+                Font = font,
+                Text = message,
+                Dock = DockStyle.Fill
+            };
+            reportFrame.Controls.Add(output);
+            var closeButton = new SingleClickButton
+            {
+                Text = T("Done"),
+                DialogResult = DialogResult.OK,
+                Size = new Size(90, 28),
+                Location = new Point(width - 102, height - 40),
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Right
+            };
+            StyleAffiliationActionButton(closeButton, true);
+            dialog.Body.Controls.AddRange(new Control[] { reportFrame, closeButton });
+            dialog.AcceptButton = closeButton;
+            dialog.CancelButton = closeButton;
+            dialog.ActiveControl = closeButton;
+            ApplyReportDialogTheme(dialog, closeButton);
+            reportFrame.BackColor = darkTheme ? DarkControlBorder : Color.FromArgb(213, 222, 226);
+            output.InstallScrollBars(light: !darkTheme, showHorizontal: false);
+            return dialog;
         }
 
         #endregion
@@ -2249,13 +2746,27 @@ namespace AliceSoftCharacterCompletionTracker
             UpdateCharacterGalleryAfterProgressChange(refreshTileImages: false);
         }
 
+        private void RefreshGalleryAfterAnchorModeChange()
+        {
+            UpdateCharacterGalleryAfterProgressChange(refreshTileImages: false, refreshTileLayout: true);
+        }
+
+        private (GalleryTilePanel Tile, int Top)? CaptureGalleryViewport()
+        {
+            var gallery = FlowLayoutPanelCharacterGallery;
+            if (gallery.AutoScrollPosition.Y == 0) return null;
+            var first = gallery.Controls.OfType<GalleryTilePanel>()
+                .FirstOrDefault(tile => tile.Visible && tile.Bottom > 0 && tile.Top < gallery.ClientSize.Height);
+            return first == null ? ((GalleryTilePanel Tile, int Top)?)null : (first, first.Top);
+        }
+
 
         private List<Character> GetCharactersToDisplay()
         {
             var visibleCharacters = galleryFilters.Apply(allCharacters, TextBoxSearch.Text.Trim(), availableRoutes.Count, IsFavorite,
                 useAffiliationFilter: !ShowAffiliationHeaders);
             return GallerySorting.Order(visibleCharacters, alphabeticalGallerySort, smartSortingEnabled,
-                IsFavorite, IsSentToBottom, progressOverlayScope);
+                IsFavorite, IsSentToBottom, progressOverlayScope, automaticBottomConditions);
         }
 
         private ToolStripDropDown metadataDropDown;
@@ -2453,8 +2964,8 @@ namespace AliceSoftCharacterCompletionTracker
                 StyleAffiliationActionButton(reset, false);
                 StyleAffiliationActionButton(done, true);
                 dialog.Controls.AddRange(new Control[] { searchBorder, help, list, reset, done });
-                var inclusionLabel = new Label { Text = T("Must have"), BackColor = Color.Transparent, TextAlign = ContentAlignment.MiddleLeft, Bounds = new Rectangle(12, 43, 85, 24) };
-                var exclusionLabel = new Label { Text = T("Exclude if it has:"), BackColor = Color.Transparent, TextAlign = ContentAlignment.MiddleLeft, Bounds = new Rectangle(242, 43, 115, 24) };
+                var inclusionLabel = new Label { Text = T("Must have"), TextAlign = ContentAlignment.MiddleLeft, Bounds = new Rectangle(12, 43, 85, 24) };
+                var exclusionLabel = new Label { Text = T("Exclude if it has:"), TextAlign = ContentAlignment.MiddleLeft, Bounds = new Rectangle(242, 43, 115, 24) };
                 var inclusionMode = new TagModeComboBox { Dark = darkTheme, AccessibleName = inclusionLabel.Text,
                     DropDownStyle = ComboBoxStyle.DropDownList, Bounds = new Rectangle(99, 43, tagModeWidth, 24) };
                 var exclusionMode = new TagModeComboBox { Dark = darkTheme, AccessibleName = exclusionLabel.Text,
@@ -2571,8 +3082,10 @@ namespace AliceSoftCharacterCompletionTracker
                         bool included = selection?.Contains("+" + value) == true;
                         bool excluded = selection?.Contains("!" + value) == true;
                         var bounds = new Rectangle(left, e.Bounds.Top + 2, row.Widths[column], e.Bounds.Height - 4);
-                        using (var background = new SolidBrush(darkTheme ? (included ? Color.FromArgb(36, 74, 57) : excluded ? Color.FromArgb(86, 47, 54) : ThemeSurface(Color.WhiteSmoke))
-                            : (included ? Color.Honeydew : excluded ? Color.MistyRose : Color.WhiteSmoke)))
+                        Color chipColor = darkTheme
+                            ? (included ? Color.FromArgb(36, 74, 57) : excluded ? Color.FromArgb(86, 47, 54) : Color.FromArgb(43, 53, 66))
+                            : (included ? Color.Honeydew : excluded ? Color.MistyRose : Color.FromArgb(235, 240, 246));
+                        using (var background = new SolidBrush(chipColor))
                             e.Graphics.FillRectangle(background, bounds);
                         TextRenderer.DrawText(e.Graphics, TagLabel(row.Field, value), e.Font, bounds, ThemeInk(Color.FromArgb(48, 60, 66)), flags);
                         if (showTagKeyboardFocus && list.Focused && e.Index == list.SelectedIndex && column == activeColumn)
@@ -2743,8 +3256,19 @@ namespace AliceSoftCharacterCompletionTracker
                 RenderTags();
                 if (darkTheme) ThemeControlTree(popup);
                 if (darkTheme) ThemeControlTree(dialog);
-                ShowFilterPopup(popup, MetadataFilterButton);
-                list.PaintInitialScrollState();
+                // Present the labels and native combo boxes in the same frame.
+                var popupHandle = popup.Handle;
+                bool held = SetFrameCloaked(popupHandle, true);
+                try
+                {
+                    ShowFilterPopup(popup, MetadataFilterButton);
+                    list.PaintInitialScrollState();
+                    popup.Refresh();
+                }
+                finally
+                {
+                    if (held) SetFrameCloaked(popupHandle, false);
+                }
                 StartFilterPopupMonitor();
             }
         }
@@ -2777,27 +3301,14 @@ namespace AliceSoftCharacterCompletionTracker
                                     availableRoutes.Add(name.Trim());
                     }
                 }
-
-                routeFilterButton.Visible = availableRoutes.Count > 0;
-                UpdateRouteFilterButtonText();
             }
             catch
             {
-                routeFilterButton.Visible = false;
                 availableRoutes.Clear();
                 galleryFilters.SelectedRoutes.Clear();
             }
-        }
-
-        private static bool HasCompletedCharacterClearStep(Character character)
-        {
-            return character.Requirements != null && character.Requirements.Any(requirement => requirement != null && requirement.IsDone);
-        }
-
-        private static bool AreAllCheckableRequirementsDone(Character character)
-        {
-            List<CharacterRequirement> requirements = GetAllCheckableRequirements(character);
-            return requirements.Count > 0 && ApplicableSectionsComplete(character);
+            UpdateRouteFilterButtonText();
+            UpdateGalleryFilterLayout();
         }
 
         private static bool ApplicableSectionsComplete(Character character)
@@ -2851,15 +3362,14 @@ namespace AliceSoftCharacterCompletionTracker
                 default: return;
             }
 
-            NavigateCharacterGallery(delta);
+            NavigateCharacterGallery(delta, e.Shift);
             e.Handled = true;
             e.SuppressKeyPress = true;
         }
 
-        private void NavigateCharacterGallery(int delta)
+        private void NavigateCharacterGallery(int delta, bool extendSelection)
         {
-            var visibleCharacters = FlowLayoutPanelCharacterGallery.Controls.OfType<GalleryTilePanel>()
-                .Select(candidate => (Character)candidate.Tag).ToList();
+            var visibleCharacters = GetGalleryTileOrder();
             if (visibleCharacters.Count == 0)
                 return;
 
@@ -2872,7 +3382,8 @@ namespace AliceSoftCharacterCompletionTracker
                 return;
 
             Character nextCharacter = visibleCharacters[nextIndex];
-            SelectCharacter(nextCharacter);
+            if (extendSelection) SelectGalleryRange(nextCharacter);
+            else SelectCharacter(nextCharacter);
             FocusCharacterGallery();
 
             GalleryTilePanel tile = FlowLayoutPanelCharacterGallery.Controls
@@ -2886,9 +3397,9 @@ namespace AliceSoftCharacterCompletionTracker
         {
             int delta = key == Keys.Left ? -1
                 : key == Keys.Right ? 1
-                : key == Keys.Up ? -3
-                : 3;
-            NavigateCharacterGallery(delta);
+                : key == Keys.Up ? -galleryColumnCount
+                : galleryColumnCount;
+            NavigateCharacterGallery(delta, (ModifierKeys & Keys.Shift) != 0);
         }
 
         private void FocusCharacterGallery()
@@ -2896,26 +3407,33 @@ namespace AliceSoftCharacterCompletionTracker
             if (!IsDisposed && FlowLayoutPanelCharacterGallery != null && FlowLayoutPanelCharacterGallery.CanFocus)
                 FlowLayoutPanelCharacterGallery.Focus();
         }
+
+        private int galleryColumnCount = 3;
+        private const int GalleryTileMargins = 4;
+        private const int GalleryOuterSpace = 4;
+        private static int MinimumGalleryTileWidth(int columns) => columns == 4 ? 60 : 68;
+        // Keep the content clear of the scrollbar gutter even when there are too few tiles to scroll.
+        private int GalleryContentWidth =>
+            Math.Max(0, FlowLayoutPanelCharacterGallery.Width - SystemInformation.VerticalScrollBarWidth);
+
         private int LayoutGalleryColumns()
         {
-            const int columns = 3;
-            const int tileMargins = 4;
-            const int outerSpace = 4;
-            // Reserve the scrollbar gutter even when a filter shows too few tiles to scroll.
-            int viewportWidth = FlowLayoutPanelCharacterGallery.Width - SystemInformation.VerticalScrollBarWidth;
-            int tileWidth = Math.Max(68, (viewportWidth - outerSpace) / columns - tileMargins);
-            int remainder = viewportWidth - columns * (tileWidth + tileMargins);
-            if (remainder >= 3 && remainder % 2 != 0)
+            int viewportWidth = GalleryContentWidth;
+            int tileWidth = Math.Max(MinimumGalleryTileWidth(galleryColumnCount),
+                (viewportWidth - GalleryOuterSpace) / galleryColumnCount - GalleryTileMargins);
+            int remainder = viewportWidth - galleryColumnCount * (tileWidth + GalleryTileMargins);
+            if (remainder >= galleryColumnCount && remainder % 2 != 0)
             {
                 tileWidth++;
-                remainder -= columns;
+                remainder -= galleryColumnCount;
             }
             int inset = Math.Max(0, remainder / 2);
             FlowLayoutPanelCharacterGallery.Padding = new Padding(inset, 0, inset, 0);
             return tileWidth;
         }
 
-        private void UpdateCharacterGalleryAfterProgressChange(bool refreshTileImages = true, bool refreshAllTileImages = false)
+        private void UpdateCharacterGalleryAfterProgressChange(bool refreshTileImages = true, bool refreshAllTileImages = false,
+            bool refreshTileLayout = false, (GalleryTilePanel Tile, int Top)? viewport = null, bool redrawDeferred = false)
         {
             // Filters and progress changes share this update path. Reuse existing tiles and
             // restore the scroll offset so the gallery stays at the user's place.
@@ -2942,7 +3460,7 @@ namespace AliceSoftCharacterCompletionTracker
             // backgrounds while tiles are removed/created. Keep the previous gallery on screen
             // until the new layout, images (or placeholders) and scroll position are all ready.
             // Only suspend an already-visible handle: WM_SETREDRAW(TRUE) makes it visible again.
-            IntPtr galleryHandle = FlowLayoutPanelCharacterGallery.IsHandleCreated
+            IntPtr galleryHandle = !redrawDeferred && FlowLayoutPanelCharacterGallery.IsHandleCreated
                 && IsWindowVisible(FlowLayoutPanelCharacterGallery.Handle)
                 ? FlowLayoutPanelCharacterGallery.Handle : IntPtr.Zero;
             if (galleryHandle != IntPtr.Zero)
@@ -3019,16 +3537,24 @@ namespace AliceSoftCharacterCompletionTracker
                             tile.IsFavoriteTile = IsFavorite(character.Name);
                             tile.IsCompletedTile = !hideProgressOverlays && character.IsCompleted;
                             PictureBox portrait = tile.Controls.OfType<PictureBox>().FirstOrDefault();
+                            bool tileWidthChanged = tile.Width != tileWidth;
+                            if (tileWidthChanged) tile.Width = tileWidth;
+                            bool refreshOverlay = refreshTileImages && (refreshAllTileImages || ReferenceEquals(character, selectedCharacter));
                             if (portrait is RoundedThumbnailPictureBox roundedPortrait)
                             {
-                                if (roundedPortrait.LayoutMode != galleryMarkerLayout) ApplyMarkerLayout(tile, roundedPortrait);
+                                if (refreshTileLayout || tileWidthChanged || roundedPortrait.LayoutMode != galleryMarkerLayout)
+                                    ApplyMarkerLayout(tile, roundedPortrait);
+                                else roundedPortrait.MarkerFonts = GalleryMarkerFonts;
                                 roundedPortrait.IsRecruited = IsRecruitmentComplete(character);
                                 roundedPortrait.IsCgComplete = IsCgListComplete(character);
                                 roundedPortrait.IsCharacterClearComplete = IsCharacterClearComplete(character);
                                 roundedPortrait.IsOverallComplete = character.IsCompleted;
+                                bool dimmed = ShouldDimPortrait(character);
+                                refreshOverlay |= roundedPortrait.Dimmed != dimmed;
+                                roundedPortrait.Dimmed = dimmed;
                             }
 
-                            if (refreshTileImages && portrait != null && (refreshAllTileImages || ReferenceEquals(character, selectedCharacter)))
+                            if (refreshOverlay && portrait != null)
                             {
                                 if (TryGetCachedThumbnail(CaptureThumbnailSource(character), out Image cached))
                                 {
@@ -3077,6 +3603,12 @@ namespace AliceSoftCharacterCompletionTracker
                 try
                 {
                     FlowLayoutPanelCharacterGallery.ResumeLayout(true);
+                    if (viewport.HasValue && viewport.Value.Tile.Parent == FlowLayoutPanelCharacterGallery)
+                    {
+                        var (tile, top) = viewport.Value;
+                        int visibleTop = Math.Max(top, 1 - tile.Height);
+                        scrollY = Math.Max(0, tile.Top - FlowLayoutPanelCharacterGallery.AutoScrollPosition.Y - visibleTop);
+                    }
                     FlowLayoutPanelCharacterGallery.AutoScrollPosition = new Point(0, scrollY);
                     lastGalleryOutlineScrollPosition = FlowLayoutPanelCharacterGallery.AutoScrollPosition;
                     FlowLayoutPanelCharacterGallery.Invalidate();
@@ -3091,7 +3623,7 @@ namespace AliceSoftCharacterCompletionTracker
                         RedrawWindow(galleryHandle, IntPtr.Zero, IntPtr.Zero,
                             RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW);
                     }
-                    else
+                    else if (!redrawDeferred)
                     {
                         FlowLayoutPanelCharacterGallery.Refresh();
                     }
@@ -3100,12 +3632,20 @@ namespace AliceSoftCharacterCompletionTracker
 
             if (charactersToDisplay.Count == 0)
             {
-                ClearDetailsView();
+                // Keep the displayed profile, but never apply actions to a hidden range.
+                if (selectedCharacter == null || !allCharacters.Contains(selectedCharacter))
+                    ClearDetailsView();
+                else if (HasGalleryRange)
+                    SelectCharacter(selectedCharacter);
+                return;
             }
-            else if (selectedCharacter == null || !visibleCharacters.Contains(selectedCharacter))
+
+            ReconcileGallerySelection();
+            if (selectedCharacter == null || !visibleCharacters.Contains(selectedCharacter))
             {
                 SelectCharacter(charactersToDisplay[0]);
             }
+            else UpdateCharacterTileSelection();
         }
 
         private static ToolStripDropDown CreateFilterPopup(Panel content, bool dark = false)
@@ -3238,6 +3778,10 @@ namespace AliceSoftCharacterCompletionTracker
         private void PopulateAffiliationFilter()
         {
             LoadCustomUiSettings();
+            UpdateProgressOverlayMenu();
+            UpdateAutomaticBottomMenu();
+            UpdateProgressResetMenuText();
+            UpdateStatusFilterAppearance();
             affiliationGroups = allCharacters
                 .SelectMany(galleryFilters.GetCharacterAffiliations)
                 .Where(area => !string.IsNullOrWhiteSpace(area))
@@ -3302,13 +3846,18 @@ namespace AliceSoftCharacterCompletionTracker
         {
             Control target = Control.FromHandle(handle);
 
-            if (isAnchorModeActive && target?.FindForm() is AnchorSideWindow menuOwner &&
-                GetForegroundWindow() != menuOwner.Handle)
+            if (isAnchorModeActive && target?.FindForm() is AnchorSideWindow menuOwner)
             {
                 anchorActivationDeadline = DateTime.MinValue;
+                bool wasRequestingActivation = anchorMenuRequestsActivation;
                 anchorMenuRequestsActivation = true;
-                try { menuOwner.Activate(); }
-                finally { anchorMenuRequestsActivation = false; }
+                try
+                {
+                    FocusAnchoredPointerTarget(menuOwner, target);
+                    if (GetForegroundWindow() != menuOwner.Handle)
+                        menuOwner.Activate();
+                }
+                finally { anchorMenuRequestsActivation = wasRequestingActivation; }
             }
             if (target == quickStatusButton || target == quickScopeButton)
             {
@@ -3654,7 +4203,9 @@ namespace AliceSoftCharacterCompletionTracker
             Rectangle workArea = Screen.FromControl(anchorButton).WorkingArea;
             int x = Math.Max(workArea.Left, Math.Min(anchor.X, workArea.Right - popupSize.Width));
             int y = anchor.Y;
-            if (isAnchorModeActive && anchorButton.FindForm() == anchorLeftWindow)
+            bool completionFilter = anchorButton == quickStatusButton || anchorButton == quickScopeButton ||
+                anchorButton == advancedStatusFilterButton;
+            if (isAnchorModeActive && anchorButton.FindForm() == anchorLeftWindow && !completionFilter)
             {
                 // Reserve the entire toolbar, including rows below the opening button.
                 int toolbarTop = AppMenuStrip.PointToScreen(Point.Empty).Y;
@@ -3767,7 +4318,7 @@ namespace AliceSoftCharacterCompletionTracker
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
-        private static void StyleAffiliationActionButton(Button button, bool primary)
+        private void StyleAffiliationActionButton(Button button, bool primary)
         {
             button.FlatStyle = FlatStyle.Flat;
             button.FlatAppearance.BorderSize = primary ? 0 : 1;
@@ -3777,7 +4328,7 @@ namespace AliceSoftCharacterCompletionTracker
             button.BackColor = primary ? Color.FromArgb(49, 112, 181) : Color.White;
             button.ForeColor = primary ? Color.White : Color.FromArgb(49, 112, 181);
             button.UseVisualStyleBackColor = false;
-            button.Font = new Font(button.Font, primary ? FontStyle.Bold : FontStyle.Regular);
+            button.Font = interfaceFonts.Get(button.Font.SizeInPoints, primary ? FontStyle.Bold : FontStyle.Regular);
             button.Cursor = Cursors.Hand;
         }
 
@@ -3855,6 +4406,8 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 var marker = pair.Value;
                 if (marker == null) continue;
+                string text = marker.Text?.Trim();
+                marker.Text = text?.Length <= 2 ? text : null;
                 marker.LoadedImage = LoadGalleryMarkerImage(databaseFolder, marker.ImagePath);
                 marker.LoadedDarkImage = allowDarkImage ? LoadGalleryMarkerImage(databaseFolder, marker.DarkImagePath) : null;
                 destination[pair.Key] = marker;
@@ -3874,6 +4427,8 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void LoadCustomUiSettings()
         {
+            string requestedInterfaceFont = null;
+            string requestedInterfacePath = null;
             showSkillsOnCharacterCard = true;
             tooltipFontFamily = null;
             tooltipFontPath = null;
@@ -3898,6 +4453,8 @@ namespace AliceSoftCharacterCompletionTracker
 
                 var settings = (new JavaScriptSerializer { MaxJsonLength = int.MaxValue }).Deserialize<CustomUiSettings>(File.ReadAllText(settingsPath));
                 if (settings == null) return;
+                requestedInterfaceFont = settings.InterfaceFontFamily?.Trim();
+                requestedInterfacePath = PrototypeFont.ResolveProfileFontPath(databasePath, settings.InterfaceFontPath?.Trim());
                 showSkillsOnCharacterCard = !Equals(settings.ShowSkillsOnCharacterCard, false);
                 tooltipFontFamily = (settings.TooltipFontFamily as string)?.Trim();
                 tooltipFontPath = PrototypeFont.ResolveProfileFontPath(databasePath, (settings.TooltipFontPath as string)?.Trim());
@@ -3947,6 +4504,28 @@ namespace AliceSoftCharacterCompletionTracker
                 customAlternateNameIcon = null;
                 UpdateGameMenuState();
             }
+            finally
+            {
+                ApplyInterfaceFont(ProfileFonts.ForProfile(requestedInterfaceFont, requestedInterfacePath));
+            }
+        }
+
+        private void ApplyInterfaceFont(ProfileFonts fonts)
+        {
+            if (interfaceFonts == fonts) return;
+            interfaceFonts = fonts;
+            profileFieldFont = null;
+            Font = AppMenuStrip.Font = fonts == ProfileFonts.Default ? null : fonts.Get(DefaultFont.SizeInPoints);
+            UpdateGalleryMenuMetrics();
+            var font = Font;
+            if (anchorLeftWindow != null) anchorLeftWindow.Font = font;
+            if (anchorRightWindow != null) anchorRightWindow.Font = font;
+            if (affiliationDropDown != null)
+            {
+                affiliationDropDown.Font = font;
+                affiliationSelectAllButton.Font = affiliationClearButton.Font = font;
+                affiliationDoneButton.Font = fonts.Get(font.SizeInPoints, FontStyle.Bold);
+            }
         }
 
         private static void CopyCustomUiLabels(
@@ -3959,9 +4538,9 @@ namespace AliceSoftCharacterCompletionTracker
                     destination[label.Key] = label.Value;
         }
 
-        private string ResolveCustomUiLabel(Dictionary<string, string> translations, string fallback)
+        private string ResolveCustomUiLabel(Dictionary<string, string> translations, string fallback, bool includeBuiltIn = false)
         {
-            if (activeGameId == "custom" && translations != null)
+            if ((includeBuiltIn || activeGameId == "custom") && translations != null)
             {
                 if (translations.TryGetValue(uiLanguage, out string localized) && !string.IsNullOrWhiteSpace(localized))
                     return localized;
@@ -3974,7 +4553,7 @@ namespace AliceSoftCharacterCompletionTracker
         private string GetCustomSectionLabel(string key, string fallback)
         {
             customSectionLabels.TryGetValue(key, out Dictionary<string, string> translations);
-            return ResolveCustomUiLabel(translations, fallback);
+            return ResolveCustomUiLabel(translations, fallback, includeBuiltIn: true);
         }
 
         private string GetCustomCharacterFieldLabel(string key, string fallback)
@@ -4080,6 +4659,8 @@ namespace AliceSoftCharacterCompletionTracker
         // the rounded gallery card beneath it.
         private sealed class RoundedAvatarPictureBox : PictureBox
         {
+            public bool Dark { get; set; }
+
             public RoundedAvatarPictureBox()
             {
                 SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint |
@@ -4090,7 +4671,8 @@ namespace AliceSoftCharacterCompletionTracker
 
             protected override void OnPaint(PaintEventArgs e)
             {
-                if (Image == null || Width < 10 || Height < 10) return;
+                bool drawPlaceholder = Dark && PortraitPlaceholder.IsPlaceholder(Image);
+                if ((Image == null && !drawPlaceholder) || Width < 10 || Height < 10) return;
                 e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                 e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
                 var bounds = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
@@ -4100,10 +4682,11 @@ namespace AliceSoftCharacterCompletionTracker
                     try
                     {
                         e.Graphics.SetClip(path);
-                        e.Graphics.DrawImage(Image, ClientRectangle);
+                        if (drawPlaceholder) PortraitPlaceholder.DrawDark(e.Graphics, ClientRectangle, Image);
+                        else e.Graphics.DrawImage(Image, ClientRectangle);
                     }
                     finally { e.Graphics.Restore(state); }
-                    using (var border = new Pen(Color.FromArgb(160, 170, 180), 1f))
+                    using (var border = new Pen(drawPlaceholder ? DarkControlBorder : Color.FromArgb(160, 170, 180), 1f))
                         e.Graphics.DrawPath(border, path);
                 }
             }
@@ -4168,45 +4751,39 @@ namespace AliceSoftCharacterCompletionTracker
             }
         }
 
-        private string GetGalleryMarkerTooltip()
-        {
-            if (galleryMarkerLayout == MarkerLayout.None) return string.Empty;
-            var markers = galleryMarkerLayout == MarkerLayout.Overlay ? overlayMarkers : galleryMarkers;
-            Func<string, string, string> symbol = (key, fallback) =>
-            {
-                if (markers.TryGetValue(key, out GalleryMarkerSetting setting))
-                {
-                    if (setting.GetImage(darkTheme && galleryMarkerLayout != MarkerLayout.Overlay) != null) return T("Icon");
-                    if (!string.IsNullOrWhiteSpace(setting.Text)) return setting.Text;
-                }
-                return fallback;
-            };
-            string recruitment = GetCustomSectionLabel("howToObtain", T("HOW TO OBTAIN"));
-            string clear = GetCustomSectionLabel("characterClear", T("CHARACTER CLEAR"));
-            string cg = GetCustomSectionLabel("cgList", activeGameId == "daiteikoku" ? T("EVENTS") : T("CG LIST"));
-            return symbol("Recruitment", "R") + " — " + recruitment + "\n" +
-                symbol("CharacterClear", "CL") + " — " + clear + "\n" +
-                symbol("CG", "CG") + " — " + cg + "\n" +
-                symbol("Complete", "✓") + " — " + T("All tracked items complete") + "\n" +
-                T("A marker appears when its checklist is complete.");
-        }
+        private static readonly ProfileFonts SideBadgeFonts = ProfileFonts.ForProfile("Arial Narrow", null);
+        private ProfileFonts GalleryMarkerFonts => galleryMarkerLayout == MarkerLayout.Beside ? SideBadgeFonts : GalleryFonts;
 
         private void ApplyMarkerLayout(Panel tile, RoundedThumbnailPictureBox portrait)
         {
             portrait.LayoutMode = galleryMarkerLayout;
+            portrait.MarkerFonts = GalleryMarkerFonts;
             portrait.Markers = galleryMarkerLayout == MarkerLayout.Overlay ? overlayMarkers : galleryMarkers;
+            portrait.RecruitmentAcronym = GetCompletionScopeAcronym(CompletionScope.Recruitment);
+            portrait.CharacterClearAcronym = GetCompletionScopeAcronym(CompletionScope.CharacterClear);
+            portrait.CgAcronym = GetCompletionScopeAcronym(CompletionScope.CG);
             bool below = galleryMarkerLayout == MarkerLayout.Below;
-            int portraitSize = Math.Min(76, tile.Width - 8);
-            int portraitWidth = portraitSize + (galleryMarkerLayout == MarkerLayout.Beside ? 4 : 0);
+            bool beside = galleryMarkerLayout == MarkerLayout.Beside;
+            bool wideTiles = galleryColumnCount == 2;
+            int portraitSize = tile.Width - 8;
+            if (!wideTiles) portraitSize = Math.Min(76, portraitSize);
+            else if (!isAnchorModeActive) portraitSize = Math.Min(ThumbnailRenderer.ThumbnailSize, portraitSize);
+            const int besideMargin = 3;
+            int portraitWidth = beside ? tile.Width - 2 * besideMargin : portraitSize;
+            if (wideTiles && beside && !isAnchorModeActive)
+                portraitWidth = Math.Min(portraitWidth, ThumbnailRenderer.ThumbnailSize + RoundedThumbnailPictureBox.SideBadgeAreaWidth);
+            int portraitHeight = beside && wideTiles ? portraitWidth - RoundedThumbnailPictureBox.SideBadgeAreaWidth : portraitSize;
             // Keep both margins equal when the tile and portrait widths have different parity.
             int inset = (tile.Width - portraitWidth) % 2;
-            portrait.SetBounds((tile.Width - portraitWidth + inset) / 2, portrait.Top, portraitWidth - inset,
-                portraitSize - inset + (below ? RoundedThumbnailPictureBox.BadgeStripHeight : 0));
+            int portraitMargin = (tile.Width - portraitWidth + inset) / 2;
+            portrait.SetBounds(portraitMargin, portraitMargin, portraitWidth - inset,
+                portraitHeight - inset + (below ? RoundedThumbnailPictureBox.BadgeStripHeight : 0));
             var name = tile.Controls.OfType<GalleryCharacterNameLabel>().First();
-            name.Top = portrait.Bottom + inset + (below ? -3 : 3);
+            name.CenterName = !beside;
+            name.SetBounds(name.Left, portrait.Bottom + inset + (below ? -3 : 3),
+                tile.ClientSize.Width - 2 * name.Left, name.Height);
             if (below) name.BringToFront();
             tile.Height = name.Bottom + 2;
-            uiToolTip?.SetToolTip(portrait, GetGalleryMarkerTooltip());
             portrait.Invalidate();
         }
 
@@ -4232,7 +4809,7 @@ namespace AliceSoftCharacterCompletionTracker
             var portrait = new RoundedThumbnailPictureBox
             {
                 Name = "Portrait_" + character.Name.Replace(' ', '_'),
-                Top = 3,
+                Dark = darkTheme,
                 Size = new Size(portraitSize, portraitSize),
                 Image = cachedThumbnail ?? CreateLoadingPlaceholderThumbnail(),
                 Markers = galleryMarkers,
@@ -4240,6 +4817,7 @@ namespace AliceSoftCharacterCompletionTracker
                 IsCgComplete = IsCgListComplete(character),
                 IsCharacterClearComplete = IsCharacterClearComplete(character),
                 IsOverallComplete = character.IsCompleted,
+                Dimmed = ShouldDimPortrait(character),
                 Tag = character,
                 Cursor = Cursors.Hand
             };
@@ -4274,6 +4852,7 @@ namespace AliceSoftCharacterCompletionTracker
         private static Image CreateLoadingPlaceholderThumbnail()
         {
             var placeholder = new Bitmap(100, 100);
+            placeholder.Tag = ThumbnailOverlay.None;
             using (Graphics graphics = Graphics.FromImage(placeholder))
             using (var skeletonBrush = new SolidBrush(Color.FromArgb(222, 225, 229)))
             {
@@ -4385,7 +4964,7 @@ namespace AliceSoftCharacterCompletionTracker
                 if (characterThumbnailCache.TryGetValue(source.CacheKey, out Bitmap cached))
                 {
                     // Each PictureBox owns its copy, so disposing a filtered tile cannot damage the cache.
-                    thumbnail = (Bitmap)cached.Clone();
+                    thumbnail = PortraitPlaceholder.CloneBitmap(cached);
                     return true;
                 }
             }
@@ -4399,7 +4978,7 @@ namespace AliceSoftCharacterCompletionTracker
             lock (characterThumbnailCacheLock)
             {
                 if (characterThumbnailCache.TryGetValue(source.CacheKey, out Bitmap cached))
-                    return (Bitmap)cached.Clone();
+                    return PortraitPlaceholder.CloneBitmap(cached);
                 cacheVersion = thumbnailCacheVersion;
             }
 
@@ -4408,7 +4987,7 @@ namespace AliceSoftCharacterCompletionTracker
             string customThumbnailPath = ResolveCharacterThumbnailPath(source.ImagePath, source.ThumbnailPath, source.DatabasePath);
             bool hasCustomThumbnail = File.Exists(customThumbnailPath);
             string imageToLoad = hasCustomThumbnail ? customThumbnailPath : fullPath;
-            bool fitInsideSquare = hasCustomThumbnail || string.Equals(Path.GetFileName(fullPath), "unknown_character.png", StringComparison.OrdinalIgnoreCase);
+            bool fitInsideSquare = hasCustomThumbnail || PortraitPlaceholder.IsFallbackFile(fullPath);
             Bitmap thumbnail = thumbnailRenderer.Create(imageToLoad, fitInsideSquare,
                 source.CropOffsetX, source.CropOffsetY, source.CropSize, source.ImageBackground, source.Overlay);
 
@@ -4420,10 +4999,10 @@ namespace AliceSoftCharacterCompletionTracker
                 if (characterThumbnailCache.TryGetValue(source.CacheKey, out Bitmap cached))
                 {
                     thumbnail.Dispose();
-                    return (Bitmap)cached.Clone();
+                    return PortraitPlaceholder.CloneBitmap(cached);
                 }
                 characterThumbnailCache[source.CacheKey] = thumbnail;
-                return (Bitmap)thumbnail.Clone();
+                return PortraitPlaceholder.CloneBitmap(thumbnail);
             }
         }
 
@@ -4475,6 +5054,7 @@ namespace AliceSoftCharacterCompletionTracker
         {
             if (hideProgressOverlays) return ThumbnailOverlay.None;
             if (character.IsCompleted) return ThumbnailOverlay.Completed;
+            if (ShouldDimPortrait(character)) return ThumbnailOverlay.None;
             return IsHighlightedInGallery(character, progressOverlayScope)
                 ? ThumbnailOverlay.InProgress : ThumbnailOverlay.None;
         }
@@ -4486,8 +5066,9 @@ namespace AliceSoftCharacterCompletionTracker
                 Character character = control.Tag as Character;
                 if (character == null && control.Parent != null)
                     character = control.Parent.Tag as Character;
-                if (character != null)
-                    SelectCharacter(character);
+                if (character == null) return;
+                if ((ModifierKeys & Keys.Shift) != 0) SelectGalleryRange(character);
+                else SelectCharacter(character);
             }
         }
 
@@ -4499,6 +5080,14 @@ namespace AliceSoftCharacterCompletionTracker
                 return;
             }
 
+            gallerySelectionAnchor = character;
+            selectedGalleryCharacters.Clear();
+            selectedGalleryCharacters.Add(character);
+            ShowGallerySelection(character);
+        }
+
+        private void ShowGallerySelection(Character character)
+        {
             bool sameCharacter = ReferenceEquals(selectedCharacter, character);
             selectedCharacter = character;
             UpdateCharacterTileSelection();
@@ -4513,6 +5102,7 @@ namespace AliceSoftCharacterCompletionTracker
             UpdateFavoriteButtonState(selectedCharacter);
 
             UpdateStatusBadge();
+            ResizeCompletionActions();
         }
 
         private void UpdateCharacterTileSelection()
@@ -4520,7 +5110,7 @@ namespace AliceSoftCharacterCompletionTracker
             foreach (Control control in FlowLayoutPanelCharacterGallery.Controls)
             {
                 if (control is GalleryTilePanel tile)
-                    tile.IsSelected = ReferenceEquals(tile.Tag, selectedCharacter);
+                    tile.IsSelected = selectedGalleryCharacters.Contains((Character)tile.Tag);
             }
         }
 
@@ -4622,13 +5212,14 @@ namespace AliceSoftCharacterCompletionTracker
             PanelCharacterHeader = new RoundedCharacterHeaderPanel
             {
                 Width = width,
-                Height = 190,
+                Height = CharacterHeaderHeight,
                 Margin = new Padding(2, 2, 6, 2)
             };
 
             PictureBoxAvatar = new RoundedAvatarPictureBox
             {
                 Name = "PictureBoxAvatar",
+                Dark = darkTheme,
                 Location = new Point(6, 5),
                 SizeMode = PictureBoxSizeMode.StretchImage,
                 BorderStyle = BorderStyle.None,
@@ -4642,12 +5233,13 @@ namespace AliceSoftCharacterCompletionTracker
                 Text = character.Name,
                 Location = new Point(126, 2),
                 Size = new Size(Math.Max(100, width - 134), 36),
-                Font = new Font(FlowLayoutPanelDetails.Font.FontFamily, 15, FontStyle.Bold),
+                Font = interfaceFonts.Get(14, FontStyle.Bold),
                 TextAlign = ContentAlignment.MiddleLeft
             };
             alternateNameButton = new JapaneseFlagButton
             {
                 Name = "AlternateNameButton",
+                AccessibleName = T("Show alternate name information"),
                 UseJapaneseFlag = activeGameId != "custom",
                 Visible = false
             };
@@ -4656,7 +5248,7 @@ namespace AliceSoftCharacterCompletionTracker
                 Name = "LabelCompletionStatus",
                 Location = new Point(126, 37),
                 Size = new Size(Math.Max(100, width - 134), 22),
-                Font = new Font(FlowLayoutPanelDetails.Font.FontFamily, 8.5f, FontStyle.Bold),
+                Font = interfaceFonts.Get(8.5f, FontStyle.Bold),
                 TextAlign = ContentAlignment.MiddleLeft,
                 Padding = new Padding(23, 0, 6, 0),
                 AutoEllipsis = true
@@ -4717,7 +5309,7 @@ namespace AliceSoftCharacterCompletionTracker
                         Title = entry.Text, Description = entry.Description, FormatDescription = true
                     }).ToList()
                     : null;
-                fields.Add(new ProfileField(field.Definition.DisplayName, value, details));
+                fields.Add(new ProfileField(field.Definition.DisplayName, value, details, field.Definition.BoldProfileLabel));
             }
             string skillLabel = GetCustomCharacterFieldLabel("skill", T("Skill"));
             string skillName = showSkillsOnCharacterCard ? GetSkillDisplayName(character) : "";
@@ -4776,7 +5368,7 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 Name = "PanelCompletionActions",
                 AutoSize = false,
-                Height = 34,
+                Height = DefaultCompletionActionsHeight,
                 Width = FlowContentWidth,
                 FlowDirection = FlowDirection.LeftToRight,
                 WrapContents = false,
@@ -4793,7 +5385,8 @@ namespace AliceSoftCharacterCompletionTracker
 
             ButtonCompletionScope = CreateActionButton("", singleLineCaption: true);
             ButtonCompletionScope.Name = "ButtonCompletionScope";
-            var scopeMenu = new ContextMenuStrip { AutoClose = false, Renderer = CreateAppMenuCheckRenderer() };
+            var scopeMenu = CreateProgressPopupMenu(darkTheme);
+            scopeMenu.AutoClose = false;
             completionScopeMenu = scopeMenu;
             foreach (CompletionScope scope in Enum.GetValues(typeof(CompletionScope)))
             {
@@ -4872,55 +5465,127 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ResizeCompletionActions()
         {
-            if (PanelCompletionActions == null) return;
+            if (PanelCompletionActions == null || ButtonFavorite == null) return;
             int width = Math.Max(100, FlowContentWidth);
             PanelCompletionActions.Width = width;
-            int scopeWidth = Math.Max(44, TextRenderer.MeasureText(T("All") + " ▾", ButtonCompletionScope.Font).Width + 8);
+            var scopeButton = (SingleClickButton)ButtonCompletionScope;
+            string scopeCaption = GetCompletionScopeLabel(completionScope) + " ▾";
+            if (scopeButton.MeasureCaptionWidth(scopeCaption) > Math.Max(44, width / 4))
+                scopeCaption = GetCompletionScopeAcronym(completionScope) + " ▾";
+            scopeButton.Text = scopeCaption;
+            int scopeWidth = Math.Max(44, scopeButton.MeasureCaptionWidth(scopeCaption));
             int margins = ButtonSetAsCompleted.Margin.Horizontal + ButtonCompletionScope.Margin.Horizontal
                 + ButtonSendToBottom.Margin.Horizontal + ButtonFavorite.Margin.Horizontal;
-            int available = Math.Max(108, width - scopeWidth - margins);
-            int buttonWidth = available / 3;
-            int remainder = available % 3;
-            ButtonSetAsCompleted.Width = buttonWidth + (remainder > 0 ? 1 : 0);
-            ButtonCompletionScope.Width = scopeWidth;
-            ButtonSendToBottom.Width = buttonWidth + (remainder > 1 ? 1 : 0);
-            ButtonFavorite.Width = buttonWidth;
+            int available = width - scopeWidth - margins;
+            bool multiple = HasGalleryRange;
+            bool twoRows = multiple && available < 264;
+            if (!multiple) available = Math.Max(108, available);
+            PanelCompletionActions.SuspendLayout();
+            try
+            {
+                PanelCompletionActions.WrapContents = twoRows;
+                PanelCompletionActions.SetFlowBreak(ButtonSetAsCompleted, twoRows);
+                ButtonCompletionScope.Width = scopeWidth;
+                if (twoRows)
+                {
+                    ButtonSetAsCompleted.Width = width - ButtonSetAsCompleted.Margin.Horizontal;
+                    int secondRowWidth = available + ButtonSetAsCompleted.Margin.Horizontal;
+                    ButtonSendToBottom.Width = secondRowWidth / 2;
+                    ButtonFavorite.Width = secondRowWidth - ButtonSendToBottom.Width;
+                }
+                else
+                {
+                    int remainder = available % 3;
+                    int buttonWidth = available / 3;
+                    ButtonSetAsCompleted.Width = buttonWidth + (remainder > 0 ? 1 : 0);
+                    ButtonSendToBottom.Width = buttonWidth + (remainder > 1 ? 1 : 0);
+                    ButtonFavorite.Width = buttonWidth;
+                }
+
+                var mark = (SingleClickButton)ButtonSetAsCompleted;
+                var send = (SingleClickButton)ButtonSendToBottom;
+                var favorite = (SingleClickButton)ButtonFavorite;
+                mark.WrapCaption = send.WrapCaption = favorite.WrapCaption = multiple;
+                int markHeight = multiple ? Math.Max(30, mark.MeasureCaptionHeight(mark.Width) + 8) : 30;
+                int otherHeight = multiple ? Math.Max(30, Math.Max(send.MeasureCaptionHeight(send.Width),
+                    favorite.MeasureCaptionHeight(favorite.Width)) + 8) : 30;
+                if (!twoRows) markHeight = otherHeight = Math.Max(markHeight, otherHeight);
+                mark.Height = markHeight;
+                ButtonCompletionScope.Height = send.Height = favorite.Height = otherHeight;
+                PanelCompletionActions.Height = (twoRows ? markHeight + otherHeight : markHeight) + 4;
+            }
+            finally { PanelCompletionActions.ResumeLayout(true); }
+            UpdateMinimumMainWindowHeight();
+        }
+
+        private void UpdateMinimumMainWindowHeight()
+        {
+            // Updating MinimumSize while minimized replaces WinForms' saved restore bounds.
+            if (WindowState == FormWindowState.Minimized || isAnchorModeActive || Panel2.Parent != this) return;
+
+            int header = PanelCharacterHeader == null ? CharacterHeaderHeight + 4
+                : PanelCharacterHeader.Height + PanelCharacterHeader.Margin.Vertical;
+            int actions = PanelCompletionActions == null ? DefaultCompletionActionsHeight + 2
+                : PanelCompletionActions.Height + PanelCompletionActions.Margin.Vertical;
+            int height = Height - ClientSize.Height + CaptionHeight + AppMenuStrip.Height
+                + FlowLayoutPanelDetails.Top + FlowLayoutPanelDetails.Padding.Vertical + header + actions + LogicalToDeviceUnits(4);
+            if (MinimumSize.Height != height)
+                MinimumSize = new Size(MinimumSize.Width, height);
         }
 
         private string GetCompletionScopeLabel(CompletionScope scope)
         {
             switch (scope)
             {
-                case CompletionScope.Recruitment: return T("Recruitment");
-                case CompletionScope.CharacterClear: return T("Character Clear");
-                case CompletionScope.CG: return activeGameId == "daiteikoku" ? T("EVENTS") : "CG";
+                case CompletionScope.Recruitment: return GetCustomSectionLabel("howToObtain", T("Recruitment"));
+                case CompletionScope.CharacterClear: return GetCustomSectionLabel("characterClear", T("Character Clear"));
+                case CompletionScope.CG: return GetCustomSectionLabel("cgList", activeGameId == "daiteikoku" ? T("EVENTS") : "CG");
                 default: return T("All");
             }
+        }
+
+        private string GetCompletionScopeAcronym(CompletionScope scope)
+        {
+            string key, fallback;
+            switch (scope)
+            {
+                case CompletionScope.Recruitment: key = "Recruitment"; fallback = "R"; break;
+                case CompletionScope.CharacterClear: key = "CharacterClear"; fallback = "CL"; break;
+                case CompletionScope.CG: key = "CG"; fallback = "CG"; break;
+                default: return T("All");
+            }
+            bool overlay = galleryMarkerLayout == MarkerLayout.Overlay;
+            var primary = overlay ? overlayMarkers : galleryMarkers;
+            var secondary = overlay ? galleryMarkers : overlayMarkers;
+            string MarkerText(Dictionary<string, GalleryMarkerSetting> markers) =>
+                markers.TryGetValue(key, out var marker) && !string.IsNullOrWhiteSpace(marker.Text) ? marker.Text.Trim() : null;
+            return MarkerText(primary) ?? MarkerText(secondary) ?? fallback;
         }
 
         private void UpdateCompletionButtonState(Character character)
         {
             if (ButtonSetAsCompleted == null || character == null) return;
 
-            bool isLocked = character.StartsCompleted;
-            bool all = completionScope == CompletionScope.All;
-            var requirements = all ? null : GetCompletionScopeRequirements(character, completionScope);
-            bool hasSteps = all || requirements.Count > 0;
-            bool isCompleted = isLocked || (all ? character.IsCompleted : CharacterRequirement.SectionComplete(requirements));
+            bool multiple = HasGalleryRange;
+            bool isLocked = multiple ? GalleryActionTargets(character).All(target => target.StartsCompleted) : character.StartsCompleted;
+            var targets = CompletionTargets(character);
+            bool hasTargets = targets.Count > 0;
+            bool isCompleted = isLocked || (hasTargets && targets.All(CompletionTargetIsComplete));
 
-            string shortScope = all ? T("All") : completionScope == CompletionScope.Recruitment ? "R" :
-                completionScope == CompletionScope.CharacterClear ? "CL" : "CG";
             ButtonCompletionScope.Enabled = !isLocked;
-            ButtonCompletionScope.Text = shortScope + " ▾";
             string scopeLabel = GetCompletionScopeLabel(completionScope);
             ButtonCompletionScope.AccessibleName = T("Completion scope") + ": " + scopeLabel;
             uiToolTip?.SetToolTip(ButtonCompletionScope, ButtonCompletionScope.AccessibleName);
 
-            ButtonSetAsCompleted.Enabled = !isLocked && hasSteps;
-            ButtonSetAsCompleted.Text = isCompleted ? "✓ " + T("Completed") : T("Mark as completed");
+            ButtonSetAsCompleted.Enabled = hasTargets;
+            string caption = multiple
+                ? (isCompleted ? "✓ " + T("Selection completed") : T("Mark multiple as completed"))
+                : (isCompleted ? "✓ " + T("Completed") : T("Mark as completed"));
+            ButtonSetAsCompleted.Text = caption;
+            ButtonSetAsCompleted.AccessibleName = ButtonSetAsCompleted.Text;
             uiToolTip?.SetToolTip(ButtonSetAsCompleted, isLocked
-                ? T("This character starts completed and cannot be changed.")
-                : hasSteps ? ButtonSetAsCompleted.Text + " — " + scopeLabel + Environment.NewLine +
+                ? (multiple ? T("No checklist items in this section.") : T("This character starts completed and cannot be changed."))
+                : hasTargets ? ButtonSetAsCompleted.Text + " — " + scopeLabel + Environment.NewLine +
                     T("Click again to clear the selected checklist items.")
                     : T("No checklist items in this section."));
             ButtonSetAsCompleted.ForeColor = isLocked
@@ -4936,15 +5601,22 @@ namespace AliceSoftCharacterCompletionTracker
                 ? Color.FromArgb(232, 236, 240)
                 : Color.FromArgb(232, 238, 246);
             if (darkTheme) ThemeControlTree(ButtonSetAsCompleted);
+            ResizeCompletionActions();
         }
 
         private void UpdateSendToBottomButtonState(Character character)
         {
             if (ButtonSendToBottom == null || character == null) return;
-            bool isSentToBottom = IsSentToBottom(character.Name);
-            bool blocked = IsFavorite(character.Name);
+            bool multiple = HasGalleryRange;
+            var targets = GalleryActionTargets(character).Where(target => !IsFavorite(target.Name)).ToList();
+            bool blocked = targets.Count == 0;
+            bool isSentToBottom = !blocked && targets.All(target => IsSentToBottom(target.Name));
             ButtonSendToBottom.Enabled = !blocked;
             ButtonSendToBottom.Text = blocked ? T("Remove favorite first") : isSentToBottom ? T("Restore position") : T("Send to bottom");
+            if (multiple && !blocked)
+                ButtonSendToBottom.Text = isSentToBottom ? T("Restore selected positions") : T("Send selected to bottom");
+            uiToolTip?.SetToolTip(ButtonSendToBottom, multiple ? ButtonSendToBottom.Text :
+                T("Move this character to the bottom without changing its checklist progress. Click again to restore its normal position."));
             ButtonSendToBottom.BackColor = isSentToBottom
                 ? Color.FromArgb(231, 236, 241)
                 : Color.FromArgb(246, 248, 251);
@@ -4957,13 +5629,20 @@ namespace AliceSoftCharacterCompletionTracker
         private void UpdateFavoriteButtonState(Character character)
         {
             if (ButtonFavorite == null || character == null) return;
-            bool favorite = IsFavorite(character.Name);
-            bool blocked = IsSentToBottom(character.Name) && !favorite;
+            bool multiple = HasGalleryRange;
+            var targets = GalleryActionTargets(character)
+                .Where(target => !IsSentToBottom(target.Name) || IsFavorite(target.Name)).ToList();
+            bool blocked = targets.Count == 0;
+            bool favorite = !blocked && targets.All(target => IsFavorite(target.Name));
             ButtonFavorite.Enabled = !blocked;
             ButtonFavorite.Text = blocked ? T("Restore position first") : (favorite ? "★ " : "☆ ") + T("Favorite");
+            if (multiple && !blocked)
+                ButtonFavorite.Text = favorite ? T("Unfavorite selected") : T("Favorite selected");
+            uiToolTip?.SetToolTip(ButtonFavorite, multiple ? ButtonFavorite.Text :
+                T("Keep this character at the top of the gallery, regardless of filters or completion."));
             if (darkTheme)
             {
-                ButtonFavorite.BackColor = favorite ? Color.FromArgb(63, 54, 35) : Color.FromArgb(25, 30, 37);
+                ButtonFavorite.BackColor = favorite ? Color.FromArgb(63, 54, 35) : ThemePalette.DarkSectionHeader;
                 ButtonFavorite.ForeColor = favorite ? Color.FromArgb(245, 220, 159) : Color.FromArgb(229, 235, 243);
                 ButtonFavorite.FlatAppearance.BorderColor = favorite ? Color.FromArgb(174, 143, 75) : DarkControlBorder;
                 ButtonFavorite.FlatAppearance.MouseOverBackColor = favorite ? Color.FromArgb(78, 66, 42) : Color.FromArgb(54, 68, 87);
@@ -4975,17 +5654,16 @@ namespace AliceSoftCharacterCompletionTracker
                 ButtonFavorite.FlatAppearance.BorderColor = favorite ? Color.FromArgb(224, 192, 112) : Color.FromArgb(205, 213, 223);
                 ButtonFavorite.FlatAppearance.MouseOverBackColor = favorite ? Color.FromArgb(255, 239, 196) : Color.FromArgb(232, 238, 246);
             }
-            ButtonFavorite.AccessibleName = favorite ? T("Remove from favorites") : T("Add to favorites");
+            ButtonFavorite.AccessibleName = multiple ? ButtonFavorite.Text : favorite ? T("Remove from favorites") : T("Add to favorites");
         }
 
         private void ButtonSetAsCompleted_Click(object sender, EventArgs e)
         {
-            if (selectedCharacter == null || selectedCharacter.StartsCompleted) return;
-            var requirements = GetCompletionScopeRequirements(selectedCharacter, completionScope);
-            bool all = completionScope == CompletionScope.All;
-            if (!all && requirements.Count == 0) return;
-            bool isCompleted = all ? selectedCharacter.IsCompleted : CharacterRequirement.SectionComplete(requirements);
-            SetCharacterCompletedState(requirements, !isCompleted);
+            var targets = CompletionTargets(selectedCharacter);
+            if (targets.Count == 0) return;
+            bool shouldComplete = !targets.All(CompletionTargetIsComplete);
+            if (shouldComplete) targets.RemoveAll(CompletionTargetIsComplete);
+            SetCharactersCompletedState(targets, shouldComplete);
         }
 
         private bool IsFavorite(string characterName)
@@ -4995,14 +5673,11 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ToggleFavorite(Character character)
         {
-            if (character == null) return;
-            bool isFavorite = IsFavorite(character.Name);
-            if (!isFavorite && IsSentToBottom(character.Name)) return;
-            if (isFavorite)
-                favoriteCharacterNames.Remove(character.Name.Trim());
-            else
-                favoriteCharacterNames.Add(character.Name.Trim());
-
+            var names = GalleryActionTargets(character).Select(target => target.Name?.Trim())
+                .Where(name => !string.IsNullOrEmpty(name) && (!IsSentToBottom(name) || IsFavorite(name))).ToList();
+            if (names.Count == 0) return;
+            if (names.All(IsFavorite)) favoriteCharacterNames.ExceptWith(names);
+            else favoriteCharacterNames.UnionWith(names);
             UpdateFavoriteButtonState(character);
             UpdateSendToBottomButtonState(character);
             SaveProgress();
@@ -5011,13 +5686,11 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ToggleSendToBottom(Character character)
         {
-            if (character == null || IsFavorite(character.Name)) return;
-            string name = (character.Name ?? string.Empty).Trim();
-            if (name.Length == 0) return;
-
-            if (!sendToBottomCharacterNames.Add(name))
-                sendToBottomCharacterNames.Remove(name);
-
+            var names = GalleryActionTargets(character).Select(target => target.Name?.Trim())
+                .Where(name => !string.IsNullOrEmpty(name) && !IsFavorite(name)).ToList();
+            if (names.Count == 0) return;
+            if (names.All(IsSentToBottom)) sendToBottomCharacterNames.ExceptWith(names);
+            else sendToBottomCharacterNames.UnionWith(names);
             UpdateSendToBottomButtonState(character);
             UpdateFavoriteButtonState(character);
             SaveProgress();
@@ -5057,7 +5730,7 @@ namespace AliceSoftCharacterCompletionTracker
 
         private bool detailsRangePending;
 
-        private void FlowLayoutPanelDetails_SizeChanged(object sender, EventArgs e)
+        private void ReflowDetailsContent()
         {
             if (isResizingFlowContent) return;
 
@@ -5074,21 +5747,31 @@ namespace AliceSoftCharacterCompletionTracker
             FlowLayoutPanelDetails.SuspendLayout();
             try
             {
+                // Only skip sections below the fold when the scroll origin is stable.
+                bool deferBelowView = resizingStackedWidth && FlowLayoutPanelDetails.AutoScrollPosition == Point.Empty;
+                int nextTop = FlowLayoutPanelDetails.Padding.Top;
                 foreach (Control item in FlowLayoutPanelDetails.Controls)
                 {
                     if (ReferenceEquals(item, PanelCompletionActions))
                     {
                         ResizeCompletionActions();
+                        if (item.Visible) nextTop += item.Height + item.Margin.Vertical;
                         continue;
                     }
                     item.Width = width;
                     var itemPanel = item as Panel;
                     if (itemPanel == null) continue;
 
+                    if (deferBelowView && nextTop >= FlowLayoutPanelDetails.ClientSize.Height)
+                    {
+                        pendingDetailRows = true;
+                        continue;
+                    }
                     if (itemPanel.Controls.OfType<PictureBox>().Any())
                         ResizeCharacterHeader(width);
                     else
                         ResizeCollapsibleSection(itemPanel, width);
+                    if (item.Visible) nextTop += item.Height + item.Margin.Vertical;
                 }
 
                 lastDetailsContentWidth = width;
@@ -5164,16 +5847,38 @@ namespace AliceSoftCharacterCompletionTracker
         private sealed class CharacterTitleLabel : Label
         {
             private const TextFormatFlags WrapFlags = TextFormatFlags.NoPrefix | TextFormatFlags.WordBreak;
+            private const int LineSpacingReduction = 1;
+            private string displayTitle = string.Empty;
             private int textHeight;
+            private int singleLineHeight;
+            private bool HasTwoLines => textHeight > singleLineHeight;
             public bool IsClipped { get; private set; }
 
             public void FitTitle(int width)
             {
-                textHeight = TextRenderer.MeasureText(Text, Font,
-                    new Size(Math.Max(1, width), 10000), WrapFlags).Height;
-                int height = Math.Max(32, textHeight + 4);
-                IsClipped = height > 72;
-                Size = new Size(width, Math.Min(72, height));
+                var available = new Size(Math.Max(1, width), 10000);
+                int MeasureHeight(string text) => TextRenderer.MeasureText(text, Font, available, WrapFlags).Height;
+                singleLineHeight = MeasureHeight("Mg");
+                int twoLineHeight = TextRenderer.MeasureText("Mg\nMg", Font, Size.Empty, TextFormatFlags.NoPrefix).Height;
+                displayTitle = Text;
+                textHeight = MeasureHeight(displayTitle);
+                IsClipped = textHeight > twoLineHeight;
+                if (IsClipped)
+                {
+                    int[] boundaries = StringInfo.ParseCombiningCharacters(Text);
+                    string Abbreviate(int count) => Text.Substring(0, boundaries[count]).TrimEnd() + "…";
+                    int low = 0;
+                    int high = boundaries.Length - 1;
+                    while (low < high)
+                    {
+                        int middle = (low + high + 1) / 2;
+                        if (MeasureHeight(Abbreviate(middle)) <= twoLineHeight) low = middle;
+                        else high = middle - 1;
+                    }
+                    displayTitle = Abbreviate(low);
+                    textHeight = MeasureHeight(displayTitle);
+                }
+                Size = new Size(width, Math.Max(32, textHeight + 4 - (HasTwoLines ? LineSpacingReduction : 0)));
                 Invalidate();
             }
 
@@ -5185,8 +5890,7 @@ namespace AliceSoftCharacterCompletionTracker
                 using (var graphics = Graphics.FromImage(sample))
                 {
                     graphics.Clear(Color.White);
-                    graphics.TranslateTransform(-area.X, -area.Y);
-                    DrawTitle(graphics);
+                    DrawTitle(graphics, new Point(-area.X, -area.Y));
                     for (int y = 0; y < sample.Height; y++)
                         for (int x = 0; x < sample.Width; x++)
                             if (sample.GetPixel(x, y).R < 240) return true;
@@ -5194,17 +5898,34 @@ namespace AliceSoftCharacterCompletionTracker
                 return false;
             }
 
-            protected override void OnPaint(PaintEventArgs e) => DrawTitle(e.Graphics);
+            protected override void OnPaint(PaintEventArgs e) => DrawTitle(e.Graphics, Point.Empty);
 
-            private void DrawTitle(Graphics graphics)
+            private void DrawTitle(Graphics graphics, Point origin)
             {
-                int top = Math.Max(0, (Height - textHeight) / 2);
-                var bounds = new Rectangle(0, top, Width, Height - top);
-                var ellipsis = IsClipped ? TextFormatFlags.EndEllipsis : TextFormatFlags.Default;
-                // The transparent flag replays this paint with a translated origin.
-                TextRenderer.DrawText(graphics, Text, Font, bounds, ForeColor,
-                    WrapFlags | ellipsis | TextFormatFlags.PreserveGraphicsTranslateTransform |
-                    TextFormatFlags.PreserveGraphicsClipping);
+                int spacingReduction = HasTwoLines ? LineSpacingReduction : 0;
+                int top = origin.Y + Math.Max(0, (Height - textHeight + spacingReduction) / 2);
+                var bounds = new Rectangle(origin.X, top, Width, textHeight);
+                void DrawWrapped(Rectangle area) => TextRenderer.DrawText(graphics, displayTitle, Font, area, ForeColor,
+                    WrapFlags | TextFormatFlags.EndEllipsis | TextFormatFlags.PreserveGraphicsClipping);
+
+                if (!HasTwoLines)
+                {
+                    DrawWrapped(bounds);
+                    return;
+                }
+
+                // Preserve native word wrapping and move only the second line up.
+                int lineBreak = top + singleLineHeight;
+                var state = graphics.Save();
+                graphics.IntersectClip(Rectangle.FromLTRB(bounds.Left, top, bounds.Right, lineBreak));
+                DrawWrapped(bounds);
+                graphics.Restore(state);
+
+                state = graphics.Save();
+                graphics.IntersectClip(Rectangle.FromLTRB(bounds.Left, lineBreak - spacingReduction, bounds.Right, bounds.Bottom));
+                bounds.Offset(0, -spacingReduction);
+                DrawWrapped(bounds);
+                graphics.Restore(state);
             }
         }
 
@@ -5262,13 +5983,16 @@ namespace AliceSoftCharacterCompletionTracker
         {
             public List<CharacterStatisticsBlock> Blocks { get; set; }
             public int ColumnCapacity { get; set; }
+            public int MaxColumns { get; set; }
         }
 
         private void ResizeStatisticsContentHost(StatisticsContentHost host, int width)
         {
             host.Width = width;
             // Rebuild only when the number of columns that can fit changes.
-            int capacity = Math.Max(2, width / 48);
+            if (host.MaxColumns == 0)
+                host.MaxColumns = host.Blocks.Select(block => block.Columns?.Count ?? 0).DefaultIfEmpty().Max();
+            int capacity = Math.Max(2, Math.Min(host.MaxColumns, width / 48));
             if (host.ColumnCapacity != capacity)
             {
                 host.ColumnCapacity = capacity;
@@ -5405,6 +6129,7 @@ namespace AliceSoftCharacterCompletionTracker
 
         private sealed class DetailsSectionHeader : Button { }
         private sealed class DetailsSectionSurface : Panel { }
+        private sealed class StatisticsSectionBody : Panel { }
 
         private Button CreateDetailsSectionHeader(string key, string title, bool expanded, int width)
         {
@@ -5413,7 +6138,7 @@ namespace AliceSoftCharacterCompletionTracker
                 Text = (expanded ? "▼ " : "▶ ") + title,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Padding = new Padding(8, 0, 0, 0),
-                Font = new Font(FlowLayoutPanelDetails.Font.FontFamily, 9f, FontStyle.Bold),
+                Font = interfaceFonts.Get(9f, FontStyle.Bold),
                 ForeColor = Color.FromArgb(43, 56, 67),
                 BackColor = Color.FromArgb(245, 248, 251),
                 FlatStyle = FlatStyle.Flat,
@@ -5472,7 +6197,10 @@ namespace AliceSoftCharacterCompletionTracker
                 }
                 else
                 {
-                    var checkBox = CreateRequirementCheckBox(requirement, width - 12, CaptureRequirementCheckBox_CheckedChanged);
+                    var checkBox = CreateRequirementCheckBox(requirement, width - 12, null);
+                    if (requirement.RecruitmentOverride == false && requirement.SharedStep?.HasActiveReward != true)
+                        checkBox.Checked = requirement.ManuallyDone;
+                    checkBox.CheckedChanged += CaptureRequirementCheckBox_CheckedChanged;
                     checkBox.Location = new Point(8, y);
                     body.Controls.Add(checkBox);
                     y += checkBox.Height + 2;
@@ -5746,8 +6474,8 @@ namespace AliceSoftCharacterCompletionTracker
             var section = new DetailsSectionSurface { Width = width, Margin = new Padding(2, 6, 2, 2) };
             EnableDoubleBuffering(section);
             var header = CreateDetailsSectionHeader(key, title, expanded, width);
-            var body = new DetailsSectionSurface { Location = new Point(0, header.Bottom), Width = width, Visible = expanded,
-                BackColor = Color.White };
+            var body = new StatisticsSectionBody { Location = new Point(0, header.Bottom), Width = width, Visible = expanded,
+                BackColor = ThemePalette.SectionInset(false) };
             EnableDoubleBuffering(body);
             var host = new StatisticsContentHost
             {
@@ -5860,7 +6588,7 @@ namespace AliceSoftCharacterCompletionTracker
             bool isText = string.Equals(block.Type, "text", StringComparison.OrdinalIgnoreCase);
             if (!isTable && !isText) return null;
 
-            var panel = new Panel { Width = width, BackColor = Color.White, Margin = Padding.Empty };
+            var panel = new Panel { Width = width, BackColor = ThemePalette.SectionInset(false), Margin = Padding.Empty };
             int top = 0;
             string title = block.Title == "Territory control" ? T(block.Title) : block.Title;
             if (!string.IsNullOrWhiteSpace(title))
@@ -5872,7 +6600,7 @@ namespace AliceSoftCharacterCompletionTracker
                     Width = width,
                     Height = Math.Max(20, TextRenderer.MeasureText(title, FlowLayoutPanelDetails.Font,
                         new Size(Math.Max(50, width - 8), 1000), TextFormatFlags.WordBreak).Height + 2),
-                    Font = new Font(FlowLayoutPanelDetails.Font, FontStyle.Bold),
+                    Font = interfaceFonts.Get(FlowLayoutPanelDetails.Font.SizeInPoints, FontStyle.Bold),
                     ForeColor = Color.FromArgb(55, 67, 78),
                     AutoEllipsis = true
                 };
@@ -5907,12 +6635,13 @@ namespace AliceSoftCharacterCompletionTracker
                     Size = new Size(width, rowCount * 27),
                     ColumnCount = columns.Count,
                     RowCount = rowCount,
-                    BackColor = Color.White,
+                    BackColor = ThemePalette.SectionInset(false),
                     CellBorderStyle = TableLayoutPanelCellBorderStyle.Single,
                     GrowStyle = TableLayoutPanelGrowStyle.FixedSize,
                     Margin = Padding.Empty,
                     Padding = Padding.Empty
                 };
+                EnableDoubleBuffering(table);
                 float columnPercent = 100f / columns.Count;
                 for (int column = 0; column < columns.Count; column++)
                     table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, columnPercent));
@@ -5935,6 +6664,20 @@ namespace AliceSoftCharacterCompletionTracker
                         var cell = CreateStatisticsCell(cells[column], isHeader: false);
                         if (column == 0 && block.ShadeFirstColumn) cell.BackColor = table.GetControlFromPosition(0, 0).BackColor;
                         table.Controls.Add(cell, column, row + 1);
+                    }
+                }
+                if (columns.Count > 1 && block.Title == "Territory control" &&
+                    (activeGameId == "daiakuji" || activeGameId == "daibanchou"))
+                {
+                    int lawColumn = columns.FindIndex(name => string.Equals(InlineEmphasis.PlainText(name).Trim(),
+                        "Law", StringComparison.OrdinalIgnoreCase));
+                    if (lawColumn >= 0)
+                    {
+                        // These built-in Law cells contain short grades or numbers. Measure them once.
+                        int minimumWidth = table.Controls.OfType<StatisticsCellLabel>()
+                            .Where(cell => table.GetColumn(cell) == lawColumn)
+                            .Select(cell => cell.MeasureUnwrappedWidth()).DefaultIfEmpty().Max();
+                        table.Tag = (lawColumn, minimumWidth);
                     }
                 }
                 ResizeStatisticsTable(table, width);
@@ -5960,9 +6703,10 @@ namespace AliceSoftCharacterCompletionTracker
             text = InlineEmphasis.NormalizeLineEndings(text);
             var matches = InlineEmphasis.Pattern.Matches(text);
             var style = isHeader ? FontStyle.Bold : FontStyle.Regular;
-            var backColor = isHeader ? Color.FromArgb(239, 244, 248) : Color.White;
+            var backColor = isHeader ? Color.FromArgb(239, 244, 248) : ThemePalette.SectionInset(false);
             var foreColor = isHeader ? Color.FromArgb(58, 70, 82) : Color.FromArgb(40, 48, 56);
-            var baseFont = SystemFonts.MessageBoxFont;
+            var baseFont = interfaceFonts == ProfileFonts.Default ? SystemFonts.MessageBoxFont : FlowLayoutPanelDetails.Font;
+            var cellFonts = interfaceFonts == ProfileFonts.Default ? ProfileFonts.ForProfile(baseFont.Name, null) : interfaceFonts;
             if (matches.Count == 1 && matches[0].Length == text.Length)
             {
                 style |= InlineEmphasis.GetStyle(matches[0]);
@@ -5970,13 +6714,12 @@ namespace AliceSoftCharacterCompletionTracker
             }
             else if (matches.Count > 0)
             {
-                var cellFont = isHeader ? new Font(baseFont, style) : baseFont;
+                var cellFont = isHeader ? cellFonts.Get(baseFont.SizeInPoints, style) : baseFont;
                 var cell = new StatisticsTextCell(text, matches, FlowLayoutPanelDetails, cellFont)
                 {
                     BackColor = backColor,
                     ForeColor = foreColor
                 };
-                if (isHeader) cell.Disposed += (sender, args) => cellFont.Dispose();
                 return cell;
             }
             else if (text.Length >= 4 && text.StartsWith("**", StringComparison.Ordinal) && text.EndsWith("**", StringComparison.Ordinal))
@@ -5985,30 +6728,58 @@ namespace AliceSoftCharacterCompletionTracker
                 style |= FontStyle.Bold;
                 text = text.Substring(2, text.Length - 4);
             }
-            var labelFont = style == FontStyle.Regular ? baseFont : new Font(baseFont, style);
-            var label = new Label
+            var labelFont = style == FontStyle.Regular ? baseFont : cellFonts.Get(baseFont.SizeInPoints, style);
+            var label = new StatisticsCellLabel
             {
                 Text = text,
                 UseMnemonic = false,
                 Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleLeft,
-                AutoEllipsis = false,
                 BackColor = backColor,
                 ForeColor = foreColor,
                 Font = labelFont,
                 Padding = new Padding(4, 1, 2, 1),
                 Margin = Padding.Empty
             };
-            if (style != FontStyle.Regular) label.Disposed += (sender, args) => labelFont.Dispose();
             EnableDoubleBuffering(label);
             return label;
         }
 
         private static void ResizeStatisticsTable(TableLayoutPanel table, int width)
         {
+            table.SuspendLayout();
+            try { FitStatisticsRows(table, width); }
+            finally { table.ResumeLayout(true); }
+        }
+
+        private static void FitStatisticsRows(TableLayoutPanel table, int width)
+        {
             table.Width = width;
             int columnCount = Math.Max(1, table.ColumnCount);
-            int cellWidth = Math.Max(24, width / columnCount - 8);
+            int availableWidth = Math.Max(columnCount, width - columnCount - 1);
+            int cellWidth = availableWidth / columnCount;
+            int lawColumn = -1;
+            int lawWidth = 0;
+            if (table.Tag is ValueTuple<int, int> law)
+            {
+                var style = table.ColumnStyles[law.Item1];
+                int minimumOtherWidth = Math.Min(36, cellWidth);
+                int reservedWidth = Math.Min(law.Item2, availableWidth - minimumOtherWidth * (columnCount - 1));
+                // WinForms assigns the spare pixel from percentage rounding to the last column.
+                int equalLawWidth = Math.Max(1, (availableWidth - 1) / columnCount);
+                if (reservedWidth > equalLawWidth)
+                {
+                    lawColumn = law.Item1;
+                    lawWidth = reservedWidth;
+                    if (style.SizeType != SizeType.Absolute) style.SizeType = SizeType.Absolute;
+                    if (style.Width != lawWidth) style.Width = lawWidth;
+                    cellWidth = (availableWidth - lawWidth) / (columnCount - 1);
+                }
+                else if (style.SizeType != SizeType.Percent)
+                {
+                    style.SizeType = SizeType.Percent;
+                    style.Width = 100f / columnCount;
+                }
+            }
             int tableHeight = 0;
             for (int row = 0; row < table.RowCount; row++)
             {
@@ -6016,11 +6787,11 @@ namespace AliceSoftCharacterCompletionTracker
                 for (int column = 0; column < table.ColumnCount; column++)
                 {
                     Control cell = table.GetControlFromPosition(column, row);
+                    int measuredWidth = column == lawColumn ? lawWidth : cellWidth;
                     if (cell is StatisticsTextCell richCell)
-                        rowHeight = Math.Max(rowHeight, richCell.MeasureRowHeight(Math.Max(1, width / columnCount - 8)));
-                    else if (cell is Label label && !string.IsNullOrEmpty(label.Text))
-                        rowHeight = Math.Max(rowHeight, TextRenderer.MeasureText(label.Text, label.Font,
-                            new Size(cellWidth, 10000), TextFormatFlags.WordBreak).Height + 6);
+                        rowHeight = Math.Max(rowHeight, richCell.MeasureRowHeight(Math.Max(1, measuredWidth - 6)));
+                    else if (cell is StatisticsCellLabel label && !string.IsNullOrEmpty(label.Text))
+                        rowHeight = Math.Max(rowHeight, label.MeasureRowHeight(measuredWidth));
                 }
                 if (row < table.RowStyles.Count)
                 {
@@ -6106,7 +6877,7 @@ namespace AliceSoftCharacterCompletionTracker
             richMetadataPopup = new RichMetadataPopup(anchor, blocks, point => anchor is SkillTooltipLinkLabel label
                 ? label.IsOverLinkedText(label.PointToClient(point))
                 : anchor.ClientRectangle.Contains(anchor.PointToClient(point)), tooltipFontFamily, tooltipFontPath,
-                keepOpenWhileGameHasFocus, darkTheme);
+                keepOpenWhileGameHasFocus, darkTheme, interfaceFonts);
             richMetadataPopup.FormClosed += (sender, args) =>
             {
                 if (profileFieldsReflowPending && !Disposing && !IsDisposed)
@@ -6192,7 +6963,7 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 avatarCacheUsage.Remove(cacheKey);
                 avatarCacheUsage.AddLast(cacheKey);
-                return (Bitmap)cached.Clone();
+                return PortraitPlaceholder.CloneBitmap(cached);
             }
 
             string fullPath = ResolveCharacterImagePath(relativePath);
@@ -6217,6 +6988,7 @@ namespace AliceSoftCharacterCompletionTracker
                 return null;
             }
 
+            if (PortraitPlaceholder.IsFallbackFile(fullPath)) avatar.Tag = ThumbnailOverlay.None;
             long pixels = (long)avatar.Width * avatar.Height;
             if (pixels > AvatarCachePixelLimit)
                 return avatar;
@@ -6234,7 +7006,7 @@ namespace AliceSoftCharacterCompletionTracker
             characterAvatarCache.Add(cacheKey, avatar);
             avatarCacheUsage.AddLast(cacheKey);
             avatarCachePixels += pixels;
-            return (Bitmap)avatar.Clone();
+            return PortraitPlaceholder.CloneBitmap(avatar);
         }
 
         private void ClearAvatarCache()
@@ -6256,11 +7028,49 @@ namespace AliceSoftCharacterCompletionTracker
         {
             if (isApplyingBulkCompletion) return;
             if (sender is CheckBox cb && cb.Tag is CharacterRequirement req)
+                UpdateChecklistCheckmark(selectedCharacter, req, cb);
+        }
+
+        private IEnumerable<GameProgressForm.ProfileRewardState> ProfileLinks(Character character) =>
+            character != null && linkedRecruitments.TryGetValue(character.Name, out var links) ?
+                links : Enumerable.Empty<GameProgressForm.ProfileRewardState>();
+
+        private static List<CharacterRequirement> ProfileSteps(Character character, GameProgressForm.ProfileRewardState link)
+        {
+            string description = link.CgDescription ?? link.ClearDescription ?? link.CaptureStep;
+            var requirements = link.CgDescription != null ? character.CGRequirements :
+                link.ClearDescription != null ? character.Requirements : character.CaptureRequirements;
+            var matches = (requirements ?? Enumerable.Empty<CharacterRequirement>())
+                .Where(step => step != null && step.IsCheckable && (description == null || step.Description == description)).ToList();
+            if (description != null && matches.Count > 1) matches.Clear();
+            return matches;
+        }
+
+        private bool ConfirmRecruitmentRemoval(string name)
+        {
+            var character = allCharacters.FirstOrDefault(item => string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase));
+            if (!IsRecruitmentComplete(character)) return true;
+            string section = GetCompletionScopeLabel(CompletionScope.Recruitment);
+            string message = string.Format(T("{0} will no longer have “{1}” completed in this playthrough."), character.Name, section);
+            using (var dialog = CreateNoticeDialog(message, string.Format(T("Update {0}"), section), T("Continue")))
+                return dialog.ShowDialog(ActiveForm ?? this) == DialogResult.OK;
+        }
+
+        private bool RecordProfileReward(Character character, GameProgressForm.ProfileRewardState link, bool completedStep)
+        {
+            var steps = ProfileSteps(character, link);
+            if (steps.Count == 0 || (completedStep ? !steps.All(step => step.ManuallyDone)
+                : !steps.Any(step => step.RecruitmentOverride == true))) return true;
+            if (gameProgressForm != null && !gameProgressForm.IsDisposed)
+                return gameProgressForm.RecordProfileReward(link, completedStep);
+
+            string definition = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(charactersDatabasePath)), "game_progress.json");
+            string progress = Path.Combine(Path.GetDirectoryName(saveFilePath), "game_progress.json");
+            using (var tracker = new GameProgressForm(definition, progress, null))
             {
-                req.IsDone = cb.Checked;
-                UpdateCharacterCompletionFromRequirements(selectedCharacter);
-                SaveProgress();
-                UpdateCharacterGalleryAfterProgressChange();
+                tracker.RecruitmentChanged = (state, reset) => ApplyGameProgressRecruitment(state, true, reset);
+                tracker.ConfirmRecruitmentRemoval = ConfirmRecruitmentRemoval;
+                return tracker.RecordProfileReward(link, completedStep);
             }
         }
 
@@ -6268,24 +7078,36 @@ namespace AliceSoftCharacterCompletionTracker
         {
             if (isApplyingBulkCompletion) return;
             if (sender is CheckBox checkBox && checkBox.Tag is CharacterRequirement requirement)
-            {
-                requirement.IsDone = checkBox.Checked;
-                UpdateCharacterCompletionFromRequirements(selectedCharacter);
-                SaveProgress();
-                UpdateCharacterGalleryAfterProgressChange();
-            }
+                UpdateChecklistCheckmark(selectedCharacter, requirement, checkBox);
         }
 
         private void CGRequirementCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             if (isApplyingBulkCompletion) return;
             if (sender is CheckBox checkBox && checkBox.Tag is Tuple<Character, CharacterRequirement> item)
+                UpdateChecklistCheckmark(item.Item1, item.Item2, checkBox);
+        }
+
+        private void UpdateChecklistCheckmark(Character character, CharacterRequirement requirement, CheckBox checkbox)
+        {
+            var members = ChecklistMembers(character, requirement).ToList();
+            bool previous = requirement.ManuallyDone;
+            bool done = checkbox.Checked;
+            requirement.IsDone = done;
+            foreach (var member in members)
             {
-                item.Item2.IsDone = checkBox.Checked;
-                UpdateCharacterCompletionFromRequirements(item.Item1);
-                SaveProgress();
-                UpdateCharacterGalleryAfterProgressChange();
+                var link = ProfileLinks(member.Character).FirstOrDefault(candidate =>
+                    ProfileSteps(member.Character, candidate).Contains(member.Step));
+                if (link == null || RecordProfileReward(member.Character, link, done)) continue;
+                requirement.IsDone = previous;
+                RefreshLinkedChecklistControls(members.Select(item => item.Step));
+                return;
             }
+            foreach (var owner in members.Select(member => member.Character).Distinct())
+                UpdateCharacterCompletionFromRequirements(owner);
+            if (members.Count > 1) RefreshLinkedChecklistControls(members.Select(member => member.Step));
+            SaveProgress();
+            UpdateCharacterGalleryAfterProgressChange(refreshAllTileImages: members.Count > 1);
         }
 
         private void UpdateCharacterCompletionFromRequirements(Character character)
@@ -6306,38 +7128,35 @@ namespace AliceSoftCharacterCompletionTracker
             }
         }
 
-        private void SetCharacterCompletedState(List<CharacterRequirement> requirements, bool shouldBeCompleted)
+        private void SetCharactersCompletedState(
+            List<(Character Character, List<CharacterRequirement> Steps)> targets, bool shouldBeCompleted)
         {
-            isApplyingBulkCompletion = true;
-            try
-            {
-                foreach (CharacterRequirement requirement in requirements)
-                    requirement.IsDone = shouldBeCompleted;
+            var affected = targets.SelectMany(target => target.Steps.SelectMany(step => ChecklistMembers(target.Character, step)))
+                .Distinct().ToList();
+            var links = affected.GroupBy(member => member.Character).SelectMany(members => ProfileLinks(members.Key)
+                    .Where(link => ProfileSteps(members.Key, link).Any(step => members.Any(member => member.Step == step)))
+                    .Select(link => (Character: members.Key, Link: link)))
+                .GroupBy(item => (item.Link.DungeonId, item.Link.Floor, item.Link.OptionId)).ToList();
+            if (!shouldBeCompleted && links.Any(group => !RecordProfileReward(group.First().Character, group.First().Link, false))) return;
+            foreach (var member in affected) member.Step.IsDone = shouldBeCompleted;
 
-                foreach (CheckBox checkBox in GetDetailCheckBoxes())
+            if (shouldBeCompleted)
+                foreach (var group in links)
                 {
-                    CharacterRequirement requirement = checkBox.Tag as CharacterRequirement;
-                    if (requirement == null && checkBox.Tag is Tuple<Character, CharacterRequirement> item &&
-                        ReferenceEquals(item.Item1, selectedCharacter))
-                        requirement = item.Item2;
-                    if (requirement != null && requirements.Contains(requirement))
-                        checkBox.Checked = shouldBeCompleted;
+                    var item = group.FirstOrDefault(candidate =>
+                        ProfileSteps(candidate.Character, candidate.Link).All(step => step.ManuallyDone));
+                    if (item.Link != null) RecordProfileReward(item.Character, item.Link, true);
                 }
-
-                selectedCharacter.IsCompleted = requirements.Count == 0
-                    ? shouldBeCompleted
-                    : ApplicableSectionsComplete(selectedCharacter);
-            }
-            finally
-            {
-                isApplyingBulkCompletion = false;
-            }
-
+            var owners = affected.Select(member => member.Character).Distinct().ToList();
+            foreach (var owner in owners) UpdateCharacterCompletionFromRequirements(owner);
+            foreach (var target in targets.Where(target => target.Steps.Count == 0))
+                target.Character.IsCompleted = shouldBeCompleted;
+            RefreshLinkedChecklistControls(affected.Select(member => member.Step));
             UpdateCompletionButtonState(selectedCharacter);
             UpdateSendToBottomButtonState(selectedCharacter);
             UpdateStatusBadge();
             SaveProgress();
-            UpdateCharacterGalleryAfterProgressChange();
+            UpdateCharacterGalleryAfterProgressChange(refreshAllTileImages: HasGalleryRange || owners.Any(owner => owner != selectedCharacter));
         }
 
         private void UpdateStatusBadge()
@@ -6374,6 +7193,8 @@ namespace AliceSoftCharacterCompletionTracker
         private void ClearDetailsView()
         {
             selectedCharacter = null;
+            gallerySelectionAnchor = null;
+            selectedGalleryCharacters.Clear();
             IntPtr detailsHandle = !isSwitchingGame && FlowLayoutPanelDetails.IsHandleCreated
                 && IsWindowVisible(FlowLayoutPanelDetails.Handle)
                 ? FlowLayoutPanelDetails.Handle : IntPtr.Zero;
@@ -6427,6 +7248,7 @@ namespace AliceSoftCharacterCompletionTracker
                 {
                     Width = width,
                     Height = 190,
+                    BackColor = darkTheme ? ThemePalette.Surface(Color.White) : Color.White,
                     Margin = new Padding(2, 2, 6, 12),
                     Padding = new Padding(8)
                 };
@@ -6434,23 +7256,26 @@ namespace AliceSoftCharacterCompletionTracker
                 {
                     Location = new Point(8, 8),
                     Size = new Size(108, 174),
-                    BackColor = Color.FromArgb(235, 239, 243)
+                    BackColor = darkTheme ? ThemePalette.SectionInset(true) : Color.FromArgb(235, 239, 243)
                 };
                 header.Controls.Add(portrait);
 
                 int textLeft = 126;
                 int textWidth = Math.Max(70, width - textLeft - 16);
-                AddPlaceholderBar(header, textLeft, 12, Math.Min(132, textWidth), 20, Color.FromArgb(220, 226, 232));
-                AddPlaceholderBar(header, textLeft, 43, Math.Min(108, textWidth), 16, Color.FromArgb(232, 236, 240));
-                AddPlaceholderBar(header, textLeft, 72, textWidth, 9, Color.FromArgb(232, 236, 240));
-                AddPlaceholderBar(header, textLeft, 91, Math.Min(textWidth, 118), 9, Color.FromArgb(232, 236, 240));
-                AddPlaceholderBar(header, textLeft, 110, Math.Min(textWidth, 96), 9, Color.FromArgb(232, 236, 240));
-                AddPlaceholderBar(header, textLeft, 129, textWidth, 9, Color.FromArgb(232, 236, 240));
+                Color title = darkTheme ? ThemePalette.DarkSectionHeader : Color.FromArgb(220, 226, 232);
+                Color line = darkTheme ? ThemePalette.SectionInset(true) : Color.FromArgb(232, 236, 240);
+                Color section = darkTheme ? ThemePalette.SectionInset(true) : Color.FromArgb(239, 243, 247);
+                AddPlaceholderBar(header, textLeft, 12, Math.Min(132, textWidth), 20, title);
+                AddPlaceholderBar(header, textLeft, 43, Math.Min(108, textWidth), 16, line);
+                AddPlaceholderBar(header, textLeft, 72, textWidth, 9, line);
+                AddPlaceholderBar(header, textLeft, 91, Math.Min(textWidth, 118), 9, line);
+                AddPlaceholderBar(header, textLeft, 110, Math.Min(textWidth, 96), 9, line);
+                AddPlaceholderBar(header, textLeft, 129, textWidth, 9, line);
                 FlowLayoutPanelDetails.Controls.Add(header);
 
-                AddPlaceholderBar(FlowLayoutPanelDetails, 3, 0, width, 30, Color.FromArgb(239, 243, 247));
-                AddPlaceholderBar(FlowLayoutPanelDetails, 3, 0, width, 30, Color.FromArgb(239, 243, 247));
-                AddPlaceholderBar(FlowLayoutPanelDetails, 3, 0, width, 30, Color.FromArgb(239, 243, 247));
+                AddPlaceholderBar(FlowLayoutPanelDetails, 3, 0, width, 30, section);
+                AddPlaceholderBar(FlowLayoutPanelDetails, 3, 0, width, 30, section);
+                AddPlaceholderBar(FlowLayoutPanelDetails, 3, 0, width, 30, section);
                 FlowLayoutPanelDetails.AutoScrollPosition = Point.Empty;
             }
             finally
@@ -6498,7 +7323,7 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not save progress: " + ex.Message, "Save Error");
+                ShowErrorDialog(T("Could not save progress:") + " " + ex.Message, T("Save Error"));
             }
         }
 
@@ -6510,9 +7335,9 @@ namespace AliceSoftCharacterCompletionTracker
                 IsCompleted = c.IsCompleted,
                 IsFavorite = IsFavorite(c.Name),
                 IsSentToBottom = IsSentToBottom(c.Name),
-                CaptureRequirements = (c.CaptureRequirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.IsDone }).ToList(),
-                Requirements = (c.Requirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.IsDone }).ToList(),
-                CGRequirements = (c.CGRequirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.IsDone }).ToList()
+                CaptureRequirements = (c.CaptureRequirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.ManuallyDone }).ToList(),
+                Requirements = (c.Requirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.ManuallyDone }).ToList(),
+                CGRequirements = (c.CGRequirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.ManuallyDone }).ToList()
             }).ToList();
             WriteJsonAtomically(saveFilePath, progress);
         }
@@ -6533,7 +7358,7 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not load section preferences: " + ex.Message, "Settings Error", MessageBoxIcon.Warning);
+                ShowErrorDialog(T("Could not load section preferences:") + " " + ex.Message, T("Settings Error"), MessageBoxIcon.Warning);
             }
         }
 
@@ -6545,7 +7370,7 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not save section preferences: " + ex.Message, "Settings Error", MessageBoxIcon.Warning);
+                ShowErrorDialog(T("Could not save section preferences:") + " " + ex.Message, T("Settings Error"), MessageBoxIcon.Warning);
             }
         }
 
@@ -6590,6 +7415,11 @@ namespace AliceSoftCharacterCompletionTracker
                             RenameSavedCharacterProgress(loaded, "Sharon Luth", "Sharon Ruth");
                         MigrateDaiAkujiCharacterNames(loaded);
                     }
+                    else if (activeGameId == "daiteikoku")
+                    {
+                        MigrateDaiTeikokuCharacterNames(loaded, allCharacters);
+                    }
+                    MigrateAdditionalCharacterNames(loaded, activeGameId, allCharacters);
 
                     foreach (var savedChar in loaded)
                     {
@@ -6597,6 +7427,7 @@ namespace AliceSoftCharacterCompletionTracker
                         if (targetChar != null)
                         {
                             targetChar.IsCompleted = targetChar.StartsCompleted || savedChar.IsCompleted;
+                            MigrateRewrittenChecklistSteps(activeGameId, savedChar, targetChar);
                             ApplyRequirementProgress(targetChar.Requirements, savedChar.Requirements);
                             ApplyRequirementProgress(targetChar.CaptureRequirements, savedChar.CaptureRequirements);
                             ApplyRequirementProgress(targetChar.CGRequirements, savedChar.CGRequirements);
@@ -6610,7 +7441,7 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                ShowErrorDialog("Could not load progress: " + ex.Message, "Load Error");
+                ShowErrorDialog(T("Could not load progress:") + " " + ex.Message, T("Load Error"));
             }
         }
 
@@ -6622,7 +7453,9 @@ namespace AliceSoftCharacterCompletionTracker
                 ["Toki Haruka"] = "Touki Haruka",
                 ["Yume's Manservant"] = "Yume's Servant",
                 ["Seanel Brawn"] = "Seanel Braun",
-                ["Llulakamui"] = "Ilulakamui",
+                ["Ilulakamui"] = "Llulakamui",
+                ["Illulakamui"] = "Llulakamui",
+                ["Koushien Nekko"] = "Koushien Atsuko",
                 ["Shaa"] = "Char",
                 ["Ootsugi Himeko"] = "Ootsuki Himeko",
                 ["Pan'ichi"] = "Panichi",
@@ -6642,6 +7475,308 @@ namespace AliceSoftCharacterCompletionTracker
                         if (step?.Description != null)
                             step.Description = step.Description.Replace(rename.Key, rename.Value);
                 }
+            }
+
+            var updatedTerms = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Genius hospital (Late night tresspass)"] = "Genius Hospital (Break-in)",
+                ["Kishin residence (The state of Taeko)"] = "Kishin Est. (Taeko)",
+                ["Kishin residence (Thief complaint)"] = "Kishin Est. (Thief)",
+                ["The man who keeps getting rejected"] = "The Unpopular Guy?",
+                ["\"Dine-and-Dash Girl\" in Kuromon"] = "\"The Dine-and-Dash Girl 2\" in Kuromon",
+                ["House of Training (Inspection)"] = "Training Hall (Inspect)",
+                ["Gallery of 16 colours (Upasu)"] = "16-Color Gallery (Upasu)",
+                ["Yamazawa Asami is protected"] = "Yamazawa Asami: Protect",
+                ["Himeko is good at languages"] = "Star Student Himeko",
+                ["Mysterious Thief's Hideout"] = "Thief's Hideout",
+                ["Takayama branch (Control)"] = "Takayama Group Annihilated",
+                ["Girl who likes foreigners"] = "Foreigner-Loving Girl",
+                ["Local TV stationローカルＴＶ局"] = "Local TV (visit) ローカルＴＶ局",
+                ["Thief capture strategy"] = "Thief Capture Operation",
+                ["Crab Theatre Stripclub"] = "Kegani Theater",
+                ["New Kobe (Shin Koube)"] = "New Shin-Koube",
+                ["high class prostitute"] = "elite prostitute",
+                ["Scout a glasses girl"] = "Scout a Glasses Gal",
+                ["Brothel (inspection)"] = "Brothel (Inspect)",
+                ["Fight Takayama Group"] = "Fight Takayama",
+                ["Ikeda Kana (capture)"] = "Ikeda Kana (Arrest)",
+                ["Search in Hokkaidou"] = "Search in Hokkaido",
+                ["Capture panda-tamer"] = "Panda Trainer: Abduct",
+                ["Small dead sparrow"] = "Small Dead Bird",
+                ["Nakayama residence"] = "Nakayama Estate",
+                ["\"Red Cave\" dungeon"] = "\"Red Cave (Search)\" dungeon",
+                ["Nurse's nightlife"] = "Nurses' Night Play",
+                ["Kishin residence"] = "Kishin Est. (Visit)",
+                ["Takei residence"] = "Takei Est. (Visit)",
+                ["Nogi residence"] = "Nogi Estate",
+                ["Himeko's pinch"] = "Himeko in Trouble",
+                ["Gloomy Mask"] = "Usa Mask Usa",
+                ["Dorian Shop"] = "Durian Shop",
+                ["Shin Koube"] = "Shin-Koube",
+                ["Shin-Kobe"] = "Shin-Koube",
+                ["Shinkoube"] = "Shin-Koube",
+                ["Nago Cult"] = "Nako Sect",
+                ["Nako sect"] = "Nako Sect",
+                ["\"Crowd\""] = "\"Gathered Crowd\"",
+                ["Kobe"] = "Koube",
+                ["advanced courtesan"] = "elite prostitute",
+                ["courtesan"] = "prostitute",
+                ["Housewife who burns to grapple"] = "The Warrior Housewife",
+                ["Capsule toy"] = "Gacha Gacha",
+                ["recruiutable"] = "recruitable",
+                ["Huge Candy"] = "Giant Candy",
+                ["Bucho Ball"] = "Bossman Ball",
+                ["Discover Tane in the 7th warehouse"] = "Find Tane in Warehouse 7",
+                ["Out-of-control truck (capture)"] = "Runaway Truck (Arrest)",
+                ["Out-of-control truck (challenge)"] = "Runaway Truck (Challenge)",
+                ["Secret diary of a prostitute"] = "Secret Diary",
+                ["Nagasaki and widow, afterwards"] = "Nagasaki and the Widow 2",
+                ["Nagasaki and widow"] = "Nagasaki and the Widow",
+                ["水陸両用 \"Amphibious\" in Koube twice"] = "水陸両用 \"Amphibious (Akari)\" in Koube twice",
+                ["優しく抱いてやる \"Embrace gently\""] = "優しく抱いてやる \"Hold her gently\"",
+                ["Abduct Ikeda Ichigo"] = "Ikeda Ichigo: Abduct",
+                ["\"Look for a nurse\""] = "\"Search for the Nurses\"",
+                ["\"Control camping-ground\""] = "\"Search for the Nurses\" (campground)",
+                ["Amphibious vehicle (propose) 水陸両用(求婚)\" in Kobe"] = "Amphibious (Propose) 水陸両用(求婚)\" in Koube",
+                ["Clear the dud bomb"] = "Unexploded Bomb Disposal",
+                ["\"Haguro-chan\""] = "\"Haguro-chan 羽黒ちゃん\"",
+                ["Osaka Shrine (suppress) オオサカ神社（制圧）"] = "Osaka Shrine (Haguro) オオサカ神社（制圧）",
+                ["select the option to \"Capture\" and she will be in the prison"] = "select the option to \"Take her in 管理下に置く\" to send her to prison",
+                ["Mysterious battle? (cont.)"] = "Mysterious Battle Again?",
+                ["Do the event \"The girl who seeks after the stars 星を探す少女\" in both Kobe and Rokkou"] =
+                    "Do the event \"The Stargazing Girl 星を探す少女\" in both Koube and Rokkou",
+                ["\"The Protesting Girl\""] = "\"The Protesting Girl 反対運動の女の子\""
+            };
+            var orderedTerms = updatedTerms.OrderByDescending(term => term.Key.Length).ToArray();
+            foreach (var progress in saved.Where(character => character != null))
+            {
+                var steps = (progress.Requirements ?? Enumerable.Empty<RequirementProgress>())
+                    .Concat(progress.CaptureRequirements ?? Enumerable.Empty<RequirementProgress>())
+                    .Concat(progress.CGRequirements ?? Enumerable.Empty<RequirementProgress>());
+                foreach (var step in steps)
+                {
+                    if (step?.Description == null) continue;
+                    foreach (var term in orderedTerms)
+                        step.Description = step.Description.Replace(term.Key, term.Value);
+                }
+            }
+        }
+
+        private static void MigrateDaiTeikokuCharacterNames(List<CharacterProgress> saved, IEnumerable<Character> characters)
+        {
+            var renames = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Juni A. Nexon"] = "Johnny A Nexon",
+                ["Lorikov Banra"] = "Lolikov Banra",
+                ["Mell"] = "Mell To Laden",
+                ["Nozomi"] = "Takeda Nozomi"
+            };
+            foreach (var rename in renames)
+                if (characters.Any(character => character.Name == rename.Value))
+                    RenameSavedCharacterProgress(saved, rename.Key, rename.Value);
+
+            if (!characters.Any(character => character.Name == "Takeda Nozomi")) return;
+
+            var stepRenames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["The second event after recruitment requires Lan Fa (Ranfa) and her event \"80% Honest\"."] =
+                    "The second event after recruitment requires Lanhua and her event \"80% Honest\".",
+                ["An old acquanintance — Requires: Previous event done, Ranfa's events \"80% Honest\" — Effect: Command points +30, Skill \"Lady\" become \"Lady 2\""] =
+                    "An old acquaintance — Requires: Previous event done, Lanhua's events \"80% Honest\" — Effect: Command points +30, Skill \"Lady\" become \"Lady 2\"",
+                ["Select \"Amazing Katerin\" to recruit Lorikov."] =
+                    "Select \"Amazing Katherine\" to recruit Lolikov.",
+                ["The former mentor — Requires: Recruit lolikov banra"] =
+                    "The former mentor — Requires: Recruit Lolikov Banra",
+                ["Lydia's sins — Requires: Lydia destroyed and captured — Effect: Lydia recruited"] =
+                    "Lidiya's sins — Requires: Lidiya destroyed and captured — Effect: Lidiya recruited",
+                ["Auto event — Requires: Sarah Britten recuited — Effect: John Lawrence joins"] =
+                    "Auto event — Requires: Sarah Britain recruited — Effect: John Lawrence joins",
+                ["The Complaint — Requires: Mary Britten in the fleet — Effect: Command points +30"] =
+                    "The Complaint — Requires: Mary Britain in the fleet — Effect: Command points +30",
+                ["Conquer Turkey once it becomes hostile. Mell joins automatically; no conversation is required."] =
+                    "Conquer Turkey once it becomes hostile. Mell To Laden joins automatically; no conversation is required.",
+                ["Complete Nozomi’s Event Phase events until her H-scene."] =
+                    "Complete Takeda Nozomi’s Event Phase events until her H-scene.",
+                ["The post-battle report for Amazon says Nozomi was found and placed under protection."] =
+                    "The post-battle report for Amazon says Takeda Nozomi was found and placed under protection.",
+                ["The colony — Requires: Conquer Gamerica — Effect: Dorothy Neuman, Deganwidah, Blackhorse joins, Tougou slot 1 +30%"] =
+                    "The colony — Requires: Conquer Gamerica — Effect: Dorothy Neumann, Deganawidah, Blackhorse joins, Tougou slot 1 +30%",
+                ["Interested in love? — Requires: Dorothy Neuman recruited"] =
+                    "Interested in love? — Requires: Dorothy Neumann recruited",
+                ["Political decisions — Requires: Deganwidah recruited"] =
+                    "Political decisions — Requires: Deganawidah recruited",
+                ["The proud warrior — Requires: Black horse recruited — Effect: Admiral skill \"Spir\" gained"] =
+                    "The proud warrior — Requires: Blackhorse recruited — Effect: Admiral skill \"Spir\" gained",
+                ["The Secret — Requires: Previous event done + Mau Mau's last event + recruit Katherine + Sara's the warp gate event"] =
+                    "The Secret — Requires: Previous event done + Mau Mau's last event + recruit Katherine + Sarah's warp gate event",
+                ["真希の隠し事 — Requires: Previous Event Done, Turn 30+ — Effect: Tougo’s skill becomes ”大戦術” (STac - Superb Tactician)"] =
+                    "真希の隠し事 — Requires: Previous Event Done, Turn 30+ — Effect: Tougou’s skill becomes ”大戦術” (STac - Superb Tactician)",
+                ["After President Frank Roose revolts, wait for the event where Douglas saves Carol and sends her to Japan."] =
+                    "After President Frank Rews revolts, wait for the event where Douglas saves Carol and sends her to Japan.",
+                ["Select \"Amazing Katerin\" to recruit Lolikov."] =
+                    "Select \"Amazing Katherine\" to recruit Lolikov.",
+                ["The great comeback — Requires: Doenitz's \"Anxious adolf event\" — Effect: Retia joins the fleet"] =
+                    "The great comeback — Requires: Dönitz's \"Anxious Adolf event\" — Effect: Retia joins the fleet",
+                ["Doenitz!? — Requires: Previous event done, Doenitz's events cleared"] =
+                    "Dönitz!? — Requires: Previous event done, Dönitz's events cleared",
+                ["A bold invitation — Requires: Previous event done — Effect: HCG, Retia,Doenitz's command points +30"] =
+                    "A bold invitation — Requires: Previous event done — Effect: HCG, Retia,Dönitz's command points +30",
+                ["Do not save Dokutsu. Complete Doenitz’s first two events before Dokutsu falls."] =
+                    "Do not save Dokutsu. Complete Dönitz’s first two events before Dokutsu falls.",
+                ["Complete Ermi Doenitz’s first two events."] =
+                    "Complete Ermi Dönitz’s first two events.",
+                ["Allow Doenitz to return to Berlin and rescue Retia."] =
+                    "Allow Dönitz to return to Berlin and rescue Retia.",
+                ["Complete Doenitz’s subsequent event to unlock Retia’s recruitment event."] =
+                    "Complete Dönitz’s subsequent event to unlock Retia’s recruitment event.",
+                ["Auto event: doenitz joins — Requires: Triple alliance — Effect: Doenitz joins the fleet"] =
+                    "Auto event: Dönitz joins — Requires: Triple alliance — Effect: Dönitz joins the fleet",
+                ["Are you lonely? — Requires: Doenitz in the fleet"] =
+                    "Are you lonely? — Requires: Dönitz in the fleet",
+                ["Auto event: doenitz rescues Retia — Requires: Previous event done — Effect: Retia rescued"] =
+                    "Auto event: Dönitz rescues Retia — Requires: Previous event done — Effect: Retia rescued",
+                ["Wait two turns for Doenitz to join."] =
+                    "Wait two turns for Dönitz to join.",
+                ["Goldfinger — Requires: Saffron Vedas \"Eternal Happiness\" event"] =
+                    "Goldfinger — Requires: Saffron Veda's \"Eternal Happiness\" event",
+                ["The Secret — Requires: Previous event done + Mau Mau's last event + recruit Katherine + Sarah's the warp gate event"] =
+                    "The Secret — Requires: Previous event done + Mau Mau's last event + recruit Katherine + Sarah's warp gate event",
+                ["もてもてもてもて海軍長官 (Beign super popular) — Requires: Previous Event Done, 20 stars conquered — Effect: Shipbuilding cost -5%*"] =
+                    "もてもてもてもて海軍長官 (Being super popular) — Requires: Previous Event Done, 20 stars conquered — Effect: Shipbuilding cost -5%*",
+                ["An old acquanintance — Requires: Previous event done, Lanhua's events \"80% Honest\" — Effect: Command points +30, Skill \"Lady\" become \"Lady 2\""] =
+                    "An old acquaintance — Requires: Previous event done, Lanhua's events \"80% Honest\" — Effect: Command points +30, Skill \"Lady\" become \"Lady 2\"",
+                ["Auto event — Requires: Sarah Britain recuited — Effect: John Lawrence joins"] =
+                    "Auto event — Requires: Sarah Britain recruited — Effect: John Lawrence joins",
+            };
+            foreach (var progress in saved.Where(character => character != null))
+            {
+                var steps = (progress.Requirements ?? Enumerable.Empty<RequirementProgress>())
+                    .Concat(progress.CaptureRequirements ?? Enumerable.Empty<RequirementProgress>())
+                    .Concat(progress.CGRequirements ?? Enumerable.Empty<RequirementProgress>());
+                foreach (var step in steps)
+                    if (step?.Description != null && stepRenames.TryGetValue(step.Description, out string current))
+                        step.Description = current;
+            }
+        }
+
+        private static void MigrateAdditionalCharacterNames(List<CharacterProgress> saved, string gameId, IEnumerable<Character> characters)
+        {
+            Dictionary<string, string> stepRenames;
+            switch (gameId)
+            {
+                case "daiakuji":
+                    stepRenames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+                    {
+                        ["Seyadata will only join if you have not married Haku Minka"] =
+                            "Seyadatara will only join if you have not married Haku Minka",
+                        ["Kagou joins a few turns after choosing the option to \"Search in Kyou\""] =
+                            "Ragou joins a few turns after choosing the option to \"Search in Kyou\"",
+                    };
+                    break;
+                case "daibanchou":
+                    if (characters.Any(character => character.Name == "Aoi Gamon"))
+                        RenameSavedCharacterProgress(saved, "Aio Gamon", "Aoi Gamon");
+                    stepRenames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+                    {
+                        ["After defeating PGG, have more than 500 BP and hire Kansuke for 500 BP at the start-of-turn event."] =
+                            "After defeating the PGG, have at least 500 BP and hire Kansuke for 500 BP at his start-of-turn event.",
+                        ["If you decline the payment or defeat PGG late, wait for Kansuke to defend Nihon Bridge. Capture him there and persuade him twice."] =
+                            "If you do not hire him, capture Kansuke at Nihon Bridge and persuade him twice. For this method, Asakura Yuma must weaken a PGG tank in battle before the PGG falls so Kansuke can steal the blueprints.",
+                        ["CG [8-4-1] is obtained by stationing her in Narra before you capture Yarashidou."] =
+                            "CG [8-4-1]: Station Shimiko in Narra and wait for her event.",
+                        ["CG [9-1-3] is obtained when you visit the Haniwa Banquet a couple of times."] =
+                            "CG [9-1-3]: Attend the eighth Haniwa Banquet.",
+                        ["CG [9-1-4] is obtained when you visit the Haniwa Banquet an additional couple of times."] =
+                            "CG [9-1-4]: Attend the sixteenth Haniwa Banquet.",
+                        ["If you wish to clear her 5th star, make sure to recruit Sion before you capture Tsukiomi Kibito. Tsukiomi Kibito " +
+                            "is necessary for Francine's 5th star clear, and if he is captured without Shion on your team, he will die."] =
+                            "If you wish to clear her 5th star, make sure to recruit Sion before you capture Tsukiomi Kibito. Tsukiomi Kibito " +
+                            "is necessary for Francine's 5th star clear, and if he is captured without Sion on your team, he will die.",
+                        ["Station her in the same region all of the following: Gyver Mac, Benishibuki Daimon, Watari Hanzou, Kongoumaru " +
+                            "Sanzou, and Tsukiomi Kibito. The next turn, an event will trigger where they all make chicken soup for Francine " +
+                            "and Francine loses all her stamina. After that, place one of the above characters together with her and she will " +
+                            "fire him from your team permanently. If multiple of them are stationed in the same place with her, the priority " +
+                            "order for firing is as written above."] =
+                            "Station her in the same region all of the following: Gyver Mac, Benishibuki Daimon, Watari Hanzou, Kongomaru " +
+                            "Sanzou, and Tsukiomi Kibito. The next turn, an event will trigger where they all make chicken soup for Francine " +
+                            "and Francine loses all her stamina. After that, place one of the above characters together with her and she will " +
+                            "fire him from your team permanently. If multiple of them are stationed in the same place with her, the priority " +
+                            "order for firing is as written above.",
+                        ["Station him in the same region along with Yuuki Naruse, Senpuuji Yuuna, Cleo Aripa, Sion and Ninjacaptor Zakuro. " +
+                            "An event should auto-trigger on the next turn. (No, Yuuki doesn't have to be a girl. Heck, you can't even make " +
+                            "Yuuki a girl if you have this guy, since you need Francine.)"] =
+                            "Station him in the same region along with Naruse Yuuki, Senpuuji Yuuna, Cleo Aripa, Sion and Ninjacaptor Zakuro. " +
+                            "An event should auto-trigger on the next turn. (No, Yuuki doesn't have to be a girl. Heck, you can't even make " +
+                            "Yuuki a girl if you have this guy, since you need Francine.)",
+                        ["Station him with one of: Negishi Nanana, Doumoto Mizuki, or Morisawa Marine for a start of turn event. You need " +
+                            "to have Kakurai Jun and Nikaido Mitsuhiro in your team."] =
+                            "Station him with one of: Negishi Nanana, Doumoto Mizuki, or Morisawa Marine for a start of turn event. You need " +
+                            "to have Kakurai Jun and Nikaidou Mitsuhiro in your team.",
+                        ["Station him with one of: Yamamoto Burai, Nakanishi Kendou, or Nakanishi Kyoudou for a start of turn event. You " +
+                            "need to have Kakurai Jun and Nikaido Mitsuhiro in your team."] =
+                            "Station him with one of: Yamamoto Burai, Nakanishi Kendo, or Nakanishi Kyudo for a start of turn event. You need " +
+                            "to have Kakurai Jun and Nikaidou Mitsuhiro in your team.",
+                        ["Event will auto trigger when there's a White Ninja (eyeless unit) in your team. NC Zakuro will capture him at " +
+                            "the beginning of a turn (and you lose him from your team of course). There is only one White Nina in the game " +
+                            "that you can recruit and he appears soon after you start fighting the NPI, so get ready to capture him."] =
+                            "Event will auto trigger when there's a White Ninja (eyeless unit) in your team. NC Zakuro will capture him at " +
+                            "the beginning of a turn (and you lose him from your team of course). There is only one White Ninja in the game " +
+                            "that you can recruit and he appears soon after you start fighting the NPI, so get ready to capture him.",
+                        ["CG [8-1-3] is obtained if you don't rescue her. Can only be obtained in the Tenrou Kanagi route."] =
+                            "CG [8-1-3] is obtained if you don't rescue her. Can only be obtained in the Tenrou Kunagi route.",
+                        ["Station her in the same region with one of the following (any) for an event to trigger on the next turn; Hibiki " +
+                            "Sanae, or Ijuuin Tamari, or Saki, or Kongoumaru Aya, or Ginjou Tomoka, or Tsukiomi Kibito, or Ulruka, or " +
+                            "Vandain, or Neko Banchou. You can do this multiple times, each time the character trained will gain +10 to LAW " +
+                            "and INC."] =
+                            "Station her in the same region with one of the following (any) for an event to trigger on the next turn; Hibiki " +
+                            "Sanae, or Ijuuin Tamari, or Saki, or Kongomaru Aya, or Ginjou Tomoka, or Tsukiomi Kibito, or Ulruka, or Vandain, " +
+                            "or Cat Banchou. You can do this multiple times, each time the character trained will gain +10 to LAW and INC.",
+                    };
+                    break;
+                case "sengokurance":
+                    stepRenames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+                    {
+                        ["Complete the dungeon and choose the second option. Tamagushi Fuuka will be lost."] =
+                            "Complete the dungeon and choose the second option. Fuuka Tamagushi will be lost.",
+                        ["Refuse Kensai’s offer while fighting the Uesugi Clan and do not defeat him."] =
+                            "Refuse Kensei Uesugi’s offer while fighting the Uesugi Clan and do not defeat him.",
+                        ["Accept Kensai’s offer while fighting Uesugi. After the end-of-turn event where Ai wants to free Kenshin, trigger " +
+                            "her new purple event in Owari."] =
+                            "Accept Kensei Uesugi’s offer while fighting Uesugi. After the end-of-turn event where Ai wants to free Kenshin, " +
+                            "trigger her new purple event in Owari.",
+                        ["CG 61.2 — Remember your promise (do not save Houjou Souun for at least four turns after agreeing to do so, requires Sill )."] =
+                            "CG 61.2 — Remember your promise (do not save Souun Houjou for at least four turns after agreeing to do so, requires Sill ).",
+                        ["Can conflict with any Yin Yang/Diviner's character clear, except for Houjou Souun in the MangaGamer translation."] =
+                            "Can conflict with any Yin Yang/Diviner's character clear, except for Souun Houjou in the MangaGamer translation.",
+                        ["Conflicts with Kawanoe Mine 's character clear."] =
+                            "Conflicts with Mine Kawanoe 's character clear.",
+                        ["Talk to her at 7 Trust to get to Love (somehow cannot get her to Love in 1.04). Ryoma will marry Mine. After " +
+                            "giving his troops to Mine (Trust), Ryouma will disappear from the roster. (Acquires the skill Lover.)"] =
+                            "Talk to her at 7 Trust to get to Love (somehow cannot get her to Love in 1.04). Ryouma will marry Mine. After " +
+                            "giving his troops to Mine (Trust), Ryouma will disappear from the roster. (Acquires the skill Lover.)",
+                    };
+                    break;
+                default:
+                    return;
+            }
+
+            var currentDescriptions = new HashSet<string>(
+                characters.SelectMany(character => (character.Requirements ?? Enumerable.Empty<CharacterRequirement>())
+                    .Concat(character.CaptureRequirements ?? Enumerable.Empty<CharacterRequirement>())
+                    .Concat(character.CGRequirements ?? Enumerable.Empty<CharacterRequirement>()))
+                    .Where(step => step != null)
+                    .Select(step => step.Description),
+                StringComparer.OrdinalIgnoreCase);
+
+            foreach (var progress in saved.Where(character => character != null))
+            {
+                var steps = (progress.Requirements ?? Enumerable.Empty<RequirementProgress>())
+                    .Concat(progress.CaptureRequirements ?? Enumerable.Empty<RequirementProgress>())
+                    .Concat(progress.CGRequirements ?? Enumerable.Empty<RequirementProgress>());
+                foreach (var step in steps)
+                    if (step?.Description != null && stepRenames.TryGetValue(step.Description, out string current) &&
+                        currentDescriptions.Contains(current))
+                        step.Description = current;
             }
         }
 

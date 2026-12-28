@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
+using AliceSoftCharacterCompletionTracker;
 using AliceSoftCharacterCompletionTracker.Validation;
 
 namespace AcctDatabaseEditor
@@ -18,6 +19,9 @@ namespace AcctDatabaseEditor
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessage(IntPtr handle, int message, IntPtr wParam, string text);
+
+        internal static void SetSearchHint(TextBox field, string hint) =>
+            field.HandleCreated += (sender, args) => SendMessage(field.Handle, EM_SETCUEBANNER, (IntPtr)1, hint);
 
         private readonly JavaScriptSerializer serializer = new JavaScriptSerializer { MaxJsonLength = int.MaxValue, RecursionLimit = 256 };
         private readonly List<Dictionary<string, object>> characters = new List<Dictionary<string, object>>();
@@ -39,19 +43,27 @@ namespace AcctDatabaseEditor
         private readonly Dictionary<string, CheckBox> booleanFields = new Dictionary<string, CheckBox>();
         private readonly NumericUpDown cropX = NumberBox(), cropY = NumberBox(), cropSize = NumberBox();
         private readonly TextBox rawJson = new TextBox();
-        private readonly Dictionary<Dictionary<string, object>, string> rawJsonDrafts = new Dictionary<Dictionary<string, object>, string>();
+        private readonly Dictionary<Dictionary<string, object>, (string Original, string Text)> rawJsonDrafts =
+            new Dictionary<Dictionary<string, object>, (string, string)>();
+        private readonly Dictionary<Dictionary<string, object>, string> pendingCharacterRenames =
+            new Dictionary<Dictionary<string, object>, string>();
         private string rawJsonOriginalText = "";
         private readonly ComboBox labelLanguage = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         private readonly Dictionary<Label, string> metadataLabels = new Dictionary<Label, string>();
         private readonly TextBox alternateNameIconPath = new TextBox();
         private readonly ComboBox tooltipFontCombo = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
+        private readonly ComboBox interfaceFontCombo = new ComboBox
+        {
+            DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill,
+            AccessibleName = "ACCT interface font", DisplayMember = "Value"
+        };
         private string[] installedTooltipFonts;
         private readonly CheckBox showSkillsOnCharacterCard = new CheckBox
         {
             Text = "Show skills on character card", AutoSize = true, Anchor = AnchorStyles.Left, Checked = true
         };
         private readonly Label uiStatus = new Label();
-        private readonly DataGridView uiTranslations = new DataGridView();
+        private readonly DataGridView uiTranslations = new EditorDataGridView();
         private static readonly KeyValuePair<string, string>[] translationLanguages =
         {
             new KeyValuePair<string, string>("default", "Default"),
@@ -81,6 +93,7 @@ namespace AcctDatabaseEditor
 
         public MainForm(string initialPath)
         {
+            Icon = new Icon(typeof(MainForm), "Program.ico");
             Text = "ACCT Database Editor";
             StartPosition = FormStartPosition.CenterScreen;
             MinimumSize = new Size(920, 640);
@@ -93,7 +106,7 @@ namespace AcctDatabaseEditor
             bool italianSearchHint = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "it";
             search.AccessibleName = italianSearchHint ? "Cerca personaggi" : "Search characters";
             string searchHint = italianSearchHint ? "Cerca..." : "Search...";
-            search.HandleCreated += (s, e) => SendMessage(search.Handle, EM_SETCUEBANNER, (IntPtr)1, searchHint);
+            SetSearchHint(search, searchHint);
             search.TextChanged += (s, e) =>
             {
                 StoreCurrent();
@@ -131,6 +144,13 @@ namespace AcctDatabaseEditor
             AddButton(firstSaveNotice, "Open profile folder", OpenProfileFolder);
             AddButton(firstSaveNotice, "Dismiss", () => firstSaveNotice.Visible = false);
             root.Controls.Add(main); root.Controls.Add(firstSaveNotice); root.Controls.Add(fileStatus);
+            workspaceSaveNotice.Controls.Add(new Label
+            {
+                Text = "Game Progress changes applied in the editor. Use Save profile to write them to disk.",
+                AutoSize = true, Anchor = AnchorStyles.Left
+            });
+            AddButton(workspaceSaveNotice, "Save profile", Save);
+            root.Controls.Add(workspaceSaveNotice);
             Controls.Add(root); Controls.Add(menu);
             MainMenuStrip = menu;
             FormClosing += MainForm_FormClosing;
@@ -146,6 +166,7 @@ namespace AcctDatabaseEditor
             file.DropDownItems.Add("Open game profile…", null, (s, e) => ChooseAndOpen());
             file.DropDownItems.Add("Save profile", null, (s, e) => Save());
             file.DropDownItems.Add("Save profile as…", null, (s, e) => SaveAs());
+            file.DropDownItems.Add("Game Progress Workspace…", null, (s, e) => EditGameProgressLayout());
             file.DropDownItems.Add(new ToolStripSeparator());
             file.DropDownItems.Add("Validate profile", null, (s, e) => ValidateDatabase());
             file.DropDownItems.Add(new ToolStripSeparator());
@@ -367,8 +388,14 @@ namespace AcctDatabaseEditor
             {
                 var record = GetEditableCharacter();
                 if (record == null) return;
-                if (rawJson.Text == rawJsonOriginalText) rawJsonDrafts.Remove(record);
-                else rawJsonDrafts[record] = rawJson.Text;
+                string original = rawJsonDrafts.TryGetValue(record, out var draft) ? draft.Original : rawJsonOriginalText;
+                if (rawJson.Text == original) rawJsonDrafts.Remove(record);
+                else rawJsonDrafts[record] = (original, rawJson.Text);
+            };
+            page.Enter += (s, e) =>
+            {
+                var record = GetEditableCharacter();
+                if (record != null && !rawJsonDrafts.ContainsKey(record)) RefreshRawCharacterJson(record);
             };
             var hint = new Label
             {
@@ -386,7 +413,7 @@ namespace AcctDatabaseEditor
         {
             var page = new TabPage("Game settings (ui.json)");
             var panel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
-            var top = new TableLayoutPanel { Dock = DockStyle.Top, Height = 290, ColumnCount = 2, RowCount = 8, Padding = new Padding(0, 4, 0, 4) };
+            var top = new TableLayoutPanel { Dock = DockStyle.Top, Height = 324, ColumnCount = 2, RowCount = 9, Padding = new Padding(0, 4, 0, 4) };
             top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 140)); top.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             top.RowStyles.Add(new RowStyle(SizeType.Absolute, 30)); top.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
             top.Controls.Add(new Label { Text = "Alternate-name icon", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 0);
@@ -470,6 +497,28 @@ namespace AcctDatabaseEditor
                 MarkDirty();
                 uiStatus.Text = "Unsaved ui.json edits";
             };
+            top.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
+            top.Controls.Add(new Label { Text = "ACCT interface font", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 8);
+            var interfaceFontRow = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = Padding.Empty };
+            interfaceFontRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            interfaceFontRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            var importInterfaceFont = new Button { Text = "Import font…", AutoSize = true };
+            importInterfaceFont.Click += (sender, args) => ImportProfileFont(forInterface: true);
+            interfaceFontRow.Controls.Add(interfaceFontCombo, 0, 0);
+            interfaceFontRow.Controls.Add(importInterfaceFont, 1, 0);
+            top.Controls.Add(interfaceFontRow, 1, 8);
+            interfaceFontCombo.SelectionChangeCommitted += (sender, args) =>
+            {
+                if (loadingUi || !(interfaceFontCombo.SelectedItem is KeyValuePair<string, string> choice)) return;
+                if (choice.Key == TooltipFontFileChoice) return;
+                RemoveInsensitive(uiSettings, "InterfaceFontPath");
+                if (choice.Key.Length == 0) RemoveInsensitive(uiSettings, "InterfaceFontFamily");
+                else SetInsensitive(uiSettings, "InterfaceFontFamily", choice.Key);
+                PopulateInterfaceFonts();
+                MarkDirty();
+                uiStatus.Text = "Unsaved ui.json edits";
+            };
+            PopulateInterfaceFonts();
 
             uiTranslations.Dock = DockStyle.Fill;
             uiTranslations.AllowUserToAddRows = false; uiTranslations.AllowUserToDeleteRows = false;
@@ -500,7 +549,6 @@ namespace AcctDatabaseEditor
                 if (uiTranslations.IsCurrentCellDirty && uiTranslations.CurrentCell is DataGridViewComboBoxCell)
                     uiTranslations.CommitEdit(DataGridViewDataErrorContexts.Commit);
             };
-            uiTranslations.DataError += (s, e) => { e.ThrowException = false; };
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 42, FlowDirection = FlowDirection.LeftToRight, WrapContents = false, Padding = new Padding(0, 5, 0, 0) };
             var add = new Button { Text = "Add translation", AutoSize = true, Height = 28 };
             add.Click += (s, e) => AddUiTranslationRow();
@@ -534,6 +582,7 @@ namespace AcctDatabaseEditor
             showSkillsOnCharacterCard.Checked =
                 !TryGetInsensitive(uiSettings, "ShowSkillsOnCharacterCard", out object showSkills) || !Equals(showSkills, false);
             PopulateTooltipFonts();
+            PopulateInterfaceFonts();
             AddTranslations("GameName", "Game name", nested: false);
             AddTranslations("SectionLabels", "Section label", nested: true);
             AddTranslations("CharacterFieldLabels", "Character field label", nested: true);
@@ -576,6 +625,32 @@ namespace AcctDatabaseEditor
             tooltipFontCombo.Items.Clear();
             tooltipFontCombo.Items.AddRange(choices.Cast<object>().ToArray());
             tooltipFontCombo.SelectedIndex = selected;
+        }
+
+        private void PopulateInterfaceFonts()
+        {
+            string saved = TryGetInsensitive(uiSettings, "InterfaceFontFamily", out object value)
+                ? (value as string)?.Trim() ?? "" : "";
+            var choices = new List<KeyValuePair<string, string>>
+            {
+                new KeyValuePair<string, string>("", "ACCT default")
+            };
+            choices.AddRange(installedTooltipFonts.Select(name => new KeyValuePair<string, string>(name, name)));
+            int selected = choices.FindIndex(choice => choice.Key.Equals(saved, StringComparison.OrdinalIgnoreCase));
+            if (TryGetInsensitive(uiSettings, "InterfaceFontPath", out object imported) &&
+                imported is string relative && !string.IsNullOrWhiteSpace(relative))
+            {
+                selected = choices.Count;
+                choices.Add(new KeyValuePair<string, string>(TooltipFontFileChoice, "Imported — " + relative));
+            }
+            if (selected < 0)
+            {
+                selected = choices.Count;
+                choices.Add(new KeyValuePair<string, string>(saved, saved + " (not installed)"));
+            }
+            interfaceFontCombo.Items.Clear();
+            interfaceFontCombo.Items.AddRange(choices.Cast<object>().ToArray());
+            interfaceFontCombo.SelectedIndex = selected;
         }
 
         private void AddTranslations(string property, string displayGroup, bool nested)
@@ -804,8 +879,8 @@ namespace AcctDatabaseEditor
 
         private void BrowseUiIcon()
         {
-            using (var dialog = new OpenFileDialog { Title = "Choose the alternate-name icon", Filter = "Image files (*.png; *.jpg; *.jpeg; *.webp; *.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp", CheckFileExists = true })
-                if (dialog.ShowDialog(this) == DialogResult.OK)
+            using (var dialog = new OpenFileDialog { Title = "Choose the alternate-name icon", Filter = "Image files (*.png; *.jpg; *.jpeg; *.webp; *.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp" })
+                if (EditorDialogs.ChooseFile(this, dialog, requireFile: true) == DialogResult.OK)
                 {
                     string baseFolder = string.IsNullOrWhiteSpace(filePath) ? dialog.InitialDirectory : Path.GetDirectoryName(filePath);
                     alternateNameIconPath.Text = MakeRelativePath(baseFolder, dialog.FileName);
@@ -989,9 +1064,13 @@ namespace AcctDatabaseEditor
             {
                 var record = GetEditableCharacter();
                 if (record == null) return;
+                if (key == "Name" && !pendingCharacterRenames.ContainsKey(record))
+                    pendingCharacterRenames.Add(record, GetString(record, "Name"));
                 SetString(record, key, ToStoredLineEndings(box.Text));
                 MarkDirty();
             };
+            if (key == "Name")
+                box.Validated += (s, e) => CommitCharacterRenames();
             fields[key] = box;
             return box;
         }
@@ -1065,8 +1144,8 @@ namespace AcctDatabaseEditor
 
         private void ChooseAndOpen()
         {
-            using (var dialog = new OpenFileDialog { Title = "Open a game profile", Filter = "JSON files|*.json|Standard profile files|characters.json;ui.json;routes.json", CheckFileExists = true })
-                if (dialog.ShowDialog(this) == DialogResult.OK) OpenFile(dialog.FileName);
+            using (var dialog = new OpenFileDialog { Title = "Open a game profile", Filter = "JSON files|*.json|Standard profile files|characters.json;ui.json;routes.json;game_progress.json" })
+                if (EditorDialogs.ChooseFile(this, dialog, requireFile: true) == DialogResult.OK) OpenFile(dialog.FileName);
         }
         private void NewCustomGame()
         {
@@ -1114,7 +1193,7 @@ namespace AcctDatabaseEditor
         {
             string database = Path.Combine(folder, "characters.json");
             string ui = Path.Combine(folder, "ui.json");
-            foreach (string path in new[] { database, ui, Path.Combine(folder, "routes.json") })
+            foreach (string path in new[] { database, ui, Path.Combine(folder, "routes.json"), Path.Combine(folder, GameProgressFileName) })
                 if (File.Exists(path) || Directory.Exists(path))
                     throw new IOException("This folder already contains " + Path.GetFileName(path) + ". Choose another game folder.");
             var created = new List<string>();
@@ -1154,6 +1233,7 @@ namespace AcctDatabaseEditor
                     ? Path.Combine(Path.GetDirectoryName(selectedPath), "characters.json") : selectedPath;
                 string pairedUiPath = Path.Combine(Path.GetDirectoryName(pairedCharactersPath), "ui.json");
                 string pairedRoutesPath = Path.Combine(Path.GetDirectoryName(pairedCharactersPath), "routes.json");
+                string pairedProgressPath = Path.Combine(Path.GetDirectoryName(pairedCharactersPath), GameProgressFileName);
                 var versions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 string loadedCharactersText = ProfileFileVersion.ReadText(pairedCharactersPath, versions);
                 if (loadedCharactersText == null)
@@ -1175,20 +1255,31 @@ namespace AcctDatabaseEditor
                 if (uiRoot == null) throw new InvalidDataException("The ui.json root must be a JSON object.");
 
                 var loadedRoutes = ReadRoutes(pairedRoutesPath, ProfileFileVersion.ReadText(pairedRoutesPath, versions));
+                string loadedProgressText = ProfileFileVersion.ReadText(pairedProgressPath, versions);
+                if (loadedProgressText != null)
+                    JsonDuplicateKeyValidation.RejectDuplicateProperties(loadedProgressText, pairedProgressPath);
+                var loadedProgress = GameProgressDefinition.Read(loadedProgressText, serializer);
+                ValidateGameProgressDefinition(loadedProgress);
                 search.Clear();
                 currentIndex = -1;
                 LoadRouteList(loadedRoutes);
+                gameProgress = loadedProgress;
+                originalGameProgressJson = loadedProgressText;
                 rawJsonDrafts.Clear();
+                pendingCharacterRenames.Clear();
+                gameProgressCharacterRenames.Clear();
                 characters.Clear(); characters.AddRange(loadedCharacters);
                 uiSettings.Clear(); foreach (var pair in uiRoot) uiSettings[pair.Key] = pair.Value;
                 filePath = pairedCharactersPath; uiFilePath = pairedUiPath; dirty = false;
                 loadedFileVersions = versions;
                 firstSavePending = false;
                 firstSaveNotice.Visible = false;
+                workspaceSaveNotice.Visible = false;
                 Text = "ACCT Database Editor — " + Path.GetFileName(Path.GetDirectoryName(filePath));
                 fileStatus.Text = filePath; RefreshRoster(); if (characters.Count > 0) roster.SelectedIndex = 0; else RenderCurrent();
                 PopulateUiEditor();
                 uiStatus.Text = (File.Exists(uiFilePath) ? uiFilePath : uiFilePath + " (will be created on save)");
+                RefreshGameProgressPreview(preserveProgress: false);
         }
         private void RefreshRoster(bool renderUnchangedSelection = true)
         {
@@ -1233,9 +1324,27 @@ namespace AcctDatabaseEditor
             cropX.Value = ClampNumber(thumbnail, "CropOffsetX"); cropY.Value = ClampNumber(thumbnail, "CropOffsetY"); cropSize.Value = ClampNumber(thumbnail, "CropSize");
             checklistStatus.Text = record == null ? "No character selected." :
                 "Recruitment steps: " + CountArray(record, "CaptureRequirements") + "    Character-clear steps: " + CountArray(record, "Requirements");
-            rawJsonOriginalText = record == null ? "" : PrettyJson(record);
-            rawJson.Text = record != null && rawJsonDrafts.TryGetValue(record, out string draft) ? draft : rawJsonOriginalText;
+            RefreshRawCharacterJson(record);
             loading = false;
+        }
+        private void RefreshRawCharacterJson(Dictionary<string, object> record)
+        {
+            bool wasLoading = loading;
+            loading = true;
+            try
+            {
+                if (record != null && rawJsonDrafts.TryGetValue(record, out var draft))
+                {
+                    rawJsonOriginalText = draft.Original;
+                    rawJson.Text = draft.Text;
+                }
+                else
+                {
+                    rawJsonOriginalText = record == null ? "" : PrettyJson(record);
+                    rawJson.Text = rawJsonOriginalText;
+                }
+            }
+            finally { loading = wasLoading; }
         }
         private Dictionary<string, object> GetEditableCharacter()
         {
@@ -1246,6 +1355,7 @@ namespace AcctDatabaseEditor
         private void StoreCurrent()
         {
             if (GetEditableCharacter() != null) metadataValues.EndEdit();
+            CommitCharacterRenames();
         }
 
         // WinForms edit controls require CRLF to render a JSON LF as a visible line break.
@@ -1259,30 +1369,7 @@ namespace AcctDatabaseEditor
         {
             return (value ?? "").Replace("\r\n", "\n").Replace("\r", "\n");
         }
-        private void EditRequirements(string key, string title)
-        {
-            if (currentIndex < 0) return;
-            StoreCurrent();
-            var record = characters[currentIndex];
-            var entries = CopyRecords(GetObjectList(record, key));
-            using (var dialog = new RequirementDialog(title, entries))
-                if (dialog.ShowDialog(this) != DialogResult.OK) return;
-            record[key] = entries.Cast<object>().ToList();
-            MarkDirty();
-            RenderCurrent();
-        }
-        private void EditCgEntries()
-        {
-            if (currentIndex < 0) return;
-            StoreCurrent();
-            var record = characters[currentIndex];
-            var entries = CopyRecords(GetCgEntries(record));
-            using (var dialog = new RequirementDialog("Events and CG entries", entries))
-                if (dialog.ShowDialog(this) != DialogResult.OK) return;
-            record["CGList"] = entries.Cast<object>().ToList();
-            MarkDirty();
-            RenderCurrent();
-        }
+        private void EditCgEntries() => EditRequirements("CGList", "Events and CG entries");
         private static List<Dictionary<string, object>> GetCgEntries(Dictionary<string, object> record)
         {
             var result = new List<Dictionary<string, object>>();
@@ -1377,6 +1464,10 @@ namespace AcctDatabaseEditor
             if (currentIndex < 0) return;
             StoreCurrent();
             var clone = serializer.Deserialize<Dictionary<string, object>>(serializer.Serialize(characters[currentIndex]));
+            foreach (var section in checklistSections)
+                foreach (var step in GetObjectList(clone, section.Key))
+                    foreach (string key in step.Keys.Where(key => key.Equals("SharedStepId", StringComparison.OrdinalIgnoreCase)).ToArray())
+                        step.Remove(key);
             string originalName = GetString(clone, "Name");
             var existingNames = new HashSet<string>(
                 characters.Select(character => GetString(character, "Name").Trim()), StringComparer.OrdinalIgnoreCase);
@@ -1401,6 +1492,7 @@ namespace AcctDatabaseEditor
                 : "Delete this character record?";
             if (!EditorDialogs.Confirm(this, message, "Confirm delete", SystemIcons.Warning, defaultNo: hasDraft)) return;
             rawJsonDrafts.Remove(record);
+            pendingCharacterRenames.Remove(record);
             characters.RemoveAt(currentIndex); currentIndex = Math.Min(currentIndex, characters.Count - 1); dirty = true; RefreshRoster();
         }
         private void MoveCharacter(int delta)
@@ -1413,12 +1505,42 @@ namespace AcctDatabaseEditor
             if (currentIndex < 0) return;
             try
             {
+                StoreCurrent();
+                var current = characters[currentIndex];
                 JsonDuplicateKeyValidation.RejectDuplicateProperties(rawJson.Text, "Character JSON");
-                var record = serializer.DeserializeObject(rawJson.Text) as Dictionary<string, object>;
-                if (record == null) throw new InvalidDataException("The selected value must be one JSON object.");
-                if (!record.ContainsKey("Name") || !(record["Name"] is string)) throw new InvalidDataException("The character object must contain a text Name field.");
-                rawJsonDrafts.Remove(characters[currentIndex]);
-                characters[currentIndex] = record; dirty = true; RenderCurrent(); RefreshRoster();
+                var edited = serializer.DeserializeObject(rawJson.Text) as Dictionary<string, object>;
+                if (edited == null) throw new InvalidDataException("The selected value must be one JSON object.");
+                if (!edited.TryGetValue("Name", out object name) || !(name is string))
+                    throw new InvalidDataException("The character object must contain a text Name field.");
+
+                string original = rawJsonDrafts.TryGetValue(current, out var draft) ? draft.Original : rawJsonOriginalText;
+                var baseline = serializer.Deserialize<Dictionary<string, object>>(original);
+                var record = new Dictionary<string, object>(current);
+                var conflicts = new List<string>();
+                foreach (string key in baseline.Keys.Union(edited.Keys, StringComparer.Ordinal))
+                {
+                    if (SameJsonField(baseline, edited, key)) continue;
+                    if (!SameJsonField(baseline, current, key) && !SameJsonField(current, edited, key))
+                        conflicts.Add(key);
+                    if (edited.TryGetValue(key, out object value)) record[key] = value;
+                    else record.Remove(key);
+                }
+                JsonDuplicateKeyValidation.RejectDuplicateProperties(serializer.Serialize(record), "Merged character JSON");
+                if (conflicts.Count > 0 && !EditorDialogs.Confirm(this,
+                    "These fields changed in both the editor and the JSON draft:\r\n" + string.Join(", ", conflicts) +
+                    "\r\n\r\nContinue to use the JSON draft for these fields, or cancel to keep editing.",
+                    "Conflicting character edits", SystemIcons.Warning, defaultNo: true)) return;
+
+                string previousName = pendingCharacterRenames.TryGetValue(current, out var pendingName) ? pendingName : GetString(current, "Name");
+                rawJsonDrafts.Remove(current);
+                pendingCharacterRenames.Remove(current);
+                characters[currentIndex] = record;
+                if (!string.Equals(previousName, GetString(record, "Name"), StringComparison.Ordinal))
+                {
+                    pendingCharacterRenames[record] = previousName;
+                    CommitCharacterRenames();
+                }
+                dirty = true; RenderCurrent(); RefreshRoster();
                 EditorDialogs.Notice(this, "JSON applied to this character. Save the database to write the file.", "Applied");
             }
             catch (Exception ex)
@@ -1427,12 +1549,20 @@ namespace AcctDatabaseEditor
                     new Button { Text = "OK", DialogResult = DialogResult.OK });
             }
         }
+        private bool SameJsonField(Dictionary<string, object> left, Dictionary<string, object> right, string key)
+        {
+            bool hasLeft = left.TryGetValue(key, out object leftValue);
+            bool hasRight = right.TryGetValue(key, out object rightValue);
+            return hasLeft == hasRight && (!hasLeft ||
+                ProfileFileVersion.JsonContentEquals(serializer.Serialize(leftValue), serializer.Serialize(rightValue)));
+        }
         private void ValidateDatabase()
         {
             var problems = CollectValidationProblems(filePath, fullValidation: true);
-            EditorDialogs.Notice(this, problems.Count == 0 ? "Database structure looks good." : FormatValidationProblems(problems),
-                problems.Count == 0 ? "Validation passed" : "Validation found issues",
-                problems.Count == 0 ? SystemIcons.Information : SystemIcons.Warning);
+            if (problems.Count == 0)
+                EditorDialogs.CompactNotice(this, "Database structure looks good.", "Validation passed");
+            else
+                EditorDialogs.Notice(this, FormatValidationProblems(problems), "Validation found issues", SystemIcons.Warning);
         }
 
         private List<string> CollectValidationProblems(string profilePath, bool fullValidation)
@@ -1457,12 +1587,14 @@ namespace AcctDatabaseEditor
             ValidateUiJson(uiJson, problems, profilePath, imageStatuses);
             problems.AddRange(StructuredMetadataValidation.Check(serializer.Serialize(characters), uiJson));
             ValidateCharacterRoutes(problems);
+            ValidateGameProgressLayout(gameProgress, problems);
             if (fullValidation && !string.IsNullOrEmpty(profilePath))
             {
                 string folder = Path.GetDirectoryName(profilePath);
                 ValidateSavedJsonKeys(profilePath, problems);
                 ValidateSavedJsonKeys(Path.Combine(folder, "ui.json"), problems);
                 ValidateSavedJsonKeys(Path.Combine(folder, "routes.json"), problems);
+                ValidateSavedJsonKeys(Path.Combine(folder, GameProgressFileName), problems);
             }
             return problems.Distinct(StringComparer.Ordinal).ToList();
         }
@@ -1505,8 +1637,10 @@ namespace AcctDatabaseEditor
                 if (TryGetInsensitive(marker, "Text", out object text))
                 {
                     if (!(text is string)) problems.Add(location + ".Text must be text.");
-                    else if (((string)text).Trim().Length > 3) problems.Add(location + ".Text must contain at most 3 characters.");
+                    else if (((string)text).Trim().Length > 2) problems.Add(location + ".Text must contain at most 2 characters.");
                 }
+                if (imageFields.Any(field => !string.IsNullOrWhiteSpace(GetString(marker, field))) && string.IsNullOrWhiteSpace(text as string))
+                    problems.Add("WARNING: " + location + " — Add an acronym of up to 2 characters for menus and image fallback. ACCT uses the default acronym until one is set.");
                 foreach (string field in imageFields)
                 {
                     if (!TryGetInsensitive(marker, field, out object valuePath)) continue;
@@ -1551,6 +1685,19 @@ namespace AcctDatabaseEditor
             if (TryGetInsensitive(settings, "TooltipFontFamily", out object fontFamily) &&
                 (!(fontFamily is string family) || string.IsNullOrWhiteSpace(family)))
                 problems.Add("ui.json TooltipFontFamily must be non-empty text.");
+            if (TryGetInsensitive(settings, "InterfaceFontFamily", out object interfaceFont) &&
+                (!(interfaceFont is string interfaceFamily) || string.IsNullOrWhiteSpace(interfaceFamily)))
+                problems.Add("ui.json InterfaceFontFamily must be non-empty text.");
+            if (TryGetInsensitive(settings, "InterfaceFontPath", out object interfacePath))
+            {
+                string resolved = PrototypeFont.ResolveProfileFontPath(profilePath, (interfacePath as string)?.Trim());
+                if (resolved == null)
+                    problems.Add("ui.json InterfaceFontPath must be a relative .ttf or .otf path inside the game folder.");
+                else if (imageStatuses != null)
+                    using (var profileFont = PrototypeFont.ProfileFont.TryOpen(resolved))
+                        if (profileFont == null)
+                            problems.Add("WARNING: ui.json InterfaceFontPath cannot be loaded. ACCT will use the fallback font. " + resolved);
+            }
             if (TryGetInsensitive(settings, "TooltipFontPath", out object tooltipPath))
             {
                 string resolved = AliceSoftCharacterCompletionTracker.PrototypeFont.ResolveProfileFontPath(profilePath, tooltipPath as string);
@@ -1694,15 +1841,6 @@ namespace AcctDatabaseEditor
                 fullPath = null;
                 return false;
             }
-        }
-
-        private void ValidateStringArray(Dictionary<string, object> record, string key, string item, List<string> problems)
-        {
-            if (!record.TryGetValue(key, out object value) || value == null) return;
-            var entries = AsObjectList(value);
-            if (entries == null) { problems.Add(item + "." + key + " must be an array."); return; }
-            for (int i = 0; i < entries.Count; i++)
-                if (!(entries[i] is string)) problems.Add(item + "." + key + "[" + i + "] must be text.");
         }
 
         private static bool IsOrphanAlternative(Dictionary<string, object> entry, IEnumerable<object> preceding)
@@ -1863,8 +2001,8 @@ namespace AcctDatabaseEditor
         }
         private void BrowseImage(string key)
         {
-            using (var dialog = new OpenFileDialog { Filter = "Image files (*.png; *.jpg; *.jpeg; *.webp; *.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp", CheckFileExists = false })
-                if (dialog.ShowDialog(this) == DialogResult.OK) fields[key].Text = MakeRelative(dialog.FileName);
+            using (var dialog = new OpenFileDialog { Title = "Choose an image path", Filter = "Image files (*.png; *.jpg; *.jpeg; *.webp; *.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp" })
+                if (EditorDialogs.ChooseFile(this, dialog, requireFile: false) == DialogResult.OK) fields[key].Text = MakeRelative(dialog.FileName);
         }
         private string MakeRelative(string path)
         {
@@ -1885,9 +2023,9 @@ namespace AcctDatabaseEditor
                 return;
             }
             using (var picker = new OpenFileDialog { Title = "Copy an image into this game profile",
-                Filter = "Image files|*.png;*.jpg;*.jpeg;*.webp;*.bmp", CheckFileExists = true })
+                Filter = "Image files|*.png;*.jpg;*.jpeg;*.webp;*.bmp" })
             {
-                if (picker.ShowDialog(this) != DialogResult.OK) return;
+                if (EditorDialogs.ChooseFile(this, picker, requireFile: true) != DialogResult.OK) return;
                 try { target.Text = CopyProfileAsset(picker.FileName, relativeFolder); }
                 catch (Exception ex) { EditorDialogs.Notice(this, ex.Message, "Could not import image", SystemIcons.Warning); }
             }
@@ -1920,9 +2058,11 @@ namespace AcctDatabaseEditor
             var existing = TryGetInsensitive(uiSettings, property, out object value) ? value as Dictionary<string, object> : null;
             using (var dialog = new Form { Text = title, Size = new Size(allowDarkImage ? 910 : 740, 330), MinimumSize = new Size(allowDarkImage ? 760 : 600, 300), StartPosition = FormStartPosition.CenterParent })
             {
-                var grid = new DataGridView { Dock = DockStyle.Fill, AllowUserToAddRows = false, AllowUserToDeleteRows = false, RowHeadersVisible = false, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };
+                var grid = new EditorDataGridView { Dock = DockStyle.Fill, AllowUserToAddRows = false, AllowUserToDeleteRows = false, RowHeadersVisible = false, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };
                 grid.Columns.Add("Category", "Category"); grid.Columns[0].ReadOnly = true;
-                grid.Columns.Add("Text", allowDarkImage ? "Text (max 3 characters)" : "Short text (up to 3 characters)");
+                grid.Columns.Add("Text", "Acronym (up to 2 characters)");
+                grid.Columns["Text"].ToolTipText = "Enter an acronym even with an image. ACCT uses it in compact controls and when the image is unavailable.";
+                ((DataGridViewTextBoxColumn)grid.Columns["Text"]).MaxInputLength = 2;
                 grid.Columns.Add("ImagePath", "Image path (optional)");
                 grid.Columns.Add(new DataGridViewButtonColumn { Name = "Browse", HeaderText = "", Text = "Import image…", UseColumnTextForButtonValue = true });
                 if (allowDarkImage)
@@ -1958,11 +2098,19 @@ namespace AcctDatabaseEditor
                     foreach (DataGridViewRow row in grid.Rows)
                     {
                         string text = Convert.ToString(row.Cells[1].Value).Trim();
-                        if (text.Length > 3) { EditorDialogs.Notice(dialog, "Use up to 3 characters for each marker."); return; }
-                        var marker = new Dictionary<string, object> { ["Text"] = text, ["ImagePath"] = Convert.ToString(row.Cells["ImagePath"].Value).Trim() };
+                        if (text.Length > 2) { EditorDialogs.Notice(dialog, "Use up to 2 characters for each marker."); return; }
+                        string image = Convert.ToString(row.Cells["ImagePath"].Value).Trim();
+                        string darkImage = allowDarkImage ? Convert.ToString(row.Cells["DarkImagePath"].Value).Trim() : "";
+                        if ((image.Length > 0 || darkImage.Length > 0) && text.Length == 0)
+                        {
+                            grid.CurrentCell = row.Cells["Text"];
+                            EditorDialogs.Notice(dialog, "Enter an acronym of up to 2 characters for the badge with an image.");
+                            grid.BeginEdit(true);
+                            return;
+                        }
+                        var marker = new Dictionary<string, object> { ["Text"] = text, ["ImagePath"] = image };
                         if (allowDarkImage)
                         {
-                            string darkImage = Convert.ToString(row.Cells["DarkImagePath"].Value).Trim();
                             if (darkImage.Length > 0) marker["DarkImagePath"] = darkImage;
                         }
                         markers[Convert.ToString(row.Cells[0].Value)] = marker;
@@ -1974,7 +2122,13 @@ namespace AcctDatabaseEditor
             }
         }
 
-        private void Save() { if (string.IsNullOrEmpty(filePath)) { SaveAs(); return; } SaveTo(filePath); }
+        private void Save()
+        {
+            if (!metadataValues.EndEdit() || !uiTranslations.EndEdit()) return;
+            CommitCharacterRenames();
+            if (string.IsNullOrEmpty(filePath)) { SaveAs(); return; }
+            if (dirty || firstSavePending) SaveTo(filePath);
+        }
         private void SaveAs(string originalFolder = null)
         {
             using (var dialog = new SaveFileDialog
@@ -1985,15 +2139,12 @@ namespace AcctDatabaseEditor
                 Title = originalFolder == null ? "Save profile as" : "Save a profile copy in another folder"
             })
             {
-                if (originalFolder != null)
-                    dialog.FileOk += (sender, args) =>
-                    {
-                        string folder = Path.GetDirectoryName(Path.GetFullPath(dialog.FileName));
-                        if (!string.Equals(folder, originalFolder, StringComparison.OrdinalIgnoreCase)) return;
-                        args.Cancel = true;
-                        ShowSaveFailure("Choose a different folder for the profile copy. The profile on disk has newer changes.");
-                    };
-                if (dialog.ShowDialog(this) == DialogResult.OK) SaveTo(dialog.FileName, confirmDestination: true);
+                string CheckDestination(string path) => originalFolder != null &&
+                    string.Equals(Path.GetDirectoryName(Path.GetFullPath(path)), originalFolder, StringComparison.OrdinalIgnoreCase)
+                    ? "Choose a different folder for the profile copy. The profile on disk has newer changes."
+                    : null;
+                if (EditorDialogs.ChooseFile(this, dialog, requireFile: false, additionalValidation: CheckDestination) == DialogResult.OK)
+                    SaveTo(dialog.FileName, confirmDestination: true);
             }
         }
         private void SaveTo(string path, bool confirmDestination = false)
@@ -2041,9 +2192,9 @@ namespace AcctDatabaseEditor
         {
             string characterPath = Path.GetFullPath(path);
             if (IsCompanionFile(Path.GetFileName(characterPath)))
-                throw new InvalidDataException("Choose a character database filename. ui.json and routes.json are reserved for profile settings.");
+                throw new InvalidDataException("Choose a character database filename. The profile settings filenames are reserved.");
             string folder = Path.GetDirectoryName(characterPath);
-            return new[] { characterPath, Path.Combine(folder, "ui.json"), Path.Combine(folder, "routes.json") }
+            return new[] { characterPath, Path.Combine(folder, "ui.json"), Path.Combine(folder, "routes.json"), Path.Combine(folder, GameProgressFileName) }
                 .ToDictionary(file => file, file => ProfileFileVersion.GetVersion(ProfileFileVersion.ReadBytes(file)), StringComparer.OrdinalIgnoreCase);
         }
 
@@ -2061,10 +2212,21 @@ namespace AcctDatabaseEditor
                 message.AppendLine("Creates ui.json with the current profile's interface settings.").AppendLine();
             if (versions[Path.Combine(folder, "routes.json")] == null && (routeFile != null || routeList.Items.Count > 0))
                 message.AppendLine("Creates routes.json with the current profile's route list.").AppendLine();
+            bool writesGameProgress = originalGameProgressJson != null || gameProgress.Tabs != null;
+            if (versions[Path.Combine(folder, GameProgressFileName)] == null && writesGameProgress)
+                message.AppendLine("Creates game_progress.json with the current profile's Game Progress.").AppendLine();
 
             foreach (var file in versions.Where(file => file.Value != null))
             {
                 string name = Path.GetFileName(file.Key);
+                if (string.Equals(name, GameProgressFileName, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (writesGameProgress)
+                        message.AppendLine("Replaces game_progress.json with the current profile's Game Progress and backs up the old contents.");
+                    else
+                        message.AppendLine("This copy will use the Game Progress already present in the destination folder.");
+                    continue;
+                }
                 string replacement = string.Equals(file.Key, characterPath, StringComparison.OrdinalIgnoreCase)
                     ? "the character database open in the editor"
                     : string.Equals(name, "ui.json", StringComparison.OrdinalIgnoreCase)
@@ -2086,18 +2248,46 @@ namespace AcctDatabaseEditor
         {
             bool showInstructions = firstSavePending || string.IsNullOrEmpty(filePath);
             string fullCharactersPath = Path.GetFullPath(path);
-            if (IsCompanionFile(Path.GetFileName(path))) throw new InvalidDataException("Choose a character database filename. ui.json and routes.json are reserved for profile settings.");
+            if (IsCompanionFile(Path.GetFileName(path))) throw new InvalidDataException("Choose a character database filename. The profile settings filenames are reserved.");
             var errors = CollectValidationProblems(fullCharactersPath, fullValidation: false)
                 .Where(problem => !problem.StartsWith("WARNING:", StringComparison.Ordinal)).ToList();
             if (errors.Count > 0) throw new InvalidDataException(FormatValidationProblems(errors));
             string fullUiPath = Path.Combine(Path.GetDirectoryName(fullCharactersPath), "ui.json");
             string routesPath = Path.Combine(Path.GetDirectoryName(fullCharactersPath), "routes.json");
+            string progressPath = Path.Combine(Path.GetDirectoryName(fullCharactersPath), GameProgressFileName);
             string routesJson = PrepareRouteFile(routesPath);
             var savedCharacters = characters;
             var savedUi = uiSettings;
             Dictionary<string, string> assets = null;
             bool sameFolder = !string.IsNullOrEmpty(filePath) && string.Equals(Path.GetDirectoryName(filePath),
                 Path.GetDirectoryName(fullCharactersPath), StringComparison.OrdinalIgnoreCase);
+            string progressJson = SerializeGameProgress();
+            bool writesGameProgress = progressJson != null;
+            GameProgressDefinition retainedDefinition = null;
+            string retainedVersion = null;
+            if (!writesGameProgress && !sameFolder)
+            {
+                var retainedVersions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                progressJson = ProfileFileVersion.ReadText(progressPath, retainedVersions);
+                retainedVersion = retainedVersions[progressPath];
+                if (progressJson != null)
+                {
+                    try
+                    {
+                        JsonDuplicateKeyValidation.RejectDuplicateProperties(progressJson, progressPath);
+                        retainedDefinition = GameProgressDefinition.Read(progressJson, serializer);
+                        var progressProblems = new List<string>();
+                        ValidateGameProgressLayout(retainedDefinition, progressProblems);
+                        if (progressProblems.Count > 0) throw new InvalidDataException(FormatValidationProblems(progressProblems));
+                    }
+                    catch (InvalidDataException ex)
+                    {
+                        throw new InvalidDataException(
+                            "The destination's Game Progress cannot be kept with this profile. Choose an empty folder, or open the " +
+                            "destination profile and fix its Game Progress Workspace links before trying again.\r\n\r\n" + ex.Message, ex);
+                    }
+                }
+            }
             if (!string.IsNullOrEmpty(filePath) && !sameFolder)
             {
                 savedCharacters = CopyRecords(characters);
@@ -2124,16 +2314,21 @@ namespace AcctDatabaseEditor
                 [fullUiPath] = PrettyJson(savedUi)
             };
             if (routesJson != null) files.Add(routesPath, routesJson);
+            if (writesGameProgress) files.Add(progressPath, progressJson);
             foreach (var file in files)
                 JsonDuplicateKeyValidation.RejectDuplicateProperties(file.Value, file.Key);
             loadedFileVersions = ProfileFileWriter.Save(files, assets, approvedVersions ?? (sameFolder ? loadedFileVersions : null));
             if (routesJson == null) loadedFileVersions.Add(routesPath, null);
+            if (!files.ContainsKey(progressPath)) loadedFileVersions.Add(progressPath, retainedVersion);
+            if (retainedDefinition != null) gameProgress = retainedDefinition;
+            originalGameProgressJson = progressJson;
+            gameProgressCharacterRenames.Clear();
             filePath = fullCharactersPath; uiFilePath = fullUiPath;
             if (assets != null)
             {
                 // Save As copies records in the same order. Keep each draft attached to its copy.
                 for (int i = 0; i < characters.Count; i++)
-                    if (rawJsonDrafts.TryGetValue(characters[i], out string draft))
+                    if (rawJsonDrafts.TryGetValue(characters[i], out var draft))
                     {
                         rawJsonDrafts.Remove(characters[i]);
                         rawJsonDrafts.Add(savedCharacters[i], draft);
@@ -2151,6 +2346,7 @@ namespace AcctDatabaseEditor
             SortUiTranslations();
             dirty = false;
             firstSavePending = false;
+            workspaceSaveNotice.Visible = false;
             openProfileHint.Text = "In ACCT, choose Game → Custom Game… and open " + Path.GetFileName(filePath) + ".";
             if (showInstructions) firstSaveNotice.Visible = true;
             fileStatus.Text = filePath + "  |  ui.json: " + uiFilePath + "  |  Saved (.bak backups)";

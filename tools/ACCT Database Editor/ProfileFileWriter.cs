@@ -85,9 +85,16 @@ internal static class ProfileFileWriter
             foreach (var file in files)
             {
                 currentPath = file.Key;
+                byte[] original = ProfileFileVersion.ReadBytes(currentPath);
+                // Repeated saves of the same data must preserve the backup of the last real edit.
+                if (original != null && ProfileFileVersion.JsonContentEquals(ProfileFileVersion.DecodeText(original), file.Value))
+                {
+                    savedVersions.Add(currentPath, ProfileFileVersion.GetVersion(original));
+                    continue;
+                }
                 var target = PrepareFile(currentPath, pending);
                 if (target.Existed && string.Equals(Path.GetFileName(currentPath), "ui.json", StringComparison.OrdinalIgnoreCase))
-                    JsonDuplicateKeyValidation.RejectDuplicateProperties(File.ReadAllText(currentPath), "ui.json");
+                    JsonDuplicateKeyValidation.RejectDuplicateProperties(ProfileFileVersion.DecodeText(original), "ui.json");
                 byte[] content = Encoding.UTF8.GetBytes(file.Value + Environment.NewLine);
                 File.WriteAllBytes(target.StagedPath, content);
                 savedVersions.Add(currentPath, ProfileFileVersion.GetVersion(content));
@@ -134,6 +141,7 @@ internal static class ProfileFileWriter
         }
         catch (Exception ex) when (!(ex is ProfileSaveConflictException))
         {
+            // Undo replacements in reverse order, including backups and newly imported assets.
             for (int i = pending.Count - 1; i >= 0; i--)
             {
                 var file = pending[i];

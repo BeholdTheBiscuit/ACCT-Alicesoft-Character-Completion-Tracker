@@ -15,8 +15,10 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
 
     internal sealed class ThumbnailRenderer
     {
+        internal const int ThumbnailSize = 100;
         private const int CacheNameStemLimit = 40;
         private const int CacheHashLength = 16;
+        private static readonly object CompletedPortraitTag = new object();
         private readonly string diskCacheFolder;
 
         internal ThumbnailRenderer(string diskCacheFolder)
@@ -28,16 +30,29 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
             int preferredCropSize, string imageBackground, ThumbnailOverlay overlay)
         {
             Bitmap thumbnail = LoadOrCreateBaseThumbnail(imagePath, fitInsideSquare, cropOffsetX, cropOffsetY, preferredCropSize, imageBackground);
+            if (overlay == ThumbnailOverlay.InProgress)
+                using (Graphics graphics = Graphics.FromImage(thumbnail))
+                    DrawOverlay(graphics, new Rectangle(0, 0, ThumbnailSize, ThumbnailSize), overlay);
+            if (PortraitPlaceholder.IsFallbackFile(imagePath)) thumbnail.Tag = overlay;
+            else if (overlay == ThumbnailOverlay.Completed) thumbnail.Tag = CompletedPortraitTag;
+            return thumbnail;
+        }
+
+        // Paint completion using the current theme without rebuilding cached thumbnails.
+        internal static bool HasCompletionOverlay(Image image) =>
+            ReferenceEquals(image.Tag, CompletedPortraitTag) ||
+            (image.Tag is ThumbnailOverlay overlay && overlay == ThumbnailOverlay.Completed);
+
+        internal static void DrawOverlay(Graphics graphics, RectangleF bounds, ThumbnailOverlay overlay, bool dark = false)
+        {
             if (overlay != ThumbnailOverlay.None)
             {
                 Color overlayColor = overlay == ThumbnailOverlay.Completed
-                    ? Color.FromArgb(130, Color.Gray)
-                    : Color.FromArgb(70, Color.LightGreen);
-                using (Graphics graphics = Graphics.FromImage(thumbnail))
+                    ? Color.FromArgb(130, dark ? Color.FromArgb(83, 83, 83) : Color.Gray)
+                    : Color.FromArgb(60, Color.LightGreen);
                 using (var overlayBrush = new SolidBrush(overlayColor))
-                    graphics.FillRectangle(overlayBrush, 0, 0, 100, 100);
+                    graphics.FillRectangle(overlayBrush, bounds);
             }
-            return thumbnail;
         }
 
         private Bitmap LoadOrCreateBaseThumbnail(string imagePath, bool fitInsideSquare, int cropOffsetX, int cropOffsetY, int preferredCropSize, string imageBackground)
@@ -68,19 +83,20 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
             using (var stream = new FileStream(imagePath, FileMode.Open, FileAccess.Read, FileShare.Read))
             using (var source = Image.FromStream(stream))
             {
-                var thumbnail = new Bitmap(100, 100);
+                var area = new Rectangle(0, 0, ThumbnailSize, ThumbnailSize);
+                var thumbnail = new Bitmap(area.Width, area.Height);
                 using (Graphics graphics = Graphics.FromImage(thumbnail))
                 {
-                    PortraitBackground.Draw(graphics, new Rectangle(0, 0, 100, 100), imageBackground);
+                    PortraitBackground.Draw(graphics, area, imageBackground);
                     graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
                     graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
 
                     if (fitInsideSquare)
                     {
-                        float scale = Math.Min(100f / source.Width, 100f / source.Height);
+                        float scale = Math.Min((float)ThumbnailSize / source.Width, (float)ThumbnailSize / source.Height);
                         int width = Math.Max(1, (int)Math.Round(source.Width * scale));
                         int height = Math.Max(1, (int)Math.Round(source.Height * scale));
-                        var destination = new Rectangle((100 - width) / 2, (100 - height) / 2, width, height);
+                        var destination = new Rectangle((ThumbnailSize - width) / 2, (ThumbnailSize - height) / 2, width, height);
                         graphics.DrawImage(source, destination);
                     }
                     else
@@ -89,7 +105,7 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
                         int sourceX = Math.Max(0, Math.Min(source.Width - cropSize, (source.Width - cropSize) / 2 + cropOffsetX));
                         int sourceY = Math.Max(0, Math.Min(source.Height - cropSize, Math.Min(20, source.Height - cropSize) + cropOffsetY));
                         var sourceRectangle = new Rectangle(sourceX, sourceY, cropSize, cropSize);
-                        graphics.DrawImage(source, new Rectangle(0, 0, 100, 100), sourceRectangle, GraphicsUnit.Pixel);
+                        graphics.DrawImage(source, area, sourceRectangle, GraphicsUnit.Pixel);
                     }
                 }
 
@@ -118,7 +134,7 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
             try
             {
                 using (Image cached = Image.FromFile(path))
-                    return cached.Width == 100 && cached.Height == 100 ? new Bitmap(cached) : null;
+                    return cached.Width == ThumbnailSize && cached.Height == ThumbnailSize ? new Bitmap(cached) : null;
             }
             catch (Exception)
             {

@@ -27,7 +27,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "Raping her will make her leave and gives no SAT.",
-    "ImagePath": "images/Kanami_Kentou.png",
+    "ImagePath": "images/sayagata-scroll/Kanami_Kentou.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [
@@ -49,10 +49,13 @@
         "IsAlternative": false
       },
       {
-        "Description": "Talk to her after receiving Sex Ticket from Maria (Satisfaction +5, this is a colorless event). You do not need to talk to her to get the H-Scene as it can occur as a beginning of turn event without having talked to her at all. This can also occur if she is still at 0 Scorn but must be done before step 4 or else she will not go to Trust.",
+        "Description": "See the Sex Ticket H-scene after receiving the ticket from Maria. Complete this before the conversation that raises Kanami to Trust.",
         "IsDone": false,
         "IsNote": false,
-        "IsAlternative": false
+        "IsAlternative": false,
+        "SubNotes": [
+          "Talk to Kanami to trigger the scene, or wait for it to play at the start of a turn. It can happen at 0 Scorn and awards +5 Satisfaction."
+        ]
       },
       {
         "Description": "Do the purple event 'Have Kanami Scout' in Edo or Kazusa 2000 to do this, you do not need to have conquered either of them, but in order to get the option to do the event, you will need at least one territory in the province where you want to do the event. This must be done before step 5 or else she will not go to Love.",
@@ -74,7 +77,7 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Kanami_Kentou.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Kanami_Kentou.png",
     "Thumbnail": {
       "CropOffsetX": 2,
       "CropOffsetY": 0,
@@ -136,7 +139,11 @@
       "Monkeyslayer Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -249,7 +256,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• Optional event: At any point after step 2 where If you have at least 3 spare National Power and a space in your roster and Maria has attended at least 6 battles (even 6 floors of a dungeon will do), Kasumi will join.\n• Optional event: If Maria is in your commander list, triggering the Kaguya event in Mikawa will result in an optional event if you have already met Kaguya and have not found her three items. However, this event will not give any reward (not even the healing one) and will therefore waste an Action Fan.",
-    "ImagePath": "images/Maria_Custard.png",
+    "ImagePath": "images/sayagata-scroll/Maria_Custard.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [
@@ -304,9 +311,9 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Maria_Custard.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Maria_Custard.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
+      "CropOffsetX": 2,
       "CropOffsetY": 0,
       "CropSize": 186
     },
@@ -466,7 +473,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Leila_Greckney.png",
+    "ImagePath": "images/sayagata-scroll/Leila_Greckney.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [
@@ -511,9 +518,9 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Leila_Greckney.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Leila_Greckney.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
+      "CropOffsetX": 2,
       "CropOffsetY": 0,
       "CropSize": 186
     },
@@ -691,7 +698,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "Power-up events have higher precedence than normal events.",
-    "ImagePath": "images/Rizna_Lanfbit.png",
+    "ImagePath": "images/sayagata-scroll/Rizna_Lanfbit.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [
@@ -738,10 +745,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Rizna_Lanfbit.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Rizna_Lanfbit.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": -5,
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -909,7 +916,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Urza_Pranaice.png",
+    "ImagePath": "images/sayagata-scroll/Urza_Pranaice.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [
@@ -949,10 +956,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Urza_Pranaice.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Urza_Pranaice.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": -11,
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -1116,7 +1123,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Magic_the_Gandhi.png",
+    "ImagePath": "images/sayagata-scroll/Magic_the_Gandhi.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [
@@ -1162,10 +1169,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Magic_the_Gandhi.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Magic_the_Gandhi.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": -5,
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -1331,7 +1338,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "Once he is cleared, he can learn Kentarou-kun Slash as a Satisfaction Bonus.",
-    "ImagePath": "images/Ogawa_Kentarou.jpg",
+    "ImagePath": "images/sayagata-scroll/Ogawa_Kentarou.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -1368,11 +1375,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Ogawa_Kentarou.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Ogawa_Kentarou.png",
     "Thumbnail": {
-      "CropOffsetX": 44,
-      "CropOffsetY": -7,
-      "CropSize": 111
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -1482,6 +1489,22 @@
             "Text": "Others"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "小川健太郎"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "Kentarou Ogawa"
+          }
+        ]
       }
     ]
   },
@@ -1499,7 +1522,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Ranmaru.jpg",
+    "ImagePath": "images/sayagata-scroll/Ranmaru.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [],
     "Requirements": [
@@ -1545,11 +1568,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Ranmaru.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Ranmaru.png",
     "Thumbnail": {
-      "CropOffsetX": 16,
-      "CropOffsetY": -17,
-      "CropSize": 104
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StartsRecruited": true,
     "StatisticsContent": [
@@ -1608,7 +1631,11 @@
       "Monkeyslayer Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -1690,7 +1717,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "If you have not entered a route, have seen Katsuie's default colourless event (i.e. the event that can only occur prior to Ranmaru's character clear, in which he tells Rance that he's going to go teach martial arts to an elementary school), and have seen Oda's gourd break, Katsuie will have two optional purple events in which you are given some choices. Note that the second event will not trigger unless the player has repeated Katsuie's colourless event after having seen his first optional purple event. Picking the first option in the first event will put an end to this chain of events. Picking the second option in the first event will do nothing on its own, but is a prerequisite for the second event. If Owari's NP is not at its maximum (30), picking the first option in the second event will increase Owari's NP by 1 and end this chain of events. If Owari's NP is at its maximum then picking the first option in the second event will do nothing other than end this chain of events. Picking the second option in the second event will give a Game Over.",
-    "ImagePath": "images/Katsuie_Shibata.jpg",
+    "ImagePath": "images/sayagata-scroll/Katsuie_Shibata.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [],
     "Requirements": [
@@ -1721,11 +1748,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Katsuie_Shibata.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Katsuie_Shibata.png",
     "Thumbnail": {
-      "CropOffsetX": 13,
-      "CropOffsetY": 3,
-      "CropSize": 125
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StartsRecruited": true,
     "StatisticsContent": [
@@ -1784,7 +1811,11 @@
       "Monkeyslayer Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -1866,19 +1897,19 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Rance.png",
+    "ImagePath": "images/sayagata-scroll/Rance.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": true,
-    "DetailImagePath": "images/details/Rance.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Rance.png",
     "StartsRecruited": true,
     "StartsCompleted": true,
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": -20,
-      "CropSize": 196
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -2045,7 +2076,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Fuuka_Tamagushi.jpg",
+    "ImagePath": "images/sayagata-scroll/Fuuka_Tamagushi.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -2134,11 +2165,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Fuuka_Tamagushi.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Fuuka_Tamagushi.png",
     "Thumbnail": {
-      "CropOffsetX": 4,
-      "CropOffsetY": -6,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -2297,7 +2328,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "• If you have Omachi, there is an optional event. There is another if you enter the Ran route or Isoroku route (no Relationship boost).\n• Talk to him once if you have Katsuie Shibata (optional).\n• Deploying character cleared Gekkou alone will automatically win you a battle. He will be lost afterwards. Note: This will not work for the Takeda Blitz or Mouri's All-Out Battle. It is suspected that it will not work for any battle that has an event immediately before it.",
-    "ImagePath": "images/Gekkou.jpg",
+    "ImagePath": "images/sayagata-scroll/Gekkou.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -2328,10 +2359,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Gekkou.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Gekkou.png",
     "Thumbnail": {
-      "CropOffsetX": 1,
-      "CropOffsetY": -13,
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -2523,17 +2554,17 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Sill.png",
+    "ImagePath": "images/sayagata-scroll/Sill.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Sill.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Sill.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": -26,
-      "CropSize": 196
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "AvailableRoutes": [
       "True Route",
@@ -2543,7 +2574,11 @@
       "Monkeyslayer Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -2600,6 +2635,22 @@
             "Text": "Owari"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "シィル・プライン"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "Shiiru Purain"
+          }
+        ]
       }
     ]
   },
@@ -2609,7 +2660,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Shouji_Hara.jpg",
+    "ImagePath": "images/sayagata-scroll/Shouji_Hara.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -2669,11 +2720,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Shouji_Hara.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Shouji_Hara.png",
     "Thumbnail": {
-      "CropOffsetX": 9,
-      "CropOffsetY": -3,
-      "CropSize": 105
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -2835,7 +2886,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Akihime.jpg",
+    "ImagePath": "images/sayagata-scroll/Akihime.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -2908,11 +2959,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Akihime.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Akihime.png",
     "Thumbnail": {
-      "CropOffsetX": 29,
-      "CropOffsetY": 19,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -3053,7 +3104,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "• If you enter a non- Kenshin route, an event for the Imperial Ring will appear. It has higher precedence than other events. (Relationship +1)\n• If you got Akihime to Trust, an event will appear for Choushin Ashikaga. It has higher priority than other events. (Relationship +1)",
-    "ImagePath": "images/Choushin_Ashikaga.jpg",
+    "ImagePath": "images/sayagata-scroll/Choushin_Ashikaga.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -3082,11 +3133,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Choushin_Ashikaga.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Choushin_Ashikaga.png",
     "Thumbnail": {
       "CropOffsetX": 2,
-      "CropOffsetY": 34,
-      "CropSize": 120
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -3231,7 +3282,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Ikkyu.jpg",
+    "ImagePath": "images/sayagata-scroll/Ikkyu.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -3259,11 +3310,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Ikkyu.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Ikkyu.png",
     "Thumbnail": {
-      "CropOffsetX": -11,
-      "CropOffsetY": -25,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -3462,7 +3513,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "If you have Choushin Ashikaga and Ikkyu but are not in the Isoroku route, there are two optional events. Both raise Relationship by 1.",
-    "ImagePath": "images/Isoroku_Yamamoto.jpg",
+    "ImagePath": "images/sayagata-scroll/Isoroku_Yamamoto.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -3485,24 +3536,14 @@
         "AlternativeScope": "previousStep"
       },
       {
-        "Description": "For the battle capture, the prison must have space: 20 or fewer prisoners.",
+        "Description": "In battles where the game can capture her, capture is guaranteed with an unlocked prison, 20 or fewer prisoners, and no more than one other enemy unit annihilated. The wiki estimates a 50% chance with 21–25 prisoners. With 26 or more, she cannot be captured in battle.",
         "IsDone": false,
         "IsNote": true
       }
     ],
     "Requirements": [
       {
-        "Description": "She cannot be character cleared.",
-        "IsDone": false,
-        "IsNote": true
-      },
-      {
-        "Description": "Requires Kouhime.",
-        "IsDone": false,
-        "IsNote": true
-      },
-      {
-        "Description": "Despite Sill 's appearance in these events, she is not required.",
+        "Description": "She cannot be character cleared. These events require Kouhime. Despite appearing in them, Sill is not required.",
         "IsDone": false,
         "IsNote": true
       },
@@ -3532,11 +3573,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Isoroku_Yamamoto.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Isoroku_Yamamoto.png",
     "Thumbnail": {
-      "CropOffsetX": 11,
-      "CropOffsetY": 1,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -3671,7 +3712,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Inukai.jpg",
+    "ImagePath": "images/sayagata-scroll/Inukai.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -3722,7 +3763,7 @@
         "SubNotes": [
           "Send Inukai to any battle where the generic archer Danjo Gumo appears and win. Annihilating Gumo is not required. The treasure Hiragumo will be obtained.",
           "Without any limits, Gumo appears in every battle that happens on any turn that gives a remainder of 3 when divided by 4 (i.e. every 4th turn from turn 3, turns: 3, 7, 11, 15, 19,...). His appearance is actually based on a separate variable that is normally in sync with the turn count, so editing the turn count may cause to appear on different turns than normal.",
-          "Gumo will always appear in the bottom right position of the battle, superseding any unit that would have appeared there. This includes Monster Army characters, Sakamoto Ryoma's defenses for Takuga, and other scripted commanders. Therefore, not killing him can make the game easier. (only confirmed in limited testing scenarios - should be checked further).",
+          "Gumo will always appear in the bottom right position of the battle, superseding any unit that would have appeared there. This includes Monster Army characters, Ryouma Sakamoto's defenses for Takuga, and other scripted commanders. Therefore, not killing him can make the game easier. (only confirmed in limited testing scenarios - should be checked further).",
           "Other post-battle scenes, such as those that play when you conquer a Clan, usually have higher priority than Gumo's death, so you may have to defeat him more than once.",
           "If Inukai dies or is never fielded, Gumo will never stop appearing (unconfirmed)."
         ]
@@ -3735,11 +3776,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Inukai.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Inukai.png",
     "Thumbnail": {
-      "CropOffsetX": 10,
-      "CropOffsetY": -15,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -3944,7 +3985,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• Unmentioned events are optional.\n• From turn 11 onwards, if you have Suzume in a dungeon battle and none of the commanders in your roster have Dungeon Scout, then you will get a one-off event where she recommends Dungeon Scout. This event has no advantages, but comes with the disadvantage of taking priority over some types of item drops (type D shown in Items ).",
-    "ImagePath": "images/Suzume.jpg",
+    "ImagePath": "images/sayagata-scroll/Suzume.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -3999,11 +4040,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Suzume.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Suzume.png",
     "Thumbnail": {
-      "CropOffsetX": 59,
-      "CropOffsetY": 3,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -4150,7 +4191,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• If you have Senhime and she is not cleared, then a low priority start of turn event can play in which she leaves the Oda Clan and becomes recruitable by other Clans. If this happens, her unit will be made uncapturable.\n• This start of turn event depends on the two counters described below, both of which have an initial value of zero. For her to leave, the second counter must have a value greater than two and the first counter must be equal to the turn number of the turn that has just started. The first will be set equal to the current turn count plus one at the end of every turn in which Senhime's unit did not end the turn as a unit who has acted (i.e. her unit was not highlighted red in the commander list). This also increases the second counter by one. Note that this means that if Senhime unit acts and is then reactivated, say by the Tange Dog, then she will be treated as if she has not acted.\n• The second can be changed in four ways: If Senhime has an Operation Permit equipped, then it is set to zero whenever her leaving event would have otherwise played. When this happens, her leaving event is replaced by an event where nothing happens, giving the impression that there was no start of turn event for this turn. As describe above, it is increased by one whenever Senhime's unit ends a turn while being marked as not having acted. If Senhime's unit ends a turn while being marked as having acted, it is decreased by one. Note that this is not restricted to battle-related activities. You can have her do anything that makes her unit count as being used, such as having her try to recruit a prisoner. Regardless of if Senhime is used or not, each individual visit to a dungeon that has a battle occur decreases the counter by one. Non-dungeon commander battles do not count towards this.\n• As a rule of thumb, Senhime will never leave if she has always ended at least every other turn as a unit that has been used or if she is currently holding an Operation Permit.",
-    "ImagePath": "images/Senhime.jpg",
+    "ImagePath": "images/sayagata-scroll/Senhime.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -4203,11 +4244,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Senhime.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Senhime.png",
     "Thumbnail": {
-      "CropOffsetX": 24,
-      "CropOffsetY": -15,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -4331,6 +4372,22 @@
             "Text": "Tokugawa Clan"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "徳川千 / 戦姫"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "Tokugawa Sen/Senhime"
+          }
+        ]
       }
     ]
   },
@@ -4340,7 +4397,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Ieyasu_Tokugawa.jpg",
+    "ImagePath": "images/sayagata-scroll/Ieyasu_Tokugawa.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -4384,11 +4441,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Ieyasu_Tokugawa.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Ieyasu_Tokugawa.png",
     "Thumbnail": {
-      "CropOffsetX": -27,
-      "CropOffsetY": -22,
-      "CropSize": 142
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -4544,7 +4601,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Tadakatsu_Honda.jpg",
+    "ImagePath": "images/sayagata-scroll/Tadakatsu_Honda.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -4573,11 +4630,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Tadakatsu_Honda.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Tadakatsu_Honda.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
+      "CropOffsetX": 2,
       "CropOffsetY": 0,
-      "CropSize": 150
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -4722,7 +4779,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Naomasa_Ii.jpg",
+    "ImagePath": "images/sayagata-scroll/Naomasa_Ii.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -4751,11 +4808,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Naomasa_Ii.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Naomasa_Ii.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": -27,
-      "CropSize": 150
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -4896,7 +4953,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Tadatsugu_Sakai.jpg",
+    "ImagePath": "images/sayagata-scroll/Tadatsugu_Sakai.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -4925,11 +4982,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Tadatsugu_Sakai.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Tadatsugu_Sakai.png",
     "Thumbnail": {
-      "CropOffsetX": 12,
-      "CropOffsetY": -91,
-      "CropSize": 150
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -5070,7 +5127,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Hanzou_Hattori.jpg",
+    "ImagePath": "images/sayagata-scroll/Hanzou_Hattori.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -5099,11 +5156,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Hanzou_Hattori.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Hanzou_Hattori.png",
     "Thumbnail": {
-      "CropOffsetX": 69,
-      "CropOffsetY": -145,
-      "CropSize": 150
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -5244,7 +5301,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Yasumasa_Sakakibara.jpg",
+    "ImagePath": "images/sayagata-scroll/Yasumasa_Sakakibara.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -5272,11 +5329,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Yasumasa_Sakakibara.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Yasumasa_Sakakibara.png",
     "Thumbnail": {
-      "CropOffsetX": 21,
-      "CropOffsetY": -79,
-      "CropSize": 150
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -5417,7 +5474,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "• After talking to Seigan at Trust, there will be three events to lower the size of enemy Clans by 25% (note that this usually doesn't effect scripted fights like most castle battles).\n• Unmentioned events are optional.",
-    "ImagePath": "images/Seigan.jpg",
+    "ImagePath": "images/sayagata-scroll/Seigan.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -5480,11 +5537,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Seigan.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Seigan.png",
     "Thumbnail": {
-      "CropOffsetX": 35,
-      "CropOffsetY": -5,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -5638,7 +5695,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "Has an optional event with Katsuie Shibata and another with Sill. (both give Relationship +1)",
-    "ImagePath": "images/Genri.jpg",
+    "ImagePath": "images/sayagata-scroll/Genri.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -5669,10 +5726,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Genri.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Genri.png",
     "Thumbnail": {
-      "CropOffsetX": 1,
-      "CropOffsetY": -15,
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -5724,7 +5781,11 @@
       "Kenshin Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -5806,7 +5867,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Yoshikage_Asakura.jpg",
+    "ImagePath": "images/sayagata-scroll/Yoshikage_Asakura.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -5835,11 +5896,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Yoshikage_Asakura.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Yoshikage_Asakura.png",
     "Thumbnail": {
-      "CropOffsetX": 1,
-      "CropOffsetY": 9,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -6012,7 +6073,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Yukihime.jpg",
+    "ImagePath": "images/sayagata-scroll/Yukihime.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -6061,11 +6122,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Yukihime.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Yukihime.png",
     "Thumbnail": {
-      "CropOffsetX": 5,
-      "CropOffsetY": 1,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -6210,7 +6271,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Hakkindasan.png",
+    "ImagePath": "images/sayagata-scroll/Hakkindasan.png",
     "ImageBackground": "greenGradient",
     "ThumbnailPath": "",
     "CaptureRequirements": [
@@ -6238,7 +6299,7 @@
       {
         "Description": "Talk to him if you have Yukihime. (Optional)",
         "IsDone": false,
-        "IsNote": false,
+        "IsNote": true,
         "IsAlternative": false
       },
       {
@@ -6249,10 +6310,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Hakkindasan.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Hakkindasan.png",
     "Thumbnail": {
-      "CropOffsetX": -1,
-      "CropOffsetY": -23,
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -6311,7 +6372,11 @@
       "Monkeyslayer Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -6401,7 +6466,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• Whenever she is H-ed in Rance's room, he gets an Relationship bonus. If she is recruited, she can be H-ed if you have seen any of her three repeatable generic colorless events since the last time that you H-ed her (including her first H scene). Specifically, the three events that count are: The event where she tells Rance that she's going to a temple and he mentions setting a curfew. The event where she tells Rance that they should reseal Orochi's Pit. The event that starts with Natori and Rance sitting by a fire. Although most events in Rance's room are subject to randomness, if you have never H-ed Natori in Rance's room before, then the only way to fail to H her is if there is a higher priority non-random event in that room. In other words, doing one of the three events above and then going to Rance's room will most likely result in giving Rance an Relationship bonus if you have never H-ed her in Rance's room before.\n• Has an optional event with Souun Houjou. (Relationship +1)\n• Has an optional event that allows the Imperial Sword to drop. See Dungeons. (Relationship +1)",
-    "ImagePath": "images/Natori.jpg",
+    "ImagePath": "images/sayagata-scroll/Natori.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -6462,7 +6527,7 @@
         "IsAlternative": false
       },
       {
-        "Description": "Complete the dungeon and choose the second option. Tamagushi Fuuka will be lost.",
+        "Description": "Complete the dungeon and choose the second option. Fuuka Tamagushi will be lost.",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
@@ -6481,11 +6546,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Natori.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Natori.png",
     "Thumbnail": {
-      "CropOffsetX": 16,
-      "CropOffsetY": -18,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -6695,7 +6760,7 @@
         "Description": "CG 35 — Abused Pair"
       },
       {
-        "Description": "Refuse Kensai’s offer while fighting the Uesugi Clan and do not defeat him.",
+        "Description": "Refuse Kensei Uesugi’s offer while fighting the Uesugi Clan and do not defeat him.",
         "IsNote": true
       },
       {
@@ -6708,7 +6773,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Kenshin_Uesugi.jpg",
+    "ImagePath": "images/sayagata-scroll/Kenshin_Uesugi.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -6773,11 +6838,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Kenshin_Uesugi.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Kenshin_Uesugi.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": 1,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -6943,7 +7008,7 @@
         "Description": "CG 37 — Just Some Nursing"
       },
       {
-        "Description": "Accept Kensai’s offer while fighting Uesugi. After the end-of-turn event where Ai wants to free Kenshin, trigger her new purple event in Owari.",
+        "Description": "Accept Kensei Uesugi’s offer while fighting Uesugi. After the end-of-turn event where Ai wants to free Kenshin, trigger her new purple event in Owari.",
         "IsNote": true
       },
       {
@@ -6956,7 +7021,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Ai_Naoe.jpg",
+    "ImagePath": "images/sayagata-scroll/Ai_Naoe.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -7000,11 +7065,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Ai_Naoe.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Ai_Naoe.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": -12,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -7165,7 +7230,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Yoshikage_Kousaka.jpg",
+    "ImagePath": "images/sayagata-scroll/Yoshikage_Kousaka.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -7206,11 +7271,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Yoshikage_Kousaka.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Yoshikage_Kousaka.png",
     "Thumbnail": {
-      "CropOffsetX": 3,
-      "CropOffsetY": -11,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -7367,7 +7432,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Tourin_Sanada.jpg",
+    "ImagePath": "images/sayagata-scroll/Tourin_Sanada.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -7402,11 +7467,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Tourin_Sanada.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Tourin_Sanada.png",
     "Thumbnail": {
-      "CropOffsetX": 26,
-      "CropOffsetY": -23,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -7581,7 +7646,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Shouen_Baba.jpg",
+    "ImagePath": "images/sayagata-scroll/Shouen_Baba.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -7622,11 +7687,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Shouen_Baba.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Shouen_Baba.png",
     "Thumbnail": {
-      "CropOffsetX": 24,
-      "CropOffsetY": -14,
-      "CropSize": 133
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -7787,7 +7852,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Masakage_Yamagata.jpg",
+    "ImagePath": "images/sayagata-scroll/Masakage_Yamagata.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -7828,11 +7893,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Masakage_Yamagata.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Masakage_Yamagata.png",
     "Thumbnail": {
-      "CropOffsetX": 19,
-      "CropOffsetY": 3,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -7993,7 +8058,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Nozomi_Okita.jpg",
+    "ImagePath": "images/sayagata-scroll/Nozomi_Okita.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -8061,9 +8126,9 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Nozomi_Okita.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Nozomi_Okita.png",
     "Thumbnail": {
-      "CropOffsetX": 9,
+      "CropOffsetX": 2,
       "CropOffsetY": 0,
       "CropSize": 186
     },
@@ -8123,7 +8188,11 @@
       "Monkeyslayer Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -8213,9 +8282,14 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• Unmentioned events are optional.\n• Talk to him at 7 Normal to get to Trust. This is optional.\n• Has an optional event with Natori; one with Rance, and another with Ryouma Sakamoto and Yuzuru Kawanoe. Each of them raise Relationship by 1.",
-    "ImagePath": "images/Souun_Houjou.jpg",
+    "ImagePath": "images/sayagata-scroll/Souun_Houjou.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
+      {
+        "Description": "Ran and Souun cannot remain on the roster together in the True or Monkeyslayer routes.",
+        "IsDone": false,
+        "IsNote": true
+      },
       {
         "Description": "Before entering the Petroleum Pit, complete the following conditions. Do not allow Ran to leave Oda.",
         "IsDone": false,
@@ -8232,6 +8306,11 @@
       {
         "Description": "Trigger both of Ran's purple events; the second requires conquering Houjou.",
         "IsDone": false
+      },
+      {
+        "Description": "Reach the bottom of the Petroleum Pit promptly after Ran’s events. Ran can leave Oda permanently as early as seven turns after her scene. Higher-priority events can delay her departure. This departure event does not occur in Monkeyslayer.",
+        "IsDone": false,
+        "IsNote": true
       },
       {
         "Description": "You must be unable to enter the Ran Route: be in a First Game, already in a route, or have 5 gourds broken. Otherwise this sequence starts the Ran Route instead of recruiting Souun.",
@@ -8267,11 +8346,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Souun_Houjou.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Souun_Houjou.png",
     "Thumbnail": {
-      "CropOffsetX": 11,
-      "CropOffsetY": -16,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -8435,7 +8514,7 @@
         "Description": "CG 61.1 — Doggy style with Ran"
       },
       {
-        "Description": "CG 61.2 — Remember your promise (do not save Houjou Souun for at least four turns after agreeing to do so, requires Sill )."
+        "Description": "CG 61.2 — Remember your promise (do not save Souun Houjou for at least four turns after agreeing to do so, requires Sill )."
       },
       {
         "Description": "CG 61.3 — I could look at this ass for days"
@@ -8485,9 +8564,14 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Ran_Nanjou.jpg",
+    "ImagePath": "images/sayagata-scroll/Ran_Nanjou.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
+      {
+        "Description": "Ran and Souun cannot remain on the roster together in the True or Monkeyslayer routes.",
+        "IsDone": false,
+        "IsNote": true
+      },
       {
         "Description": "You must be at war with Houjou. Ran remains unrecruitable until Souun goes missing.",
         "IsDone": false,
@@ -8502,7 +8586,7 @@
         "IsDone": false
       },
       {
-        "Description": "As a route heroine she is automatically captured when the game checks captures, provided the prison is unlocked and has space. More than 25 prisoners prevents capture.",
+        "Description": "In battles where the game can capture her, capture is guaranteed with an unlocked prison, 20 or fewer prisoners, and no more than one other enemy unit annihilated. The wiki estimates a 50% chance with 21–25 prisoners. With 26 or more, she cannot be captured in battle.",
         "IsDone": false,
         "IsNote": true
       }
@@ -8540,11 +8624,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Ran_Nanjou.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Ran_Nanjou.png",
     "Thumbnail": {
-      "CropOffsetX": 47,
-      "CropOffsetY": 6,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -8602,7 +8686,11 @@
       "Monkeyslayer Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -8706,7 +8794,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Komatsu_Daidouji.jpg",
+    "ImagePath": "images/sayagata-scroll/Komatsu_Daidouji.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -8718,11 +8806,16 @@
         "IsDone": false,
         "IsAlternative": true,
         "AlternativeScope": "previousStep"
+      },
+      {
+        "Description": "While Komatsu is in prison, a low-priority start-of-turn event can show her fans asking for her release. The resulting Owari event gives +5 Satisfaction and sends her to the harem, making her unrecruitable.",
+        "IsDone": false,
+        "IsNote": true
       }
     ],
     "Requirements": [
       {
-        "Description": "Can conflict with any Yin Yang/Diviner's character clear, except for Houjou Souun in the MangaGamer translation.",
+        "Description": "Can conflict with any Yin Yang/Diviner's character clear, except for Souun Houjou in the MangaGamer translation.",
         "IsDone": false,
         "IsNote": true
       },
@@ -8761,10 +8854,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Komatsu_Daidouji.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Komatsu_Daidouji.png",
     "Thumbnail": {
-      "CropOffsetX": -1,
-      "CropOffsetY": -13,
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -8918,7 +9011,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Masamune_Dokuganryu.jpg",
+    "ImagePath": "images/sayagata-scroll/Masamune_Dokuganryu.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -8976,11 +9069,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Masamune_Dokuganryu.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Masamune_Dokuganryu.png",
     "Thumbnail": {
-      "CropOffsetX": 32,
-      "CropOffsetY": 30,
-      "CropSize": 145
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -9143,7 +9236,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Nogiku.jpg",
+    "ImagePath": "images/sayagata-scroll/Nogiku.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -9154,6 +9247,11 @@
       {
         "Description": "Capture Nogiku in battle.",
         "IsDone": false
+      },
+      {
+        "Description": "If more than one of Masamune’s wives meets her capture conditions in the same battle, only one is captured. Priority: Nogiku, then Orime, then Noir, then Omachi.",
+        "IsDone": false,
+        "IsNote": true
       },
       {
         "Description": "Recruit Masamune and complete his character clear to recruit her.",
@@ -9197,11 +9295,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Nogiku.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Nogiku.png",
     "Thumbnail": {
-      "CropOffsetX": 17,
-      "CropOffsetY": 6,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -9365,12 +9463,17 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Orime.jpg",
+    "ImagePath": "images/sayagata-scroll/Orime.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
         "Description": "Annihilate her unit in battle and win to capture her.",
         "IsDone": false
+      },
+      {
+        "Description": "If more than one of Masamune’s wives meets her capture conditions in the same battle, only one is captured. Priority: Nogiku, then Orime, then Noir, then Omachi.",
+        "IsDone": false,
+        "IsNote": true
       },
       {
         "Description": "Recruit Masamune and complete his character clear to recruit her.",
@@ -9408,11 +9511,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Orime.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Orime.png",
     "Thumbnail": {
-      "CropOffsetX": -12,
-      "CropOffsetY": -21,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -9572,12 +9675,17 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Noir.jpg",
+    "ImagePath": "images/sayagata-scroll/Noir.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
         "Description": "Annihilate her unit in battle and win to capture her.",
         "IsDone": false
+      },
+      {
+        "Description": "If more than one of Masamune’s wives meets her capture conditions in the same battle, only one is captured. Priority: Nogiku, then Orime, then Noir, then Omachi.",
+        "IsDone": false,
+        "IsNote": true
       },
       {
         "Description": "Recruit Masamune and complete his character clear to recruit her.",
@@ -9621,11 +9729,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Noir.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Noir.png",
     "Thumbnail": {
-      "CropOffsetX": 9,
-      "CropOffsetY": 10,
-      "CropSize": 109
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -9782,12 +9890,17 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Omachi.jpg",
+    "ImagePath": "images/sayagata-scroll/Omachi.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
         "Description": "Annihilate her unit in battle and win to capture her.",
         "IsDone": false
+      },
+      {
+        "Description": "If more than one of Masamune’s wives meets her capture conditions in the same battle, only one is captured. Priority: Nogiku, then Orime, then Noir, then Omachi.",
+        "IsDone": false,
+        "IsNote": true
       },
       {
         "Description": "Recruit Masamune and complete his character clear to recruit her.",
@@ -9831,11 +9944,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Omachi.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Omachi.png",
     "Thumbnail": {
-      "CropOffsetX": 16,
-      "CropOffsetY": -16,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -10003,7 +10116,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Shigehiko_Tanegashima.jpg",
+    "ImagePath": "images/sayagata-scroll/Shigehiko_Tanegashima.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -10037,11 +10150,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Shigehiko_Tanegashima.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Shigehiko_Tanegashima.png",
     "Thumbnail": {
-      "CropOffsetX": -21,
-      "CropOffsetY": -3,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -10211,7 +10324,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "There are three optional events. None of these require each other, but they all give her +1 Relationship.\n• The first deals with Hanzou Hattori. It only appears if he is part of the Tokugawa Clan and it is at war with you. This event takes priority over all of Yuzumi's events except for the event that takes her from Scorn to Normal.\n• Another requires her to be at Trust and for both Yasumasa Sakakibara and Ieyasu Tokugawa to be in your army. This takes priority over both her event with Inukai and the final step of her character clear.\n• The last requires her to be at Trust and for Inukai to be in your army. This takes priority over the final step of her character clear.",
-    "ImagePath": "images/Yuzumi_Yuzuhara.jpg",
+    "ImagePath": "images/sayagata-scroll/Yuzumi_Yuzuhara.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -10263,11 +10376,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Yuzumi_Yuzuhara.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Yuzumi_Yuzuhara.png",
     "Thumbnail": {
-      "CropOffsetX": -16,
-      "CropOffsetY": -1,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -10436,7 +10549,7 @@
     "CGList": [],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Kazemaru_Akashi.jpg",
+    "ImagePath": "images/sayagata-scroll/Kazemaru_Akashi.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -10489,11 +10602,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Kazemaru_Akashi.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Kazemaru_Akashi.png",
     "Thumbnail": {
-      "CropOffsetX": 9,
-      "CropOffsetY": 31,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -10661,17 +10774,22 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• There are three optional events if Gon, Mine, and Yuzuru are in prison.\n• Other optional events require both Kouhime and Yuzuru.",
-    "ImagePath": "images/Ryouma_Sakamoto.jpg",
+    "ImagePath": "images/sayagata-scroll/Ryouma_Sakamoto.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
         "Description": "Automatically captured when Takuga is conquered.",
         "IsDone": false
+      },
+      {
+        "Description": "Choosing to close the gate in \"Shut Out Takuga With Shikokalamity Gate?\" makes Ryouma unrecruitable.",
+        "IsDone": false,
+        "IsNote": true
       }
     ],
     "Requirements": [
       {
-        "Description": "Conflicts with Kawanoe Mine 's character clear.",
+        "Description": "Conflicts with Mine Kawanoe 's character clear.",
         "IsDone": false,
         "IsNote": true
       },
@@ -10706,10 +10824,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Ryouma_Sakamoto.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Ryouma_Sakamoto.png",
     "Thumbnail": {
       "CropOffsetX": 2,
-      "CropOffsetY": -4,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -10764,7 +10882,11 @@
       "Monkeyslayer Route",
       "Archfiend Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -10854,7 +10976,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• He will leave if Ryouma is no longer in your army and had not been assigned a gender before leaving.\n• There is no way to remove Gon's curse.",
-    "ImagePath": "images/Gon.jpg",
+    "ImagePath": "images/sayagata-scroll/Gon.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -10920,9 +11042,9 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Gon.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Gon.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
+      "CropOffsetX": 2,
       "CropOffsetY": 0,
       "CropSize": 186
     },
@@ -11081,7 +11203,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "Has a one-off optional colorless event if Ryouma is not in the roster and has not been given a gender. This event increases Yuzuru's Neg by 3.",
-    "ImagePath": "images/Yuzuru_Kawanoe.jpg",
+    "ImagePath": "images/sayagata-scroll/Yuzuru_Kawanoe.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -11123,10 +11245,10 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Yuzuru_Kawanoe.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Yuzuru_Kawanoe.png",
     "Thumbnail": {
-      "CropOffsetX": 3,
-      "CropOffsetY": -13,
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -11306,7 +11428,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Mine_Kawanoe.jpg",
+    "ImagePath": "images/sayagata-scroll/Mine_Kawanoe.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -11353,17 +11475,17 @@
         "IsAlternative": false
       },
       {
-        "Description": "Talk to her at 7 Trust to get to Love (somehow cannot get her to Love in 1.04). Ryoma will marry Mine. After giving his troops to Mine (Trust), Ryouma will disappear from the roster. (Acquires the skill Lover.)",
+        "Description": "Talk to her at 7 Trust to get to Love (somehow cannot get her to Love in 1.04). Ryouma will marry Mine. After giving his troops to Mine (Trust), Ryouma will disappear from the roster. (Acquires the skill Lover.)",
         "IsDone": false,
         "IsNote": false,
         "IsAlternative": false
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Mine_Kawanoe.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Mine_Kawanoe.png",
     "Thumbnail": {
       "CropOffsetX": 2,
-      "CropOffsetY": -20,
+      "CropOffsetY": 0,
       "CropSize": 186
     },
     "StatisticsContent": [
@@ -11531,12 +11653,38 @@
       }
     ],
     "OtherEvents": "",
-    "OtherNotes": "Once cleared, he will become a ghost. This form is a very similar to his cursed form, but the following should be noted:\n• His max HP will be set to 500 and will never increase. Like in his cursed form, he will never be able to take more than half of his max HP as damage from any one hit. If his level increases to 51 after becoming a ghost, his max (and if need be, current) HP will be reduced to 458.\n• Unlike his cursed form, there are no special rules that restore his HP. Other than being healed by other units and the events that heal everyone, his only source of healing is starting a new turn, which heals him to full HP (just like any other commander). No items will heal his HP. This includes the Tange Dog, allowing him to join battles on 0 HP.\n• His standard attack will be returned to Motonari Punch, the fixed 200 damage attack that does not receive counterattack damage.\n• He will forget Commander Charge, but his unit will falsely appear as if that move has been replaced by one of his dungeon moves. In fact, it has not been replaced and he can therefore learn other skills in this slot, such as Light Attack or Full Power Warrior Attack. The damage of these skills will be determined by his troop count.\n• It will falsely appear as if he has forgotten his passive skill and his first slot skill (by default, Initial Battle Rating and nothing respectively). In fact, the skills that he had in these slots while uncursed will persist.\n• His troop count is used in exactly the same way as it is for his cursed form. However, it will not be hidden and his troops can be sold. You will not be able to buy troops for him, but every other means of increasing his troop count, such as winning battles, is allowed. He cannot take more magic or counterattack damage than his current troop count. The Infect attack from Infected units can decrease his max troop count without decreasing his current troop count. Ending your turn corrects any inconsistencies in these figures.\n• Despite having a HP bar, if he has 1,000 or more troops, he can equip a Battle Permit. He can still die and the Solidarity skill does not work for him.",
-    "ImagePath": "images/Motonari_Mouri.jpg",
+    "OtherNotes": "• Defeating Daidaara alone is insufficient. Conquering Mouri before the curse-lifting event can kill Motonari instead of capturing him.\n\nOnce cleared, he will become a ghost. This form is a very similar to his cursed form, but the following should be noted:\n• His max HP will be set to 500 and will never increase. Like in his cursed form, he will never be able to take more than half of his max HP as damage from any one hit. If his level increases to 51 after becoming a ghost, his max (and if need be, current) HP will be reduced to 458.\n• Unlike his cursed form, there are no special rules that restore his HP. Other than being healed by other units and the events that heal everyone, his only source of healing is starting a new turn, which heals him to full HP (just like any other commander). No items will heal his HP. This includes the Tange Dog, allowing him to join battles on 0 HP.\n• His standard attack will be returned to Motonari Punch, the fixed 200 damage attack that does not receive counterattack damage.\n• He will forget Commander Charge, but his unit will falsely appear as if that move has been replaced by one of his dungeon moves. In fact, it has not been replaced and he can therefore learn other skills in this slot, such as Light Attack or Full Power Warrior Attack. The damage of these skills will be determined by his troop count.\n• It will falsely appear as if he has forgotten his passive skill and his first slot skill (by default, Initial Battle Rating and nothing respectively). In fact, the skills that he had in these slots while uncursed will persist.\n• His troop count is used in exactly the same way as it is for his cursed form. However, it will not be hidden and his troops can be sold. You will not be able to buy troops for him, but every other means of increasing his troop count, such as winning battles, is allowed. He cannot take more magic or counterattack damage than his current troop count. The Infect attack from Infected units can decrease his max troop count without decreasing his current troop count. Ending your turn corrects any inconsistencies in these figures.\n• Despite having a HP bar, if he has 1,000 or more troops, he can equip a Battle Permit. He can still die and the Solidarity skill does not work for him.",
+    "ImagePath": "images/sayagata-scroll/Motonari_Mouri.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
-        "Description": "Lift Motonari's curse.",
+        "Description": "If you selected the Mouri Family bonus, his curse is already lifted. Skip to defeating the Mouri Clan.",
+        "IsDone": false,
+        "IsNote": true
+      },
+      {
+        "Description": "Defeat Takuga and recruit Ryouma Sakamoto. Keep Ryouma in your roster at least until you defeat Daidaara.",
+        "IsDone": false
+      },
+      {
+        "Description": "Find the dungeon in Izumo. Finding the dungeon requires Kouhime and Sill and can be done before recruiting Ryouma.",
+        "IsDone": false
+      },
+      {
+        "Description": "At war with Mouri, select \"Ask Ryouma about Motonari\" in a former Mouri or Takuga province where you control at least one territory.",
+        "IsDone": false
+      },
+      {
+        "Description": "The command unlocks after more than five turns at war with Mouri or after seeing Motonari consider marrying Teru to Rance. That post-battle event requires Teru to still be with Mouri and both Rance and the cursed Motonari to have taken part in the battle.",
+        "IsDone": false,
+        "IsNote": true
+      },
+      {
+        "Description": "Defeat Daidaara on floor 7 of the Izumo dungeon.",
+        "IsDone": false
+      },
+      {
+        "Description": "Wait for the event on Mouri’s turn that confirms the curse is lifted.",
         "IsDone": false
       },
       {
@@ -11570,11 +11718,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Motonari_Mouri.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Motonari_Mouri.png",
     "Thumbnail": {
-      "CropOffsetX": 1,
-      "CropOffsetY": -18,
-      "CropSize": 152
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -11780,7 +11928,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• After clearing her, the Hallucination of Death Medicine will continue to drop in dungeons. Talking to her while you have one will give an H scene (Satisfaction +1, repeatable) which will take priority over both talking to her for +1 Relationship and talking to her for an Relationship power up. This H scene will use up the Hallucination of Death Medicine. Note that you can only carry one at a time and that no more will drop until the one that you have is used. These events can also be triggered by visiting Rance's room. The first trigger of this event via Rance's room has a very high priority.\n• There will be an additional start of turn event if you have Tadakatsu Honda, Naomasa Ii, Tadatsugu Sakai, Hanzou Hattori and Yasumasa Sakakibara.",
-    "ImagePath": "images/Teru_Mouri.jpg",
+    "ImagePath": "images/sayagata-scroll/Teru_Mouri.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -11815,11 +11963,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Teru_Mouri.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Teru_Mouri.png",
     "Thumbnail": {
-      "CropOffsetX": 58,
-      "CropOffsetY": 18,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -12008,7 +12156,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Kiku_Kikkawa.jpg",
+    "ImagePath": "images/sayagata-scroll/Kiku_Kikkawa.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -12059,11 +12207,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Kiku_Kikkawa.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Kiku_Kikkawa.png",
     "Thumbnail": {
-      "CropOffsetX": 33,
-      "CropOffsetY": -18,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -12241,7 +12389,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Chinu_Kobayakawa.jpg",
+    "ImagePath": "images/sayagata-scroll/Chinu_Kobayakawa.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -12269,11 +12417,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Chinu_Kobayakawa.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Chinu_Kobayakawa.png",
     "Thumbnail": {
-      "CropOffsetX": 10,
-      "CropOffsetY": -2,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -12429,26 +12577,17 @@
       }
     ],
     "OtherEvents": "",
-    "OtherNotes": "",
-    "ImagePath": "images/Kojika_Yamanaka.jpg",
+    "OtherNotes": "Kojika's events occur during regular play. The chain must play in order before you conquer the Mouri Clan, and the clan involved in each event must still be standing. The Mouri Family Second Game bonus blocks some events.\n\n1. Kojika tries to meet Choushin Ashikaga. His demand for money can take priority unless you are at war with Ashikaga or have no gold.\n2. Kojika and her followers try to meet Inukai. This event requires turn 7 or later, or a war between Oda and Iga.\n3. Kojika asks Seigan for help once Oda is at war with Tenshiism.\n4. Kojika offers to surrender to Rance and is turned away.\n5. Pluepet collects Kojika's debt. Mouri must still be standing, and Oda must be at war with Mouri, Kouhime must be missing, or you must have entered a route other than Monkeyslayer.\n6. Kojika tries to ambush Motonari. He must still be cursed and must have proposed the all-out battle. The ambush blocks Kojika's optional Shinsengumi meeting, which recruitment does not require.\n7. Kojika works at a tea house in disguise when Mouri controls just one province.\n\nIf the chain is complete, Kojika's scene plays when you conquer the Mouri Clan. The purple event in Izumo requires 1 free National Power.",
+    "ImagePath": "images/sayagata-scroll/Kojika_Yamanaka.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
-        "Description": "Complete the required event chain and see her H-scene before conquering the Mouri Clan.",
-        "IsDone": false
-      },
-      {
-        "Description": "Conquer the Mouri Clan.",
+        "Description": "Conquer the Mouri Clan after Kojika's chain of events.",
         "IsDone": false
       },
       {
         "Description": "Use the purple event in Izumo to recruit Kojika.",
         "IsDone": false
-      },
-      {
-        "Description": "Requires 1 free National Power.",
-        "IsDone": false,
-        "IsNote": true
       }
     ],
     "Requirements": [
@@ -12478,11 +12617,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Kojika_Yamanaka.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Kojika_Yamanaka.png",
     "Thumbnail": {
-      "CropOffsetX": 3,
-      "CropOffsetY": -11,
-      "CropSize": 150
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -12650,7 +12789,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Yoshihisa_Shimazu.jpg",
+    "ImagePath": "images/sayagata-scroll/Yoshihisa_Shimazu.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -12687,11 +12826,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Yoshihisa_Shimazu.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Yoshihisa_Shimazu.png",
     "Thumbnail": {
-      "CropOffsetX": 46,
-      "CropOffsetY": -12,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -12855,7 +12994,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Kazuhisa_Shimazu.jpg",
+    "ImagePath": "images/sayagata-scroll/Kazuhisa_Shimazu.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -12892,11 +13031,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Kazuhisa_Shimazu.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Kazuhisa_Shimazu.png",
     "Thumbnail": {
-      "CropOffsetX": 0,
+      "CropOffsetX": 2,
       "CropOffsetY": 0,
-      "CropSize": 150
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -12950,7 +13089,11 @@
       "Ran Route",
       "Monkeyslayer Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -13047,7 +13190,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Toshihisa_Shimazu.jpg",
+    "ImagePath": "images/sayagata-scroll/Toshihisa_Shimazu.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -13084,11 +13227,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Toshihisa_Shimazu.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Toshihisa_Shimazu.png",
     "Thumbnail": {
-      "CropOffsetX": 5,
-      "CropOffsetY": -6,
-      "CropSize": 150
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -13247,7 +13390,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "",
-    "ImagePath": "images/Shimazu_Iehisa.jpg",
+    "ImagePath": "images/sayagata-scroll/Shimazu_Iehisa.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -13294,11 +13437,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Shimazu_Iehisa.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Shimazu_Iehisa.png",
     "Thumbnail": {
-      "CropOffsetX": -8,
-      "CropOffsetY": -16,
-      "CropSize": 150
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -13352,7 +13495,11 @@
       "Ran Route",
       "Monkeyslayer Route"
     ],
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "Metadata": [
       {
         "Key": "area",
@@ -13409,6 +13556,22 @@
             "Text": "Shimazu Clan"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "島津イエヒサ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "shimazu iehisa"
+          }
+        ]
       }
     ]
   },
@@ -13450,7 +13613,7 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "There are two one-off optional events to raise her troop count by 1000. They are found in Amazon and Cairo. The event in Amazon requires the event in Cairo.",
-    "ImagePath": "images/Agireda.jpg",
+    "ImagePath": "images/sayagata-scroll/Agireda.png",
     "ThumbnailPath": "",
     "CaptureRequirements": [
       {
@@ -13515,11 +13678,11 @@
       }
     ],
     "IsCompleted": false,
-    "DetailImagePath": "images/details/Agireda.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Agireda.png",
     "Thumbnail": {
-      "CropOffsetX": 25,
-      "CropOffsetY": 2,
-      "CropSize": 120
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "StatisticsContent": [
       {
@@ -13667,7 +13830,11 @@
   {
     "Name": "Hibachi",
     "HowToObtain": "NA",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CaptureRequirements": [],
     "Requirements": [],
     "CGList": [
@@ -13683,13 +13850,13 @@
     ],
     "OtherEvents": "",
     "OtherNotes": "• Hibachi is a non-playable Nuhe associated with Akashi.\n• After Yuuge is introduced, the next battle against Akashi is an automatic loss. Hibachi can appear after the following battle or in an end-of-turn event; her introduction does not cause another automatic loss.\n• Conquering Akashi's final territory takes priority over Hibachi's introduction.\n• Capturing Nogiku requires Kazemaru Akashi with the Hibachi passive. He does not need to participate in the battle.",
-    "ImagePath": "images/Hibachi.png",
-    "DetailImagePath": "images/details/Hibachi.png",
+    "ImagePath": "images/sayagata-scroll/Hibachi.png",
+    "DetailImagePath": "images/sayagata-scroll/details/Hibachi.png",
     "ImageBackground": "greenGradient",
     "Thumbnail": {
-      "CropOffsetX": 100,
-      "CropOffsetY": -130,
-      "CropSize": 300
+      "CropOffsetX": 2,
+      "CropOffsetY": 0,
+      "CropSize": 186
     },
     "IsCompleted": false,
     "Metadata": [
@@ -13746,6 +13913,22 @@
         "Values": [
           {
             "Text": "Himeji"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "火鉢"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "hibachi"
           }
         ]
       }

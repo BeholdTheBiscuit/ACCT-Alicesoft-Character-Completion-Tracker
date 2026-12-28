@@ -73,13 +73,13 @@ namespace AliceSoftCharacterCompletionTracker
                 }
             }
 
-            internal Font Create(float size, FontStyle style)
+            internal Font Create(float size, FontStyle style, GraphicsUnit unit = GraphicsUnit.Point)
             {
-                if (family.IsStyleAvailable(style)) return new Font(family, size, style);
-                if (family.IsStyleAvailable(FontStyle.Regular)) return new Font(family, size, FontStyle.Regular);
-                if (family.IsStyleAvailable(FontStyle.Bold)) return new Font(family, size, FontStyle.Bold);
-                if (family.IsStyleAvailable(FontStyle.Italic)) return new Font(family, size, FontStyle.Italic);
-                return PrototypeFont.Create(size, style, "system");
+                if (family.IsStyleAvailable(style)) return new Font(family, size, style, unit);
+                if (family.IsStyleAvailable(FontStyle.Regular)) return new Font(family, size, FontStyle.Regular, unit);
+                if (family.IsStyleAvailable(FontStyle.Bold)) return new Font(family, size, FontStyle.Bold, unit);
+                if (family.IsStyleAvailable(FontStyle.Italic)) return new Font(family, size, FontStyle.Italic, unit);
+                return PrototypeFont.Create(size, style, "system", unit);
             }
 
             public void Dispose()
@@ -122,7 +122,8 @@ namespace AliceSoftCharacterCompletionTracker
             return Array.Find(Fonts.Families, family => family.Name == "Go Noto Kurrent-" + weight);
         }
 
-        internal static Font Create(float size, FontStyle style = FontStyle.Regular, string preferredFamily = null)
+        internal static Font Create(float size, FontStyle style = FontStyle.Regular, string preferredFamily = null,
+            GraphicsUnit unit = GraphicsUnit.Point)
         {
             if (!string.IsNullOrWhiteSpace(preferredFamily))
             {
@@ -133,9 +134,9 @@ namespace AliceSoftCharacterCompletionTracker
                         using (var installedFamily = new FontFamily(preferredFamily))
                         {
                             if (installedFamily.IsStyleAvailable(style))
-                                return new Font(installedFamily.Name, size, style);
+                                return new Font(installedFamily.Name, size, style, unit);
                             if (installedFamily.IsStyleAvailable(FontStyle.Regular))
-                                return new Font(installedFamily.Name, size, FontStyle.Regular);
+                                return new Font(installedFamily.Name, size, FontStyle.Regular, unit);
                         }
                     }
                     catch (ArgumentException)
@@ -144,14 +145,14 @@ namespace AliceSoftCharacterCompletionTracker
                     }
                 }
 
-                return new Font(SystemFonts.MessageBoxFont.FontFamily.Name, size, style);
+                return new Font(SystemFonts.MessageBoxFont.FontFamily.Name, size, style, unit);
             }
 
             bool bold = (style & FontStyle.Bold) != 0;
             var family = bold ? Bold : Regular;
             if (family != null)
-                return new Font(family, size, style & ~FontStyle.Bold);
-            return new Font("Segoe UI", size, style);
+                return new Font(family, size, style & ~FontStyle.Bold, unit);
+            return new Font("Segoe UI", size, style, unit);
         }
     }
 }

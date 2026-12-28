@@ -17,11 +17,11 @@
       "A god among men — Requires: Previous event done — Effect: Shibagami joins",
       "Guardian of japan — Requires: Previous event done",
       "Mikado's decision — Requires: Previous event done",
-      "Meeting Mikado — Requires: Japanization route only, after Mikado replaces shibagami",
-      "The Secret — Requires: Previous event done + Mau Mau's last event + recruit Katherine + Sara's the warp gate event"
+      "Meeting Mikado — Requires: Japanization route only, after Mikado replaces Shibagami",
+      "The Secret — Requires: Previous event done + Mau Mau's last event + recruit Katherine + Sarah's warp gate event"
     ],
-    "OtherNotes": "• His first slot is fixed with \"Dog Palace,\" leaving only 330 command points spare.\n• If the Japanification Plan was accepted, Mikado will eventually replace him.\n• He does not gain levels, and therefore has no growth rate\n• In the non-Japanification route, he will disappear temporarily if you complete Mikado's Fugaku recruitment. Note that any ships equipped to him will be duplicated when he leaves, as he leaves them behind and returns after Mikado's departure with a second copy. The best options for this are the commemorative ships, particularly the nubobo, the colony ship, Mel's jellyfish, the stronger casablanca, Mau Mau's starting ships or Nozomi's AL3 ship (if you use Love on Nozomi)",
-    "ImagePath": "images/Shibagami_wiki.jpg",
+    "OtherNotes": "• His first slot is fixed with \"Dog Palace,\" leaving only 330 command points spare.\n• If the Japanification Plan was accepted, Mikado will eventually replace him.\n• He does not gain levels, and therefore has no growth rate\n• In the non-Japanification route, he will disappear temporarily if you complete Mikado's Fugaku recruitment. Note that any ships equipped to him will be duplicated when he leaves, as he leaves them behind and returns after Mikado's departure with a second copy. The best options for this are the commemorative ships, particularly the nubobo, the colony ship, Mell To Laden's jellyfish, the stronger casablanca, Mau Mau's starting ships or Takeda Nozomi's AL3 ship (if you use Love on Takeda Nozomi)",
+    "ImagePath": "images/Shibagami.jpg",
     "CaptureRequirements": [
       {
         "Description": "Recruitment becomes available after Mikado performs the Kamikaze ceremony.",
@@ -179,8 +179,8 @@
       }
     ],
     "CGList": [],
-    "OtherNotes": "• She begins with no experience (on the Japanization route), but has potential to be offensively better than Shibagami by levelling. And like the latter, her first slot (fixed with \"Imperial Palace\") leaves her with only 330 command points.\n• Mikado in non-Japanification is one of the best candidates for the clear bonus bonus Love, however she also comes with some major drawbacks...",
-    "ImagePath": "images/Mikado_wiki.jpg",
+    "OtherNotes": "• She begins with no experience (on the Japanization route), but has potential to be offensively better than Shibagami by levelling. And like the latter, her first slot (fixed with \"Imperial Palace\") leaves her with only 330 command points.\n• Mikado in non-Japanification is one of the best candidates for the clear bonus bonus Love, however she also comes with some major drawbacks...\n\nRecommended fleet formations:\n• Mikado palace, x9 Aircraft carrier, Cruiser, Radar ship\nThis formation gives the mikado a fast fleet that strikes twice at the enemy, the aircraft attack being more powerful than her laser attack,.",
+    "ImagePath": "images/Mikado.jpg",
     "CaptureRequirements": [
       {
         "Description": "Japanification method: Mikado eventually replaces Shibagami. She also joins if Shibagami was never recruited.",
@@ -257,7 +257,7 @@
           ],
           [
             "Initial Level",
-            "Japanification route: 0; other route: Variable (territory-dependent)"
+            "Japanification route: 0; Fugaku route: Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -266,7 +266,7 @@
         ]
       }
     ],
-    "Biography": "She is the Empress of Japan.\n\nA girl with the divine power to rule Japan. \"if we work together we can create peace\" is her creed and it helps keep everyone united. Told everyone to get along and it has reduced her sense of isolation. Has been very happy lately. Likes: rice and taiyaki. Dislikes: static electricity. Recommended fleet formations: Mikado palace x9 Aircraft carrier Cruiser Radar ship This formation gives the mikado a fast fleet that strikes twice at the enemy, the aircraft attack being more powerful than her laser attack,.",
+    "Biography": "She is the Empress of Japan.\n\nA girl with the divine power to rule Japan. \"if we work together we can create peace\" is her creed and it helps keep everyone united. Told everyone to get along and it has reduced her sense of isolation. Has been very happy lately. Likes: rice and taiyaki. Dislikes: static electricity.",
     "Metadata": [
       {
         "Key": "area",
@@ -353,7 +353,11 @@
   {
     "Name": "Yamashita Rikori",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [
       "A rebellious minister — Requires: Initial",
       "Raise the army budget — Requires: Previous Event Done",
@@ -365,7 +369,7 @@
       "(A Senior Officer) — Requires: Previous Event Done"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Yamashita_Rikori_wiki.jpg",
+    "ImagePath": "images/Yamashita_Rikori.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -473,7 +477,7 @@
       "The Relentless Diplomat — Requires: Initial — Effect: Ugaki Sakura joins"
     ],
     "OtherNotes": "• His 3rd form gets All Stats +20% at level 10, which can be pretty decent, except that he would be pretty useless until you put quite a bit of EXP on him..\n• His 4th form has strong bonuses for a mixed damage commander, like Yamamoto\n• The awkward 5th form combination of Cannon + HP means that instead of a submarines, you should consider a DD-THNDR + Abandoned Colony + Aircraft Carrier. Because the Abandoned Colony has its own set of disadvantages (not cheap to repair) and there are others who also want it (like Koga), consider freezing him at his 4th form if you don't have it.",
-    "ImagePath": "images/Ugaki_Sakura_wiki.jpg",
+    "ImagePath": "images/Ugaki_Sakura.jpg",
     "CaptureRequirements": [
       {
         "Description": "Accept the triple alliance.",
@@ -541,7 +545,7 @@
         ]
       }
     ],
-    "Biography": "Minister of foreign affairs who is proud of his W-shaped moustache. Is hard-headed and arrogant, but he is totally loyal to mikado and is willing to risk his life for his country. Likes: lovely sakura brand sake. Dislikes: bathrooms without bathtubs.",
+    "Biography": "Minister of foreign affairs who is proud of his W-shaped moustache. Is hard-headed and arrogant, but he is totally loyal to Mikado and is willing to risk his life for his country. Likes: lovely sakura brand sake. Dislikes: bathrooms without bathtubs.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -658,12 +662,12 @@
       "もてもて海軍長官 (Being popular) — Requires: Initial",
       "Family breakfast — Requires: Previous Event Done",
       "もてもてもて海軍長官 (Being more popular) — Requires: Previous Event Done — Effect: Shipbuilding cost -5%*",
-      "もてもてもてもて海軍長官 (Beign super popular) — Requires: Previous Event Done, 20 stars conquered — Effect: Shipbuilding cost -5%*",
+      "もてもてもてもて海軍長官 (Being super popular) — Requires: Previous Event Done, 20 stars conquered — Effect: Shipbuilding cost -5%*",
       "パパラッチがやってきた (The Paparazzi) — Requires: Hawaii (ハワイ) Occupied — Effect: HCG, Command +30",
-      "真希の隠し事 — Requires: Previous Event Done, Turn 30+ — Effect: Tougo’s skill becomes ”大戦術” (STac - Superb Tactician)"
+      "真希の隠し事 — Requires: Previous Event Done, Turn 30+ — Effect: Tougou’s skill becomes ”大戦術” (STac - Superb Tactician)"
     ],
-    "OtherNotes": "• His first slot increases in effect by 30% by completing Dorothy Neumann's first event.\n• The two events after conquering Hawaii give Tougou +30 Command Points and upgrade his skill to \"Supreme Art of War\".\n• A powerful admiral with high command points and all-rounded bonuses. His skill and its upgrade are among the best in the game.\n• The skill \"Maki Aboard\" will only appear twice: Once on the first invasion after the event Cat Whisperer event (turn 10. at the latest), and afterwards when Tougou next invades on a turn that is a multiple of 3\n• Maki Aboard is an exceedingly useful skill, and learning how it's triggered can give you a lot of potential for a run. For example, saving it to take down the Ghost Hanny in Amazon can let you defeat this hidden boss quite early in your game. Other good options include Hawaii, Mongol, Chicago X, Washington or Indo Curry, depending on which you do earlier. You can save the first Maki Aboard by not using Tougou offensively, but consider doing so as soon as possible. You can then continue to use Tougou offensively on turns that are not a multiple of 3 while saving the second Maki Aboard for a battle of your choice.",
-    "ImagePath": "images/Tougou_Tsuyoshi_wiki.jpg",
+    "OtherNotes": "• His first slot increases in effect by 30% by completing Dorothy Neumann's first event.\n• The two events after conquering Hawaii give Tougou +30 Command Points and upgrade his skill to \"Supreme Art of War\".\n• A powerful admiral with high command points and all-rounded bonuses. His skill and its upgrade are among the best in the game.\n• The skill \"Maki Aboard\" will only appear twice: Once on the first invasion after the event Cat Whisperer event (turn 10. at the latest), and afterwards when Tougou next invades on a turn that is a multiple of 3\n• Maki Aboard is an exceedingly useful skill, and learning how it's triggered can give you a lot of potential for a run. For example, saving it to take down the Ghost Hanny in Amazon can let you defeat this hidden boss quite early in your game. Other good options include Hawaii, Mongol, Chicago X, Washington or Indo Curry, depending on which you do earlier. You can save the first Maki Aboard by not using Tougou offensively, but consider doing so as soon as possible. You can then continue to use Tougou offensively on turns that are not a multiple of 3 while saving the second Maki Aboard for a battle of your choice.\n\nRecommended fleet formations:\n• Nagato, Standard battleship, Standard cruiser, Radar ship\nFormation is quick and usually one of the first laser fleets to fire with large laser damage, standard battleship preferred over laser battleship due to the fact that Tougou's stat modifiers already provide enough laser damage for normal enemy generics.\n\n• Nagato, Pocket battleship, x4 aircraft carrier, Radar ship\nFormation is quick and usually one of the first fleets to fire, Overall damage a bit higher than the previous formation, gives 2 shots at the enemy fleets- 1 weak air attack and 1 medium laser attack.",
+    "ImagePath": "images/Tougou_Tsuyoshi.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -687,6 +691,10 @@
           [
             "Command Points",
             "510(540)"
+          ],
+          [
+            "Command Used at New Game",
+            "225/510"
           ],
           [
             "Growth Rate",
@@ -714,12 +722,12 @@
           ],
           [
             "Starting Fleet",
-            "Flagship: Nagato"
+            "Slot 1: Nagato (flagship); Slot 2: Type 50 DD"
           ]
         ]
       }
     ],
-    "Biography": "He serves as Navy Minister of Japan.\n\nAn admiral who has used unique tactics to attain a high victory percentage. Lost his wife Scarlett in a spaceship accident 2 years ago and is now living with his daughter maki. Studied abroad. Has many girlfriends. Likes all women, peace. Dislikes sardines Recommended fleet formations: Nagato Standard battleship Standard cruiser Radar ship Formation is quick and usually one of the first laser fleets to fire with large laser damage, standard battleship preferred over laser battleship due to the fact that Tougou's stat modifiers already provide enough laser damage for normal enemy generics. Nagato Pocket battleship x4 aircraft carrier Radar ship Formation is quick and usually one of the first fleets to fire, Overall damage a bit higher than the previous formation, gives 2 shots at the enemy fleets- 1 weak air attack and 1 medium laser attack.",
+    "Biography": "He serves as Navy Minister of Japan.\n\nAn admiral who has used unique tactics to attain a high victory percentage. Lost his wife Scarlett in a spaceship accident 2 years ago and is now living with his daughter Maki. Studied abroad. Has many girlfriends. Likes all women, peace. Dislikes sardines",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -824,8 +832,8 @@
       "The fearless punk — Requires: Initial",
       "Guard duty madness — Requires: Previous Event Done — Effect: 3rd slot +40%, Next battle, command points +30"
     ],
-    "OtherNotes": "• His 2nd event increases his third slot by 40%, and gives 30 command points\n• Retia Adolf's second event increases his fourth slot by 40%\n• Coyote Mararu's 3rd event gives him 30 command points\n• Mirja's 2nd event gives him 30 command points\n• Koo Rothsch's 5th event gives him 30 command points\n• The event from building Breast Shrines three times gives him 30 command points\n• Starts weak, but has the most growth events of any admiral, becoming a powerful cannon-based admiral, but only if you invest a lot of events on him: His 6% growth rate is also very high, making him a good combo to deploy with Nagumo to maximise his potential early.\n• If you haven't gotten any of his growths, consider deploying him with 2 subs and the jellyfish\n• Tanaka is a decent candidate for the Clear Love bonus",
-    "ImagePath": "images/Tanaka_Raizou_wiki.jpg",
+    "OtherNotes": "• His 2nd event increases his third slot by 40%, and gives 30 command points\n• Retia Adolf's second event increases his fourth slot by 40%\n• Coyote Mararu's 3rd event gives him 30 command points\n• Mirja's 2nd event gives him 30 command points\n• Koo Rosche's 5th event gives him 30 command points\n• The event from building Breast Shrines three times gives him 30 command points\n• Starts weak, but has the most growth events of any admiral, becoming a powerful cannon-based admiral, but only if you invest a lot of events on him: His 6% growth rate is also very high, making him a good combo to deploy with Nagumo to maximise his potential early.\n• If you haven't gotten any of his growths, consider deploying him with 2 subs and the jellyfish\n• Tanaka is a decent candidate for the Clear Love bonus\n\nRecommended fleet formations:\n• Cannon destroyer, Cannon destroyer, Anti AA ship, Anti Laser ship\nA universal fleet formation famed for being cheap and low in command points. Required 210 command points however so must have Raizou die once or twice in order to get an extra 30 command points. As Raizou's first 2 bonuses are extremely powerful, it is recommended he stick in this formation even if he ends up with 300 command points. At tier 3, 4 admirals with this formation accompanied by 4 submarine admirals can level the entire Gamerican galaxy without a single point of damage, interchanging the AA for missile depending on the system.\n\n• Submarine, Submarine\nJapan's version of Dokutsu's Rommel. The cannon bonus makes the 2 submarines work as if they were 3. Taking advantage of the skill \"Roar\" allows him to defend 2 fronts at the same time. Using submarines ensures, with the right surface fleet, that he takes no damage, allowing him to be used every turn, and nullifying the negative HP penalties of the 3rd slot (if you increase his CP enough to field a 3rd submarine).",
+    "ImagePath": "images/Tanaka_Raizou.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -881,7 +889,7 @@
         ]
       }
     ],
-    "Biography": "Wild and rough by nature. Ignores his superiors and regulations which has resulted in admonishments despite his many valorous deeds. Wants to get a girlfriend soon. Likes taking care of small turtles. Dislikes staying in the bath for a long time. Recommended fleet formations: Cannon destroyer Cannon destroyer Anti AA ship Anti Laser ship A universal fleet formation famed for being cheap and low in command points. Required 210 command points however so must have Raizou die once or twice in order to get an extra 30 command points. As Raizou's first 2 bonuses are extremely powerful, it is recommended he stick in this formation even if he ends up with 300 command points. At tier 3, 4 admirals with this formation accompanied by 4 submarine admirals can level the entire Gamerican galaxy without a single point of damage, interchanging the AA for missile depending on the system. Submarine Submarine - - Japan's version of Dokutsu's Rommel. The cannon bonus makes the 2 submarines work as if they were 3. Taking advantage of the skill \"Roar\" allows him to defend 2 fronts at the same time. Using submarines ensures, with the right surface fleet, that he takes no damage, allowing him to be used every turn, and nullifying the negative HP penalties of the 3rd slot (if you increase his CP enough to field a 3rd submarine).",
+    "Biography": "Wild and rough by nature. Ignores his superiors and regulations which has resulted in admonishments despite his many valorous deeds. Wants to get a girlfriend soon. Likes taking care of small turtles. Dislikes staying in the bath for a long time.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -988,8 +996,8 @@
       "Knocking on heavens door — Requires: Previous Event Done",
       "Who will be my heir? — Requires: Previous Event Done — Effect: Command +30"
     ],
-    "OtherNotes": "• Starting on turn 20, when sent to a star region in an offensive battle (does not actually have to be deployed in a field but has to have a ship equipped), he will have a random chance of a post-battle event where his health worsens. Eventually, he will die (again by random chance) and replaced by Koga Hitomi who retains his levels.\n• Yamamoto has an amazing CP maximum - only Retia, Itou-kakka and Hanny the Admiral have higher. This makes him a valuable admiral throughout the game, if only because he can easily slot in the Anemone or Prison ship and still have space to use barrier ships or to do damage.",
-    "ImagePath": "images/Yamamoto_Mugen_wiki.jpg",
+    "OtherNotes": "• Starting on turn 20, when sent to a star region in an offensive battle (does not actually have to be deployed in a field but has to have a ship equipped), he will have a random chance of a post-battle event where his health worsens. Eventually, he will die (again by random chance) and replaced by Koga Hitomi who retains his levels.\n• Yamamoto has an amazing CP maximum - only Retia, Itou-kakka and Hanny the Admiral have higher. This makes him a valuable admiral throughout the game, if only because he can easily slot in the Anemone or Prison ship and still have space to use barrier ships or to do damage.\n\nRecommended fleet formations:\n• Laser battleship, Missile battleship, Cannon destroyer, Radar cruiser\nThis formation makes use of all of Yamamoto's bonuses and gives him the highest overall fleet damage, in the beginning part of the game. As time goes on however, laser and aircraft based ships become more powerful and capable of 1 hit kills especially when the 2nd generation of radar ships come out, making this old man obsolete, however he is still able to wipe out an entire medium strengthened star system on his own if the initial strikes fail to annihilate the enemy",
+    "ImagePath": "images/Yamamoto_Mugen.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -1045,7 +1053,7 @@
         ]
       }
     ],
-    "Biography": "A navy admiral. Due to his disease he was off active duty for a year , but returned after the battles with the Chun empire weakened the military. Wants a grandchild as cute as his nurse Koga. He occasionally slaps her rear. Likes sake, gambling. Dislikes staying in hospital and resting. Recommended fleet formations: Laser battleship Missile battleship Cannon destroyer Radar cruiser This formation makes use of all of Yamamoto's bonuses and gives him the highest overall fleet damage, in the beginning part of the game. As time goes on however, laser and aircraft based ships become more powerful and capable of 1 hit kills especially when the 2nd generation of radar ships come out, making this old man obsolete, however he is still able to wipe out an entire medium strengthened star system on his own if the initial strikes fail to annihilate the enemy",
+    "Biography": "A navy admiral. Due to his disease he was off active duty for a year , but returned after the battles with the Chun empire weakened the military. Wants a grandchild as cute as his nurse Koga. He occasionally slaps her rear. Likes sake, gambling. Dislikes staying in hospital and resting.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -1155,8 +1163,8 @@
       "未練と迷い(Regrets) — Requires: Previous Event Done",
       "酔っ払い圭子さん(Keiko gets drunk) — Requires: Previous Event Done — Effect: HCG, Command +30"
     ],
-    "OtherNotes": "• Her bonuses, coupled with her growth rate, make her a strategic tank\n• \"Education\" makes her an extremely valuable character, worth deploying regularly Despite her value mostly coming from that skill, she still has a very decent CP cap, making her easy to use in various situations",
-    "ImagePath": "images/Nagumo_Keiko_wiki.jpg",
+    "OtherNotes": "• Her bonuses, coupled with her growth rate, make her a strategic tank\n• \"Education\" makes her an extremely valuable character, worth deploying regularly Despite her value mostly coming from that skill, she still has a very decent CP cap, making her easy to use in various situations\n\nRecommended fleet formations:\n• Missile battleship, sonar destroyer, sonar destroyer, Laser barrier ship\nFast fleet formation gives immunity to the most common used attack in the game, able to counter and destroy most missile and cannon using enemies while withstanding attacks from lasers and aircraft, ideal in M pollen situations and against the Soviets and the Dokutsu who enjoy using lasers, submarines and cannons.",
+    "ImagePath": "images/Nagumo_Keiko.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -1212,7 +1220,7 @@
         ]
       }
     ],
-    "Biography": "A married woman who is like a big sister. Great at lightening the mood. Was promoted to admiral and is now her husbands superior officer. Surprisingly good at baking. Surprises people by slapping them on the back. Likes housework. Dislikes stiffness Recommended fleet formations: Missile battleship sonar destroyer sonar destroyer Laser barrier ship Fast fleet formation gives immunity to the most common used attack in the game, able to counter and destroy most missile and cannon using enemies while withstanding attacks from lasers and aircraft, ideal in M pollen situations and against the Soviets and the Dokutsu who enjoy using lasers, submarines and cannons.",
+    "Biography": "A married woman who is like a big sister. Great at lightening the mood. Was promoted to admiral and is now her husbands superior officer. Surprisingly good at baking. Surprises people by slapping them on the back. Likes housework. Dislikes stiffness",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -1324,8 +1332,8 @@
       "メスブタと罵って下さい(Please abuse me) — Requires: Previous Event Done — Effect: HCG, Command +30",
       "Auto event: Aerial Superiority — Requires: aircraft carriers become available — Effect: Ozawa gains Aerial Superiority."
     ],
-    "OtherNotes": "An extremely fast admiral due to her first slot",
-    "ImagePath": "images/Ozawa_Matsuri_wiki.jpg",
+    "OtherNotes": "An extremely fast admiral due to her first slot\n\nRecommended fleet formations:\n• Radar ship, x9 aircraft carrier, x4 aircraft carrier, wisp\nFormation gives the fastest and a very powerful 1 hit carrier strike force, with an extra canadian wisp fish (0 command points) for extra firepower. Can replace the x4 aircraft carrier with an x9 aircraft carrier after completing all events and obtaining 390 command points",
+    "ImagePath": "images/Ozawa_Matsuri.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -1381,7 +1389,7 @@
         ]
       }
     ],
-    "Biography": "Skilled at electronic and information warfare. Keeps the military well informed. A masochistic fujoshi that likes BL and a bit of denpa-kei. A recent boom is anthropomorphic land weapons. Likes: Ikebukuro. Dislikes: city ordinances. Recommended fleet formations: Radar ship x9 aircraft carrier x4 aircraft carrier wisp Formation gives the fastest and a very powerful 1 hit carrier strike force, with an extra canadian wisp fish (0 command points) for extra firepower. Can replace the x4 aircraft carrier with an x9 aircraft carrier after completing all events and obtaining 390 command points",
+    "Biography": "Skilled at electronic and information warfare. Keeps the military well informed. A masochistic fujoshi that likes BL and a bit of denpa-kei. A recent boom is anthropomorphic land weapons. Likes: Ikebukuro. Dislikes: city ordinances.",
     "Metadata": [
       {
         "Key": "area",
@@ -1468,10 +1476,14 @@
   {
     "Name": "Akiyama Keiichirou",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Akiyama_Keiichirou_wiki.jpg",
+    "ImagePath": "images/Akiyama_Keiichirou.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -1570,7 +1582,11 @@
   {
     "Name": "Tougou Maki",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
     "ImagePath": "images/Tougou_Maki.jpg",
@@ -1666,6 +1682,14 @@
             "Text": "tōgō maki"
           }
         ]
+      },
+      {
+        "Key": "custom:Age",
+        "Values": [
+          {
+            "Text": "6"
+          }
+        ]
       }
     ]
   },
@@ -1691,8 +1715,8 @@
       "裏人格と丁半勝負(An odd gamble) — Requires: Previous Event Done",
       "裏人格と再勝負(Rematch, please!) — Requires: Previous Event Done — Effect: HCG, Command +30"
     ],
-    "OtherNotes": "• Like Yamamoto, Koga is a go to for Anemone or the Prison ship since she has one of the highest CP caps in the game (tied with Lolikov and Zhukov, and only inferior to Itou Kakka, Retia and Hanny the Admiral).\n• Her bonuses are inferior to Yamamoto Mugen's, but she has the hidden \"Berserk\" skill in addition to Public Peace Boost. However, this skill is hard to efficiently use since taking damage means spending resources or turns for healing. If you are trying to trigger Berserk another strategy is to equip Koga with the Abandoned Colony (get the ship from an event that appears starting turn 24). If you do choose to use the Abandoned Colony on Koga, consider leaving Ugaki Sakura in his 4th form, or not recruiting him at all, as his 5th form is also somewhat dependent on this ship. One advantage of using this on Koga is that she has 4 ship slots, allowing her to add a tange dog or maintenance ship, which can help with the colony's high cost repairs.\n• Koga is a decent candidate for the Love clear bonus.",
-    "ImagePath": "images/Koga_Hitomi_wiki.jpg",
+    "OtherNotes": "• Like Yamamoto, Koga is a go to for Anemone or the Prison ship since she has one of the highest CP caps in the game (tied with Lolikov and Zhukov, and only inferior to Itou Kakka, Retia and Hanny the Admiral).\n• Her bonuses are inferior to Yamamoto Mugen's, but she has the hidden \"Berserk\" skill in addition to Public Peace Boost. However, this skill is hard to efficiently use since taking damage means spending resources or turns for healing. If you are trying to trigger Berserk another strategy is to equip Koga with the Abandoned Colony (get the ship from an event that appears starting turn 24). If you do choose to use the Abandoned Colony on Koga, consider leaving Ugaki Sakura in his 4th form, or not recruiting him at all, as his 5th form is also somewhat dependent on this ship. One advantage of using this on Koga is that she has 4 ship slots, allowing her to add a tange dog or maintenance ship, which can help with the colony's high cost repairs.\n• Koga is a decent candidate for the Love clear bonus.\n\nRecommended fleet formations:\n• Laser battleship, Missile battleship, Cannon destroyer, Radar cruiser\nThis formation makes use of all of Hitomi's bonuses and gives her the highest overall fleet damage, in the beginning part of the game. As time goes on however, laser and aircraft based ships become more powerful and capable of 1 hit kills especially when the 2nd generation of radar ships come out, making this fleet obsolete, however, it still has 3 powerful attacks capable of wiping out an entire medium strengthened star system on her own, augmented by her skill of if she gets hit she becomes 20% more deadly",
+    "ImagePath": "images/Koga_Hitomi.jpg",
     "CaptureRequirements": [
       {
         "Description": "Available from turn 20. Yamamoto must have a ship equipped, but need not actually be deployed in a battle field. See Yamamoto’s Other notes for additional context.",
@@ -1760,7 +1784,7 @@
         ]
       }
     ],
-    "Biography": "She was Yamamoto's dedicated nurse. He noticed her hidden talents and willed her his gambling set. She is now an admiral. Her current ringtone is Cee-Io. Likes Aromatherapy. Dislikes people getting hurt. Recommended fleet formations: Laser battleship Missile battleship Cannon destroyer Radar cruiser This formation makes use of all of Hitomi's bonuses and gives her the highest overall fleet damage, in the beginning part of the game. As time goes on however, laser and aircraft based ships become more powerful and capable of 1 hit kills especially when the 2nd generation of radar ships come out, making this fleet obsolete, however, it still has 3 powerful attacks capable of wiping out an entire medium strengthened star system on her own, augmented by her skill of if she gets hit she becomes 20% more deadly",
+    "Biography": "She was Yamamoto's dedicated nurse. He noticed her hidden talents and willed her his gambling set. She is now an admiral. Her current ringtone is Cee-Io. Likes Aromatherapy. Dislikes people getting hurt.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -1855,7 +1879,11 @@
   {
     "Name": "Hiraga Tsunami",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [
       "The cat whisperer — Requires: Turn 5 and at least 2 planets — Effect: Unlocks tier 2 ships and Tougou will have Maki on his next invasion",
       "久重いないと困る — Requires: Previous Event Done",
@@ -1865,7 +1893,7 @@
       "A great opportunity — Requires: Previous Event Done — Effect: HCG, Invention cost -10%*"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Hiraga_Tsunami_wiki.jpg",
+    "ImagePath": "images/Hiraga_Tsunami.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -1963,14 +1991,18 @@
   {
     "Name": "Hisashige",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Hisashige.png",
+    "ImagePath": "images/Hisashige.jpg",
     "Thumbnail": {
-      "CropOffsetX": 12,
-      "CropOffsetY": -16,
-      "CropSize": 108
+      "CropOffsetX": 11,
+      "CropOffsetY": -12,
+      "CropSize": 119
     },
     "CaptureRequirements": [],
     "Requirements": [],
@@ -2027,19 +2059,39 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "久重"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "hisashige"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Gotou Misaki",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [
       "The experiment — Requires: Japanification plan, 7+ planets — Effect: HCG",
       "お疲れ本部長 — Requires: Previous event done — Effect: HCG"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Gotou_Misaki_wiki.jpg",
+    "ImagePath": "images/Gotou_Misaki.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -2145,7 +2197,7 @@
     ],
     "CGList": [],
     "OtherNotes": "• He will desert after 15 turns (but this can be delayed by other start of turn events), and establish a rebellion in Manilla 2000. Therefore, it is advised to refrain from giving him precious experience points others could have earned.\n• Make sure to not use him and REMOVE ALL HIS BATTLESHIPS if you do use him, as he takes all ships he's assigned with him before he deserts.\n• However, he is pretty good, with powerful bonuses, and a good skill that makes him useful as a decoy, since he heals up for free.",
-    "ImagePath": "images/Taira_Eichi_wiki.jpg",
+    "ImagePath": "images/Taira_Eichi.jpg",
     "CaptureRequirements": [
       {
         "Description": "Accept the Japanification Plan and wait for Taira to join automatically.",
@@ -2202,7 +2254,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -2211,7 +2263,7 @@
         ]
       }
     ],
-    "Biography": "Member of the extreme right wing patriot party and an elite rear admiral. He was opposed to mikado's integration plan. His favourite temple is the golden pavillion. Likes Japanese swords. Dislikes foreigners.",
+    "Biography": "Member of the extreme right wing patriot party and an elite rear admiral. He was opposed to Mikado's integration plan. His favourite temple is the golden pavillion. Likes Japanese swords. Dislikes foreigners.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -2317,14 +2369,14 @@
         "Description": "Complete Izumi’s first three events to prevent her from following Taira when he rebels. Retake Manilla 2000 before completing her event sequence.",
         "IsNote": true
       },
-      "Auto event — Requires: Japanization route — Effect: Fukuhara izumi joins",
-      "憂国の日本女性 — Requires: Requires Fukuhara izumi to be in the fleet",
+      "Auto event — Requires: Japanization route — Effect: Fukuhara Izumi joins",
+      "憂国の日本女性 — Requires: Requires Fukuhara Izumi to be in the fleet",
       "頑固な誘惑 — Requires: Previous Event Done — Effect: HCG",
       "平良への疑問 — Requires: Previous Event Done — Effect: Izumi won't leave with Taira",
       "Time to move on — Requires: Izumi in fleet, True Japan appears — Effect: HCG, Command points +30"
     ],
     "OtherNotes": "If you do not plan to keep her, consider reducing her battles so she does not take EXP before leaving.",
-    "ImagePath": "images/Fukuhara_Izumi_wiki.jpg",
+    "ImagePath": "images/Fukuhara_Izumi.jpg",
     "CaptureRequirements": [
       {
         "Description": "Requires accepting the Japanification Plan. Izumi joins a few turns after Taira Eichi.",
@@ -2489,7 +2541,11 @@
   {
     "Name": "Colonel Akashi",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "Ask a Ninja — Requires: (will automatically happen eventually as a start of turn event)",
       "Ask for resources — Requires: \"Ask a Ninja\" event done — Effect: Receive between 3k-30k res based on number of conquered stars*",
@@ -2498,7 +2554,7 @@
       "Ask for help — Requires: \"Ask a Ninja\" event done — Effect: Akashi (30HP; 1800 radar; 900 of each damage type) appears in your defensive battles this turn*"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Colonel_Akashi_wiki.jpg",
+    "ImagePath": "images/Colonel_Akashi.jpg",
     "CaptureRequirements": [
       {
         "Description": "Temporary support only: he joins defensive battles for one turn. Using his services invalidates ending clear bonuses.",
@@ -2641,10 +2697,14 @@
   {
     "Name": "Haru",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Haru_wiki.jpg",
+    "ImagePath": "images/Haru.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -2743,10 +2803,14 @@
   {
     "Name": "Frank Rews",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Frank_Rews_wiki.jpg",
+    "ImagePath": "images/Frank_Rews.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -2807,23 +2871,47 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "フランク・ルーズ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "furanku rūzu"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Hannah Rock",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
-      "The tough girl — Requires: Hannah rock freed — Effect: Hannah rock recruited",
+      "The tough girl — Requires: Hannah Rock freed — Effect: Hannah Rock recruited",
       "The haunted dock — Requires: Previous event done",
       "Streets of chicagoX — Requires: Previous event done",
       "Back in chicagoX — Requires: Previous event done",
       "Good times — Requires: Previous event done and sortie 5 times — Effect: HCG, Command points +30"
     ],
     "OtherNotes": "• One of the harder admirals to get\n• Hannah is a top class carrier commander, despite having no skill. Between her good CP cap and 4 slot bonuses, she an be very powerful with 1 Type 99 heavy carrier and 2 Type 94 carriers. Only Douglas, Retia and Zhukov can match her in terms of pure fighter damage. However, against Aeris, you are usually likely better off with 2 Type 99 carriers and radar, while against UHOS, you might want 2 Type 99s with SNR or CR ships",
-    "ImagePath": "images/Hannah_Rock_wiki.jpg",
+    "ImagePath": "images/Hannah_Rock.jpg",
     "CaptureRequirements": [
+      {
+        "Description": "After conquering Hawaii, restore public peace and wait for the start-of-turn event that awards the DD-Sumner after Discovery Mission. Then select \"Discovery Mission 2\" to open the route from Hawaii to Canada (Kanada).",
+        "IsNote": true
+      },
       {
         "Description": "Find the path between Hawaii and Canada.",
         "IsDone": false
@@ -2887,7 +2975,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -2991,7 +3079,11 @@
   {
     "Name": "Koo Rosche",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "The cute captive — Requires: President gone rogue or core revolt started — Effect: Koo Rosche joins as admiral",
       "The masterplan — Requires: 10000 resources in store & sortie once — Effect: Resources decrease by 10000",
@@ -3002,7 +3094,7 @@
       "Good results — Requires: Previous event done — Effect: Resources increased by 17500"
     ],
     "OtherNotes": "• One of them gives Tanaka Raizou +30CP\n• Koo's clear gives them +30CP\n• The other events will first take 10k res, then give back 2.5k and later 17.5k, giving you 10k net\n• A heavily EXP dependent admiral, Koo is somewhat awkward to use. Their HP bonuses make them effective at defence early on, but since that gives less EXP than offence, it's hard to take advantage of their 390 CP and +30% all stats bonuses at level 10, which would make them a great offensive admiral. Between their EXP dependence for All Stat bonuses, lack of a skill, and 360 (390) CP cap (on the higher side, but lowest of the 4 Green Grass members), Koo is the least effective of the Green Grass society members.",
-    "ImagePath": "images/Koo_Rosche_profilo.png",
+    "ImagePath": "images/Koo_Rosche.png",
     "CaptureRequirements": [
       {
         "Description": "The recruitment event appears after the President goes rogue or the CORE revolt starts.",
@@ -3061,7 +3153,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -3127,6 +3219,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "クー・ロスチャ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "kū rosucha"
+          }
+        ]
       }
     ]
   },
@@ -3148,18 +3256,22 @@
         "Description": "Unlock Carol's third and fifth events require sending her into combat three times",
         "IsNote": true
       },
-      "Family issues — Requires: Carol kiring captured — Effect: Carol kiring recruited",
-      "Allergic to tougou — Requires: Previous event done",
+      "Family issues — Requires: Carol Kiring captured — Effect: Carol Kiring recruited",
+      "Allergic to Tougou — Requires: Previous event done",
       "The warship freak — Requires: Previous event done",
       "Good relations — Requires: Previous event done",
       "Too close — Requires: Previous event done. — Effect: HCG",
       "Acceptance — Requires: Previous event done — Effect: Command points +30"
     ],
     "OtherNotes": "• Like Retia, Carol can bring Yubari back from the junkyard when Yubari is destroyed\n• Carol is one of the main heroines required for clear ending 1 (but she is replaced by Scarlett for Ending 2)\n• Carol's skill stacks with repair boats, so just adding a maintenance boat to her means she'll get back to 100% health if you wait a turn. This makes her a very strong commander if you're trying to do quick runs with low res, such as Japanification+Ultimate Idol, it can also be cheap just to simply give her a Kabuki and maintenance boat, making her the perfect self-repairing decoy.",
-    "ImagePath": "images/Carol_Kiring_profilo.png",
+    "ImagePath": "images/Carol_Kiring.png",
     "CaptureRequirements": [
       {
         "Description": "President Revolt method:",
+        "IsNote": true
+      },
+      {
+        "Description": "After conquering Hawaii, restore public peace and wait for the start-of-turn event that awards the DD-Sumner after Discovery Mission. Then select \"Discovery Mission 2\" to open the route from Hawaii to Canada (Kanada).",
         "IsNote": true
       },
       {
@@ -3167,7 +3279,7 @@
         "IsDone": false
       },
       {
-        "Description": "After President Frank Roose revolts, wait for the event where Douglas saves Carol and sends her to Japan.",
+        "Description": "After President Frank Rews revolts, wait for the event where Douglas saves Carol and sends her to Japan.",
         "IsDone": false
       },
       {
@@ -3299,22 +3411,42 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "キャロル・キリング"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "kyaroru kiringu"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Dorothy Neumann",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
-      "The colony — Requires: Conquer Gamerica — Effect: Dorothy Neuman, Deganwidah, Blackhorse joins, Tougou slot 1 +30%",
-      "Interested in love? — Requires: Dorothy Neuman recruited",
+      "The colony — Requires: Conquer Gamerica — Effect: Dorothy Neumann, Deganawidah, Blackhorse joins, Tougou slot 1 +30%",
+      "Interested in love? — Requires: Dorothy Neumann recruited",
       "Companion — Requires: Previous Event Done(Most Likely requires Ozawa's first event)",
-      "The Lonely Nerd — Requires: Previous Event Done (Never appears for me, so other conditions maybe?) — Effect: HCG",
+      "The Lonely Nerd — Requires: Previous Event Done , 1-3 turns after Ozawa's \"Please abuse me\" event or after a start-of-turn autoevent for Ozawa that requires Ozawa's \"Please abuse me\" event. — Effect: HCG",
       "Taming a Wierdo — Requires: Previous Event Done — Effect: HCG, Command Points +30"
     ],
     "OtherNotes": "• Starts with +20% bonuses on each type of damage, and has a decent +4% growth rate, making her a great commander.\n• She's worth recruiting just for Tougou's bonus/free heal and Deganawidah and Blackhorse who are recruited through the same event. It's essentially a 4 for 1 deal. Not to mention the conditions are much easier to achieve than the other Green Grass society members.",
-    "ImagePath": "images/Dorothy_Neumann_wiki.jpg",
+    "ImagePath": "images/Dorothy_Neumann.jpg",
     "CaptureRequirements": [
       {
         "Description": "Conquer Gamerica.",
@@ -3377,7 +3509,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -3386,7 +3518,7 @@
         ]
       }
     ],
-    "Biography": "Former head of the leading hi-tech neumann corporation. Had abandoned civilization to live in canada, but has returned to being a scientist seeking efficiency by balancing mind and body. likes research and fantasy. Dislikes idle chatter.",
+    "Biography": "Former head of the leading hi-tech Neumann corporation. Had abandoned civilization to live in canada, but has returned to being a scientist seeking efficiency by balancing mind and body. likes research and fantasy. Dislikes idle chatter.",
     "Metadata": [
       {
         "Key": "area",
@@ -3473,14 +3605,18 @@
   {
     "Name": "Devil Dwight",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "The Cyborg Commander — Requires: USJ conquered before Kanada — Effect: Devil Dwight recruited",
       "Customization — Requires: Previous Event Done — Effect: Command points +30",
       "A sense of beauty — Requires: Previous Event Done — Effect: Fixed slot ship customized*"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Devil_Dwight_wiki.jpg",
+    "ImagePath": "images/Devil_Dwight.jpg",
     "CaptureRequirements": [
       {
         "Description": "Conquer USJ before the event in which the Neumann laboratory in Canada is destroyed.",
@@ -3540,7 +3676,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -3655,13 +3791,13 @@
         "Description": "Eagle Douglas can only be cleared in Japanization route. Otherwise you cannot get his final 2 events and it is a waste of time to do his events.",
         "IsNote": true
       },
-      "The gamerican spirit — Requires: Eagle douglas recruited",
+      "The gamerican spirit — Requires: Eagle Douglas recruited",
       "The basketball match — Requires: Previous event done",
       "Aiming for the top — Requires: Previous event done (Wait one turn?)",
       "Running for governer — Requires: Previous event done,Japanization route — Effect: Command points +30"
     ],
     "OtherNotes": "• Completing Douglas’s event sequence gives +30 Command Points.\n• His slot bonuses are very good, giving him better damage output than Koga/Zhukov or even sometimes Retia.\n• Good candidate for the Love clear bonus, since it pushes his CP into top tier territory, frees up his 4th slot, and pushes his 3 All Stat slots up, making it very efficient.\n• His starting ship Battleship Enterprise is not fixed, which is great for both his customisation and to use it on other characters.",
-    "ImagePath": "images/Eagle_Douglas_wiki.jpg",
+    "ImagePath": "images/Eagle_Douglas.jpg",
     "CaptureRequirements": [
       {
         "Description": "President Revolt route only. Mutually exclusive with Devil Dwight.",
@@ -3722,7 +3858,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -3788,24 +3924,44 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "イーグル・ダグラス"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "īguru dagurasu"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "David Kahnhawk",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       {
-        "Description": "The second event after recruitment requires Lan Fa (Ranfa) and her event \"80% Honest\".",
+        "Description": "The second event after recruitment requires Lanhua and her event \"80% Honest\".",
         "IsNote": true
       },
       "Gamerica Narcissus — Requires: David captured — Effect: David Recruited",
       "The 2nd time in Japan — Requires: Previous event done",
-      "An old acquanintance — Requires: Previous event done, Ranfa's events \"80% Honest\" — Effect: Command points +30, Skill \"Lady\" become \"Lady 2\""
+      "An old acquaintance — Requires: Previous event done, Lanhua's events \"80% Honest\" — Effect: Command points +30, Skill \"Lady\" become \"Lady 2\""
     ],
     "OtherNotes": "• David’s second event after recruitment upgrades his skill and gives +30 Command Points.\n• His skill is hard to use well, and his bonuses aren't great either, while his growth rate sucks. Although 330CP isn't bad, it's nothing stand out either. Use him as a defensive extra, or if you really want, give him an aircraft carrier and anti-cold ship when fighting UHOS.\n• His redeeming bonus is the JMR-Goth ship which he comes with. It's great to get an AM2 early in your playthrough if you do Gamerica first, particularly if you are low on Tech or planet count.",
-    "ImagePath": "images/David_Kahnhawk_profilo.png",
+    "ImagePath": "images/David_Kahnhawk.png",
     "CaptureRequirements": [
       {
         "Description": "David randomly participates in Gamerica invasions of Hawaii or USJ from Gatesland. This can still happen during the first couple of turns after the CORE revolt starts.",
@@ -3868,7 +4024,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -3934,13 +4090,33 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "デビッド・キャヌホーク"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "debiddo kyanuhōku"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Frith Halsey",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "Capture when she invades hawaii from Canada — Requires: Halsey captured",
       "Witch Hunt — Requires: Halsey captured — Effect: Halsey joins",
@@ -3951,7 +4127,7 @@
       "Time to get serious — Requires: Previous Event Done"
     ],
     "OtherNotes": "• Frith is a very strong admiral with solid bonuses for a carrier focused admiral and a decent CP cap.\n• Her starting ship, the CV-Essex is a strong ship, particularly if you go for Gamerica early on.\n• As the game randomly chooses when to send Frith in attack against Hawaii... it can be quite a long wait, totally up to luck. (Reloading a save a couple turns before doesn't appear to have an effect on her RNG)",
-    "ImagePath": "images/Frith_Halsey_wiki.jpg",
+    "ImagePath": "images/Frith_Halsey.jpg",
     "CaptureRequirements": [
       {
         "Description": "Complete the warp gate event from Hawaii.",
@@ -4018,7 +4194,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -4140,8 +4316,8 @@
       "Reading hentai — Requires: Previous Event Done — Effect: Admiral skill \"Pen\" acquired",
       "Time to get serious — Requires: Previous Event Done — Effect: HCG, Command points +30"
     ],
-    "OtherNotes": "• Kathy's one of the best early game admirals. Unfortunately, it takes 2 events to recruit her though...\n• Despite the 2nd and 3rd slots that are always negative and the low command points, she has a powerful bonus on her first slot, and a good 4% growth rate that brings it up to 100%.\n• Once recruited, it doesn't take many events to get her \"penetration\" skill, which works great against Aeris, and her CP bonus, so she's an efficient admiral to do events for power ups.\n• Against UHOS, she can still pack a punch in her first slot while carrying a CR boat and even an AL2 ship in her last 2 slots",
-    "ImagePath": "images/Kathy_Bradley_blue.jpg",
+    "OtherNotes": "• Kathy's one of the best early game admirals. Unfortunately, it takes 2 events to recruit her though...\n• Despite the 2nd and 3rd slots that are always negative and the low command points, she has a powerful bonus on her first slot, and a good 4% growth rate that brings it up to 100%.\n• Once recruited, it doesn't take many events to get her \"penetration\" skill, which works great against Aeris, and her CP bonus, so she's an efficient admiral to do events for power ups.\n• Against UHOS, she can still pack a punch in her first slot while carrying a CR boat and even an AL2 ship in her last 2 slots\n\nRecommended fleet formations:\n• 165 Carrier, Radar ship, Clione\nAnother approach in late game is to ignore her ability and maximise her high attack bonus on her first ship slot with a carrier. The clione fish is a good fit for her last slot as it has a 0CP cost and low HP anyway, but can add an extra little bonus to her fighter damage.",
+    "ImagePath": "images/Kathy_Bradley.jpg",
     "CaptureRequirements": [
       {
         "Description": "Conquer Micronesia.",
@@ -4200,7 +4376,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -4209,7 +4385,7 @@
         ]
       }
     ],
-    "Biography": "A rough woman who loves sex and war... but after losing to Tougou in a sex match she's changed. In order to get Tougou to hold her again she is reinventing herself. She worries about losing to her subordinates in strength. Likes: T-bone steak. Dislikes: Henachin bastards. Recommended fleet formations: 165 Carrier Radar ship Clione Another approach in late game is to ignore her ability and maximise her high attack bonus on her first ship slot with a carrier. The clione fish is a good fit for her last slot as it has a 0CP cost and low HP anyway, but can add an extra little bonus to her fighter damage.",
+    "Biography": "A rough woman who loves sex and war... but after losing to Tougou in a sex match she's changed. In order to get Tougou to hold her again she is reinventing herself. She worries about losing to her subordinates in strength. Likes: T-bone steak. Dislikes: Henachin bastards.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -4266,6 +4442,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "キャシー・ブラッドレイ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "kyashī buraddorei"
+          }
+        ]
       }
     ]
   },
@@ -4289,7 +4481,7 @@
       "At the hot springs — Requires: Previous Event Done — Effect: HCG, Command points +30"
     ],
     "OtherNotes": "• Complete 2 events after recruiting Isabella to get her Education skill upgrade (a third event for her +30CP)\n• Her starting skill Fort can be powerful, but it's mostly just well suited to defensive battles. As a result, Isabella is very much a second rate character, her BB-Iowa is not worth much either, as it's identical to a standard generation 2 battleship.\n• For invasions, the Education upgrade is useful, although Nagumo and later Goepe can also provide Education.",
-    "ImagePath": "images/Kuchiki_Isabella_wiki.jpg",
+    "ImagePath": "images/Kuchiki_Isabella.jpg",
     "CaptureRequirements": [
       {
         "Description": "Isabella randomly appears when Gamerica invades player-controlled Micronesia from Hawaii. Appearance during an invasion of Rabaul from Hawaii is unconfirmed.",
@@ -4360,7 +4552,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -4454,15 +4646,19 @@
     ]
   },
   {
-    "Name": "Juni A. Nexon",
+    "Name": "Johnny A Nexon",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Juni_A._Nexon_profilo.png",
+    "ImagePath": "images/Johnny_A_Nexon.jpg",
     "CaptureRequirements": [
       {
-        "Description": "Defeat Johnny A. Nexon twice when he attacks from Rabaul with the Gamerican invasion forces.",
+        "Description": "Defeat Johnny A Nexon twice when he attacks from Rabaul with the Gamerican invasion forces.",
         "IsDone": false
       },
       {
@@ -4482,13 +4678,29 @@
     "IsCompleted": false,
     "AllowManualCompletion": true,
     "Thumbnail": {
-      "CropOffsetX": 1,
-      "CropOffsetY": 37,
-      "CropSize": 120
+      "CropOffsetX": 5,
+      "CropOffsetY": 57,
+      "CropSize": 163
     },
     "AvailableRoutes": [],
     "Biography": "At least according to himself, he is forever 24 (and thus forever in his unlucky year...). He appears to be oblivious to the fact that he has the worst possible luck and is always raising death flags, and yet, somehow always miraculous surviving when his ships and colleagues get destroyed. His ex-girlfriend back home has already broken up with him. Likes: baseball cards. Dislikes: \"simple\".",
     "Metadata": [
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ジョニー・A・ネクスン"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "jonī A nekusun"
+          }
+        ]
+      },
       {
         "Key": "area",
         "Values": [
@@ -4542,7 +4754,11 @@
   {
     "Name": "Lisa Litton",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [
       {
         "Description": "After conquering Hawaii, select Lisa Litton's event in the Event Phase to have Tougou H her."
@@ -4553,7 +4769,7 @@
       }
     ],
     "OtherNotes": "Lisa's event after conquering Hawaii powers up Tougou.",
-    "ImagePath": "images/Lisa_Litton_wiki.jpg",
+    "ImagePath": "images/Lisa_Litton.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -4652,13 +4868,17 @@
   {
     "Name": "Deganawidah",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
-      "Political decisions — Requires: Deganwidah recruited",
+      "Political decisions — Requires: Deganawidah recruited",
       "A wild night — Requires: Previous event done — Effect: HCG, Command points +30"
     ],
     "OtherNotes": "• Very good bonuses though very average CP. Makes a good submarine commander but flexible enough to use all ship types.\n• Only need 2 events to get her bonus and H-scene, compared to most other characters.",
-    "ImagePath": "images/Deganawidah_profilo.png",
+    "ImagePath": "images/Deganawidah.png",
     "CaptureRequirements": [
       {
         "Description": "Conquer Gamerica.",
@@ -4717,7 +4937,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -4775,6 +4995,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "デガナヴィダ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "deganavida"
+          }
+        ]
       }
     ]
   },
@@ -4788,11 +5024,11 @@
       }
     ],
     "CGList": [
-      "The proud warrior — Requires: Black horse recruited — Effect: Admiral skill \"Spir\" gained",
+      "The proud warrior — Requires: Blackhorse recruited — Effect: Admiral skill \"Spir\" gained",
       "The awakened warrior — Requires: Previous event done — Effect: Command points +30"
     ],
     "OtherNotes": "• Only requires 2 events to get both the skill and command points bonus, so little investment is needed. Great \"budget\" admiral.\n• Can only use 2 ships but can deal very high damage with his skill anyway. Because of the 50% cap, you should be aiming to station 10 female admirals with him. One good option is to station him with a whole bunch of your female generic admirals, if you've been using the prison ships. This can make good late game use of those generics who all fall off.\n• Command Points are enough to use 2 small carriers. If you clear him, you can use 2 large carriers.\n• A decent candidate for the clear bonus \"Love\", if not one of the best, since you can unlock 2 slots, and his second slot has an all attack bonus which is useful to boost. You should probably keep to the aircraft carriers, but you can add in some defensive ships and make use of his HP bonus as well.",
-    "ImagePath": "images/Black_Horse_wiki.jpg",
+    "ImagePath": "images/Blackhorse.jpg",
     "CaptureRequirements": [
       {
         "Description": "Conquer Gamerica.",
@@ -4851,7 +5087,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -4955,10 +5191,14 @@
   {
     "Name": "Lara Manny",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Lara_Manny_wiki.jpg",
+    "ImagePath": "images/Lara_Manny.jpg",
     "CaptureRequirements": [
       {
         "Description": "Conquer Manilla 2000 before Hawaii, or Lara disappears. Her event also disappears after a few turns.",
@@ -5013,7 +5253,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -5123,11 +5363,9 @@
         "Description": "+ 30% attack vs. natural disasters"
       }
     ],
-    "CGList": [
-      "Microlita/Gigamacro's final event is a fully voiced ending with its unique CGs, so it's worth seeing (though not translated in the fan patch)."
-    ],
-    "OtherNotes": "• Gigamacro isn't actually related to Gamerica. He's the King of the Pacific. But he's recruited through Gamerican planets.\n• As an admiral, he has some marginal uses in early game, or later as a defensive admiral. But he's irrelevant by late game.\n• He's a terrible reward, however, for the number of events you invest to get him. Kaikai who you can get in a single event, along with other prisoners fulfils much the same niche (high HP, low repair cost)\n• Would be interesting to test what the Love clear bonus does on him - maybe it has a unique effect?",
-    "ImagePath": "images/Giga_Macro_profilo.png",
+    "CGList": [],
+    "OtherNotes": "• Giga Macro isn't actually related to Gamerica. He's the King of the Pacific. But he's recruited through Gamerican planets.\n• As an admiral, he has some marginal uses in early game, or later as a defensive admiral. But he's irrelevant by late game.\n• He's a terrible reward, however, for the number of events you invest to get him. Kaikai who you can get in a single event, along with other prisoners fulfils much the same niche (high HP, low repair cost)\n• Would be interesting to test what the Love clear bonus does on him - maybe it has a unique effect?\n• The Goddess Microlita event chain has a fully voiced ending with unique CGs. The ending is untranslated in the fan patch.",
+    "ImagePath": "images/Giga_Macro.png",
     "CaptureRequirements": [
       {
         "Description": "Conquer Micronesia and complete the colorless event where Microlita appears.",
@@ -5264,6 +5502,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ギガマクロ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "gigamakuro"
+          }
+        ]
       }
     ]
   },
@@ -5283,7 +5537,7 @@
       "The Invitation — Requires: Mirja's Event \"Share The Love\" — Effect: CG, Command +30"
     ],
     "OtherNotes": "• Katherine has the highest growth rate in the game after Yubari. Pairing her with Goepe (or Nagumo/Isabella) to take advantage of Edu is a must if you're going to use her.\n• Particularly if you're aiming for True Endings 1 or 2, she is one of the best candidates for the \"Love\" clear bonus. With her clear CP bonus, this will give her 270 command points, allowing her to equip either: Offensively with an x4 aircraft carrier + 2 clione fish or a clione+flying fish or Defensively with up to two defensive barrier ships and 30 points still remaining. In this set up, you should consider equipping Mirja with submarines\n• Note that Love will not unlock her flagship, so she cannot be used as a submarine commander.",
-    "ImagePath": "images/Katherine_profilo.png",
+    "ImagePath": "images/Katherine.png",
     "CaptureRequirements": [
       {
         "Description": "Take over UHOS.",
@@ -5402,6 +5656,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "カテーリン"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "katērin"
+          }
+        ]
       }
     ]
   },
@@ -5422,7 +5692,7 @@
       "Happy Mirja — Requires: Katherine's Event \" The Invitation\" — Effect: Command + 30"
     ],
     "OtherNotes": "• A start of turn event after seeing Mirja's 1st event will give Tanaka +30CP\n• Essentially the same as Katherine but without the fixed ship. Technically, this makes her better, but as you need to use them as a pair for their skills to work, and Mirja can't be used for the Endings 1 and 2 boss fights, it's generally better to put the clear bonus \"Love\" on Katherine, and pair Mirja with submarines.",
-    "ImagePath": "images/Mirja_profilo.png",
+    "ImagePath": "images/Mirja.png",
     "CaptureRequirements": [
       {
         "Description": "Recruit Katherine; Mirja joins alongside her.",
@@ -5533,20 +5803,40 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ミーリャ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "mīrya"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Mir Goepe",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "A New Family — Requires: Choose \"innocent\" after conquest of UHOS",
       "My Children — Requires: Sortie Once - Careful! Goepe is going to face a battle alone",
       "Day of Promise — Requires: 3 to 4 sorties? — Effect: HCG, Command + 30"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Mir_Goepe_wiki.jpg",
+    "ImagePath": "images/Mir_Goepe.jpg",
     "CaptureRequirements": [
       {
         "Description": "Recruit Katherine; Mir Goepe joins together with her.",
@@ -5595,7 +5885,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -5699,10 +5989,14 @@
   {
     "Name": "Big Sorge",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Big_Sorge_blue.jpg",
+    "ImagePath": "images/Big_Sorge.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -5714,7 +6008,7 @@
     },
     "AvailableRoutes": [],
     "StartsCompleted": true,
-    "Biography": "Big Sorge is a spy and saboteur working for the Soviet United Human Organization.\n\nHe is seen infoltrating Japan to turn many of the citizens to sharism. These effects can also be seen in the Chun Empire with Rinfa.",
+    "Biography": "Big Sorge is a spy and saboteur working for the Soviet United Human Organization.\n\nHe is seen infoltrating Japan to turn many of the citizens to sharism. These effects can also be seen in the Chun Empire with Linhua.",
     "Metadata": [
       {
         "Key": "area",
@@ -5763,16 +6057,36 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ビッグ・ゾルゲ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "biggu zoruge"
+          }
+        ]
       }
     ]
   },
   {
-    "Name": "Lorikov Banra",
+    "Name": "Lolikov Banra",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Lorikov_Banra_profilo.png",
+    "ImagePath": "images/Lolikov_Banra.png",
     "CaptureRequirements": [
       {
         "Description": "Take over the Soviet territories.",
@@ -5783,7 +6097,7 @@
         "IsDone": false
       },
       {
-        "Description": "Select \"Amazing Katerin\" to recruit Lorikov.",
+        "Description": "Select \"Amazing Katherine\" to recruit Lolikov.",
         "IsDone": false
       }
     ],
@@ -5827,7 +6141,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -5836,7 +6150,7 @@
         ]
       }
     ],
-    "Biography": "Loves lolis, and thus served katherine as a mad doctor. Modified his body to look young. He's really 65 years old. His lolicon principle is to look but not touch. He's an M. Wants to see the sights at the public pool but is weak to the sun. Likes being abused by lolis. Dislikes big breasts.",
+    "Biography": "Loves lolis, and thus served Katherine as a mad doctor. Modified his body to look young. He's really 65 years old. His lolicon principle is to look but not touch. He's an M. Wants to see the sights at the public pool but is weak to the sun. Likes being abused by lolis. Dislikes big breasts.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -5938,13 +6252,13 @@
       }
     ],
     "CGList": [
-      "Freeze — Requires: Final auto event when UHOS tries to take over Japan internally — Effect: Ryuuko banra recruited",
+      "Freeze — Requires: Final auto event when UHOS tries to take over Japan internally — Effect: Ryuuko Banra recruited",
       "Let's play together — Requires: Sortie Once",
       "Mr.Impetient — Requires: Previous event done",
       "A smooth criminal — Requires: Previous event done — Effect: HCG, Command point +30"
     ],
     "OtherNotes": "• The 1 slot makes it very hard to use her effectively. Add onto that, her skill isn't very useful.\n• Using Love on her would make a lot of sense - it helps with her CP, unlocks 3 slots and gets her a +170% all attack bonus in her first slot. She gets so much use out of it and it can make her a pretty good admiral... but it's ultimately a waste considering there are so many better candidates including 3 from UHOS (Katherine, Lolikov, Unagi)\n• But, she has an amazing slot bonus of +90% attack, growing to +150% attack at level 10... It just feels like such a waste to use her to suppress revels... Your options are either to:\n• Use her as her skill intends, letting her easily take down rebels. The best option for this is an AL1 BB class ship after you've done her events for the 180 CP, or a fighter ship\n• Equip her with the fighter sub (doesn't require her CP bonus and gives her a form of defence) to make use of her offensively (it can be decent if you're short on good characters.... but you're really better off using option 1 most of the time)",
-    "ImagePath": "images/Ryuuko_Banra_profilo.png",
+    "ImagePath": "images/Ryuuko_Banra.jpg",
     "CaptureRequirements": [
       {
         "Description": "Conquer Moscow.",
@@ -5967,9 +6281,9 @@
     "IsCompleted": false,
     "AllowManualCompletion": true,
     "Thumbnail": {
-      "CropOffsetX": -5,
-      "CropOffsetY": -10,
-      "CropSize": 120
+      "CropOffsetX": -10,
+      "CropOffsetY": 1,
+      "CropSize": 145
     },
     "AvailableRoutes": [],
     "StatisticsContent": [
@@ -6007,7 +6321,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "0"
           ],
           [
             "Starting Fleet",
@@ -6016,7 +6330,7 @@
         ]
       }
     ],
-    "Biography": "Was created and strengthened by lolikov. Acts as a spy. Thinks it will be easy to infiltrate japan based on her looks but she makes a lot of mistakes. Likes toys, games. Dislikes difficult books.",
+    "Biography": "Was created and strengthened by Lolikov. Acts as a spy. Thinks it will be easy to infiltrate japan based on her looks but she makes a lot of mistakes. Likes toys, games. Dislikes difficult books.",
     "Metadata": [
       {
         "Key": "area",
@@ -6073,6 +6387,22 @@
             "Text": "Female"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "リュウコ・バンラー"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "ryūko banrā"
+          }
+        ]
       }
     ]
   },
@@ -6089,7 +6419,7 @@
       "Bad end: Snow melts — Deploy Snow to North Africa; she melts and dies."
     ],
     "OtherNotes": "• What a frustrating admiral... At first glance, she seems so good. Her skill would be awesome when fighting UHOS, she has all 4 slots, and her CP is towards the high end... but exp is worthless on her, even at level 10, she has an HP penalty, and you only get her after defeating almost all of UHOS, making her skill useless for anything left on the map.\n• At least you get a decent ship from her.\n• Just leave her in the northern planets for use against rebels, warp gates, etc. (Maybe you can get some use out of her skill on Endings 1 and 2 in Chernob? Likely better to use other admirals for that though...)\n• All that being said, if you conquer UHOS before Gamerica or Aeris, she might still be a decent mid-game admiral if only because her high CP makes her decently customizable.",
-    "ImagePath": "images/Snow_profilo.png",
+    "ImagePath": "images/Snow.jpg",
     "CaptureRequirements": [
       {
         "Description": "Capture Snow during the Russian Plains invasion.",
@@ -6105,8 +6435,8 @@
     "AllowManualCompletion": true,
     "Thumbnail": {
       "CropOffsetX": -4,
-      "CropOffsetY": -4,
-      "CropSize": 120
+      "CropOffsetY": 7,
+      "CropSize": 140
     },
     "AvailableRoutes": [],
     "StatisticsContent": [
@@ -6144,7 +6474,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -6202,21 +6532,41 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "冬将軍 スノー"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "fuyu shōgun sunō"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Juzan Zhukov",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "For the homeland — Requires: Juzan Zhukov captured — Effect: Juzan Zhukov recruited",
       "Watching japan — Requires: Sortie once",
       "Remnants — Requires: Defeat UHOS — Effect: Command points +30",
-      "The former mentor — Requires: Recruit lolikov banra"
+      "The former mentor — Requires: Recruit Lolikov Banra"
     ],
     "OtherNotes": "• Between his great first slot bonus and awesome CP, he's a very flexible and competent admiral. His CP is tied with Lolikov and Koga, the only ones with higher CP are Retia, Itou Kakka and Hanny the Admiral.\n• His starting ship is also great, packing lots of damage on top of AA1, it's just a bit expensive, so limited in use if you are taking UHOS early in the game.",
-    "ImagePath": "images/Juzan_Zhukov_profilo.png",
+    "ImagePath": "images/Juzan_Zhukov.png",
     "CaptureRequirements": [
       {
         "Description": "Capture Zhukov during the Moscow invasion.",
@@ -6267,7 +6617,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -6371,15 +6721,20 @@
   {
     "Name": "Lidiya Rokossovsky",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "Public Peace Boost (治安改善)",
+        "Description": "Increases public peace in the region by 2 units each turn."
+      }
+    ],
     "CGList": [
-      "Lydia's sins — Requires: Lydia destroyed and captured — Effect: Lydia recruited",
+      "Lidiya's sins — Requires: Lidiya destroyed and captured — Effect: Lidiya recruited",
       "Borscht friends — Requires: Sortie once",
       "Like a manager — Requires: Previous event done",
       "Bathe together — Requires: Previous event done — Effect: HCG, Command points +30"
     ],
-    "OtherNotes": "",
-    "ImagePath": "images/Lidiya_Rokossovsky_profilo.png",
+    "OtherNotes": "• Recruiting Lidiya early in Siberia gives her time to level up her three cannon slots. She has no fixed ship and can field submarines in all four slots after her character clear.\n• Public Peace Boost also helps when Lidiya stays behind in a region while other admirals invade.",
+    "ImagePath": "images/Lidiya_Rokossovsky.png",
     "CaptureRequirements": [
       {
         "Description": "Capture her during the invasion of Siberia.",
@@ -6456,21 +6811,41 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "リディア・ロコソフスキー"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "ridia rokosofusukī"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Mallon Kondratenko",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
-      "About katherine — Requires: Mallon captured — Effect: Mallon recruited",
+      "About Katherine — Requires: Mallon captured — Effect: Mallon recruited",
       "Japanese culture — Requires: sortie once",
       "Watching the stars — Requires: Previous event done",
       "Way too drunk! — Requires: Previous event done — Effect: Command points +30"
     ],
     "OtherNotes": "• For one of the more prominent storyline characters in UHOS... this drunkard is disappointing. He has a 2% growth rate, it takes 4 events to get his +30CP, he has an all stats minus in his 4th slot that only gets to 0 at level 10 and he specializes in missiles.\n• That being said, he's not terrible - although 330CP isn't high, it's still fairly decent, and his last slot is evidently supposed to be used with a barrier ship so he can defend and launch a missile payload. Not my first choice though... Alps will outclass him in 90% of scenarios as a missile admiral, and is easier to recruit.\n• Even his starting ship is disappointing..., but it is a unique, so if you're collecting those UHOS design ships, he still gives you something.",
-    "ImagePath": "images/Mallon_Kondratenko_profilo.png",
+    "ImagePath": "images/Mallon_Kondratenko.png",
     "CaptureRequirements": [
       {
         "Description": "Capture Mallon during the Russian Plains invasion.",
@@ -6525,7 +6900,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -6629,25 +7004,29 @@
   {
     "Name": "Retia Adolf",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "A broken leader — Requires: Retia rescued",
       "Tanaka's date — Requires: Previous event done — Effect: Tanaka Raizou's 4th slot +40%",
-      "The great comeback — Requires: Doenitz's \"Anxious adolf event\" — Effect: Retia joins the fleet",
+      "The great comeback — Requires: Dönitz's \"Anxious Adolf event\" — Effect: Retia joins the fleet",
       "The conference — Requires: Previous event done",
       "A genius on the move — Requires: Previous event done",
-      "Doenitz!? — Requires: Previous event done, Doenitz's events cleared",
+      "Dönitz!? — Requires: Previous event done, Dönitz's events cleared",
       "A crush on Tougou — Requires: Previous event done",
       "A casual date — Requires: Previous event done",
       "A revenge date — Requires: Previous event done — Effect: HCG",
       "Shameless Advertising — Requires: Grecia's \"A partner for Retia? event\" — Effect: HCG",
-      "A bold invitation — Requires: Previous event done — Effect: HCG, Retia,Doenitz's command points +30"
+      "A bold invitation — Requires: Previous event done — Effect: HCG, Retia,Dönitz's command points +30"
     ],
-    "OtherNotes": "• She has the third highest Command Points after Hanny the Admiral and Itou-kakka (technically Shibagami and some others have higher, but they can't use it because of fixed ships). While Retia Adolf has no ability and lower ship slot stats than some admirals, her huge amount of command points allow for a great deal of versitality.\n• She may be outfitted to suit various situations—such as weather conditions and tough enemy formations. Her only real downside is having no inherent skills, as even her slot bonuses are very good for a high CP commander.\n• With her high CP and her all stat bonus, she is a great candidate for the Habatoto prize ship, if you go for it.\n• A great candidate for the Love Clear Bonus",
-    "ImagePath": "images/Retia_Adolf_blue.jpg",
+    "OtherNotes": "• She has the third highest Command Points after Hanny the Admiral and Itou-kakka (technically Shibagami and some others have higher, but they can't use it because of fixed ships). While Retia Adolf has no ability and lower ship slot stats than some admirals, her huge amount of command points allow for a great deal of versitality.\n• She may be outfitted to suit various situations—such as weather conditions and tough enemy formations. Her only real downside is having no inherent skills, as even her slot bonuses are very good for a high CP commander.\n• With her high CP and her all stat bonus, she is a great candidate for the Habatoto prize ship, if you go for it.\n• A great candidate for the Love Clear Bonus\n\nRecommended fleet formations:\n• x9 aircraft carrier, x9 aircraft carrier, Radar ship, x4 aircraft carrier\nThe most powerful carrier fleet in Daiteikoku, the radar ship giving it a decent radar range while the 3 carriers give it an enormous firepower. At 570 command points, she can exchange the x4 carrier for an x9 carrier... if you need 1632 fighter damage for some reason...",
+    "ImagePath": "images/Retia_Adolf.jpg",
     "CaptureRequirements": [
       {
-        "Description": "Do not save Dokutsu. Complete Doenitz’s first two events before Dokutsu falls.",
+        "Description": "Do not save Dokutsu. Complete Dönitz’s first two events before Dokutsu falls.",
         "IsNote": true
       },
       {
@@ -6655,11 +7034,11 @@
         "IsDone": false
       },
       {
-        "Description": "Complete Ermi Doenitz’s first two events.",
+        "Description": "Complete Ermi Dönitz’s first two events.",
         "IsDone": false
       },
       {
-        "Description": "Allow Doenitz to return to Berlin and rescue Retia.",
+        "Description": "Allow Dönitz to return to Berlin and rescue Retia.",
         "IsDone": false
       },
       {
@@ -6667,7 +7046,7 @@
         "IsDone": false
       },
       {
-        "Description": "Complete Doenitz’s subsequent event to unlock Retia’s recruitment event.",
+        "Description": "Complete Dönitz’s subsequent event to unlock Retia’s recruitment event.",
         "IsDone": false
       },
       {
@@ -6725,7 +7104,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -6734,7 +7113,7 @@
         ]
       }
     ],
-    "Biography": "The third reich of Dokutsu's Fuhrer and idol having recovered from the loss of her country, she has joined the Japanese military and is helping them to try create a perfect world. Her commemorative coins have set world records. Likes putting honey in hot drinks. Dislikes embarrassing costumes Recommended fleet formations: x9 aircraft carrier x9 aircraft carrier Radar ship x4 aircraft carrier The most powerful carrier fleet in Daiteikoku, the radar ship giving it a decent radar range while the 3 carriers give it an enormous firepower. At 570 command points, she can exchange the x4 carrier for an x9 carrier... if you need 1632 fighter damage for some reason...",
+    "Biography": "The third reich of Dokutsu's Fuhrer and idol having recovered from the loss of her country, she has joined the Japanese military and is helping them to try create a perfect world. Her commemorative coins have set world records. Likes putting honey in hot drinks. Dislikes embarrassing costumes",
     "Metadata": [
       {
         "Key": "area",
@@ -6783,6 +7162,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "レーティア・アドルフ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "rētia adorufu"
+          }
+        ]
       }
     ]
   },
@@ -6800,8 +7195,8 @@
       "Time to act — Requires: Retia's \"The conference\"",
       "A partner for Retia? — Requires: Retia's \"A revenge date event\" — Effect: HCG"
     ],
-    "OtherNotes": "• It's Goebbels with a wig, but she doesn't have any events, which is a shame...\n• Her skill is great, (the same as Tougou at the start) and stacks with his. Her CP cap is also decent, and her slot bonus is great.\n• But... having only 1 slot is a major pain, because it makes her really fragile. Try:\n• A battleship, especially barrier ships or the first super battleship, Yamato (at exactly 360 command points)\n• A submarine, which will allow her to stay safe from attacks.\n• A fish ship that is cheap to repair (Boss or Aoxotl are both decent picks, because of their high damage and Aoxotl's AM1)\n• She's one of the best candidates for the Love clear game bonus (assuming you're not going for Endings 1/2): With 4 unlocked slots, a CP cap of 450, +70% all stats in her first slot at level 10 and her skill (which does +87% when combined with her first slot for her first slot damage), she is immediately powerful and pretty decent even in late game.\n• She will fall off in late game though, so it's better to save it for someone else if you're planning to do the hidden bosses. In the end, Hapsburg Lady doesn't have anything that Tougou can't do better. Still, she's one of the best candidates since you can get her at start of game and she's immediately powerful, while by mid-game, the value of Love's bonus drops off, since you get good admirals anyway.\n• Even in late game, her skill is still valuable (+10% is more damage on late game firepower) and she'll have the CP to equip 3 fighter submarines, which, with her first slot bonus, makes her a force to contend with",
-    "ImagePath": "images/Grecia_Goebbels_profilo.png",
+    "OtherNotes": "• It's Göbbels with a wig, but she doesn't have any events, which is a shame...\n• Her skill is great, (the same as Tougou at the start) and stacks with his. Her CP cap is also decent, and her slot bonus is great.\n• But... having only 1 slot is a major pain, because it makes her really fragile. Try:\n• A battleship, especially barrier ships or the first super battleship, Yamato (at exactly 360 command points)\n• A submarine, which will allow her to stay safe from attacks.\n• A fish ship that is cheap to repair (Boss or Aoxotl are both decent picks, because of their high damage and Aoxotl's AM1)\n• She's one of the best candidates for the Love clear game bonus (assuming you're not going for Endings 1/2): With 4 unlocked slots, a CP cap of 450, +70% all stats in her first slot at level 10 and her skill (which does +87% when combined with her first slot for her first slot damage), she is immediately powerful and pretty decent even in late game.\n• She will fall off in late game though, so it's better to save it for someone else if you're planning to do the hidden bosses. In the end, Hapsburg Lady doesn't have anything that Tougou can't do better. Still, she's one of the best candidates since you can get her at start of game and she's immediately powerful, while by mid-game, the value of Love's bonus drops off, since you get good admirals anyway.\n• Even in late game, her skill is still valuable (+10% is more damage on late game firepower) and she'll have the CP to equip 3 fighter submarines, which, with her first slot bonus, makes her a force to contend with",
+    "ImagePath": "images/Grecia_Göbbels.png",
     "CaptureRequirements": [
       {
         "Description": "Obtain Ending 8 (Ultimate Idol).",
@@ -6942,14 +7337,18 @@
   {
     "Name": "El Rommel",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "A fox on the Prowl — Requires: Rommel liberated — Effect: Rommel recruited",
       "Dog likes Cats — Requires: Previous event done — Effect: Command points +30",
       "Reunion with Adolf — Requires: Retia in fleet? — Effect: BB-E Rommel research option"
     ],
     "OtherNotes": "• Rommel is specialized for radar. He has two strong radar bonuses and two all stat bonuses making him very flexible that make him very flexible with his 420CP cap.\n• He also comes with a unique option to unlock a special Rommel battleship to research and build (180HP, 480 radar, 360 laser, 135CP) Despite the low laser power compared to other late game ships... this ship is better considered a type of pocket battleship with its 135CP cost, and additionally has a really strong radar value, fitting very neatly with El Rommel's strong points. As such, it's comparable to 6th gen ships, for its flexibility and speed, while still bringing good laser power to the table.\n• Consider using 2 of his special ships along with another BB class ship to give him high laser high speed. Or, another way to use him is simply to make him into a carrier admiral, considering his CP and bonuses all work well for that too. He's even stand out as a submarine admiral, so he's very easy to use as you need.",
-    "ImagePath": "images/El_Rommel_wiki.jpg",
+    "ImagePath": "images/El_Rommel.jpg",
     "CaptureRequirements": [
       {
         "Description": "Unavailable on Ultimate Idol.",
@@ -7018,7 +7417,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -7136,7 +7535,7 @@
       "Manstein in Japan — Requires: Previous event done — Effect: Command points +30"
     ],
     "OtherNotes": "• He has a great CP cap, and one of the better fixed ships paired with a great first slot bonus, so he's very much worth using. The fixed ship is decent even into the late game, similar to (but not quite as much as) Sarah\n• He also comes with a unique skill that complements his 2nd slot bonus, but is rather hard to use effectively One use case is in sandstorms, since the pairing of his skill+the sandstorm condition causes enemy cannon damage to be nullified completely.\n• Alternatively, just think of him as an all-round defence, since you can give him HP and various shield ships for other types of damage, and still have cannon damage reduction\n• Otherwise, just use him for his laser damage and try to buff his radar somewhat.",
-    "ImagePath": "images/Eisen_Manstein_wiki.jpg",
+    "ImagePath": "images/Eisen_Manstein.jpg",
     "CaptureRequirements": [
       {
         "Description": "After the Soviet counterattack against Dokutsu begins, wait for the start-of-turn event.",
@@ -7167,9 +7566,9 @@
     "IsCompleted": false,
     "AllowManualCompletion": true,
     "Thumbnail": {
-      "CropOffsetX": 3,
-      "CropOffsetY": -20,
-      "CropSize": 128
+      "CropOffsetX": 13,
+      "CropOffsetY": -19,
+      "CropSize": 135
     },
     "AvailableRoutes": [
       "Japanization Route",
@@ -7213,7 +7612,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -7222,7 +7621,7 @@
         ]
       }
     ],
-    "Biography": "An old school Dokutsu soldier known as the gray steel bear. After being defeated by the UHOS he was brainwashed to side with them but recovered after reuniting with adolf. Considering applying for secretary of akiba tech. Likes Touring castles. Dislikes lazy people.",
+    "Biography": "An old school Dokutsu soldier known as the gray steel bear. After being defeated by the UHOS he was brainwashed to side with them but recovered after reuniting with Adolf. Considering applying for secretary of akiba tech. Likes Touring castles. Dislikes lazy people.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -7279,31 +7678,51 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "アイゼン・マンシュタイン"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "aizen manshutain"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Ermi Dönitz",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
-      "Auto event: doenitz joins — Requires: Triple alliance — Effect: Doenitz joins the fleet",
-      "Are you lonely? — Requires: Doenitz in the fleet",
+      "Auto event: Dönitz joins — Requires: Triple alliance — Effect: Dönitz joins the fleet",
+      "Are you lonely? — Requires: Dönitz in the fleet",
       "Lunchbreak — Requires: Previous event done",
-      "Auto event: doenitz rescues Retia — Requires: Previous event done — Effect: Retia rescued",
+      "Auto event: Dönitz rescues Retia — Requires: Previous event done — Effect: Retia rescued",
       "A second home — Requires: Previous Auto event done",
-      "Anxious Adolf — Requires: Retia's \"tanaka's date event\"",
+      "Anxious Adolf — Requires: Retia's \"Tanaka's date event\"",
       "Returning the favor — Requires: Retia's \"The great comeback event\" — Effect: HCG, 1st slot +30%"
     ],
     "OtherNotes": "• After an event the bonus will be upgraded to \"All stats +60%.\" This gives her a significant boost, if not enough to make her as good as other commanders with at least 300 Command Points and better bonus/abilities\n• Her removable U-boats are weaker than even the initial Japanese submarines, but also obtained earlier. Consider replacing them when the first Japanese subs are researched and you can spare the resources for replacements. Consider equipping them to Tanaka Raizou until you get better subs\n• Her locked ship is unique (in all routes except Ultimate Idol, see VTVN) in that it is a submarine ship with laser (only certain fish units have this) and missile attacks (only some Dokutsu ships have this) Because of her laser and missile payloads, the lantern fish is a good choice on her, particularly in early game, for its radar boost\n• Although her mid game is weak, with 390CP after clearing Adolf, she can equip 2 type 400 carrier submarines. Along with her improved first slot ship and a jellyfish, she has a pretty good late game with 600 aircraft, 150 lasers, 240 missiles which give her 3 pre-cannon attacks per battle phase",
-    "ImagePath": "images/Ermi_Doenitz_blue.jpg",
+    "ImagePath": "images/Ermi_Dönitz.jpg",
     "CaptureRequirements": [
       {
         "Description": "Sign the triple alliance with Italin and Dokutsu.",
         "IsDone": false
       },
       {
-        "Description": "Wait two turns for Doenitz to join.",
+        "Description": "Wait two turns for Dönitz to join.",
         "IsDone": false
       }
     ],
@@ -7447,7 +7866,11 @@
   {
     "Name": "VTVN",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "Retia's Teacher — Requires: VTVN captured in Gamerica, Ultimate idol route — Effect: VTVN recruited",
       "The Street Artist — Requires: Previous event done",
@@ -7455,7 +7878,7 @@
       "Good Old Times — Requires: Previous event done — Effect: Command Point +30"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/VTVN_profilo.png",
+    "ImagePath": "images/VTVN.png",
     "CaptureRequirements": [
       {
         "Description": "Available in the Ultimate Idol route.",
@@ -7512,7 +7935,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -7616,7 +8039,11 @@
   {
     "Name": "Trieste Stettin",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "The Iron Lady — Requires: Eisen Manstein death event occured, Ultimate idol route — Effect: Trieste Stettin recruited",
       "Can We Emigrate? — Requires: Previous Event Done, Sortie once — Effect: Skill becomes \"Rvng\"",
@@ -7624,7 +8051,7 @@
       "Melting Iron Hearts — Requires: Previous Event Done, Sortie 2 times — Effect: HCG, Command +30"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Trieste_Stettin_profilo.png",
+    "ImagePath": "images/Trieste_Stettin.png",
     "CaptureRequirements": [
       {
         "Description": "Available in the Ultimate Idol route. Seeing Manstein's UHOS events before rescuing Dokutsu might also be required (unconfirmed). Finishing the route too quickly can prevent her from appearing.",
@@ -7711,16 +8138,36 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "トリエステ・シュテティン"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "toriesute shutetin"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Nontsich Himmler",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Nontsich_Himmler_profilo.png",
+    "ImagePath": "images/Nontsich_Himmler.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -7810,7 +8257,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Nontsuihi Himurā"
+            "Text": "nontsihi himurā"
           }
         ]
       }
@@ -7836,7 +8283,7 @@
       "3 Little Piggies — Requires: Previous event + fight once (+ wait 1-2 turns?) — Effect: Major Otto, Straw, Clay and Brick joins (Itarin generic admirals + Dokutsu generic admiral)"
     ],
     "OtherNotes": "• Muccilini has identical CP, slot bonuses and growth to Nagumo. The only thing that's different is that she has Peace instead of EDU.\n• Considering she comes near the end of an Aeris conquest, Peace is actually pretty decent if you got her early on. Use her for her skill, and keep her out of the front lines. In a pinch, she can do defensive or disaster battles.\n• It's a shame she comes with no Italin ship...",
-    "ImagePath": "images/Muccilini_Venice_blue.jpg",
+    "ImagePath": "images/Muccilini_Venice.jpg",
     "CaptureRequirements": [
       {
         "Description": "Conquer Italy.",
@@ -7897,7 +8344,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -7963,6 +8410,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ムッチリーニ・ベニス"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "mutchirīni benisu"
+          }
+        ]
       }
     ]
   },
@@ -7983,7 +8446,7 @@
       "I Lied to You — Requires: Previous Event Done — Effect: HCG, Command + 30"
     ],
     "OtherNotes": "• Yuri comes with all 4 slots filled, giving you a bunch of unique ships. Additionally, her Italin ships have slightly higher Radar than other ships of the same generation, though they are unfortunately 2nd generation which makes them not so useful at this point.\n• She is somewhat similar to Quattro, with a high radar+vanguard+all stats combo, but has much more CP, but an admittedly weaker fixed ship",
-    "ImagePath": "images/Yuri_Julius_blue.jpg",
+    "ImagePath": "images/Yuri_Julius.jpg",
     "CaptureRequirements": [
       {
         "Description": "Wait for Great Rome to be taken over by the Empire of Aeris.",
@@ -8044,7 +8507,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -8053,7 +8516,7 @@
         ]
       }
     ],
-    "Biography": "An Italin admiral that is a descendant of the holy roman empire that preceded it. Had a headache due to muccillini's ridiculous regime. Relieved now that she has joined japan. Wants to contact her relatives. Out of touch with romance. Likes Appreciating paintings. Dislikes taking naps.",
+    "Biography": "An Italin admiral that is a descendant of the holy roman empire that preceded it. Had a headache due to Muccilini's ridiculous regime. Relieved now that she has joined japan. Wants to contact her relatives. Out of touch with romance. Likes Appreciating paintings. Dislikes taking naps.",
     "Metadata": [
       {
         "Key": "area",
@@ -8140,10 +8603,15 @@
   {
     "Name": "Pietro",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
+    "Biography": "Pietro was Supreme Commander of the Republic Empire of Itarin before Muccilini Venice rose to power. He blames her policies for the country's decline and considers the alliance with Dokutsu a major mistake.\n\nHe may be Porco or Iberico, but his race is unconfirmed.",
     "OtherNotes": "",
-    "ImagePath": "images/Pietro_profilo.png",
+    "ImagePath": "images/Pietro.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -8203,16 +8671,36 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ぴえとろ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "pietoro"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Louis LXXX",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Louis.jpg",
+    "ImagePath": "images/Louis_LXXX.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -8273,24 +8761,45 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ルイ80世"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "rui hachijū-sei"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Louis LXXXI",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
+    "Biography": "Louis LXXXI closely resembles his older brother, Louis LXXX, but puts his own safety, status, and wealth first. He hides during the Dokutsu occupation. After Paris is liberated, he tells Charlotte that he was negotiating with Aeris and offers to take the throne. She accepts.\n\nAs king, he oversees reconstruction and rearmament, holds banquets, and delivers long speeches. When Sarah Britain asks for military support, he proposes a three-year delay. He secretly considers surrender to Japan, then sides with Aeris and flees the palace when Japan occupies O'france.\n\nIn one of Charlotte's events, he offers to take her place in the Japanese navy, then backs out when he learns how little she is paid.",
     "OtherNotes": "",
-    "ImagePath": "images/Louis.jpg",
+    "ImagePath": "images/Louis_LXXXI.jpg",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
     "AllowManualCompletion": true,
     "Thumbnail": {
-      "CropOffsetX": -37,
-      "CropOffsetY": 34,
-      "CropSize": 120
+      "CropOffsetX": 4,
+      "CropOffsetY": 23,
+      "CropSize": 142
     },
     "AvailableRoutes": [],
     "StartsCompleted": true,
@@ -8342,6 +8851,22 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ルイ81世"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "rui hachijū-issei"
+          }
+        ]
       }
     ]
   },
@@ -8362,8 +8887,8 @@
       "Her First Date — Requires: Previous Event Done — Effect: HCG, Command +30",
       "Her First Time — Requires: Previous Event Done, Paris conquered — Effect: HCG, Command +30"
     ],
-    "OtherNotes": "• After her 2nd event, put her in battle and she gains 30 Command Points and the Birume Skill (Birume, the name of her skill, is Birume Miya, the buxom cat woman who appears in Madarascal)\n• Doing her 4th and 5th events also raise her Command Points by 30 each, bringing her to a still sub-par 240.\n• A strong candidate for the \"Love\" clear bonus, as you can bring her up to 330CP, and maximise her skill's potential, and also unlock her 4th slot. The All Damage is actually a perfect slot bonus for her, since it won't affect her HP, as an All Stat bonus would have. Like Mel, Charlotte with Love will gain positive slots at level 7 instead of 9, and cap out at +30% all damage, which is very strong, particularly since she can then multiply it by 2.\n• Birume can be a very good skill, essentially functioning like Katherine's 'Friends', another Love clear bonus candidate who cannot be recruited on Ultimate Idol route. You can take greater advantage of the +100% damage by having 330CP, making her a potentially great admiral.\n• Note Charlotte, like Katherine, is only useful if you focus on levelling her. Make sure to deploy her as much as possible with an admiral with EDU (as you can't get both Charlotte and Goepe, this means Nagumo or cleared Isabelle)\n• As she is only available in Ultimate Idol, her shining moment of glory is against the space monster Zalamander, using 4 subs. She can do double damage, dealing over 4000 damage in one hit. Otherwise, or without Love, you might want to consider farming some Cliones from Laguri to arm her with low HP fighter damage for low CP cost.",
-    "ImagePath": "images/Charlotte_Partheney_profilo.png",
+    "OtherNotes": "• After her 2nd event, put her in battle and she gains 30 Command Points and the Birume Skill (Birume, the name of her skill, is Birume Miya, the buxom cat woman who appears in Madarascal)\n• Doing her 4th and 5th events also raise her Command Points by 30 each, bringing her to a still sub-par 240.\n• A strong candidate for the \"Love\" clear bonus, as you can bring her up to 330CP, and maximise her skill's potential, and also unlock her 4th slot. The All Damage is actually a perfect slot bonus for her, since it won't affect her HP, as an All Stat bonus would have. Like Mell To Laden, Charlotte with Love will gain positive slots at level 7 instead of 9, and cap out at +30% all damage, which is very strong, particularly since she can then multiply it by 2.\n• Birume can be a very good skill, essentially functioning like Katherine's 'Friends', another Love clear bonus candidate who cannot be recruited on Ultimate Idol route. You can take greater advantage of the +100% damage by having 330CP, making her a potentially great admiral.\n• Note Charlotte, like Katherine, is only useful if you focus on levelling her. Make sure to deploy her as much as possible with an admiral with EDU (as you can't get both Charlotte and Goepe, this means Nagumo or cleared Isabella)\n• As she is only available in Ultimate Idol, her shining moment of glory is against the space monster Zalamander, using 4 subs. She can do double damage, dealing over 4000 damage in one hit. Otherwise, or without Love, you might want to consider farming some Cliones from Laguri to arm her with low HP fighter damage for low CP cost.",
+    "ImagePath": "images/Charlotte_Partheney.jpg",
     "CaptureRequirements": [
       {
         "Description": "Requires Japanification and saving Dokutsu, meeting the conditions for Ultimate Idol. Madarascal must be conquered before the map updates for Ultimate Idol.",
@@ -8398,9 +8923,9 @@
     "IsCompleted": false,
     "AllowManualCompletion": true,
     "Thumbnail": {
-      "CropOffsetX": 3,
-      "CropOffsetY": 26,
-      "CropSize": 107
+      "CropOffsetX": 7,
+      "CropOffsetY": -12,
+      "CropSize": 135
     },
     "AvailableRoutes": [
       "Japanization Route",
@@ -8439,7 +8964,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -8543,16 +9068,20 @@
   {
     "Name": "Vichy",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
+    "Biography": "Vichy is O'france's Minister of Defense. He serves Louis LXXX, then accompanies Charlotte Partheney to Madarascal after the Dokutsu occupation. Formal and strict, he reminds Charlotte of her duties and urges her to take the throne after Paris is liberated. When Louis LXXXI becomes king, Vichy returns to royal service.\n\nIn an alternate storyline, military setbacks and desertions lead him to rebel against Charlotte. He plans to hand her over to Japan to secure peace and save his men. He looks down on Madarascal's inhabitants. When Birume refuses to cooperate, Vichy reaches for his gun and she shoots him.\n\nIn another event, his ship is destroyed shortly after Birume's. He apologizes to Charlotte for failing to protect her.",
     "OtherNotes": "",
-    "ImagePath": "images/Vichy.png",
+    "ImagePath": "images/Vichy.jpg",
     "Thumbnail": {
-      "CropOffsetX": 0,
-      "CropOffsetY": 8,
-      "CropSize": 200
+      "CropOffsetX": 3,
+      "CropOffsetY": -16,
+      "CropSize": 125
     },
-    "ImageBackground": "blueGrid",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -8607,16 +9136,36 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ブィシー"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "buishī"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Sarah Britain",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "• Her main ship cannot be removed even with Love, but it is already one of the best ships you can get, so this isn't really a disadvantage. AL2 is often useful, while the ship itself beats the 6th generation Sakigake, and only falls short of the Goku by 60 damage.\n• That being said, her lack of decent bonuses on her other slots and the 210CP of her fixed ship hurt her a bit... Consider taking advantage of her fixed ship's low repair cost and barriers to use her as a tank deployed with submarine admirals. Another laser ship and barrier/radar is usually the way to go. Alternatively, she can equip a couple carriers.\n• If you recruited her with the Warp Gate method, it only takes 1 event to get her +30CP, which is a nice perk",
-    "ImagePath": "images/Sarah_Britain_profilo.png",
+    "ImagePath": "images/Sarah_Britain.png",
     "CaptureRequirements": [
       {
         "Description": "Two alternative recruitment methods. In the Suez method, \"Quiet Rejection\" may also be triggered before occupying the remaining territories. In the warp-gate method, attacking Madagascar and then Suez instead leads to the Suez method; Aeris repeatedly attacks two random territories until it falls.",
@@ -8679,7 +9228,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -8800,7 +9349,7 @@
       }
     ],
     "OtherNotes": "• Her fixed ship makes her a rather niche admiral. It gives her high HP, decent radar and anti-fighter potential, making her a tank decent against no-CORE Gamerica in particular. One effective way to use her is to give her a PROV ship in addition to more barrier or other defensive ships (this is quite effective as a duo with Eliza who can do good damage).\n• Mary's great perk is coming with all her slots filled with Aeris ships! The CV Glorious is the only fighter ship you can get from Aeris to my knowledge The CL-DEF Edgar is the 3rd generation version of one of the CL-DEF Dark, which you get from Pluepet. Along with the CW Hurricane, these are the only non-BB class AL1 ships available.",
-    "ImagePath": "images/Mary_Britain_profilo.png",
+    "ImagePath": "images/Mary_Britain.png",
     "CaptureRequirements": [
       {
         "Description": "Conquer Arabia.",
@@ -8872,7 +9421,7 @@
         ]
       }
     ],
-    "Biography": "Sara's bright and spirited younger sister. Has the opposite personality of her sister. Promised to take naps while in the Japanese forces, but being full of curiosity she has no time to sleep. The thing she is most interested in now is Tougou. Likes: tennis, baking. Dislikes: cruel nobles.",
+    "Biography": "Sarah's bright and spirited younger sister. Has the opposite personality of her sister. Promised to take naps while in the Japanese forces, but being full of curiosity she has no time to sleep. The thing she is most interested in now is Tougou. Likes: tennis, baking. Dislikes: cruel nobles.",
     "Metadata": [
       {
         "Key": "area",
@@ -8959,10 +9508,14 @@
   {
     "Name": "Eliza Britain",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "• Unlike Koga, who she resembles greatly Eliza has a carrier slot bonus, which is very nice. The lack of a skill, slightly lower CP and HP negative make her no better though. Eliza is outclassed by the UHOS or Gamerican aces, but she's still a very strong admiral and one of Aeris's best.\n• And she comes with a... comms boat, never mind....",
-    "ImagePath": "images/Eliza_Britain_profilo.png",
+    "ImagePath": "images/Eliza_Britain.png",
     "CaptureRequirements": [
       {
         "Description": "Two alternative recruitment methods. Capturing Eliza at Suez does not recruit her immediately: London must first be conquered. In the warp-gate method, attacking Madagascar and then Suez instead leads to the Suez method; Aeris repeatedly attacks two random territories until it falls.",
@@ -9025,7 +9578,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -9128,12 +9681,12 @@
       }
     ],
     "CGList": [
-      "Auto event — Requires: Sarah Britten recuited — Effect: John Lawrence joins",
+      "Auto event — Requires: Sarah Britain recruited — Effect: John Lawrence joins",
       "Why so serious? — Requires: Previous event done",
       "A rotten gift. — Requires: Previous event done — Effect: Command points +30"
     ],
     "OtherNotes": "• It only takes 2 events to get his +30CP\n• Like the other Aeris admirals, he comes with a fixed ship, which is a double edged sword... on the one hand, its cost effective and useful to have sonar, on the other, it makes him less customizable.\n• His skill sounds complicated, but it's really quite simple to use. Send him into battles and he'll do more damage. In certain cases, his skill can really make a difference, so he's actually a good option for your main invasion team, particularly when facing UHOS.\n• Consider arming him with a laser battleship (a pink hippo or guppy works well in mid-game as well) and a radar or barrier ship. A low CP cost ship can take up his final slot.",
-    "ImagePath": "images/John_Lawrence_profilo.png",
+    "ImagePath": "images/John_Lawrence.png",
     "CaptureRequirements": [
       {
         "Description": "Recruit Sarah Britain.",
@@ -9198,7 +9751,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -9256,6 +9809,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ジョン・ロレンス"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "jon rorensu"
+          }
+        ]
       }
     ]
   },
@@ -9273,10 +9842,10 @@
       "目指す理想の為に — Requires: Previous event done — Effect: Admiral Nelson joins",
       "A game of chess — Requires: Admiral Nelson in the fleet",
       "The Handsome Snob — Requires: Previous Event Done",
-      "The Complaint — Requires: Mary Britten in the fleet — Effect: Command points +30"
+      "The Complaint — Requires: Mary Britain in the fleet — Effect: Command points +30"
     ],
     "OtherNotes": "• A very solid admiral with his CP, skill and slot bonuses. He's pretty flexible because he has all attack bonuses and the radar bonus lends itself well to barrier or sonar ships.\n• The only thing that's disappointing is that as an enemy, Victory is iconic for using barrier ships... and yet he's the only one of the main Aeris admirals whose fixed ship doesn't have a defensive skill...",
-    "ImagePath": "images/Victory_Nelson_profilo.png",
+    "ImagePath": "images/Victory_Nelson.png",
     "CaptureRequirements": [
       {
         "Description": "Requires accepting the Japanification Plan.",
@@ -9345,7 +9914,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -9441,10 +10010,14 @@
   {
     "Name": "Claude Montgomery",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "• Because you must capture Eliza in Suez, Montgomery cannot be recruited on the true routes (Endings 1 or 2). You should probably be focusing on Gamerica or UHOS for those endings anyway, so he would be somewhat redundant anyway.\n• AM1 is... disappointing... at least it has laser damage and his second slot has an attack bonus...\n• Montgomery doesn't really have enough left over CP to be a late game admiral, so just keep him for defence, or use him as a decoy ship paired with Eliza.",
-    "ImagePath": "images/Claude_Montgomery_profilo.png",
+    "ImagePath": "images/Claude_Montgomery.png",
     "CaptureRequirements": [
       {
         "Description": "Suez method only.",
@@ -9512,7 +10085,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -9616,10 +10189,14 @@
   {
     "Name": "South-Africa Governor",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/South-Africa_Governor_profilo.png",
+    "ImagePath": "images/South_Africa_Governor.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -9718,10 +10295,14 @@
   {
     "Name": "Palpuna Coloured",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Palpuna_Coloured_wiki.jpg",
+    "ImagePath": "images/Palpuna_Coloured.jpg",
     "CaptureRequirements": [
       {
         "Description": "Capture Eliza at Suez.",
@@ -9868,10 +10449,14 @@
   {
     "Name": "Elder Ninikato",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Elder_Ninikato_profilo.png",
+    "ImagePath": "images/Elder_Ninikato.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -9970,10 +10555,14 @@
   {
     "Name": "Toluca",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Toluca_profilo.png",
+    "ImagePath": "images/Toluca.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -10072,7 +10661,11 @@
   {
     "Name": "Clione Al Iman",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "引き取られていらいら — Requires: Fleet destroyed, Pay 10,000 Resources — Effect: Clione Captured",
       "Back to business — Requires: Previous Event Done",
@@ -10082,7 +10675,7 @@
       "I'm free of debt! — Requires: Three turns after previous event — Effect: 15,000"
     ],
     "OtherNotes": "• Clearing her events get you 15,000 res, a small return on paying her debt. It takes 5 events to do it though and the events can't be done immediately after one another... (with 3 H scenes, she's also one of the girls with the most content)\n• Clione is pretty good. She comes with high CP and no fixed ship. Don't worry too much about the negative slots 3 and 4, just use those for skills like anti-sandstorm or anti-cold, or sonar or barriers, etc. Still, it's hard not to compare Clione to Rasshara who you can get even earlier. Rasshara fulfils much the same niche (high CP) and doesn't have the negative slots, so is more customizable. Still, Clione is strong, and can use aircraft carriers in late game.",
-    "ImagePath": "images/Clione_Al_Iman_profilo.png",
+    "ImagePath": "images/Clione_Al_Iman.png",
     "CaptureRequirements": [
       {
         "Description": "Have more than 10,000 resources when conquering Arabia to receive the debt-payment prompt.",
@@ -10145,7 +10738,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -10203,6 +10796,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "クリオネ・アルイメン"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "kurione aruimen"
+          }
+        ]
       }
     ]
   },
@@ -10224,7 +10833,7 @@
       "Saffron's 6th event — Requires: Build a Boob Shrine — Unlocks: second HCG and CG update; grants a skill with no gameplay effect."
     ],
     "OtherNotes": "• It takes 5 events to get her +30CP, so this isn't too worth it...\n• An all-rounder, Saffron isn't really a stand out late game admiral, but she is pretty decent and highly customisable. She's good from the time you get her, which makes her a welcome recruit if you get her early, and she is a fast hitter with her radar/fighter/laser set up, worth leveling with 4% growth, and her 360CP also allows for a good submarine build. She's one of the better Aeris admirals.",
-    "ImagePath": "images/Saffron_Veda_profilo.png",
+    "ImagePath": "images/Saffron_Veda.png",
     "CaptureRequirements": [
       {
         "Description": "Capture Indocurry to enable Saffron’s recruitment.",
@@ -10275,7 +10884,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -10388,7 +10997,7 @@
       },
       "An abandoned puppy — Requires: Clione's \"It's hopeless\" event — Effect: Agni recruited",
       "Puppy's revenge — Requires: Agni leaves",
-      "Goldfinger — Requires: Saffron Vedas \"Eternal Happiness\" event",
+      "Goldfinger — Requires: Saffron Veda's \"Eternal Happiness\" event",
       "Getting groped — Requires: Command +30",
       "Like a man — Requires: Agni Pushan's Skill becomes \"Ass\""
     ],
@@ -10460,7 +11069,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -10572,8 +11181,8 @@
       "Freedom fighter — Requires: Aeris Empire defeated — Effect: HCG command point +30",
       "Auto-event: Plushie — Requires: Rasshara joined — Effect: Get the ship CW-Chandler (240HP; 30radar; 240laser; 165CP)"
     ],
-    "OtherNotes": "",
-    "ImagePath": "images/Rasshara_wiki.jpg",
+    "OtherNotes": "• Restore public peace in Tiger of Malay to receive the unique CW-Chandler through the Plushie event.\n• Rasshara leaves if public peace in Tiger of Malay drops below three bars twice. Each drop triggers an event.\n• Rasshara joins early with four fleet slots, good growth and up to 390 CP. On offense, her cannon bonus suits submarines, and she can also field a shield with missile or thunder ships. On defense, her skill makes her a natural fit for suppressing rebels.\n• At 390 CP she can equip the Anemone, using her entire allowance. She can also command a fighter fleet, though dedicated fighter admirals such as Eliza and Retia are stronger in that role.",
+    "ImagePath": "images/Rasshara.jpg",
     "CaptureRequirements": [
       {
         "Description": "Requires accepting the Japanification Plan. Conquer Tiger of Malay within three turns of taking an adjacent planet.",
@@ -10638,7 +11247,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -10749,15 +11358,15 @@
       }
     ],
     "CGList": [
-      "The rain maker — Requires: Femu beko captured — Effect: Femu beko recruited",
+      "The rain maker — Requires: Femu Beko captured — Effect: Femu Beko recruited",
       "雨が降る理由 — Requires: Sortie once",
       "Weather experiments — Requires: Previous event done",
       "Don't catch a cold — Requires: Previous event done — Effect: HCG",
       "The wet goddess — Requires: Previous event done",
       "Frogs! — Requires: Previous event done — Effect: Command points +30"
     ],
-    "OtherNotes": "• Femu is a really special admiral. Her -50% damage has so many interesting ways to be used, but it can be a liability just as easily as a bonus if you try to deploy her willy nilly.\n• She's great used against UHOS because of the Freezing weather effect. Just calculate the amount needed to take out the enemy CR ship, and the remaining enemies won't be able to do any damage.\n• Similarly, though more situationally, in sandstorms against cannons or aircrafts.\n• In Lucidity, since she counters that weather effect\n• Man Hell is another great effect to use her with, since she and other female admirals are unaffected and any male enemies' attack are nullified This is one of the tactics you can use against Yokozuna or Eazauna\n• Even without weather effects, Femu pairs well with sub or even just DD-Thndr teams.\n• Consider using her and a cannon heavy team against Gamerican aircraft formations since a single AA1 can negate pretty much anything they throw at you\n• If you can't be bothered to find those niche situations where she excels though, Femu can also be pretty decent in defensive battles. Just equip her and her team with maintenance ships and cannons and they should be able to heal whatever damage they take\n• It takes a lot more effort, but Femu is also great if you can calculate her HP so she dies right before a submarine admiral can launch an attack. If you can time it properly, she'll tank beautifully and your admirals can then attack at full power to finish a high HP enemy off.\n• She has an immediate use this way after recruitment against Indo Curry. Indo Curry is a pretty difficult planet for no bonus games because unless you got Hurricane or rushed Plupet, you probably won't have any AL1 ship. This usually makes Hyderabad a candidate for Maki, but you can save Tougou for later if you use Femu. Femu with a single submarine admiral (Doenitz or Tanaka) can take out Hyderabad as long as she has just enough health (should be between 540-600ish to tank the aircraft hit + 4 laser hits over 2 rounds). Between Shibagami for the curry bonus and 5 other admirals, you should be able to take all 4 fields. (Of course, instead of going to all this trouble with Femu or Maki, you could just drop the Aeris Ship bonus, since the Tata A is terrible... Make sure to get the curry bonus though, one of the best in the game.)",
-    "ImagePath": "images/Femu_Beko_profilo.png",
+    "OtherNotes": "• Femu is a really special admiral. Her -50% damage has so many interesting ways to be used, but it can be a liability just as easily as a bonus if you try to deploy her willy nilly.\n• She's great used against UHOS because of the Freezing weather effect. Just calculate the amount needed to take out the enemy CR ship, and the remaining enemies won't be able to do any damage.\n• Similarly, though more situationally, in sandstorms against cannons or aircrafts.\n• In Lucidity, since she counters that weather effect\n• Man Hell is another great effect to use her with, since she and other female admirals are unaffected and any male enemies' attack are nullified This is one of the tactics you can use against Yokozuna or Eazauna\n• Even without weather effects, Femu pairs well with sub or even just DD-Thndr teams.\n• Consider using her and a cannon heavy team against Gamerican aircraft formations since a single AA1 can negate pretty much anything they throw at you\n• If you can't be bothered to find those niche situations where she excels though, Femu can also be pretty decent in defensive battles. Just equip her and her team with maintenance ships and cannons and they should be able to heal whatever damage they take\n• It takes a lot more effort, but Femu is also great if you can calculate her HP so she dies right before a submarine admiral can launch an attack. If you can time it properly, she'll tank beautifully and your admirals can then attack at full power to finish a high HP enemy off.\n• She has an immediate use this way after recruitment against Indo Curry. Indo Curry is a pretty difficult planet for no bonus games because unless you got Hurricane or rushed Plupet, you probably won't have any AL1 ship. This usually makes Hyderabad a candidate for Maki, but you can save Tougou for later if you use Femu. Femu with a single submarine admiral (Dönitz or Tanaka) can take out Hyderabad as long as she has just enough health (should be between 540-600ish to tank the aircraft hit + 4 laser hits over 2 rounds). Between Shibagami for the curry bonus and 5 other admirals, you should be able to take all 4 fields. (Of course, instead of going to all this trouble with Femu or Maki, you could just drop the Aeris Ship bonus, since the Tata A is terrible... Make sure to get the curry bonus though, one of the best in the game.)",
+    "ImagePath": "images/Femu_Beko.png",
     "CaptureRequirements": [
       {
         "Description": "Occupy Vietnam.",
@@ -10812,7 +11421,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -10923,7 +11532,7 @@
       "The Holy Land — Requires: Previous Event Done — Effect: CG"
     ],
     "OtherNotes": "• As one of the key storyline character, you must recruit her and complete all her events to complete the true endings 1 or 2. Otherwise, she's something of a niche admiral. The 30k resources is a better choice during low turn count games.\n• Great high stats paired with low command points. She's not really that great an admiral.\n• If there's a reason to recruit her other than endings 1 and 2, it's her starting ships. The Umambos cannot be obtained in any other way, and the 3 of them are 15CP ships with very good stats for such low CP.\n• If you want to use her as an admiral, consider the following options:\n• Use her as is with her starting ships\n• Use her as a decoy with PROV (this can be great if you want to include her in invasions but don't want her to be a liability)\n• With her bonuses, she can be very effective with the commemorative ships, like Nubobo or Hurricane, or the Clione fish (Laguri) or Manatee (Rabaul), and the Tange dog works well on her to keep commemorative ship repair costs low.\n• She's not a bad candidate (but also not the best) for the Love clear bonus, as she has all 4 slots with the best \"All stats\" bonus and desperately needs the CP.",
-    "ImagePath": "images/Mau_Mau_wiki.jpg",
+    "ImagePath": "images/Mau_Mau.jpg",
     "CaptureRequirements": [
       {
         "Description": "You must forgo the bonus of 30,000 resources.",
@@ -11070,10 +11679,14 @@
   {
     "Name": "Behonma",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Behonma_profilo.png",
+    "ImagePath": "images/Behonma.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -11172,10 +11785,14 @@
   {
     "Name": "Harma",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Harma_profilo.png",
+    "ImagePath": "images/Harma.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -11274,10 +11891,14 @@
   {
     "Name": "Emperor Xiu",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Emperor_Xiu_profilo.png",
+    "ImagePath": "images/Emperor_Xiu.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -11338,16 +11959,36 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "シュウ皇帝"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "shū kōtei"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Linhua",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Linhua_blue.jpg",
+    "ImagePath": "images/Linhua.jpg",
     "CaptureRequirements": [
       {
         "Description": "Defeat Linhua in Beijing.",
@@ -11464,16 +12105,36 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "リンファ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "rinfa"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Lanhua",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Lanhua_blue.jpg",
+    "ImagePath": "images/Lanhua.jpg",
     "CaptureRequirements": [
       {
         "Description": "Conquer Nanjing Mon.",
@@ -11532,7 +12193,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -11541,7 +12202,7 @@
         ]
       }
     ],
-    "Biography": "Commander of Chun's South army. Saved by the Japanese after being shot by emperor Shu. Admires Gamerica's anti japanese teachings, as well as their belief in Gamerican superiority. But could Tougou be special? Likes: surfing. Dislikes: Emperor Shu.",
+    "Biography": "Commander of Chun's South army. Saved by the Japanese after being shot by Emperor Xiu. Admires Gamerica's anti japanese teachings, as well as their belief in Gamerican superiority. But could Tougou be special? Likes: surfing. Dislikes: Emperor Xiu.",
     "Metadata": [
       {
         "Key": "custom:Age",
@@ -11648,15 +12309,15 @@
     ],
     "CGList": [
       "A meeting in beijing — Requires: Tougou in beijing — Effect: HCG",
-      "Auto event: hanitora spreads photos — Requires: 2 turns after \"A meeting in beijing\"",
-      "Auto event: hanitora tries to kidnap mikado — Requires: Peace restored in all former Chun territories, Previous Event Done",
+      "Auto event: Hanitora spreads photos — Requires: 2 turns after \"A meeting in beijing\"",
+      "Auto event: Hanitora tries to kidnap Mikado — Requires: Peace restored in all former Chun territories, Previous Event Done",
       "The famous spy — Requires: Previous Event Done — Effect: Hanitora recruited",
       "艦隊戦は専門外 — Requires: Previous Event Done — Effect: 2nd fleet bonus +40%",
       "More growth — Requires: Previous Event Done and 5 sorties — Effect: 3rd fleet bonus +40%, Command points +30",
       "Complete obedience — Requires: Previous Event Done and 5 sorties — Effect: 4th fleet bonus +40%, Admiral skill change to Man2 or Woman2- random"
     ],
     "OtherNotes": "• Deploy her once for the event to increase her second slot by 40%\n• After her 5th (offensive) battle, her third slot increases by 40%, and she gains 30CP\n• After her 10th battle, her fourth slot increases by 40%, and her skill changes to Man Slayer 2\n• Consider leaving Celebrity as her skill, since she has low command points and Celebrity is a very nice skill to have",
-    "ImagePath": "images/Hanitora_profilo.png",
+    "ImagePath": "images/Hanitora.png",
     "CaptureRequirements": [
       {
         "Description": "Conquer Beijing.",
@@ -11731,7 +12392,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -11740,7 +12401,7 @@
         ]
       }
     ],
-    "Biography": "A spy for the Chun empire. Was sent to japan to kidnap mikado but was easily caught because she was too famous. Even now she has a lot of japanese men that are fans due to her flat chest. She is unused to being a commander so she's struggling. Likes pandas. Dislikes polar bears.",
+    "Biography": "A spy for the Chun empire. Was sent to japan to kidnap Mikado but was easily caught because she was too famous. Even now she has a lot of japanese men that are fans due to her flat chest. She is unused to being a commander so she's struggling. Likes pandas. Dislikes polar bears.",
     "Metadata": [
       {
         "Key": "area",
@@ -11835,7 +12496,7 @@
     ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Alwilda_profilo.png",
+    "ImagePath": "images/Alwilda.png",
     "CaptureRequirements": [
       {
         "Description": "A few turns after Alwilda is introduced, wait for her random attack on one of your territories.",
@@ -11916,6 +12577,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "アルビルダ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "arubiruda"
+          }
+        ]
       }
     ]
   },
@@ -11937,7 +12614,7 @@
       "The climax — Requires: Previous Event Done — Effect: Command points +30"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Felipe_Espana.jpg",
+    "ImagePath": "images/Felipe_España.jpg",
     "CaptureRequirements": [
       {
         "Description": "Agree to assist Felipe when given the conversation choice.",
@@ -11988,7 +12665,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -12054,6 +12731,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "フェリペ・イスパーニャ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "feripe isupānya"
+          }
+        ]
       }
     ]
   },
@@ -12074,7 +12767,7 @@
       "Always bet on Rosa — Requires: Previous Event Done — Effect: Command points +30"
     ],
     "OtherNotes": "• Identical to Felipe, except with the reverse skill. However, whereas Felipe is 1 of 5 admirals with Lady Killer, Rosa is 1 of 3 with Man Slayer, and Hanitora is better off not getting it, while Fukuhara can only be obtained in Japanification, so Rosa is marginally more valuable than her husband.\n• Even the 4 events it takes to unlock their +30CP is the same number.",
-    "ImagePath": "images/Rosa_Espana_profilo.png",
+    "ImagePath": "images/Rosa_España.jpg",
     "CaptureRequirements": [
       {
         "Description": "Agree to assist Rosa when given the conversation choice.",
@@ -12089,9 +12782,9 @@
     "IsCompleted": false,
     "AllowManualCompletion": true,
     "Thumbnail": {
-      "CropOffsetX": 3,
-      "CropOffsetY": -25,
-      "CropSize": 102
+      "CropOffsetX": 4,
+      "CropOffsetY": -11,
+      "CropSize": 140
     },
     "AvailableRoutes": [],
     "StatisticsContent": [
@@ -12129,7 +12822,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -12195,23 +12888,43 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ローザ・イスパーニャ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "rōza isupānya"
+          }
+        ]
       }
     ]
   },
   {
-    "Name": "Mell",
+    "Name": "Mell To Laden",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Mell_profilo.png",
+    "ImagePath": "images/Mell_To_Laden.png",
     "CaptureRequirements": [
       {
         "Description": "Conquer Suez to unlock the events leading to conflict in Turkey.",
         "IsDone": false
       },
       {
-        "Description": "Conquer Turkey once it becomes hostile. Mell joins automatically; no conversation is required.",
+        "Description": "Conquer Turkey once it becomes hostile. Mell To Laden joins automatically; no conversation is required.",
         "IsDone": false
       }
     ],
@@ -12273,16 +12986,36 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "メル・ト・ラディン"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "meru to radin"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Quetzal Hanny",
     "HowToObtain": "N/A",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "N/A"
+      }
+    ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Quetzal_Hanny_profilo.png",
+    "ImagePath": "images/Quetzal_Hanny.png",
     "CaptureRequirements": [],
     "Requirements": [],
     "IsCompleted": false,
@@ -12294,7 +13027,7 @@
     },
     "AvailableRoutes": [],
     "StartsCompleted": true,
-    "Biography": "The white Hanny king who rules the Azteca Empire. He spends his days admiring girls with glasses and discussing tales of unfortunate girls, but has recently become eager to invade Gamerica and play at space warfare.",
+    "Biography": "The white Hanny king who rules the Azteca Empire. He spends his days admiring girls with glasses and discussing tales of unfortunate girls, but has recently become eager to invade Gamerica and play at space warfare.\n\nAn enthusiast of Japanese eroge, he established mail-order commerce as a national enterprise. He likes stories about unfortunate girls who wear glasses and dislikes contact lenses.",
     "Metadata": [
       {
         "Key": "area",
@@ -12343,11 +13076,27 @@
             "Text": "N/A"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ケツアルハニー"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "ketsuaru hanī"
+          }
+        ]
       }
     ]
   },
   {
-    "Name": "Nozomi",
+    "Name": "Takeda Nozomi",
     "HowToObtain": "",
     "Skills": [
       {
@@ -12356,15 +13105,15 @@
       }
     ],
     "CGList": [],
-    "OtherNotes": "",
-    "ImagePath": "images/Nozomi_profilo.png",
+    "OtherNotes": "• Her two Great Barriers make her useful against laser-heavy formations, especially on the Ultimate Idol route. Her own damage output is low.\n• The Love clear bonus unlocks her second Haniwa GR, a 0 CP ship with an AL3 barrier, for use by other admirals. Her first Haniwa remains fixed.\n• Shibagami and Alps can duplicate the unlocked Haniwa for up to four copies. Recruit Takeda Nozomi early enough to use their duplication events if you want to do this.\n• The Love clear bonus also raises her command capacity to 90 CP and her second slot's All Stats bonus to +120%.",
+    "ImagePath": "images/Takeda_Nozomi.png",
     "CaptureRequirements": [
       {
         "Description": "Occupy Amazon.",
         "IsDone": false
       },
       {
-        "Description": "Complete Nozomi’s Event Phase events until her H-scene.",
+        "Description": "Complete Takeda Nozomi’s Event Phase events until her H-scene.",
         "IsDone": false
       },
       {
@@ -12380,7 +13129,7 @@
         "IsNote": true
       },
       {
-        "Description": "The post-battle report for Amazon says Nozomi was found and placed under protection.",
+        "Description": "The post-battle report for Amazon says Takeda Nozomi was found and placed under protection.",
         "IsNote": true
       }
     ],
@@ -12462,13 +13211,33 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "武田 のぞみ"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "takeda nozomi"
+          }
+        ]
       }
     ]
   },
   {
     "Name": "Alps",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       {
         "Description": "You must complete all her events before you deploy her in a 10th battle, otherwise, she will leave.",
@@ -12487,8 +13256,8 @@
       "The Pink Stamp — Requires: Previous Event Done",
       "Self Destruction — Requires: Alps is destroyed in offensive battle 3 times (each time she will lose a piece of clothing.) — Effect: HCG, Command +30"
     ],
-    "OtherNotes": "As Alps focuses on missiles, she is a bit harder to use than Visber... However, it's still worth getting her first if you are looking to use the duplication trick.\nThe best options for the duplication trick are the commemorative ships, particularly the nubobo, the colony ship, Mel's jellyfish, the stronger casablanca, Mau Mau's starting ships or Nozomi's AL3 ship (if you use Love on Nozomi)",
-    "ImagePath": "images/Alps_blue.jpg",
+    "OtherNotes": "As Alps focuses on missiles, she is a bit harder to use than Visber... However, it's still worth getting her first if you are looking to use the duplication trick.\nThe best options for the duplication trick are the commemorative ships, particularly the nubobo, the colony ship, Mell To Laden's jellyfish, the stronger casablanca, Mau Mau's starting ships or Takeda Nozomi's AL3 ship (if you use Love on Takeda Nozomi)",
+    "ImagePath": "images/Alps.jpg",
     "CaptureRequirements": [
       {
         "Description": "Talk to Pluepet during the Event Phase.",
@@ -12547,7 +13316,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -12643,7 +13412,11 @@
   {
     "Name": "Visber",
     "HowToObtain": "",
-    "Skills": [],
+    "Skills": [
+      {
+        "Name": "None"
+      }
+    ],
     "CGList": [
       "Devotion — Requires: Visber recruited",
       "The Receipt — Requires: Previous Event Done",
@@ -12651,7 +13424,7 @@
       "I got it all Wrong — Requires: Previous Event Done — Effect: HCG, Command +30"
     ],
     "OtherNotes": "",
-    "ImagePath": "images/Visber_profilo.png",
+    "ImagePath": "images/Visber.png",
     "CaptureRequirements": [
       {
         "Description": "Talk to Pluepet during the Event Phase.",
@@ -12712,7 +13485,7 @@
           ],
           [
             "Initial Level",
-            "Variable (territory-dependent)"
+            "Variable (level 5 from 26 controlled star systems)"
           ],
           [
             "Starting Fleet",
@@ -12770,6 +13543,22 @@
             "Text": "Unique"
           }
         ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "ヴィスベル"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "visuberu"
+          }
+        ]
       }
     ]
   },
@@ -12784,7 +13573,7 @@
     ],
     "CGList": [],
     "OtherNotes": "",
-    "ImagePath": "images/Gua_Maral_profilo.png",
+    "ImagePath": "images/Gua_Maral.png",
     "CaptureRequirements": [
       {
         "Description": "Defeat the Yuan.",
@@ -12808,7 +13597,7 @@
       "CropSize": 120
     },
     "AvailableRoutes": [],
-    "Biography": "Gua Maral is a young woman that is affiliated with the Yuan. When the mighty Rance Khan appears, Maral will appear in territories that the Yuan control. While a woman in Rance Khan's kingdom, she has yet to lose her virginity to him. Maral also appears to be fond of Rance Khan, and wants to find to him once his fleet has disappeared.",
+    "Biography": "Gua Maral is a young woman that is affiliated with the Yuan. When the mighty Rance Khan appears, Maral will appear in territories that the Yuan control. While a woman in Rance Khan's kingdom, she has yet to lose her virginity to him. Maral also appears to be fond of Rance Khan, and wants to find to him once his fleet has disappeared.\n\nShe doubts she will find the missing khan. Teams are eager to recruit her because whichever team she joins is expected to win the next athletics meet. She enjoys khoomii, a form of overtone singing, and dislikes wolves.",
     "Metadata": [
       {
         "Key": "area",
@@ -12855,6 +13644,22 @@
         "Values": [
           {
             "Text": "Unique"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Japanese name~excluded",
+        "Values": [
+          {
+            "Text": "コアイ・マラル"
+          }
+        ]
+      },
+      {
+        "Key": "custom:Romanization~excluded",
+        "Values": [
+          {
+            "Text": "koai mararu"
           }
         ]
       }

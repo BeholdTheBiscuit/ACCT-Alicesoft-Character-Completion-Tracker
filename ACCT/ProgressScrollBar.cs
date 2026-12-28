@@ -24,6 +24,7 @@ namespace AliceSoftCharacterCompletionTracker
         private Control Target => (Control)page ?? (Control)list ?? report;
         private readonly Action<MouseEventArgs> forwardWheel;
         private readonly Action moved;
+        private readonly Action<Point> setPageScrollPosition;
         private bool light;
         private readonly bool horizontal;
         private readonly Timer repeat = new Timer();
@@ -35,10 +36,12 @@ namespace AliceSoftCharacterCompletionTracker
         private int reportPageSize;
         private Rectangle thumb;
 
-        public ProgressScrollBar(ScrollableControl page, Action<MouseEventArgs> forwardWheel, bool light = false, Action moved = null, bool horizontal = false)
+        public ProgressScrollBar(ScrollableControl page, Action<MouseEventArgs> forwardWheel, bool light = false,
+            Action moved = null, bool horizontal = false, Action<Point> setPageScrollPosition = null)
             : this(forwardWheel, light, moved, horizontal)
         {
             this.page = page;
+            this.setPageScrollPosition = setPageScrollPosition ?? (position => page.AutoScrollPosition = position);
         }
 
         public ProgressScrollBar(ListBox list)
@@ -249,9 +252,9 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 if (report != null) MoveReport(offset);
                 else if (list != null) list.TopIndex = offset;
-                else page.AutoScrollPosition = horizontal
+                else setPageScrollPosition(horizontal
                     ? new Point(offset, -page.AutoScrollPosition.Y)
-                    : new Point(-page.AutoScrollPosition.X, offset);
+                    : new Point(-page.AutoScrollPosition.X, offset));
                 moved?.Invoke();
                 UpdateThumb();
             }
@@ -385,7 +388,19 @@ namespace AliceSoftCharacterCompletionTracker
 
         protected override void OnPaintBackground(PaintEventArgs e) { }
 
+        internal bool DragSurfaceActive { get; set; }
+
         protected override void OnPaint(PaintEventArgs e)
+        {
+            if (DragSurfaceActive)
+            {
+                e.Graphics.Clear(BackColor);
+                return;
+            }
+            PaintBar(e);
+        }
+
+        internal void PaintBar(PaintEventArgs e)
         {
             var graphics = e.Graphics;
             using (var background = new SolidBrush(BackColor))

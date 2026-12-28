@@ -7,6 +7,7 @@
   <ProjectGuid>{DCC7E217-9416-43E7-85F9-C3F183AA15C4}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>AcctDatabaseEditor</RootNamespace>
+    <ApplicationIcon>Program.ico</ApplicationIcon>
     <AssemblyName>ACCTDatabaseEditor</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
@@ -28,6 +29,21 @@
   <ItemGroup><Compile Include="StructuredMetadataValidation.cs" /><Compile Include="Program.cs" /><Compile Include="MainForm.cs" /><Compile Include="RequirementDialog.cs" /><Compile Include="StatisticsContentDialog.cs" /><Compile Include="SkillsDialog.cs" /><Compile Include="SkillMetadataSettingsDialog.cs" /><Compile Include="SkillMetadataValuesDialog.cs" /><Compile Include="UiJsonDialog.cs" /></ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <ItemGroup>
+    <ProjectReference Include="..\..\ACCT\ACCT.csproj">
+      <Project>{1313774B-1D43-4BF2-843E-02EA2B4CF75E}</Project>
+      <Name>ACCT</Name>
+      <Aliases>ProgressRenderer</Aliases>
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <!-- The preview needs the renderer assembly. Game profiles and assets belong to ACCT's own output. -->
+  <Target Name="CopyProgressPreviewRenderer" AfterTargets="Build">
+    <ItemGroup>
+      <_PreviewRenderer Include="@(ReferencePath)" Condition="'%(ReferencePath.Filename)' == 'ACCT'" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_PreviewRenderer)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
     <Compile Include="MainForm.Routes.cs" /><Compile Include="MainForm.Metadata.cs" /><Compile Include="MainForm.TooltipFonts.cs" /><Compile Include="ProfileFileWriter.cs" /><Compile Include="ProfileAssetCopy.cs" />
     <Compile Include="..\..\ACCT\PrototypeFont.cs" Link="PrototypeFont.cs" />
     <Compile Include="..\..\ACCT\InlineEmphasis.cs" Link="InlineEmphasis.cs" />
@@ -37,8 +53,20 @@
     <Compile Include="JsonDuplicateKeyValidation.cs" />
     <Compile Include="ProfileFileVersion.cs" />
     <Compile Include="EditorDialogs.cs" />
+    <Compile Include="EditorDataGridView.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="MainForm.GameProgress.cs" />
+    <Compile Include="MainForm.ChecklistLinks.cs" />
+    <Compile Include="MainForm.GameProgressRewards.cs" />
+    <Compile Include="GameProgressLayoutDialog.cs" />
+    <Compile Include="GameProgressContents.cs" />
+    <Compile Include="..\..\ACCT\GameProgressDefinition.cs" Link="GameProgressDefinition.cs" />
+    <EmbeddedResource Include="Program.ico" />
     <None Include="README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\ACCT\CHANGELOG.md">
+      <Link>CHANGELOG.md</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="..\..\ACCT\Fonts\GoNotoKurrent-*.ttf;..\..\ACCT\Fonts\UNLICENSE.txt">

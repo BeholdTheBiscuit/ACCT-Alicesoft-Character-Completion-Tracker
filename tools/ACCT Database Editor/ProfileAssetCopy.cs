@@ -128,7 +128,7 @@ internal static class ProfileAssetCopy
         {
             string key = FindKey(ui, property);
             string reference = ReadText(ui, property);
-            if (property == "TooltipFontPath") reference = reference?.Trim();
+            if (property == "TooltipFontPath" || property == "InterfaceFontPath") reference = reference?.Trim();
             if (string.IsNullOrWhiteSpace(reference)) return;
             if (File.Exists(ResolveSource(reference)))
             {
@@ -168,6 +168,7 @@ internal static class ProfileAssetCopy
 
         CopyOrOfferUiAsset("AlternateNameIconPath", "Alternate-name icon");
         CopyOrOfferUiAsset("TooltipFontPath", "Tooltip font");
+        CopyOrOfferUiAsset("InterfaceFontPath", "ACCT interface font");
         foreach (string property in new[] { "GalleryMarkers", "OverlayMarkers" })
         {
             string key = FindKey(ui, property);
