@@ -19,6 +19,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "your-main-character",
         "Description": "Your main character.",
         "IsDone": false
       }
@@ -166,29 +167,44 @@
       }
     ],
     "CGList": [
-      "When you H her. [02-07]",
-      "When made an elite prostitute.",
-      "When bribing Karasuba the second time."
+      {
+        "Id": "when-you-h-her-02-07",
+        "Description": "When you H her. [02-07]"
+      },
+      {
+        "Id": "when-made-elite-prostitute",
+        "Description": "When made an elite prostitute."
+      },
+      {
+        "Id": "when-bribing-karasuba-second-time",
+        "Description": "When bribing Karasuba the second time."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• She is taken by Ippatsu if Ichihashi Ran is killed or captured during the fight with Wakame.\n• Loyalty Type changes to Devoted after recruiting Ichirou. She will commit suicide if Ichirou dies after recruting him.",
     "ImagePath": "images/Aoba_Youko.jpg",
     "CaptureRequirements": [
       {
+        "Id": "initial-character",
         "Description": "Initial character.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "war-with-pm-there-will-be-one",
         "Description": "In the war with PM there will be one elite-yakuza (black sunglass & suit). Attack him with Youko and conversation will start. It's her husband. At the beginning of the next turn Youko will meet him.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "aoba-meet"
       },
       {
+        "Id": "now-talk-her-she-will-introduce-her",
         "Description": "Now talk to her. She will introduce her husband, Aoba Ichirou (青葉 一郎), to you and he will join you.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "aoba-recruit"
       },
       {
+        "Id": "clear-game-with-both-them-don-t",
         "Description": "Clear the game with both of them (don't fire anyone or let them die).",
         "IsDone": false
       }
@@ -352,20 +368,28 @@
       }
     ],
     "CGList": [
-      "When made an elite prostitute.",
-      "When you H her twice."
+      {
+        "Id": "when-made-elite-prostitute-2",
+        "Description": "When made an elite prostitute."
+      },
+      {
+        "Id": "when-you-h-her-twice",
+        "Description": "When you H her twice."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "She gets \"Tenjin Matsuri\" skill at the start of the turn after equipping くりりぷ \"Kuriripu\" item.",
     "ImagePath": "images/Kako_Mirai.jpg",
     "CaptureRequirements": [
       {
+        "Id": "initial-character-2",
         "Description": "Initial character.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "put-her-kuromon-she-will-eat-lot",
         "Description": "Put her in Kuromon. She will eat a lot and die of happiness.",
         "IsDone": false
       }
@@ -511,25 +535,37 @@
       }
     ],
     "CGList": [
-      "Event on October 3rd week.",
-      "When made a prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "event-october-3rd-week",
+        "Description": "Event on October 3rd week."
+      },
+      {
+        "Id": "when-made-prostitute",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-served-100-customers",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Kinugasa_Tomoko.jpg",
     "CaptureRequirements": [
       {
+        "Id": "initial-character-3",
         "Description": "Initial character.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-tomoko-september-3rd-week-1-month",
         "Description": "Talk to Tomoko (~ September 3rd week - 1 month before before 1935 October 3rd week ). She will tell you about her birthday.",
         "IsDone": false
       },
       {
+        "Id": "october-3rd-week-put-her-kuromon-choose",
         "Description": "On October 3rd week put her in Kuromon and choose her special event.",
         "IsDone": false
       }
@@ -680,16 +716,19 @@
     "ImagePath": "images/Shimamoto_Jun.jpg",
     "CaptureRequirements": [
       {
+        "Id": "can-be-recruited-midorigaoka-your-homebase-first",
         "Description": "Can be recruited in Midorigaoka (your homebase), the first six weeks after the game starts.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "recruit-tsukigase-nene-talk-her-twice-note",
         "Description": "Recruit Tsukigase Nene and talk to her twice. (Note: you must capture Nene before or immediately after capturing Komiya Yoko.)",
         "IsDone": false
       },
       {
+        "Id": "put-them-same-location-after-5-events",
         "Description": "Put them in the same location. After 5 events talk to Nene.",
         "IsDone": false
       }
@@ -838,20 +877,24 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "he-is-your-mentor-will-join-1935",
         "Description": "He is your mentor and will join 1935 March 1st week.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-him-once",
         "Description": "Talk to him once.",
         "IsDone": false
       },
       {
+        "Id": "recruit-yamazawa-asami-city-council-officer-supervising",
         "Description": "Recruit Yamazawa Asami (City Council Officer supervising Wakame Yakuza) and H her twice.",
         "IsDone": false
       },
       {
+        "Id": "put-them-same-location-after-2-events",
         "Description": "Put them in the same location. After 2 events talk to Asami. They will become a couple.",
         "IsDone": false
       }
@@ -991,10 +1034,22 @@
       }
     ],
     "CGList": [
-      "At the hot springs during the Satsu route. Control Kaneshita and see both hot-spring follow-up events. Satsu's relationship must be past her birthday event and before the successful night event. This window usually falls around January.",
-      "During an event while on the Satsu route",
-      "End the game married to Satsu",
-      "Two more options in the CG options, \"Congratulations\" and \"Standing CGs\" become available after clearing Satsu route"
+      {
+        "Id": "hot-springs-during-satsu-route-control-kaneshita",
+        "Description": "At the hot springs during the Satsu route. Control Kaneshita and see both hot-spring follow-up events. Satsu's relationship must be past her birthday event and before the successful night event. This window usually falls around January."
+      },
+      {
+        "Id": "during-event-while-satsu-route",
+        "Description": "During an event while on the Satsu route"
+      },
+      {
+        "Id": "end-game-married-satsu",
+        "Description": "End the game married to Satsu"
+      },
+      {
+        "Id": "two-more-options-cg-options-congratulations-standing",
+        "Description": "Two more options in the CG options, \"Congratulations\" and \"Standing CGs\" become available after clearing Satsu route"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• If Satsu is defeated, it's game over.\n• The ハニージッポ \"Hanny Zippo\" does not work on her.\n• Talk to Satsu twice during the subordinate-command phase to receive the イデのネックレス \"Ide Necklace\". If the Wakame Group has already been destroyed, an Ippatsu scene takes priority, so talk to her again. On Satsu's marriage route, the item event waits until her relationship events have progressed sufficiently.\n• If Satsu runs for mayor, Nakayama Taeko always wins and the Youth Service League is dissolved, ending the game. Kanbara Yuuko is the only candidate who can beat Taeko, and wins only if her popularity is higher.\n• To fight Ippatsu on a subsequent playthrough, choose \"Mix things up\". If offered Satsu's Wish, choose \"No\". Decline \"Settle things\" if asked about Ehavilla. Akuji must have Minka, Motoko, Kikuko or Henri as his love interest when Eden is suppressed. Satsu's marriage route, the Ehavilla route (including Priscilla's route), or having no love interest prevents the attack.\n• After Satsu joins on turn 6, talk to her during the subordinate-command phase. Talk to her a second time after destroying the Wakame Group to see the Ippatsu scene. Station Satsu and Akuji in the same region and wait for their joint patrol. Talk to her a third time and keep them together until she looks up at a tree. Talk to her a fourth time and wait for the scene where she breaks a bowl. Higher-priority events can delay these scenes. Stationing them together is enough, even if they never fight together.\n• Finish Satsu's events before fighting back against Wime. Elect Yuuko as mayor, accept Wime's invitation, choose \"Fight back\" on the way home, and complete the normal assault on Eden. If Satsu's events are complete, Akuji still has a non-Satsu love interest and the alternate Ehavilla route is inactive, Satsu leaves and the Mysterious Army appears. Retake Nankou, capture Gigafloat, and select \"Showdown with That Man\" there to fight Ippatsu.",
@@ -1005,20 +1060,24 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "she-joins-you-1935-march-2nd-week",
         "Description": "She joins you 1935 March 2nd week.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "unlock-satsu-s-wish-clearing-ehavilla-route",
         "Description": "Unlock Satsu's Wish by clearing the Ehavilla route. To unlock Ehavilla, clear the True route with Yume as a subordinate.",
         "IsDone": false
       },
       {
+        "Id": "start-new-game-choose-satsu-s-wish",
         "Description": "Start a new game and choose Satsu's Wish.",
         "IsDone": false
       },
       {
+        "Id": "finish-game-married-satsu-with-her-still",
         "Description": "Finish the game married to Satsu with her still in your roster",
         "IsDone": false
       },
@@ -1162,9 +1221,18 @@
       }
     ],
     "CGList": [
-      "When you talk to her the first time.",
-      "When you H her.",
-      "When you visit her at the City Council twice."
+      {
+        "Id": "when-you-talk-her-first-time",
+        "Description": "When you talk to her the first time."
+      },
+      {
+        "Id": "when-you-h-her",
+        "Description": "When you H her."
+      },
+      {
+        "Id": "when-you-visit-her-city-council-twice",
+        "Description": "When you visit her at the City Council twice."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• If she is defeated it's game over.\n• Make <3 to her to improve Akuji's H-Skill.\n• After an unsuccessful attempt to control Genius Hospital in Sakai 「天才病院（制圧）」, talk to Yuuko or Morita Ai once (twice if you haven't talked to her before). After that, see 看護婦さんの夜遊 \"Nurses' Night Play\" event in Funai. Then - 天才病院 （深夜の侵入） \"Genius Hospital (Break-in)\" event. Hospital will be controlled and you'll get 5000万 yen.\n• She will take care of Nozomi if you decide to protect the girl.\n• After you visit her at the City Council once, the subsidy is increased (400万 -> 1000万).\n• Her skill can be exploited against drunks in Umeda underground city to grind her stats into a first class character.",
@@ -1176,16 +1244,19 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "she-joins-you-1935-march-3rd-week",
         "Description": "She joins you 1935 March 3rd week.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "she-becomes-mayor",
         "Description": "She becomes the mayor.",
         "IsDone": false
       },
       {
+        "Id": "meet-her-city-council-after-akuji-is",
         "Description": "Meet her at the City Council after Akuji is married.",
         "IsDone": false
       }
@@ -1324,8 +1395,14 @@
       }
     ],
     "CGList": [
-      "When made a prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "when-made-prostitute-2",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-served-100-customers-2",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -1336,16 +1413,19 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "you-will-get-her-after-building-prostitution",
         "Description": "You will get her after building the prostitution training pavilion.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "she-is-made-elite-prostitute",
         "Description": "She is made an elite prostitute.",
         "IsDone": false
       },
       {
+        "Id": "she-has-500-guests-stays-brothel-until",
         "Description": "She has 500+ guests and stays in brothel until the end.",
         "IsDone": false
       }
@@ -1533,7 +1613,10 @@
       }
     ],
     "CGList": [
-      "After the total amount of enemies you captured exceeds 50."
+      {
+        "Id": "after-total-amount-enemies-you-captured-exceeds",
+        "Description": "After the total amount of enemies you captured exceeds 50."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Capture & give her 11 animals for her private zoo to get 翡翠の魚 \"Jade Fish\" item.\nCapture & give her 31 animals for her private zoo to get 専属看護婦さん \"Exclusive Nurse\" item.",
@@ -1544,6 +1627,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "initial-character-she-is-your-jailer",
         "Description": "Initial character. She is your jailer.",
         "IsDone": false
       }
@@ -1625,7 +1709,7 @@
     ]
   },
   {
-    "Name": "Randomly named YS League Girl (Midorigaoka)",
+    "Name": "Furutaka Mui",
     "HowToObtain": "",
     "Skills": [
       {
@@ -1634,15 +1718,17 @@
     ],
     "CGList": [],
     "OtherEvents": "",
-    "OtherNotes": "• This recruit's name is randomly generated and may change when the event is repeated. The wiki calls her Furutaka Mui.\n• Calling any YS League Girl during the Subordinate Phase while you have fewer than 50 subordinates lets her introduce a randomly named friend. Choose \"Allow\" to recruit the friend.\n• The friend receives a random stat bonus only when replay bonuses are enabled. No Nako Sect defeat condition is present in this event in the examined scripts.",
+    "OtherNotes": "• In patch 1.04, Scout YS League Member recruits a generic YS League Girl with a random name.\n• In patch 1.05, the first selection recruits Furutaka Mui (古鷹 むい), with 10 more ATK and 10 more EVA than the generic recruit. Later selections recruit generic YS League Girls.\n• Talking to Mui or any YS League Girl with fewer than 50 subordinates allows you to recruit another YS League Girl. Talk to her during the Subordinate Phase and choose \"Allow\" when she introduces her friend.\n• After clearing the game at least once, the new recruit receives one random stat bonus: +5 HP, Attack, Hit or Evasion (1/6 chance each), or +1–4 HP (1/3 chance).\n• No Nako Sect defeat condition is present in this event in the examined scripts.",
     "ImagePath": "images/Randomly_named_YS_League_Girl_(Midorigaoka).jpg",
     "CaptureRequirements": [
       {
+        "Id": "recruit-shimamoto-jun-through-suspicious-man-event",
         "Description": "Recruit Shimamoto Jun through \"The Suspicious Man\" event in Midorigaoka.",
         "IsDone": false
       },
       {
-        "Description": "With fewer than 10 subordinates, select \"Scout YS League Member\" in Midorigaoka to recruit the YS League Girl.",
+        "Id": "with-fewer-than-10-subordinates-select-scout",
+        "Description": "With fewer than 10 subordinates, select \"Scout YS League Member\" in Midorigaoka. The event appears only after Shimamoto Jun has joined.",
         "IsDone": false
       }
     ],
@@ -1666,9 +1752,9 @@
           [
             "25",
             "4",
-            "3",
+            "13",
             "60",
-            "0",
+            "10",
             "0",
             "30"
           ]
@@ -1766,7 +1852,7 @@
         "Key": "custom:Romanization~excluded",
         "Values": [
           {
-            "Text": "Romanization unavailable"
+            "Text": "furutaka mui"
           }
         ]
       }
@@ -1786,6 +1872,7 @@
     "ImagePath": "images/Kumate_Manmaru.jpg",
     "CaptureRequirements": [
       {
+        "Id": "she-becomes-subordinate-after-doing-first-scout",
         "Description": "She becomes a subordinate after doing the first \"Scout a Glasses Gal\" event at Sakai (before marrying Minka).",
         "IsDone": false
       }
@@ -1930,6 +2017,7 @@
     "ImagePath": "images/Kumate_Sankaku.jpg",
     "CaptureRequirements": [
       {
+        "Id": "she-becomes-subordinate-after-doing-second-scout",
         "Description": "She becomes a subordinate after doing the second \"Scout a Glasses Gal\" event at Sakai (before marrying Minka).",
         "IsDone": false
       }
@@ -2079,11 +2167,13 @@
     "ImagePath": "images/Vlad_Wahaha.png",
     "CaptureRequirements": [
       {
+        "Id": "have-army-strength-250-or-less-turn",
         "Description": "Have army strength of 250 or less by turn 25, and keep it below that limit until Ippatsu offers assistance.",
         "SharedStepId": "ippatsu-turn-25-eligibility",
         "IsDone": false
       },
       {
+        "Id": "choose-accept-pity-ippatsu-s-assistance-event",
         "Description": "Choose \"Accept pity\" in Ippatsu's assistance event to recruit Vlad Wahaha and Sasaki Ichigeki.",
         "SharedStepId": "ippatsu-turn-25-accept",
         "IsDone": false
@@ -2234,11 +2324,13 @@
     "ImagePath": "images/Sasaki_Ichigeki.png",
     "CaptureRequirements": [
       {
+        "Id": "have-army-strength-250-or-less-turn-2",
         "Description": "Have army strength of 250 or less by turn 25, and keep it below that limit until Ippatsu offers assistance.",
         "SharedStepId": "ippatsu-turn-25-eligibility",
         "IsDone": false
       },
       {
+        "Id": "choose-accept-pity-ippatsu-s-assistance-event-2",
         "Description": "Choose \"Accept pity\" in Ippatsu's assistance event to recruit Sasaki Ichigeki and Vlad Wahaha.",
         "SharedStepId": "ippatsu-turn-25-accept",
         "IsDone": false
@@ -2389,11 +2481,13 @@
     "ImagePath": "images/Uesugi_Jou.png",
     "CaptureRequirements": [
       {
+        "Id": "have-army-strength-400-or-less-turn",
         "Description": "Have army strength of 400 or less by turn 45, and keep it below that limit until Ippatsu offers assistance.",
         "SharedStepId": "ippatsu-turn-45-eligibility",
         "IsDone": false
       },
       {
+        "Id": "choose-accept-pity-ippatsu-s-assistance-event-3",
         "Description": "Choose \"Accept pity\" in Ippatsu's assistance event to recruit Uesugi Jou and Yamaguchi Toshiko.",
         "SharedStepId": "ippatsu-turn-45-accept",
         "IsDone": false
@@ -2544,11 +2638,13 @@
     "ImagePath": "images/Yamaguchi_Toshiko.jpg",
     "CaptureRequirements": [
       {
+        "Id": "have-army-strength-400-or-less-turn-2",
         "Description": "Have army strength of 400 or less by turn 45, and keep it below that limit until Ippatsu offers assistance.",
         "SharedStepId": "ippatsu-turn-45-eligibility",
         "IsDone": false
       },
       {
+        "Id": "choose-accept-pity-ippatsu-s-assistance-event-4",
         "Description": "Choose \"Accept pity\" in Ippatsu's assistance event to recruit Yamaguchi Toshiko and Uesugi Jou.",
         "SharedStepId": "ippatsu-turn-45-accept",
         "IsDone": false
@@ -2699,11 +2795,13 @@
     "ImagePath": "images/Bloody_Angel.png",
     "CaptureRequirements": [
       {
+        "Id": "have-army-strength-500-or-less-turn",
         "Description": "Have army strength of 500 or less by turn 65, and keep it below that limit until Ippatsu offers assistance.",
         "SharedStepId": "ippatsu-turn-65-eligibility",
         "IsDone": false
       },
       {
+        "Id": "choose-accept-pity-ippatsu-s-assistance-event-5",
         "Description": "Choose \"Accept pity\" in Ippatsu's assistance event to recruit Bloody Angel and Oosugi Takeshi.",
         "SharedStepId": "ippatsu-turn-65-accept",
         "IsDone": false
@@ -2854,11 +2952,13 @@
     "ImagePath": "images/Oosugi_Takeshi.png",
     "CaptureRequirements": [
       {
+        "Id": "have-army-strength-500-or-less-turn-2",
         "Description": "Have army strength of 500 or less by turn 65, and keep it below that limit until Ippatsu offers assistance.",
         "SharedStepId": "ippatsu-turn-65-eligibility",
         "IsDone": false
       },
       {
+        "Id": "choose-accept-pity-ippatsu-s-assistance-event-6",
         "Description": "Choose \"Accept pity\" in Ippatsu's assistance event to recruit Oosugi Takeshi and Bloody Angel.",
         "SharedStepId": "ippatsu-turn-65-accept",
         "IsDone": false
@@ -3000,7 +3100,10 @@
       }
     ],
     "CGList": [
-      "When you H her."
+      {
+        "Id": "when-you-h-her-2",
+        "Description": "When you H her."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -3019,6 +3122,7 @@
         "IsNote": true
       },
       {
+        "Id": "capture-h-her-several-times",
         "Description": "Capture and H her several times.",
         "IsDone": false
       }
@@ -3165,7 +3269,10 @@
       }
     ],
     "CGList": [
-      "When you H her."
+      {
+        "Id": "when-you-h-her-3",
+        "Description": "When you H her."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -3184,6 +3291,7 @@
         "IsNote": true
       },
       {
+        "Id": "capture-h-her-several-times-2",
         "Description": "Capture and H her several times.",
         "IsDone": false
       }
@@ -3335,9 +3443,18 @@
       }
     ],
     "CGList": [
-      "When not defeated for 2 months after attacking Wakame.",
-      "When made an elite prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "when-not-defeated-2-months-after-attacking",
+        "Description": "When not defeated for 2 months after attacking Wakame."
+      },
+      {
+        "Id": "when-made-elite-prostitute-3",
+        "Description": "When made an elite prostitute."
+      },
+      {
+        "Id": "when-served-100-customers-3",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• If you defeat Wakame after it's taken over by Dr. Suteki, Ran will leave with Ippatsu.\n• You'll get うさ仮面うさ \"Usa Mask Usa\" item at the start of the turn after talking to her.\n• Don't station her in Senri (the Wakame HQ) or she will be killed by former disgruntled members.",
@@ -3348,20 +3465,24 @@
         "IsNote": true
       },
       {
+        "Id": "capture-her-within-2-month-after-attacking",
         "Description": "Capture her within 2 month after attacking Wakame (before she is disposed by Dr. Suteki), then H her thrice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "do-not-defeat-kill-capture-her-till",
         "Description": "Do not defeat (kill/capture) her till Wakame is taken over by Dr. Suteki (CG).",
         "IsDone": false
       },
       {
+        "Id": "after-suppressing-wakame-she-leaves-with-ippatsu",
         "Description": "After suppressing Wakame she leaves with Ippatsu.",
         "IsDone": false
       },
       {
+        "Id": "after-eden-suppression-defeat-ippatsu-without-defeating",
         "Description": "After Eden suppression defeat Ippatsu without defeating Ran.",
         "IsDone": false
       }
@@ -3506,24 +3627,33 @@
       }
     ],
     "CGList": [
-      "H her in the prisoner phase.",
-      "When made a prostitute."
+      {
+        "Id": "h-her-prisoner-phase",
+        "Description": "H her in the prisoner phase."
+      },
+      {
+        "Id": "when-made-prostitute-3",
+        "Description": "When made a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Tsujiya_Haruko.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-h-her-thrice",
         "Description": "Capture and H her thrice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "she-is-made-prostitute",
         "Description": "She is made a prostitute.",
         "IsDone": false
       },
       {
+        "Id": "she-has-500-guests-stays-brothel-until-2",
         "Description": "She has 500+ guests and stays in brothel until the end.",
         "IsDone": false
       }
@@ -3671,14 +3801,26 @@
       }
     ],
     "CGList": [
-      "When made a prostitute.",
+      {
+        "Id": "when-made-prostitute-4",
+        "Description": "When made a prostitute."
+      },
       {
         "Description": "If made a prostitute, an event occures when choosing \"Brothel (Inspect)\".",
         "IsNote": true
       },
-      "Start-of-turn event after fighting Motoko and letting her go twice (the kidnapping sequence).",
-      "When you H her after marriage.",
-      "Epilogue (if you marry her)."
+      {
+        "Id": "start-turn-event-after-fighting-motoko-letting",
+        "Description": "Start-of-turn event after fighting Motoko and letting her go twice (the kidnapping sequence)."
+      },
+      {
+        "Id": "when-you-h-her-after-marriage",
+        "Description": "When you H her after marriage."
+      },
+      {
+        "Id": "epilogue-if-you-marry-her",
+        "Description": "Epilogue (if you marry her)."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "One of Akuji's potential wifes.",
@@ -3693,32 +3835,39 @@
         "IsNote": true
       },
       {
+        "Id": "do-not-kill-capture-her-when-she",
         "Description": "Do not kill/capture her when she attacks Midorigaoka.",
         "IsDone": false
       },
       {
+        "Id": "after-2-battles-she-is-kidnapped-kaga",
         "Description": "After 2 battles she is kidnapped by Kaga Tarou.",
         "IsDone": false
       },
       {
+        "Id": "capture-kaga-tarou-torture-him-4-times",
         "Description": "Capture Kaga Tarou and torture him 4 times.",
         "IsDone": false
       },
       {
+        "Id": "rescue-her-choosing-event-senri-prior-4th",
         "Description": "Rescue her by choosing an event in Senri (prior to the 4th week of August).",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-her-thrice",
         "Description": "Talk to her thrice.",
         "IsDone": false
       },
       {
+        "Id": "station-her-together-with-akuji-trigger-event",
         "Description": "Station her together with Akuji to trigger an event.",
         "IsDone": false
       },
       {
+        "Id": "during-event-choose-motoko-is-lovely-marry",
         "Description": "During the event, choose \"Motoko is lovely\" to marry her.",
         "IsDone": false
       }
@@ -3863,21 +4012,32 @@
       }
     ],
     "CGList": [
-      "When you H her in the prisoner phase.",
-      "When reached the 12F of the dungeon in Kofun after she disappeared.",
-      "When made a prostitute."
+      {
+        "Id": "when-you-h-her-prisoner-phase",
+        "Description": "When you H her in the prisoner phase."
+      },
+      {
+        "Id": "when-reached-12f-dungeon-kofun-after-she",
+        "Description": "When reached the 12F of the dungeon in Kofun after she disappeared."
+      },
+      {
+        "Id": "when-made-prostitute-5",
+        "Description": "When made a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• If you station Ai in Kofun and she disappears, clear floor 12 of Osaka Kofun while her rescue event is active. Use the total weeks elapsed in the campaign: on an even week that is not a multiple of 10 (e.g. week 22), Ai rejoins. On a multiple of 10 (e.g. week 20), King Binonon takes her place. On an odd week, you obtain the Rocket Engine and Ai does not return. As King Binonon, her attack is set to 30 instead of the initial 15 (before any applicable epilogue bonus), and Loyalty Type changes to Devoted. After you talked to him once, Hanny will join your team each time you call him.\n• After an unsuccessful attempt to control Genius Hospital in Sakai 「天才病院（制圧）」, talk to Ai or Kanbara Yuuko once. After that, see 看護婦さんの夜遊 \"Nurses' Night Play\" event in Funai. Then - 天才病院 （深夜の侵入） \"Genius Hospital (Break-in)\" event. Hospital will be controlled and you'll get 5000万 yen.",
     "ImagePath": "images/Morita_Ai.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-h-her-thrice-2",
         "Description": "Capture and H her thrice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "finish-game-with-her-kaga-tarou-your",
         "Description": "Finish the game with her and Kaga Tarou in your team.",
         "IsDone": false
       },
@@ -4045,12 +4205,14 @@
     "ImagePath": "images/Kaga_Tarou.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-him-twice",
         "Description": "Capture and conciliate him twice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "finish-game-with-less-than-four-female",
         "Description": "Finish the game with less than four female members. None of them should have \"Lustful\" Loyalty Type.",
         "IsDone": false
       }
@@ -4200,22 +4362,27 @@
     "ImagePath": "images/Dr._Suteki.jpg",
     "CaptureRequirements": [
       {
+        "Id": "wakame-is-taken-over-dr-suteki",
         "Description": "Wakame is taken over by Dr. Suteki.",
         "IsDone": false
       },
       {
+        "Id": "yamazawa-asami-is-drugged-him",
         "Description": "Yamazawa Asami is drugged by him.",
         "IsDone": false
       },
       {
+        "Id": "after-that-wakame-is-suppressed",
         "Description": "After that, Wakame is suppressed.",
         "IsDone": false
       },
       {
+        "Id": "then-after-some-time-dr-suteki-attacks",
         "Description": "Then, after some time, Dr. Suteki attacks random area.",
         "IsDone": false
       },
       {
+        "Id": "capture-conciliate-him",
         "Description": "Capture and conciliate him.",
         "IsDone": false
       }
@@ -4371,18 +4538,22 @@
     "ImagePath": "images/Dekao.jpg",
     "CaptureRequirements": [
       {
+        "Id": "wakame-is-taken-over-dr-suteki-2",
         "Description": "Wakame is taken over by Dr. Suteki.",
         "IsDone": false
       },
       {
+        "Id": "after-that-wakame-is-suppressed-2",
         "Description": "After that, Wakame is suppressed.",
         "IsDone": false
       },
       {
+        "Id": "then-after-some-time-dekao-attacks-senri",
         "Description": "Then, after some time, Dekao attacks Senri.",
         "IsDone": false
       },
       {
+        "Id": "capture-conciliate-him-twice-2",
         "Description": "Capture and conciliate him twice.",
         "IsDone": false
       }
@@ -4528,9 +4699,18 @@
       }
     ],
     "CGList": [
-      "Automatically as the events progress.",
-      "H her in the prisoner phase.",
-      "When made an elite prostitute."
+      {
+        "Id": "automatically-as-events-progress",
+        "Description": "Automatically as the events progress."
+      },
+      {
+        "Id": "h-her-prisoner-phase-2",
+        "Description": "H her in the prisoner phase."
+      },
+      {
+        "Id": "when-made-elite-prostitute-4",
+        "Description": "When made an elite prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• By accepting Ehavilla's request you'll lose her in exchange for 5000万.\n• She can't use normal attacks.\n• When you H her several times, she gets additional 20 HP (repeatable).\n• After escape, Yume and Yoko can be captured in Shikina prior to 1936 September, 4th week, and sold to Henry Rubin for 20000万.\n• Healing Wish fails to activate if the enemy attack reduces Yume to 0 HP before she can heal.",
@@ -4545,40 +4725,49 @@
         "IsNote": true
       },
       {
+        "Id": "decline-capture-request-from-ehavilla-mecco",
         "Description": "Decline the capture request from Ehavilla Mecco",
         "IsDone": false
       },
       {
+        "Id": "after-occupying-shikina-torture-komiya-yoko-or",
         "Description": "After occupying Shikina, torture Komiya Yoko or Tsukigase Nene a 5th time.",
         "IsDone": false
       },
       {
+        "Id": "choose-event-shikina-she-becomes-prisoner",
         "Description": "Choose an event in Shikina and she becomes a prisoner.",
         "IsDone": false
       },
       {
+        "Id": "h-her-thrice",
         "Description": "H her thrice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-yoko",
         "Description": "Talk to Yoko.",
         "IsDone": false
       },
       {
+        "Id": "put-yume-yoko-same-location-after-2",
         "Description": "Put Yume and Yoko in the same location. After 2 events talk to Yoko again.",
         "IsDone": false
       },
       {
+        "Id": "h-yume",
         "Description": "H Yume.",
         "IsDone": false
       },
       {
+        "Id": "put-yume-yoko-same-location-they-escape",
         "Description": "Put Yume and Yoko in the same location and they escape. (Does not happen in \"Ehavilla route\")",
         "IsDone": false
       },
       {
+        "Id": "they-completely-escape-1936-october-1st-week",
         "Description": "They completely escape at 1936 October, 1st week.",
         "IsDone": false
       }
@@ -4718,13 +4907,22 @@
       }
     ],
     "CGList": [
-      "Nene isn't captured for 2 turns after capturing Youko.",
-      "Torture her 5 times after suppressing Nago.",
+      {
+        "Id": "nene-isn-t-captured-2-turns-after",
+        "Description": "Nene isn't captured for 2 turns after capturing Youko."
+      },
+      {
+        "Id": "torture-her-5-times-after-suppressing-nago",
+        "Description": "Torture her 5 times after suppressing Nago."
+      },
       {
         "Description": "After suppressing Nago, you can learn Yume's whereabouts by torturing Nene 5 times.",
         "IsNote": true
       },
-      "When made an elite prostitute."
+      {
+        "Id": "when-made-elite-prostitute-5",
+        "Description": "When made an elite prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• You can H Nene, but this won't restore her Loyalty. Loyalty Type doesn't change either.\n• After she starts dating Shimamoto your enemies won't be able to attack you more than once per turn. You also can't H her anymore.",
@@ -4735,24 +4933,29 @@
         "IsNote": true
       },
       {
+        "Id": "capture-her-battle",
         "Description": "Capture her in battle.",
         "IsDone": false
       },
       {
+        "Id": "conciliate-her-after-capturing-yume-it-doesn",
         "Description": "Conciliate her after capturing Yume (it doesn't matter whether Yume is made a prisoner or sent to Ehavilla).",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "capture-her-before-or-immediately-after-capturing",
         "Description": "Capture her before or immediately after capturing Komiya Yoko. Otherwise (if the CG event with Nene and Yume occures) you won't be able to clear her.",
         "IsDone": false
       },
       {
+        "Id": "talk-her-twice",
         "Description": "Talk to her twice.",
         "IsDone": false
       },
       {
+        "Id": "put-her-shimamoto-jun-same-location-after",
         "Description": "Put her and Shimamoto Jun in the same location. After 5 events talk to Nene.",
         "IsDone": false
       }
@@ -4897,9 +5100,18 @@
       }
     ],
     "CGList": [
-      "Automatically as the events progress.",
-      "Yoko isn't captured for 2 turns after capturing Nene.",
-      "When made a prostitute."
+      {
+        "Id": "automatically-as-events-progress-2",
+        "Description": "Automatically as the events progress."
+      },
+      {
+        "Id": "yoko-isn-t-captured-2-turns-after",
+        "Description": "Yoko isn't captured for 2 turns after capturing Nene."
+      },
+      {
+        "Id": "when-made-prostitute-6",
+        "Description": "When made a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• She commits suicide if you send Yume to Ehavilla.\n• After escape, Yume and Yoko can be captured in Shikina prior to 1936 September, 4th week, and sold to Henry Rubin for 20000万.\n• After suppressing the Nako Sect, interrogate Yoko five times to learn where Yume is.",
@@ -4918,36 +5130,44 @@
         "IsNote": true
       },
       {
+        "Id": "decline-capture-request-from-ehavilla-mecco-2",
         "Description": "Decline the capture request from Ehavilla Mecco",
         "IsDone": false
       },
       {
+        "Id": "capture-her-battle-2",
         "Description": "Capture her in battle.",
         "IsDone": false
       },
       {
+        "Id": "h-her-twice-after-recruiting-yume",
         "Description": "H her twice after recruiting Yume.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-her",
         "Description": "Talk to her.",
         "IsDone": false
       },
       {
+        "Id": "put-yume-yoko-same-location-after-2-2",
         "Description": "Put Yume and Yoko in the same location. After 2 events talk to Yoko again.",
         "IsDone": false
       },
       {
+        "Id": "h-yume-2",
         "Description": "H Yume.",
         "IsDone": false
       },
       {
+        "Id": "put-yume-yoko-same-location-they-escape-2",
         "Description": "Put Yume and Yoko in the same location and they escape. (Does not happen in \"Ehavilla route\")",
         "IsDone": false
       },
       {
+        "Id": "they-completely-escape-1936-october-1st-week-2",
         "Description": "They completely escape at 1936 October, 1st week.",
         "IsDone": false
       }
@@ -5092,9 +5312,18 @@
       }
     ],
     "CGList": [
-      "When Kishin's offer is accepted.",
-      "When made a prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "when-kishin-s-offer-is-accepted",
+        "Description": "When Kishin's offer is accepted."
+      },
+      {
+        "Id": "when-made-prostitute-7",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-served-100-customers-4",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "If stationed in Heguri and Kishin Raizou is still alive, he asks to sell her.",
@@ -5113,24 +5342,29 @@
         "IsNote": true
       },
       {
+        "Id": "accept-capture-request-from-ehavilla-mecco",
         "Description": "Accept the capture request from Ehavilla Mecco.",
         "IsDone": false
       },
       {
+        "Id": "suppress-nago-send-yume-ehavilla",
         "Description": "Suppress Nago and send Yume to Ehavilla.",
         "IsDone": false
       },
       {
+        "Id": "h-haruka-4-times",
         "Description": "H Haruka 4 times.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "h-her-subordinate-phase",
         "Description": "H her in subordinate phase.",
         "IsDone": false
       },
       {
+        "Id": "talk-her-2",
         "Description": "Talk to her.",
         "IsDone": false
       }
@@ -5275,47 +5509,69 @@
       }
     ],
     "CGList": [
-      "Talk to her to see the conversation CG.",
+      {
+        "Id": "talk-her-see-conversation-cg",
+        "Description": "Talk to her to see the conversation CG."
+      },
       {
         "Description": "The CG Guide states that the conversations show two images, but only one is registered in the in-game gallery.",
         "IsNote": true
       },
-      "When made a prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "when-made-prostitute-8",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-served-100-customers-5",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• In battle she sometimes doesn't attack and prevents enemy from attacking as well.\n• Accepting Panichi as a subordinate in his recruitment scene with Asagao changes her loyalty type from Lustful to Greedy. While Panichi is on the roster, she cannot be seduced. Talking to Asagao when Panichi is no longer on the roster restores Lustful.",
     "ImagePath": "images/Tsutsui_Asagao.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-h-her-twice",
         "Description": "Capture and H her twice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "meet-panichi-haruse-once",
         "Description": "Meet Panichi in Haruse once.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-first-visit"
       },
       {
-        "Description": "Station Asagao in Haruse and take control over Hair Crab Theatre. Panichi will become a prisoner.",
-        "IsDone": false
+        "Id": "station-asagao-haruse-take-control-over-hair",
+        "Description": "Station Asagao in Haruse and take control over Kegani Theater. Panichi will become a prisoner.",
+        "IsDone": false,
+        "SharedStepId": "panichi-suppress"
       },
       {
+        "Id": "recruit-him",
         "Description": "Recruit him.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-recruit"
       },
       {
+        "Id": "talk-panichi",
         "Description": "Talk to Panichi.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-talk"
       },
       {
+        "Id": "talk-asagao",
         "Description": "Talk to Asagao.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "asagao-talk"
       },
       {
+        "Id": "put-both-them-haruse-watch-event",
         "Description": "Put both of them in Haruse and watch an event.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-asagao-haruse"
       }
     ],
     "IsCompleted": false,
@@ -5479,21 +5735,32 @@
       }
     ],
     "CGList": [
-      "When you H her.",
-      "When made a prostitute.",
-      "When tortured thrice."
+      {
+        "Id": "when-you-h-her-4",
+        "Description": "When you H her."
+      },
+      {
+        "Id": "when-made-prostitute-9",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-tortured-thrice",
+        "Description": "When tortured thrice."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Refuse her offer to join and torture her thrice to get 玉手箱 \"Treasure Chest\" item.",
     "ImagePath": "images/Noyama_Meguru.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-her-she-will-volunteer-join-you",
         "Description": "Capture her and she will volunteer to join you.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "h-her-once",
         "Description": "H her once.",
         "IsDone": false
       }
@@ -5643,6 +5910,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-thrice",
         "Description": "Capture and conciliate thrice.",
         "IsDone": false
       }
@@ -5787,6 +6055,7 @@
     "ImagePath": "images/Hasekura_Haine_and_Momoyama_Linda.png",
     "CaptureRequirements": [
       {
+        "Id": "after-suppressing-hirakata-choose-ｐｍ本部-制圧-pm",
         "Description": "After suppressing Hirakata, choose 「ＰＭ本部（制圧）」 \"PM headquarters (Control)\". Units stationed in Hirakata fight with Haine. Defeat him to capture.",
         "IsDone": false
       },
@@ -5798,10 +6067,12 @@
     ],
     "Requirements": [
       {
+        "Id": "he-leaves-without-recruiting",
         "Description": "He leaves without recruiting.",
         "IsDone": false
       },
       {
+        "Id": "or-leaves-after-3-battles",
         "Description": "or Leaves after 3 battles.",
         "IsDone": false,
         "IsNote": true,
@@ -5809,6 +6080,7 @@
         "AlternativeScope": "previousStep"
       },
       {
+        "Id": "or-dismissed",
         "Description": "or Dismissed.",
         "IsDone": false,
         "IsNote": true,
@@ -5952,9 +6224,18 @@
       }
     ],
     "CGList": [
-      "When you H her.",
-      "Next time you talk to her after you H her and Kirika at least once.",
-      "When made an elite prostitute."
+      {
+        "Id": "when-you-h-her-5",
+        "Description": "When you H her."
+      },
+      {
+        "Id": "next-time-you-talk-her-after-you",
+        "Description": "Next time you talk to her after you H her and Kirika at least once."
+      },
+      {
+        "Id": "when-made-elite-prostitute-6",
+        "Description": "When made an elite prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• Until defeated, at Momoyama Group turn, she sometimes attacks random areas you control together with Tate. Both can be captured during this attacks or through normal battles. Tate automatically becomes prisoner upon her capture.\n• Using Seduce after recruitment changes her loyalty type from Devoted to Lustful.\n• Stationed at Koushien during the war against PM.",
@@ -5965,20 +6246,25 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-her-she-will-join-automatically-after",
         "Description": "Capture her and she will join automatically after 3 turns.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "aen-tate-recruit"
       }
     ],
     "Requirements": [
       {
+        "Id": "h-her",
         "Description": "H her.",
         "IsDone": false
       },
       {
+        "Id": "h-hasekura-kirika",
         "Description": "H Hasekura Kirika.",
         "IsDone": false
       },
       {
+        "Id": "talk-her-3",
         "Description": "Talk to her.",
         "IsDone": false
       }
@@ -6142,16 +6428,20 @@
     "ImagePath": "images/Tate.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-him-or-hasekura-aen-battle",
         "Description": "Capture him or Hasekura Aen in battle.",
         "IsDone": false
       },
       {
-        "Description": "Reruit Aen and he will automatically join you.",
-        "IsDone": false
+        "Id": "reruit-aen-he-will-automatically-join-you",
+        "Description": "Recruit Aen and he will automatically join you.",
+        "IsDone": false,
+        "SharedStepId": "aen-tate-recruit"
       }
     ],
     "Requirements": [
       {
+        "Id": "stays-your-team-together-with-aen-until",
         "Description": "Stays in your team together with Aen until the end.",
         "IsDone": false
       }
@@ -6291,9 +6581,18 @@
       }
     ],
     "CGList": [
-      "When you H her in prisoner phase.",
-      "When made a prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "when-you-h-her-prisoner-phase-2",
+        "Description": "When you H her in prisoner phase."
+      },
+      {
+        "Id": "when-made-prostitute-10",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-served-100-customers-6",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• Talk to her twice to get 死んだ小鳥の死体 \"Small Dead Bird\" item.\n• When stationed in Rokkou, an event occurs. +30 EXP.",
@@ -6312,16 +6611,19 @@
         "IsNote": true
       },
       {
+        "Id": "do-not-recruit-hasekura-aen-or-dismiss",
         "Description": "Do not recruit Hasekura Aen (or dismiss/let her die/send to brothel).",
         "IsDone": false
       },
       {
+        "Id": "capture-h-harukaze-twice",
         "Description": "Capture and H Harukaze twice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "recruit-sasaki-kanoko-place-them-same-area",
         "Description": "Recruit Sasaki Kanoko and place them in the same area. The event occurs.",
         "IsDone": false
       }
@@ -6466,37 +6768,52 @@
       }
     ],
     "CGList": [
-      "Use Seduce in the prisoner phase. The same scene also plays in the subordinate phase.",
-      "When served 100 customers in a brothel.",
-      "After the runaway event."
+      {
+        "Id": "use-seduce-prisoner-phase-same-scene-also",
+        "Description": "Use Seduce in the prisoner phase. The same scene also plays in the subordinate phase."
+      },
+      {
+        "Id": "when-served-100-customers-brothel",
+        "Description": "When served 100 customers in a brothel."
+      },
+      {
+        "Id": "after-runaway-event",
+        "Description": "After the runaway event."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• If Kirika joined with Devoted loyalty, using Seduce after recruitment changes her loyalty type to Lustful and sets her loyalty to 99.\n• If you give her a bonus payment and then talk to her again after some time, she'll return twice the amount (only once).",
     "ImagePath": "images/Hasekura_Kirika.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-h-or-conciliate-her",
         "Description": "Capture and H or conciliate her.",
         "IsDone": false
       },
       {
+        "Id": "next-turn-she-ll-propose-duel",
         "Description": "Next turn, she'll propose a duel.",
         "IsDone": false
       },
       {
+        "Id": "win-duel-recruit-her-she-joins-with",
         "Description": "Win the duel to recruit her. She joins with Lustful if you used Seduce before the duel, or Devoted otherwise.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "recruit-imagawa-kurusu",
         "Description": "Recruit Imagawa Kurusu.",
         "IsDone": false
       },
       {
+        "Id": "make-her-prostitute",
         "Description": "Make her a prostitute.",
         "IsDone": false
       },
       {
+        "Id": "they-eventually-run-away",
         "Description": "They eventually run away.",
         "IsDone": false
       }
@@ -6663,16 +6980,19 @@
     "ImagePath": "images/Imagawa_Kurusu.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-him",
         "Description": "Capture him.",
         "IsDone": false
       },
       {
+        "Id": "recruit-hasekura-kirika",
         "Description": "Recruit Hasekura Kirika.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "make-kirika-prostitute-they-run-away",
         "Description": "Make Kirika a prostitute and they run away.",
         "IsDone": false
       }
@@ -6812,9 +7132,18 @@
       }
     ],
     "CGList": [
-      "Use Seduce in the prisoner phase. The same scene also plays in the subordinate phase.",
-      "After making her a prostitute, choose 「調教の館（視察）」 \"Training Hall (Inspect)\".",
-      "When served 100 customers."
+      {
+        "Id": "use-seduce-prisoner-phase-same-scene-also-2",
+        "Description": "Use Seduce in the prisoner phase. The same scene also plays in the subordinate phase."
+      },
+      {
+        "Id": "after-making-her-prostitute-choose-調教の館-視察",
+        "Description": "After making her a prostitute, choose 「調教の館（視察）」 \"Training Hall (Inspect)\"."
+      },
+      {
+        "Id": "when-served-100-customers-7",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Using Seduce after recruitment changes her loyalty type from Devoted to Lustful and halves her pay.",
@@ -6825,20 +7154,24 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-h-or-conciliate-her-2",
         "Description": "Capture and H or conciliate her.",
         "IsDone": false
       },
       {
+        "Id": "torture-generic-character-obtain-information-abou-durian",
         "Description": "Torture generic character to obtain information abou \"Durian Shop\".",
         "IsDone": false
       },
       {
+        "Id": "choose-event-ドリアンショップ-durian-shop-nankou",
         "Description": "Choose event 「ドリアンショップ」 \"Durian Shop\" in Nankou.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "recruit-harukaze-place-them-same-area-event",
         "Description": "Recruit Harukaze and place them in the same area. The event occurs.",
         "IsDone": false
       }
@@ -6995,8 +7328,14 @@
       }
     ],
     "CGList": [
-      "Use Seduce in the prisoner phase. The same scene also plays in the subordinate phase.",
-      "When made a prostitute."
+      {
+        "Id": "use-seduce-prisoner-phase-same-scene-also-3",
+        "Description": "Use Seduce in the prisoner phase. The same scene also plays in the subordinate phase."
+      },
+      {
+        "Id": "when-made-prostitute-11",
+        "Description": "When made a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -7008,12 +7347,14 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-her-h-or-conciliate-twice",
         "Description": "Capture her and H or conciliate twice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-her-twice-then-event-occurs",
         "Description": "Talk to her twice, then the event occurs.",
         "IsDone": false
       }
@@ -7157,9 +7498,18 @@
       }
     ],
     "CGList": [
-      "When you H her in prisoner phase.",
-      "When tortured 4 times.",
-      "When made an elite prostitute."
+      {
+        "Id": "when-you-h-her-prisoner-phase-3",
+        "Description": "When you H her in prisoner phase."
+      },
+      {
+        "Id": "when-tortured-4-times",
+        "Description": "When tortured 4 times."
+      },
+      {
+        "Id": "when-made-elite-prostitute-7",
+        "Description": "When made an elite prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Torture her 4 times to obtain an information about event in Hakua (can capture 10 cats).",
@@ -7175,12 +7525,14 @@
         "IsNote": true
       },
       {
+        "Id": "capture-h-her-thrice-3",
         "Description": "Capture and H her thrice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-her-thrice-after-some-time-event",
         "Description": "Talk to her thrice, after some time the event occurs.",
         "IsDone": false
       }
@@ -7331,16 +7683,21 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "attack-him-with-aoba-youko",
         "Description": "Attack him with Aoba Youko.",
         "IsDone": false
       },
       {
+        "Id": "don-t-kill-him-next-turn-event",
         "Description": "Don't kill him. Next turn the event occurs.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "aoba-meet"
       },
       {
+        "Id": "talk-aoba-youko",
         "Description": "Talk to Aoba Youko.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "aoba-recruit"
       }
     ],
     "Requirements": [],
@@ -7484,14 +7841,21 @@
       }
     ],
     "CGList": [
-      "When made a prostitute.",
-      "When both Nakayama Akari and Nakayama Taeko served 50 customers."
+      {
+        "Id": "when-made-prostitute-12",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-both-nakayama-akari-nakayama-taeko-served",
+        "Description": "When both Nakayama Akari and Nakayama Taeko served 50 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "In Minka's route, she'll be working in Amphibious after the election.",
     "ImagePath": "images/Nakayama_Akari.jpg",
     "CaptureRequirements": [
       {
+        "Id": "after-suppressing-city-council-she-will-be",
         "Description": "After suppressing City Council she will be made a prisoner.",
         "IsDone": false
       },
@@ -7503,10 +7867,12 @@
     ],
     "Requirements": [
       {
+        "Id": "marry-minka",
         "Description": "Marry Minka.",
         "IsDone": false
       },
       {
+        "Id": "after-mayor-election-visit-水陸両用-amphibious-akari",
         "Description": "After mayor election, visit 水陸両用 \"Amphibious (Akari)\" in Koube twice.",
         "IsDone": false
       }
@@ -7646,25 +8012,37 @@
       }
     ],
     "CGList": [
-      "When tortured 4 times.",
-      "When made an elite prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "when-tortured-4-times-2",
+        "Description": "When tortured 4 times."
+      },
+      {
+        "Id": "when-made-elite-prostitute-8",
+        "Description": "When made an elite prostitute."
+      },
+      {
+        "Id": "when-served-100-customers-8",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Torture her 4 times to get 5000万 yen.",
     "ImagePath": "images/Mori_Kaoru.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-her-battle-3",
         "Description": "Capture her in battle.",
         "IsDone": false
       },
       {
+        "Id": "h-her-twice-or-conciliate-4-times",
         "Description": "H her twice or Conciliate 4 times.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "after-recruiting-when-she-s-attacking-enemy",
         "Description": "After recruiting, when she's attacking enemy the 20th time, different from usual lines appear.",
         "IsDone": false
       }
@@ -7807,7 +8185,10 @@
       }
     ],
     "CGList": [
-      "Visit him after you paid him once and before the second demand comes."
+      {
+        "Id": "visit-him-after-you-paid-him-once",
+        "Description": "Visit him after you paid him once and before the second demand comes."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "It's game over if you don't pay him in time.",
@@ -7902,9 +8283,18 @@
       }
     ],
     "CGList": [
-      "After Wakame is taken over by Dr. Suteki, he will make Asami a drug addict.",
-      "When recruited or H'ed.",
-      "After carrying out Chara Clear conditions."
+      {
+        "Id": "after-wakame-is-taken-over-dr-suteki-2",
+        "Description": "After Wakame is taken over by Dr. Suteki, he will make Asami a drug addict."
+      },
+      {
+        "Id": "when-recruited-or-h-ed",
+        "Description": "When recruited or H'ed."
+      },
+      {
+        "Id": "after-carrying-out-chara-clear-conditions",
+        "Description": "After carrying out Chara Clear conditions."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Loyalty Type changes to Greedy after carrying out Chara Clear conditions. Can't be H'ed anymore.",
@@ -7927,24 +8317,29 @@
         "IsNote": true
       },
       {
+        "Id": "after-wakame-is-taken-over-dr-suteki",
         "Description": "After Wakame is taken over by Dr. Suteki, he will make Asami a drug addict.",
         "IsDone": false
       },
       {
+        "Id": "defeat-dr-after-seeing-above-event",
         "Description": "Defeat Dr. after seeing the above event.",
         "IsDone": false
       },
       {
+        "Id": "when-he-returns-after-defeating-him-again",
         "Description": "When he returns, after defeating him again, see 山沢麻美を保護する \"Yamazawa Asami: Protect\" event in the same area he attacked.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "h-her-twice",
         "Description": "H her twice.",
         "IsDone": false
       },
       {
+        "Id": "station-her-oosugi-tsuyoshi-same-area-after",
         "Description": "Station her and Oosugi Tsuyoshi in the same area. After 2 events talk to her.",
         "IsDone": false
       }
@@ -8128,7 +8523,10 @@
       }
     ],
     "CGList": [
-      "After suppressing Eden in Ehavilla route."
+      {
+        "Id": "after-suppressing-eden-ehavilla-route",
+        "Description": "After suppressing Eden in Ehavilla route."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "After clearing the True route with Yume as a subordinate, when starting a new game, you'll get an option to confront her (so-called \"Ehavilla route\").\n• Unconfirmed: after taking control of the City Council, Ehavilla becomes Eden’s commander and Priscilla becomes her subordinate. If Akuji is unmarried, marrying Priscilla at that point may lead to the attack on Eden.",
@@ -8223,8 +8621,14 @@
       }
     ],
     "CGList": [
-      "Automatically at the end of the game.",
-      "Automatically at the end of the game if Akuji isn't married to anyone."
+      {
+        "Id": "automatically-end-game",
+        "Description": "Automatically at the end of the game."
+      },
+      {
+        "Id": "automatically-end-game-if-akuji-isn-t",
+        "Description": "Automatically at the end of the game if Akuji isn't married to anyone."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -8320,16 +8724,29 @@
       }
     ],
     "CGList": [
-      "Start-of-turn event. Not available on the Ehavilla or Satsu routes.",
-      "Occupy the room in Eden (red building, 2F). Not available on the Ehavilla or Satsu routes.",
-      "H her on the Ehavilla route.",
-      "Epilogue (if you marry her)."
+      {
+        "Id": "start-turn-event-not-available-ehavilla-or",
+        "Description": "Start-of-turn event. Not available on the Ehavilla or Satsu routes."
+      },
+      {
+        "Id": "occupy-room-eden-red-building-2f-not",
+        "Description": "Occupy the room in Eden (red building, 2F). Not available on the Ehavilla or Satsu routes."
+      },
+      {
+        "Id": "h-her-ehavilla-route",
+        "Description": "H her on the Ehavilla route."
+      },
+      {
+        "Id": "epilogue-if-you-marry-her-2",
+        "Description": "Epilogue (if you marry her)."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Priscilla_Vadol.png",
     "CaptureRequirements": [
       {
+        "Id": "joins-automatically-ehavilla-route",
         "Description": "Joins automatically in \"Ehavilla route\"",
         "IsDone": false
       }
@@ -8340,18 +8757,22 @@
         "IsNote": true
       },
       {
+        "Id": "seduce-her",
         "Description": "Seduce her.",
         "IsDone": false
       },
       {
+        "Id": "after-that-event-occurs",
         "Description": "After that, an event occurs.",
         "IsDone": false
       },
       {
+        "Id": "talk-her-4",
         "Description": "Talk to her.",
         "IsDone": false
       },
       {
+        "Id": "2-more-events-choose-優しく抱いてやる-hold-her",
         "Description": "2 more events. Choose 優しく抱いてやる \"Hold her gently\" to make her a lover (Akuji must not be married).",
         "IsDone": false
       }
@@ -8491,7 +8912,10 @@
       }
     ],
     "CGList": [
-      "Visit her in the hospital thrice and choose 最後に抱いてやる \"Embrace at the end\".",
+      {
+        "Id": "visit-her-hospital-thrice-choose-最後に抱いてやる-embrace",
+        "Description": "Visit her in the hospital thrice and choose 最後に抱いてやる \"Embrace at the end\"."
+      },
       {
         "Description": "If her current Luck is less then 4, after a certain period of time, 3 events occur (her condition becomes worse). The 4th time, usually around 1935 November-December, she is raped and sent to hospital. Tadayama Ichizu (or Kimon Hajime, if Ichizu isn't in your team) dies. After several turns (3-4?), Mecco dies in hospital.",
         "IsNote": true
@@ -8506,12 +8930,14 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "accept-capture-request-from-ehavilla-mecco-2",
         "Description": "Accept the capture request from Ehavilla Mecco.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "raise-her-luck-keep-it-4-points",
         "Description": "Raise her Luck and keep it at 4 points or higher.",
         "IsDone": false
       }
@@ -8659,6 +9085,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-him-several-times",
         "Description": "Capture and Conciliate him several times.",
         "IsDone": false
       }
@@ -8812,6 +9239,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-her-several-times",
         "Description": "Capture and Conciliate her several times.",
         "IsDone": false
       }
@@ -8956,17 +9384,22 @@
       }
     ],
     "CGList": [
-      "When she is trained to prostitute level"
+      {
+        "Id": "when-she-is-trained-prostitute-level",
+        "Description": "When she is trained to prostitute level"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Sandy_Sandy.jpg",
     "CaptureRequirements": [
       {
+        "Id": "go-amusement-park-3-times-before-momoyama",
         "Description": "Go to the amusement park 3 times before Momoyama Group appears",
         "IsDone": false
       },
       {
+        "Id": "event-will-occur-where-she-will-be",
         "Description": "An event will occur where she will be abducted and automatically added to the brothel",
         "IsDone": false
       },
@@ -9111,7 +9544,10 @@
       }
     ],
     "CGList": [
-      "In an event in Eden when not in either the Satsu or Ehavilla routes"
+      {
+        "Id": "event-eden-when-not-either-satsu-or",
+        "Description": "In an event in Eden when not in either the Satsu or Ehavilla routes"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -9345,26 +9781,38 @@
       }
     ],
     "CGList": [
-      "When you demand a ransom.",
-      "When served 100 customers as a prostitute."
+      {
+        "Id": "when-you-demand-ransom",
+        "Description": "When you demand a ransom."
+      },
+      {
+        "Id": "when-served-100-customers-as-prostitute",
+        "Description": "When served 100 customers as a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "If she is sent to a brothel, Takayama gangsters will attack you every turn.",
     "ImagePath": "images/Takayama_Hami.jpg",
     "CaptureRequirements": [
       {
+        "Id": "choose-高山組と戦う-fight-takayama-start-game",
         "Description": "Choose 高山組と戦う \"Fight Takayama\" at the start of the game.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "takayama-first-choice"
       },
       {
+        "Id": "after-carrying-out-高山支部-制圧-takayama-group",
         "Description": "After carrying out 高山支部 （制圧） \"Takayama Group Annihilated\" event in Shikina, she becomes a hostage.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "takayama-hostages"
       }
     ],
     "Requirements": [
       {
+        "Id": "release-her-takayama-rikupechi-immediately-after-capture",
         "Description": "Release her and Takayama Rikupechi immediately after capture.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "takayama-release"
       }
     ],
     "IsCompleted": false,
@@ -9501,7 +9949,10 @@
       }
     ],
     "CGList": [
-      "When made a prostitute."
+      {
+        "Id": "when-made-prostitute-13",
+        "Description": "When made a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Talk to her to receive くりりぷ \"Kuriripu\" item.",
@@ -9516,22 +9967,29 @@
         "IsNote": true
       },
       {
+        "Id": "choose-高山組と戦う-fight-takayama-start-game-2",
         "Description": "Choose 高山組と戦う \"Fight Takayama\" at the start of the game.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "takayama-first-choice"
       },
       {
+        "Id": "after-carrying-out-高山支部-制圧-takayama-group-2",
         "Description": "After carrying out 高山支部 （制圧） \"Takayama Group Annihilated\" event in Shikina, she becomes a hostage.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "takayama-hostages"
       },
       {
+        "Id": "h-her-5-times",
         "Description": "H her 5 times.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "release-her-together-with-takayama-hami-immediately",
         "Description": "Release her together with Takayama Hami immediately after capture.",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "takayama-release"
       }
     ],
     "IsCompleted": false,
@@ -9678,6 +10136,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-him-several-times-2",
         "Description": "Capture and Conciliate him several times.",
         "IsDone": false
       }
@@ -9834,6 +10293,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-him-several-times-3",
         "Description": "Capture and Conciliate him several times.",
         "IsDone": false
       }
@@ -9994,28 +10454,34 @@
         "IsNote": true
       },
       {
+        "Id": "llulakamui-joins-few-turns-after-choosing-option",
         "Description": "Llulakamui joins a few turns after choosing the option to \"Search in Hokkaido\"",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-with-him-once",
         "Description": "Talk with him once",
         "IsDone": false
       },
       {
+        "Id": "during-information-phase-future-turn-shimamoto-will",
         "Description": "During the information phase of a future turn, Shimamoto will mention a new event",
         "IsDone": false
       },
       {
+        "Id": "complete-event-16-color-gallery-upasu-16色画廊",
         "Description": "Complete the event \"16-Color Gallery (Upasu) 16色画廊（ウパスの件）\" and choose to send Upasu to the brothel",
         "IsDone": false
       },
       {
+        "Id": "llulakamui-will-leave-attack-you-territory-where",
         "Description": "Llulakamui will leave and attack you in the territory where Akuji is stationed",
         "IsDone": false
       },
       {
+        "Id": "if-you-then-let-upasu-go-from",
         "Description": "If you then let Upasu go from the brothel (delete them), an event will occur in which Llulakamui and Upasu return to Hokkaido, clearing him",
         "IsDone": false
       }
@@ -10168,8 +10634,14 @@
       }
     ],
     "CGList": [
-      "When she becomes a elite prostitute",
-      "When she receives over 100 customers"
+      {
+        "Id": "when-she-becomes-elite-prostitute",
+        "Description": "When she becomes a elite prostitute"
+      },
+      {
+        "Id": "when-she-receives-over-100-customers",
+        "Description": "When she receives over 100 customers"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -10180,10 +10652,12 @@
         "IsNote": true
       },
       {
+        "Id": "recruit-llulakamui-then-talk-him",
         "Description": "Recruit Llulakamui and then talk to him",
         "IsDone": false
       },
       {
+        "Id": "complete-event-16-color-gallery-upasu-16色画廊-2",
         "Description": "Complete the event \"16-Color Gallery (Upasu) 16色画廊（ウパスの件）\" and choose to send Upasu to the brothel",
         "IsDone": false
       },
@@ -10195,6 +10669,7 @@
     ],
     "Requirements": [
       {
+        "Id": "same-as-llulakamui",
         "Description": "Same as Llulakamui",
         "IsDone": false
       }
@@ -10344,12 +10819,14 @@
         "IsNote": true
       },
       {
+        "Id": "amato-koutarou-joins-few-turns-after-choosing",
         "Description": "Amato Koutarou joins a few turns after choosing the option to \"Search in Wakayama\"",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "keep-him-as-subordinate-until-you-clear",
         "Description": "Keep him as a subordinate until you clear the game",
         "IsDone": false
       }
@@ -10503,12 +10980,14 @@
         "IsNote": true
       },
       {
+        "Id": "gouda-shin-joins-few-turns-after-choosing",
         "Description": "Gouda Shin joins a few turns after choosing the option to \"Search in Saitama\"",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "keep-him-as-subordinate-until-you-clear-2",
         "Description": "Keep him as a subordinate until you clear the game",
         "IsDone": false
       }
@@ -10662,6 +11141,7 @@
         "IsNote": true
       },
       {
+        "Id": "akimitsu-joins-few-turns-after-choosing-option",
         "Description": "Akimitsu joins a few turns after choosing the option to \"Search in Shizuoka\"",
         "IsDone": false
       }
@@ -10673,6 +11153,7 @@
         "IsNote": true
       },
       {
+        "Id": "have-keep-both-him-satsu-as-subordinates",
         "Description": "Have to keep both him and Satsu as subordinates until you clear the game",
         "IsDone": false
       }
@@ -10812,14 +11293,21 @@
       }
     ],
     "CGList": [
-      "When she becomes a elite prostitute",
-      "When she receives 100 customers"
+      {
+        "Id": "when-she-becomes-elite-prostitute-2",
+        "Description": "When she becomes a elite prostitute"
+      },
+      {
+        "Id": "when-she-receives-100-customers",
+        "Description": "When she receives 100 customers"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Using Seduce on Rin while her loyalty type is Greedy changes it to Lustful, sets her loyalty to 99 and halves her pay.",
     "ImagePath": "images/Souma_Rin.jpg",
     "CaptureRequirements": [
       {
+        "Id": "she-only-appears-new-game-if-you",
         "Description": "She only appears in a new game+ if you select to make 5 mercenaries available",
         "IsDone": false
       },
@@ -10829,12 +11317,14 @@
         "IsNote": true
       },
       {
+        "Id": "rin-joins-few-turns-after-choosing-option",
         "Description": "Rin joins a few turns after choosing the option to \"Search in Mie\"",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "keep-her-as-subordinate-until-you-clear",
         "Description": "Keep her as a subordinate until you clear the game",
         "IsDone": false
       }
@@ -10997,6 +11487,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "he-only-appears-new-game-if-you",
         "Description": "He only appears in a new game+ if you have cleared the game twice and select to make 6 mercenaries available",
         "IsDone": false
       },
@@ -11013,6 +11504,7 @@
     ],
     "Requirements": [
       {
+        "Id": "keep-him-as-subordinate-until-you-clear-3",
         "Description": "Keep him as a subordinate until you clear the game",
         "IsDone": false
       }
@@ -11161,6 +11653,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "he-only-appears-new-game-if-you-2",
         "Description": "He only appears in a new game+ if you have cleared the game 3 times and select to make 7 mercenaries available",
         "IsDone": false
       },
@@ -11170,12 +11663,14 @@
         "IsNote": true
       },
       {
+        "Id": "ragou-joins-few-turns-after-choosing-option",
         "Description": "Ragou joins a few turns after choosing the option to \"Search in Kyou\"",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "keep-him-as-subordinate-until-you-clear-4",
         "Description": "Keep him as a subordinate until you clear the game",
         "IsDone": false
       }
@@ -11324,6 +11819,7 @@
     "ImagePath": "images/Randomly_named_Mistress_(Ikoma).jpg",
     "CaptureRequirements": [
       {
+        "Id": "after-ikoma-belongs-youth-volunteer-group-select",
         "Description": "After Ikoma belongs to the Youth Volunteer Group, select \"The Pitiless Mistress\" event.",
         "IsDone": false
       }
@@ -11465,6 +11961,7 @@
     "ImagePath": "images/Koushien_Nekko.jpg",
     "CaptureRequirements": [
       {
+        "Id": "special-character-housewife-type-she-will-join",
         "Description": "A special character of the \"Housewife\" type. She will join you after doing \"The Warrior Housewife\" event at Koushien.",
         "IsDone": false
       }
@@ -11614,10 +12111,12 @@
     "ImagePath": "images/Seirogan_Misuko.png",
     "CaptureRequirements": [
       {
+        "Id": "defeat-wakame-group-conquer-funai",
         "Description": "Defeat the Wakame Group and conquer Funai.",
         "IsDone": false
       },
       {
+        "Id": "select-dark-nurse-mi-funai-recruit-seirogan",
         "Description": "Select \"Dark Nurse Mi\" in Funai to recruit Seirogan Misuko.",
         "IsDone": false
       }
@@ -11767,14 +12266,17 @@
     "ImagePath": "images/Ryuukaku_Sanko.png",
     "CaptureRequirements": [
       {
+        "Id": "defeat-wakame-group-conquer-funai-2",
         "Description": "Defeat the Wakame Group and conquer Funai.",
         "IsDone": false
       },
       {
+        "Id": "select-dark-nurse-mi-funai-recruit-seirogan-2",
         "Description": "Select \"Dark Nurse Mi\" in Funai to recruit Seirogan Misuko.",
         "IsDone": false
       },
       {
+        "Id": "select-dark-nurse-san-funai-recruit-ryuukaku",
         "Description": "Select \"Dark Nurse San\" in Funai to recruit Ryuukaku Sanko.",
         "IsDone": false
       }
@@ -11924,18 +12426,22 @@
     "ImagePath": "images/Youmei_Tanko.png",
     "CaptureRequirements": [
       {
+        "Id": "defeat-wakame-group-conquer-funai-3",
         "Description": "Defeat the Wakame Group and conquer Funai.",
         "IsDone": false
       },
       {
+        "Id": "select-dark-nurse-mi-funai-recruit-seirogan-3",
         "Description": "Select \"Dark Nurse Mi\" in Funai to recruit Seirogan Misuko.",
         "IsDone": false
       },
       {
+        "Id": "select-dark-nurse-san-funai-recruit-ryuukaku-2",
         "Description": "Select \"Dark Nurse San\" in Funai to recruit Ryuukaku Sanko.",
         "IsDone": false
       },
       {
+        "Id": "select-dark-nurse-tan-funai-recruit-youmei",
         "Description": "Select \"Dark Nurse Tan\" in Funai to recruit Youmei Tanko.",
         "IsDone": false
       }
@@ -12085,36 +12591,44 @@
     "ImagePath": "images/Kentou_Kanami.jpg",
     "CaptureRequirements": [
       {
+        "Id": "marry-haku-minka-see-her-post-wedding",
         "Description": "Marry Haku Minka and see her post-wedding event.",
         "IsDone": false
       },
       {
+        "Id": "visit-amphibious-minka-koube-until-rou-baisei",
         "Description": "Visit Amphibious (Minka) in Koube until Rou Baisei joins during the separation storyline.",
         "IsDone": false
       },
       {
+        "Id": "choose-amphibious-minka-again-recruit-kentou-kanami",
         "Description": "Choose Amphibious (Minka) again to recruit Kentou Kanami.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-kanami-once-after-recruiting-her",
         "Description": "Talk to Kanami once after recruiting her.",
         "IsDone": false
       },
       {
+        "Id": "advance-turn-see-kanami-s-start-turn",
         "Description": "Advance a turn to see Kanami's start-of-turn event with Minka.",
         "IsDone": false
       },
       {
+        "Id": "talk-kanami-again",
         "Description": "Talk to Kanami again.",
         "IsDone": false
       },
       {
+        "Id": "keep-rou-baisei-roster-advance-turn-see",
         "Description": "Keep Rou Baisei in the roster and advance a turn to see his event with Kanami.",
         "IsDone": false
       },
       {
+        "Id": "keep-kanami-roster-through-ending",
         "Description": "Keep Kanami in the roster through the ending.",
         "IsDone": false
       }
@@ -12264,14 +12778,17 @@
     "ImagePath": "images/King_Binonon.jpg",
     "CaptureRequirements": [
       {
+        "Id": "recruit-morita-ai-take-control-kofun-station",
         "Description": "Recruit Morita Ai and take control of Kofun. Station Ai in Kofun until she disappears.",
         "IsDone": false
       },
       {
+        "Id": "take-over-local-business-kofun-wait-information",
         "Description": "Take over the local business at Kofun and wait for the information event that unlocks the tomb search.",
         "IsDone": false
       },
       {
+        "Id": "clear-floor-12-osaka-kofun-while-morita",
         "Description": "Clear floor 12 of Osaka Kofun while Morita Ai's rescue event is active and the total weeks elapsed in the campaign is a multiple of 10 (e.g. week 20). The ritual recruits King Binonon in place of Morita Ai.",
         "IsDone": false
       }
@@ -12422,14 +12939,17 @@
     "ImagePath": "images/Emperor_of_Space.jpg",
     "CaptureRequirements": [
       {
+        "Id": "start-henri-s-route-advance-her-koube",
         "Description": "Start Henri's route and advance her Koube events until she disappears.",
         "IsDone": false
       },
       {
+        "Id": "select-mussolini-closed-koube-open-netherworld-dungeon",
         "Description": "Select Mussolini (Closed) in Koube to open the Netherworld dungeon, then explore it through the same event.",
         "IsDone": false
       },
       {
+        "Id": "clear-floor-5-netherworld-emperor-space-joins",
         "Description": "Clear floor 5 of the Netherworld. Emperor of Space joins automatically.",
         "IsDone": false
       }
@@ -12580,14 +13100,17 @@
     "ImagePath": "images/Yurupeno.jpg",
     "CaptureRequirements": [
       {
+        "Id": "recruit-cat-mecco-follow-her-illness-storyline",
         "Description": "Recruit Cat Mecco and follow her illness storyline through the final hospital scene and her death.",
         "IsDone": false
       },
       {
+        "Id": "defeat-nako-sect-if-you-have-not",
         "Description": "Defeat the Nako Sect, if you have not already done so.",
         "IsDone": false
       },
       {
+        "Id": "advance-start-turn-event-which-mysterious-cat",
         "Description": "Advance to the start-of-turn event in which a mysterious cat appears. Yurupeno joins automatically.",
         "IsDone": false
       }
@@ -12730,10 +13253,12 @@
     "ImagePath": "images/Ton_Nura.jpg",
     "CaptureRequirements": [
       {
+        "Id": "take-control-ooana-follow-dr-saruta-s",
         "Description": "Take control of Ooana and follow Dr. Saruta's events until Saruta Lab (Heroes) unlocks Blue Cave (Search).",
         "IsDone": false
       },
       {
+        "Id": "win-floor-11-battle-blue-cave-ton",
         "Description": "Win the floor 11 battle in the Blue Cave. Ton☆nura joins automatically after the battle.",
         "IsDone": false
       }
@@ -12876,10 +13401,12 @@
     "ImagePath": "images/Archfriend_Daiakuji.jpg",
     "CaptureRequirements": [
       {
+        "Id": "clear-floor-12-maid-cemetery-new-shin",
         "Description": "Clear floor 12 of the Maid Cemetery in New Shin-Koube to obtain the Fiend-ish Pot.",
         "IsDone": false
       },
       {
+        "Id": "advance-next-turn-archfriend-joins-automatically",
         "Description": "Advance to the next turn. Archfriend joins automatically.",
         "IsDone": false
       }
@@ -13030,24 +13557,29 @@
     "ImagePath": "images/Kimura_Danpaku.jpg",
     "CaptureRequirements": [
       {
+        "Id": "keep-kanbara-yuuko-your-roster-add-yuuki",
         "Description": "Keep Kanbara Yuuko in your roster and add Yuuki Noemi to your working-girl roster. Noemi can still be in training.",
         "IsDone": false
       },
       {
+        "Id": "district-you-control-with-completed-brothel-choose",
         "Description": "In a district you control with a completed Brothel, choose Brothel (Inspect) to recruit Danpaku. One Brothel is enough.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-danpaku-after-recruiting-him",
         "Description": "Talk to Danpaku after recruiting him.",
         "IsDone": false
       },
       {
+        "Id": "choose-brothel-inspect-again-see-danpaku-s",
         "Description": "Choose Brothel (Inspect) again to see Danpaku's event.",
         "IsDone": false
       },
       {
+        "Id": "keep-danpaku-your-roster-through-ending-with",
         "Description": "Keep Danpaku in your roster through the ending with the training operation still active.",
         "IsDone": false
       }
@@ -13202,20 +13734,24 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "if-you-build-automated-money-lending-machine",
         "Description": "If you build an automated money lending machine while Kako Mirai is a subordinate, Kaneda Sakatarou will join as a start of turn event",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "get-item-gacha-gacha-talking-rou-baisei",
         "Description": "Get the item \"Gacha Gacha\" by talking to Rou Baisei (only recruitable after marrying Minka)",
         "IsDone": false
       },
       {
+        "Id": "equip-sakatarou-with-item-gacha-gacha-he",
         "Description": "Equip Sakatarou with the item \"Gacha Gacha\". He will turn into a girl the following turn",
         "IsDone": false
       },
       {
+        "Id": "keep-him-your-roster-after-he-turns",
         "Description": "Keep him in your roster after he turns into a girl. See the Kuromon event",
         "IsDone": false
       }
@@ -13355,30 +13891,46 @@
       }
     ],
     "CGList": [
-      "Marry her",
-      "H her after marrying her",
-      "H her again after marrying herr",
-      "Get her ending"
+      {
+        "Id": "marry-her",
+        "Description": "Marry her"
+      },
+      {
+        "Id": "h-her-after-marrying-her",
+        "Description": "H her after marrying her"
+      },
+      {
+        "Id": "h-her-again-after-marrying-herr",
+        "Description": "H her again after marrying herr"
+      },
+      {
+        "Id": "get-her-ending",
+        "Description": "Get her ending"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• After Akuji marries Minka, his brothels are removed and can no longer be used. He cannot sleep with any other women, which prevents him from raising Lustful characters’ loyalty through sex and blocks some recruitments and Character Clears for the rest of the run.\n• Not recommended for a first time game\n• If \"Amphibious (Propose) 水陸両用(求婚)\" has progressed far enough for Minka to ask Akuji to give up his shady businesses, but you did not complete it five times before defeating the Wakame Group, choosing \"Accept her conditions 条件を聞く\" triggers the \"Live happily ever after with Minka\" Game Over. Reload and refuse her conditions to continue the run.\n• In her low-loyalty event, Minka restores the selected subordinate’s loyalty to 99. If the subordinate uses a generic unit template, their loyalty type also changes from Lustful or Greedy to Devoted.\n• Give Akuji +20 EXP",
     "ImagePath": "images/Haku_Minka.jpg",
     "CaptureRequirements": [
       {
+        "Id": "complete-event-amphibious-propose-水陸両用-求婚-koube",
         "Description": "Complete the event \"Amphibious (Propose) 水陸両用(求婚)\" in Koube five times before conquering the Wakame Group",
         "IsDone": false
       },
       {
+        "Id": "after-defeating-wakame-group-choose-agree-承諾する",
         "Description": "After defeating the Wakame Group, choose \"Agree 承諾する\" to marry Minka.",
         "IsDone": false
       },
       {
+        "Id": "she-will-only-join-as-playable-character",
         "Description": "She will only join as a playable character a few turns after the war with PM begins",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "keep-her-end-after-marriage",
         "Description": "Keep her to the end after marriage",
         "IsDone": false
       }
@@ -13525,10 +14077,22 @@
       }
     ],
     "CGList": [
-      "Progress Henri's route events (first scene listed in the CG guide).",
-      "Marry Henri.",
-      "Progress Henri's route events (second scene listed in the CG guide).",
-      "Obtain Henri's ending."
+      {
+        "Id": "progress-henri-s-route-events-first-scene",
+        "Description": "Progress Henri's route events (first scene listed in the CG guide)."
+      },
+      {
+        "Id": "marry-henri",
+        "Description": "Marry Henri."
+      },
+      {
+        "Id": "progress-henri-s-route-events-second-scene",
+        "Description": "Progress Henri's route events (second scene listed in the CG guide)."
+      },
+      {
+        "Id": "obtain-henri-s-ending",
+        "Description": "Obtain Henri's ending."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• Choosing \"Take Reward\" in the Netherworld loses Henri for the rest of the run.\n• In Henri’s low-loyalty event, Elbehess restores the selected subordinate’s loyalty to 99. If the subordinate uses a generic unit template, their loyalty type also changes from Lustful or Greedy to Devoted.",
@@ -13540,16 +14104,19 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "visit-her-restaurant-koube-until-she-disappears",
         "Description": "Visit her restaurant in Koube until she disappears, then explore the Netherworld dungeon that opens.",
         "IsDone": false
       },
       {
+        "Id": "bottom-choose-save-henri-not-take-reward",
         "Description": "At the bottom, choose Save Henri (not \"Take Reward\"). She joins as a subordinate after a couple of events.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "save-henri-netherworld-finish-game-married-her",
         "Description": "Save Henri in the Netherworld and finish the game married to her.",
         "IsDone": false
       }
@@ -13646,20 +14213,24 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "marry-minka-2",
         "Description": "Marry Minka",
         "IsDone": false
       },
       {
+        "Id": "visit-amphibious-six-additionnal-times-before-fighting",
         "Description": "Visit Amphibious six additionnal times before fighting PM (usually during war with the Nako Sect)",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-him-twice",
         "Description": "Talk to him twice",
         "IsDone": false
       },
       {
+        "Id": "keep-him-until-you-clear-game",
         "Description": "Keep him until you clear the game",
         "IsDone": false
       }
@@ -13867,6 +14438,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "leave-manly-punch-suppress-男パンチ-制圧-uncompleted",
         "Description": "Leave \"Manly Punch (Suppress) 男パンチ（制圧）\" uncompleted in Shin-Koube.",
         "IsDone": false
       },
@@ -13876,10 +14448,12 @@
         "IsNote": true
       },
       {
+        "Id": "build-brothel-shin-koube",
         "Description": "Build a brothel in Shin-Koube",
         "IsDone": false
       },
       {
+        "Id": "following-turn-choose-make-condi-your-subordinate",
         "Description": "On the following turn, choose to make Condi your subordinate.",
         "IsDone": false
       },
@@ -13890,6 +14464,7 @@
     ],
     "Requirements": [
       {
+        "Id": "talk-him-twice-event-with-ishihara-senju",
         "Description": "Talk to him twice for an event with Ishihara Senju 石原千手 to occur.",
         "IsDone": false
       },
@@ -13898,6 +14473,7 @@
         "IsNote": true
       },
       {
+        "Id": "keep-him-until-game-clear",
         "Description": "Keep him until game clear",
         "IsDone": false
       }
@@ -13981,18 +14557,26 @@
       }
     ],
     "CGList": [
-      "Complete her recruit event \"Unexploded Bomb Disposal 不発弾処理\"",
-      "H her during subordinate phase"
+      {
+        "Id": "complete-her-recruit-event-unexploded-bomb-disposal",
+        "Description": "Complete her recruit event \"Unexploded Bomb Disposal 不発弾処理\""
+      },
+      {
+        "Id": "h-her-during-subordinate-phase",
+        "Description": "H her during subordinate phase"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Cannot equip items\nInstead, she will recover all Stm when you H her during the subordinate phase\nIf you leave her at 0 Stm, 2 a start of turn event \"The semen's going to run out 精液が切れそう\" will occur. Another start of turn event will then happen where Yamamoto Ippatsu shows up to give her a refill\n• She does not recover HP or Stamina naturally, even when she is not stationed in a territory.",
     "ImagePath": "images/Seyadatara.jpg",
     "CaptureRequirements": [
       {
+        "Id": "recruit-shimamoto-jun-unlock-mine-clearing-event",
         "Description": "Recruit Shimamoto Jun to unlock the Mine clearing event in Shin-Koube",
         "IsDone": false
       },
       {
+        "Id": "complete-unexploded-bomb-disposal-不発弾処理-shin-koube",
         "Description": "Complete \"Unexploded Bomb Disposal 不発弾処理\" in Shin-Koube.",
         "IsDone": false
       },
@@ -14009,6 +14593,7 @@
     ],
     "Requirements": [
       {
+        "Id": "keep-her-as-subordinate-until-you-clear-2",
         "Description": "Keep her as a subordinate until you clear the game",
         "IsDone": false
       }
@@ -14152,8 +14737,14 @@
       }
     ],
     "CGList": [
-      "When made a prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "when-made-prostitute-14",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-served-100-customers-9",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• Also known as Mysterious Thief Matryoshka.\n• After seeing \"Thief Capture Operation\" event, she will sometimes steal 1000万 yen from you at the start of the turn (repeatable).\n• If she isn't captured yet, you can see Tsukasa performing charity in Nanba (人だかり \"Gathered Crowd\" event).\n• You'll get 1000万 yen for capturing her.",
@@ -14165,22 +14756,27 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "visit-竹井家-takei-est-visit-twice-貴神家",
         "Description": "Visit 竹井家 \"Takei Est. (Visit)\" twice and 貴神家 \"Kishin Est. (Visit)\" at least once.",
         "IsDone": false
       },
       {
+        "Id": "when-providing-you-with-information-shimamoto-jun",
         "Description": "When providing you with information, Shimamoto Jun will also inform you about a letter from Karasuba Tsuki concerning a thief.",
         "IsDone": false
       },
       {
+        "Id": "visit-kishin-again-貴神家-泥棒の苦情-kishin-est",
         "Description": "Visit Kishin again: 貴神家 （泥棒の苦情） \"Kishin Est. (Thief)\". (If this event isn't appearing, keep visiting Kishin Est. (Visit) until it does)",
         "IsDone": false
       },
       {
+        "Id": "choose-どろぼう捕獲作戦-thief-capture-operation-event-heguri",
         "Description": "Choose どろぼう捕獲作戦 \"Thief Capture Operation\" event in Heguri.",
         "IsDone": false
       },
       {
+        "Id": "torture-some-generic-character-find-thief-s",
         "Description": "Torture some generic character to find thief's hideout in Hakua and capture her by doing 怪盗の隠れ家 \"Thief's Hideout\" event there.",
         "IsDone": false
       },
@@ -14192,10 +14788,12 @@
     ],
     "Requirements": [
       {
+        "Id": "carry-out-thief-capture-operation-event",
         "Description": "Carry out \"Thief Capture Operation\" event.",
         "IsDone": false
       },
       {
+        "Id": "order-clear-her-you-must-not-find",
         "Description": "In order to clear her, you must not find her hideout. In other words: don't torture generic characters anymore.",
         "IsDone": false
       }
@@ -14334,9 +14932,18 @@
       }
     ],
     "CGList": [
-      "Visit 貴神家 \"Kishin Est. (Visit)\" twice.",
-      "Visit Kishin Est. (Visit) after receiving gangbang request.",
-      "Third time you try to talk to someone after Akuji is mesmerized by Nozomi.",
+      {
+        "Id": "visit-貴神家-kishin-est-visit-twice",
+        "Description": "Visit 貴神家 \"Kishin Est. (Visit)\" twice."
+      },
+      {
+        "Id": "visit-kishin-est-visit-after-receiving-gangbang",
+        "Description": "Visit Kishin Est. (Visit) after receiving gangbang request."
+      },
+      {
+        "Id": "third-time-you-try-talk-someone-after",
+        "Description": "Third time you try to talk to someone after Akuji is mesmerized by Nozomi."
+      },
       {
         "Description": "Keep performing the orders from Kishin. Eventually Nozomi will run away. Do an event in Nankou to find her. You can choose to send her back to Kishin for 5000万 yen or put her under protection (but only if you still have Kanbara Yuuko in your team). After that, talk to Yuuko thrice and Akuji will be mesmerized by Nozomi. For 5 times, no matter who you call at the subordinate phase, Akuji will visit Nozomi.",
         "IsNote": true
@@ -14451,16 +15058,19 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-him-thrice",
         "Description": "Capture and Conciliate him thrice.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "don-t-let-him-fight-while",
         "Description": "Don't let him fight for a while.",
         "IsDone": false
       },
       {
+        "Id": "see-start-turn-event-where-hatao-contemplates",
         "Description": "See the start-of-turn event where Hatao contemplates suicide.",
         "IsDone": false
       },
@@ -14470,14 +15080,17 @@
         "IsNote": true
       },
       {
+        "Id": "station-him-nanba-choose-2-events-there",
         "Description": "Station him in Nanba and choose 2 events there: 長崎と未亡人 \"Nagasaki and the Widow\" and 長崎と未亡人、その後 \"Nagasaki and the Widow 2\".",
         "IsDone": false
       },
       {
+        "Id": "start-turn-kanbara-yuuko-or-generic-character",
         "Description": "At the start of the turn Kanbara Yuuko (or generic character, if she already left your team) will tell you about Hatao meeting a woman.",
         "IsDone": false
       },
       {
+        "Id": "talk-him",
         "Description": "Talk to him.",
         "IsDone": false
       }
@@ -14632,41 +15245,57 @@
       }
     ],
     "CGList": [
-      "When you marry her.",
-      "Automatically, some time after marriage.",
-      "When made a prostitute."
+      {
+        "Id": "when-you-marry-her",
+        "Description": "When you marry her."
+      },
+      {
+        "Id": "automatically-some-time-after-marriage",
+        "Description": "Automatically, some time after marriage."
+      },
+      {
+        "Id": "when-made-prostitute-15",
+        "Description": "When made a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• On the seventh visit to Nogi Estate, choose ぜひともソレをくれ \"Give it by all means\" to obtain パールリング \"Pearl Ring\" instead of recruiting Kikuko. Choosing this option prevents recruiting her.\n• Talk to her to get ＤＸ爆猿皇 \"DX Mechamonkey\" item.\n• Talk to her twice to get キューブ \"Cube\" item.\n• When in brothel, make her a sex-slave before sending to work, or she will commit suicide.",
     "ImagePath": "images/Nogi_Kikuko.jpg",
     "CaptureRequirements": [
       {
+        "Id": "after-attacking-ashiya-you-can-capture-her",
         "Description": "After attacking Ashiya, you can capture her by suppressing 乃木屋敷 \"Nogi Estate\". After this she can be only sent to brothel.",
         "IsDone": false
       },
       {
+        "Id": "if-you-want-recruit-marry-her-do",
         "Description": "If you want to recruit (and marry) her, do not attack Ashiya at all.",
         "IsDone": false
       },
       {
+        "Id": "see-4-different-events-visiting-nogi-estate",
         "Description": "See 4 different events by visiting Nogi Estate. These events do not have time frame.",
         "IsDone": false
       },
       {
+        "Id": "visit-nogi-estate-5th-time-after-starting",
         "Description": "Visit Nogi Estate the 5th time after starting a fight with Wakame (Ootani Yoshitsugu and Nobi Hikari join you).",
         "IsDone": false
       },
       {
+        "Id": "visit-nogi-estate-6th-time-after-starting",
         "Description": "Visit Nogi Estate the 6th time after starting a fight with Nago religion. Akuji must not be married for this event to be available.",
         "IsDone": false
       },
       {
+        "Id": "visit-nogi-estate-7th-time-choose-きっこちゃんをくれ",
         "Description": "Visit Nogi Estate the 7th time and choose きっこちゃんをくれ \"Give me Kikko-chan\" to recruit and marry her.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "marry-her-2",
         "Description": "Marry her.",
         "IsDone": false
       }
@@ -14820,10 +15449,12 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-him-thrice-loyalty-type-will",
         "Description": "Capture and Conciliate him thrice. Loyalty Type will be Greedy.",
         "IsDone": false
       },
       {
+        "Id": "visit-nogi-estate-five-times-without-invading",
         "Description": "Visit the Nogi Estate five times without invading Ashiya. Loyalty Type will be Devoted.",
         "IsDone": false,
         "IsAlternative": true,
@@ -14832,14 +15463,17 @@
     ],
     "Requirements": [
       {
+        "Id": "talk-him-2",
         "Description": "Talk to him.",
         "IsDone": false
       },
       {
+        "Id": "receive-巨大飴玉-giant-candy-item-from-nobi",
         "Description": "Receive 巨大飴玉 \"Giant Candy\" item from Nobi Hikari.",
         "IsDone": false
       },
       {
+        "Id": "talk-him-2nd-time",
         "Description": "Talk to him the 2nd time.",
         "IsDone": false
       }
@@ -14991,10 +15625,12 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "capture-conciliate-him-thrice-loyalty-type-will-2",
         "Description": "Capture and Conciliate him thrice. Loyalty Type will be Greedy.",
         "IsDone": false
       },
       {
+        "Id": "visit-nogi-estate-five-times-without-invading-2",
         "Description": "Visit the Nogi Estate five times without invading Ashiya. Loyalty Type will be Devoted.",
         "IsDone": false,
         "IsAlternative": true,
@@ -15003,14 +15639,17 @@
     ],
     "Requirements": [
       {
+        "Id": "talk-him-3",
         "Description": "Talk to him.",
         "IsDone": false
       },
       {
+        "Id": "talk-him-after-marrying-nogi-kikuko",
         "Description": "Talk to him after marrying Nogi Kikuko.",
         "IsDone": false
       },
       {
+        "Id": "talk-ootani-yoshitsugu-2nd-time",
         "Description": "Talk to Ootani Yoshitsugu the 2nd time.",
         "IsDone": false
       }
@@ -15152,9 +15791,18 @@
       }
     ],
     "CGList": [
-      "Next turn after choosing 市議会 （多恵子を罠に） \"City Council (Trap Taeko)\" event in Haruse during the election.",
-      "When made a prostitute.",
-      "After selling her to Kishin Raizou, visit his residence: 貴神家 （多恵子の様） \"Kishin Est. (Taeko)\" event."
+      {
+        "Id": "next-turn-after-choosing-市議会-多恵子を罠に-city",
+        "Description": "Next turn after choosing 市議会 （多恵子を罠に） \"City Council (Trap Taeko)\" event in Haruse during the election."
+      },
+      {
+        "Id": "when-made-prostitute-16",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "after-selling-her-kishin-raizou-visit-his",
+        "Description": "After selling her to Kishin Raizou, visit his residence: 貴神家 （多恵子の様） \"Kishin Est. (Taeko)\" event."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• She becomes a candidate during the election. Her approval rate would fall drastically if you carry out 市議会 （多恵子を罠に） \"City Council (Trap Taeko)\" event in Haruse.\n• In Minka's route, she'll withdraw from the election and start working in Amphibious together with her mother.",
@@ -15165,6 +15813,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "unless-akuji-is-married-haku-minka-control",
         "Description": "Unless Akuji is married to Haku Minka, control 中山邸 \"Nakayama Estate\" after winning the election, and she'll become a prisoner.",
         "IsDone": false
       },
@@ -15176,10 +15825,12 @@
     ],
     "Requirements": [
       {
+        "Id": "marry-minka-3",
         "Description": "Marry Minka.",
         "IsDone": false
       },
       {
+        "Id": "after-mayor-election-visit-水陸両用-amphibious-akari-2",
         "Description": "After mayor election, visit 水陸両用 \"Amphibious (Akari)\" in Koube twice.",
         "IsDone": false
       }
@@ -15318,7 +15969,10 @@
       }
     ],
     "CGList": [
-      "When made a prostitute."
+      {
+        "Id": "when-made-prostitute-17",
+        "Description": "When made a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -15334,10 +15988,12 @@
         "IsNote": true
       },
       {
+        "Id": "unless-akuji-is-married-haku-minka-control-2",
         "Description": "Unless Akuji is married to Haku Minka, control 中山邸 \"Nakayama Estate\" after winning the election.",
         "IsDone": false
       },
       {
+        "Id": "you-can-capture-her-choosing-伊万里を捕獲-capture",
         "Description": "You can capture her by choosing 伊万里を捕獲 \"Capture Imari\" event several turns later.",
         "IsDone": false
       },
@@ -15349,6 +16005,7 @@
     ],
     "Requirements": [
       {
+        "Id": "when-served-100-customers-you-ll-get",
         "Description": "When served 100 customers, you'll get ぶちょ玉 \"Bossman Ball\" item from Mizuumi Kazuki.",
         "IsDone": false
       }
@@ -15487,14 +16144,21 @@
       }
     ],
     "CGList": [
-      "When tortured 5 times.",
-      "When made a prostitute."
+      {
+        "Id": "when-tortured-5-times",
+        "Description": "When tortured 5 times."
+      },
+      {
+        "Id": "when-made-prostitute-18",
+        "Description": "When made a prostitute."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "After interrogating her five times, you can recruit captured pandas by persuading them.",
     "ImagePath": "images/Sanada_Denpa.jpg",
     "CaptureRequirements": [
       {
+        "Id": "she-will-become-prisoner-after-carrying-out",
         "Description": "She will become a prisoner after carrying out パンダ使いを拉致 \"Panda Trainer: Abduct\" event in Hinode.",
         "IsDone": false
       },
@@ -15506,6 +16170,7 @@
     ],
     "Requirements": [
       {
+        "Id": "do-not-invade-hinode-all",
         "Description": "Do not invade Hinode at all.",
         "IsDone": false
       }
@@ -15644,9 +16309,18 @@
       }
     ],
     "CGList": [
-      "When tortured 4 times.",
-      "When made a prostitute.",
-      "When served 100 customers."
+      {
+        "Id": "when-tortured-4-times-3",
+        "Description": "When tortured 4 times."
+      },
+      {
+        "Id": "when-made-prostitute-19",
+        "Description": "When made a prostitute."
+      },
+      {
+        "Id": "when-served-100-customers-10",
+        "Description": "When served 100 customers."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "Torture her 4 times to get access to dungeon in Itami.",
@@ -15657,10 +16331,12 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "after-receiving-karasuba-tsuki-s-letter-about",
         "Description": "After receiving Karasuba Tsuki's letter about Misao, trigger 看護婦さんを捜す \"Search for the Nurses\" in Hinode.",
         "IsDone": false
       },
       {
+        "Id": "trigger-キャンプ場制圧-search-nurses-campground-hinode-capture",
         "Description": "Trigger キャンプ場制圧 \"Search for the Nurses\" (campground) in Hinode to capture Misao and the other nurses.",
         "IsDone": false
       },
@@ -15672,10 +16348,12 @@
     ],
     "Requirements": [
       {
+        "Id": "send-her-brothel",
         "Description": "Send her to a brothel.",
         "IsDone": false
       },
       {
+        "Id": "event-will-occur-some-time-after-she",
         "Description": "An event will occur some time after she starts working as a prostitute.",
         "IsDone": false
       }
@@ -15824,10 +16502,12 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "torture-tomobiki-misao-4-times",
         "Description": "Torture Tomobiki Misao 4 times.",
         "IsDone": false
       },
       {
+        "Id": "explore-赤い洞窟-red-cave-search-dungeon-itami",
         "Description": "Explore 赤い洞窟 \"Red Cave (Search)\" dungeon in Itami.",
         "IsDone": false
       }
@@ -15972,8 +16652,14 @@
       }
     ],
     "CGList": [
-      "When she becomes a prostitute",
-      "When she has over 100 customers"
+      {
+        "Id": "when-she-becomes-prostitute",
+        "Description": "When she becomes a prostitute"
+      },
+      {
+        "Id": "when-she-has-over-100-customers",
+        "Description": "When she has over 100 customers"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -15984,14 +16670,17 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "complete-event-dine-dash-girl-shin-koube",
         "Description": "Complete the event \"Dine-and-Dash Girl\" in Shin-Koube",
         "IsDone": false
       },
       {
+        "Id": "complete-event-dine-dash-girl-2-kuromon",
         "Description": "Complete the event \"The Dine-and-Dash Girl 2\" in Kuromon",
         "IsDone": false
       },
       {
+        "Id": "capture-kana-through-event-ikeda-kana-arrest",
         "Description": "Capture Kana through the event \"Ikeda Kana (Arrest) 池田加奈(逮捕)\" in Sakai",
         "IsDone": false
       },
@@ -16007,6 +16696,7 @@
         "IsNote": true
       },
       {
+        "Id": "allow-ikeda-ichigo-destroy-brothels-training-manor",
         "Description": "Allow Ikeda Ichigo to destroy the brothels and training manor",
         "IsDone": false
       }
@@ -16145,15 +16835,25 @@
       }
     ],
     "CGList": [
-      "When she becomes a elite prostitute",
-      "When she has over 100 customers",
-      "Complete the event \"Ikeda Ichigo: Abduct\" after sending Ikeda Kana to the brothel."
+      {
+        "Id": "when-she-becomes-elite-prostitute-3",
+        "Description": "When she becomes a elite prostitute"
+      },
+      {
+        "Id": "when-she-has-over-100-customers-2",
+        "Description": "When she has over 100 customers"
+      },
+      {
+        "Id": "complete-event-ikeda-ichigo-abduct-after-sending",
+        "Description": "Complete the event \"Ikeda Ichigo: Abduct\" after sending Ikeda Kana to the brothel."
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Ikeda_Ichigo.jpg",
     "CaptureRequirements": [
       {
+        "Id": "complete-event-ikeda-ichigo-abduct-池田苺拉致-few",
         "Description": "Complete the event \"Ikeda Ichigo: Abduct 池田苺拉致\" a few turns after sending Ikeda Kana to the brothel (appears in a random territory with a brothel)",
         "IsDone": false
       },
@@ -16170,10 +16870,12 @@
         "IsNote": true
       },
       {
+        "Id": "shimamoto-will-then-talk-about-secret-diary",
         "Description": "Shimamoto will then talk about a \"Secret Diary\" that was released",
         "IsDone": false
       },
       {
+        "Id": "wait-event-during-city-council-s-turn",
         "Description": "Wait for the event during the City Council's turn that closes the brothels and the Training Hall.",
         "IsDone": false
       },
@@ -16342,14 +17044,17 @@
         "IsNote": true
       },
       {
+        "Id": "take-over-danjiri",
         "Description": "Take over Danjiri",
         "IsDone": false
       },
       {
+        "Id": "after-defeating-wakame-group-wait-sourin-appear",
         "Description": "After defeating the Wakame Group, wait for Sourin to appear at Osaka Shrine at the start of a turn while he is the shrine's resident. Then wait for his job-hunting event at the start of a later turn.",
         "IsDone": false
       },
       {
+        "Id": "choose-osaka-shrine-priest-オオサカ神社-坊主-after",
         "Description": "Choose \"Osaka Shrine (Priest) オオサカ神社(坊主)\" after both start-of-turn events.",
         "IsDone": false
       },
@@ -16360,6 +17065,7 @@
     ],
     "Requirements": [
       {
+        "Id": "keep-him-until-end-game",
         "Description": "Keep him until the end of a game",
         "IsDone": false
       }
@@ -16499,30 +17205,41 @@
       }
     ],
     "CGList": [
-      "When she is captured in prison",
-      "When she becomes a prostitute"
+      {
+        "Id": "when-she-is-captured-prison",
+        "Description": "When she is captured in prison"
+      },
+      {
+        "Id": "when-she-becomes-prostitute-2",
+        "Description": "When she becomes a prostitute"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• If you have returned Haguro back to Osaka shrine, Satou Tane will pass away similarly to when you have Sourin recruited.\n• In Free for All mode, Haguro can join at the start of a turn.",
     "ImagePath": "images/Haguro.jpg",
     "CaptureRequirements": [
       {
+        "Id": "clear-game-with-kujou-sourin-recruited-she",
         "Description": "Clear the game with Kujou Sourin recruited, and she will be available as a new game bonus",
         "IsDone": false
       },
       {
+        "Id": "select-option-haguro-chan-羽黒ちゃん-new-game",
         "Description": "Select the option \"Haguro-chan 羽黒ちゃん\" in the new game bonus screen",
         "IsDone": false
       },
       {
+        "Id": "after-taking-over-danjiri-select-event-osaka",
         "Description": "After taking over Danjiri, select the event \"Osaka Shrine (Haguro) オオサカ神社（制圧）\" twice, and select the option to \"Take her in 管理下に置く\" to send her to prison",
         "IsDone": false
       },
       {
+        "Id": "start-turn-haguro-challenges-character-you-stationed",
         "Description": "At the start of a turn, Haguro challenges the character you stationed in Midorigaoka.",
         "IsDone": false
       },
       {
+        "Id": "you-can-choose-send-her-brothel-or",
         "Description": "You can choose to send her to the brothel or return her to Osaka shrine.",
         "IsDone": false
       },
@@ -16538,10 +17255,12 @@
         "IsNote": true
       },
       {
+        "Id": "after-winning-battle-against-her-choose-return",
         "Description": "After winning the battle against her, choose to return her to Osaka shrine",
         "IsDone": false
       },
       {
+        "Id": "visit-osaka-shrine-after-this-occurs",
         "Description": "Visit Osaka shrine after this occurs",
         "IsDone": false
       }
@@ -16690,16 +17409,19 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "visit-kaneshita-hot-springs-twice",
         "Description": "Visit the Kaneshita Hot Springs twice",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "kimon-gets-married-this-automatically-happens-turn",
         "Description": "Kimon gets married (this automatically happens the turn after Akuji marries)",
         "IsDone": false
       },
       {
+        "Id": "kimon-is-roster-when-you-clear-game",
         "Description": "Kimon is in the roster when you clear the game AND has a total HP+Atk+Hit+Eva 21 points or higher than Akuji's",
         "IsDone": false
       }
@@ -16848,24 +17570,29 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "reject-when-he-tries-surrender-kuromon-then",
         "Description": "Reject when he tries to surrender Kuromon, then conquer Kuromon",
         "IsDone": false
       },
       {
+        "Id": "torture-generic-character-hear-iori-s-weakness",
         "Description": "Torture a generic character to hear Iori's weakness",
         "IsDone": false
       },
       {
+        "Id": "do-event-志津を拉致-shizu-s-abduction-then",
         "Description": "Do the event 「志津を拉致」(Shizu's abduction) to then capture Iori and Shizu",
         "IsDone": false
       },
       {
+        "Id": "conciliate-him-he-will-become-subordinate-but",
         "Description": "Conciliate him and he will become a subordinate (but cannot be cleared this way)",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "accept-his-surrender-kuromon",
         "Description": "Accept his surrender of Kuromon",
         "IsDone": false,
         "SharedStepId": "iori-shizu-kuromon-truce"
@@ -17003,24 +17730,33 @@
     "HowToObtain": "Accept Kawahara Iori's surrender at the Kuromon truce negotiation to see their shared epilogue. On the alternative abduction route, Shizu is available only through the brothel.",
     "CaptureRequirements": [
       {
+        "Id": "complete-event-志津を拉致-shizu-s-abduction-capture",
         "Description": "Complete the event 「志津を拉致」 (Shizu’s abduction) and capture Iori and Shizu.",
         "IsDone": false
       },
       {
+        "Id": "choose-execute-iori-始末-then-send-shizu",
         "Description": "Choose to execute Iori (始末), then send Shizu to the brothel.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "accept-iori-s-surrender-kuromon-truce-negotiation",
         "Description": "Accept Iori's surrender of Kuromon at the truce negotiation.",
         "IsDone": false,
         "SharedStepId": "iori-shizu-kuromon-truce"
       }
     ],
     "CGList": [
-      "When she becomes an elite prostitute (abduction route only)",
-      "When she receives over 100 customers (abduction route only)"
+      {
+        "Id": "when-she-becomes-elite-prostitute-abduction-route",
+        "Description": "When she becomes an elite prostitute (abduction route only)"
+      },
+      {
+        "Id": "when-she-receives-over-100-customers-abduction",
+        "Description": "When she receives over 100 customers (abduction route only)"
+      }
     ],
     "OtherNotes": "• She shares her epilogue with Iori.\n• The abduction route unlocks her brothel CGs and prevents her Character Clear.",
     "Metadata": [
@@ -17085,6 +17821,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "complete-event-unpopular-guy-ふられ続ける男-after-taking",
         "Description": "Complete the event \"The Unpopular Guy? ふられ続ける男？\" after taking over Ikoma",
         "IsDone": false
       }
@@ -17095,6 +17832,7 @@
         "IsNote": true
       },
       {
+        "Id": "see-least-1-start-turn-event-where",
         "Description": "See at least 1 start of turn event where he gets rejected and keep him single until you clear the game",
         "IsDone": false
       }
@@ -17233,7 +17971,10 @@
       }
     ],
     "CGList": [
-      "When she receives over 100 customers"
+      {
+        "Id": "when-she-receives-over-100-customers-2",
+        "Description": "When she receives over 100 customers"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -17244,6 +17985,7 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "complete-event-local-tv-visit-ローカルｔｖ局-制圧",
         "Description": "Complete the event \"Local TV (visit) ローカルＴＶ局（制圧）\" for Ruuna to join the brothel as a elite prostitute",
         "IsDone": false
       }
@@ -17390,9 +18132,18 @@
       }
     ],
     "CGList": [
-      "After 4 start of turn events occur when you do not suppress the Burning Fist Dojo after taking over Kitahama",
-      "When she becomes a prostitute",
-      "When she hits 100 people in the brothel"
+      {
+        "Id": "after-4-start-turn-events-occur-when",
+        "Description": "After 4 start of turn events occur when you do not suppress the Burning Fist Dojo after taking over Kitahama"
+      },
+      {
+        "Id": "when-she-becomes-prostitute-3",
+        "Description": "When she becomes a prostitute"
+      },
+      {
+        "Id": "when-she-hits-100-people-brothel",
+        "Description": "When she hits 100 people in the brothel"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• With power ups, she becomes a first rate fighter. She's a good candidate to buff HP in the Dog dungeon or PM colisseum\n• Her awakening increases HP and ATK by 20, and HIT and EVA by 40.",
@@ -17403,24 +18154,29 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "take-over-kitahama",
         "Description": "Take over Kitahama",
         "IsDone": false
       },
       {
+        "Id": "suppress-burning-fist-dojo-熱拳道場-制圧-fubuki",
         "Description": "Suppress the Burning Fist Dojo \"熱拳道場(制圧)\" - Fubuki will be captured",
         "IsDone": false
       },
       {
+        "Id": "either-conciliate-once-recruit-greedy-loyalty-type",
         "Description": "Either conciliate once, to recruit a Greedy loyalty type, or H twice to recruit as a Lustful loyalty type",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-with-her-once-this-will-unlock",
         "Description": "Talk with her once (this will unlock the power up events)",
         "IsDone": false
       },
       {
+        "Id": "see-her-power-up-event-3-times",
         "Description": "See her power up event 3 times",
         "IsDone": false
       },
@@ -17437,6 +18193,7 @@
         "IsNote": true
       },
       {
+        "Id": "keep-her-as-subordinate-until-end",
         "Description": "Keep her as a subordinate until the end",
         "IsDone": false
       }
@@ -17579,9 +18336,18 @@
       }
     ],
     "CGList": [
-      "Start of turn after giving her Matsumoto Ryou",
-      "Use Seduce in prison",
-      "When she becomes a elite prostitute"
+      {
+        "Id": "start-turn-after-giving-her-matsumoto-ryou",
+        "Description": "Start of turn after giving her Matsumoto Ryou"
+      },
+      {
+        "Id": "use-seduce-prison",
+        "Description": "Use Seduce in prison"
+      },
+      {
+        "Id": "when-she-becomes-elite-prostitute-4",
+        "Description": "When she becomes a elite prostitute"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• Her skill Hunting has a chance of capturing after you attack a character. To make full use of this, you need to keep her damage down\n• Giving the captured Matsumoto Ryou to Umine changes her loyalty type from Lustful to Devoted and sets her loyalty to 99.",
@@ -17592,44 +18358,54 @@
         "IsNote": true
       },
       {
+        "Id": "when-you-start-second-game-choose-option",
         "Description": "When you start a second game, choose the option to fight the female pirates",
         "IsDone": false
       },
       {
+        "Id": "see-three-start-turn-events-where-girl",
         "Description": "See the three start-of-turn events where the Girl Pirates loot ships.",
         "IsDone": false
       },
       {
+        "Id": "you-will-need-conquer-kuromon-start-fighting",
         "Description": "You will need to conquer Kuromon and start fighting Nako Sect before these events will finish occurring.",
         "IsDone": false
       },
       {
+        "Id": "event-will-occur-where-city-hall-requests",
         "Description": "An event will occur where the City Hall requests help defeating the pirates",
         "IsDone": false
       },
       {
+        "Id": "complete-observe-girl-pirates-meet-with-girl",
         "Description": "Complete the \"Observe Girl Pirates\" and \"Meet with Girl Pirates\" events (女の子海賊隊) in Nankou twice. She can then be fought in Panaji.",
         "IsDone": false
       },
       {
+        "Id": "capture-her-use-seduce-three-times",
         "Description": "Capture her and use Seduce three times.",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "capture-matsumoto-ryou-suppressing-pirate-hq-panaji",
         "Description": "Capture Matsumoto Ryou by suppressing the Pirate HQ in Panaji",
         "IsDone": false
       },
       {
+        "Id": "select-matsumoto-ryou-under-give-bonus-when",
         "Description": "Select Matsumoto Ryou under Give Bonus when talking to Umine.",
         "IsDone": false
       },
       {
+        "Id": "talk-her-again-see-conversation-between-two",
         "Description": "Talk to her again to see a conversation between the two of them",
         "IsDone": false
       },
       {
+        "Id": "start-turn-event-will-occur-where-her",
         "Description": "A start of turn event will occur where her Public order stat gets upgraded and you get her HCG",
         "IsDone": false
       }
@@ -17782,26 +18558,36 @@
       }
     ],
     "CGList": [
-      "Use Seduce in prison",
-      "When she becomes a prostitute"
+      {
+        "Id": "use-seduce-prison-2",
+        "Description": "Use Seduce in prison"
+      },
+      {
+        "Id": "when-she-becomes-prostitute-4",
+        "Description": "When she becomes a prostitute"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Ootsugi_Himeko.jpg",
     "CaptureRequirements": [
       {
+        "Id": "complete-event-foreigner-loving-girl-外人好きの女の子-nankou",
         "Description": "Complete the event \"Foreigner-Loving Girl 外人好きの女の子\" in Nankou",
         "IsDone": false
       },
       {
+        "Id": "complete-event-star-student-himeko-姫子は外国語が得意-nankou",
         "Description": "Complete the event \"Star Student Himeko 姫子は外国語が得意\" in Nankou",
         "IsDone": false
       },
       {
+        "Id": "suppress-foreign-languages-cram-school",
         "Description": "Suppress the Foreign languages cram school",
         "IsDone": false
       },
       {
+        "Id": "complete-event-himeko-trouble-姫子ピンチ-send-himeko",
         "Description": "Complete the event \"Himeko in Trouble 姫子ピンチ\" to send Himeko to the prison",
         "IsDone": false
       },
@@ -17813,6 +18599,7 @@
     ],
     "Requirements": [
       {
+        "Id": "let-her-get-more-than-500-customers",
         "Description": "Let her get more than 500 customers and remain in the brothel until you clear the game",
         "IsDone": false
       }
@@ -17951,9 +18738,18 @@
       }
     ],
     "CGList": [
-      "When she is exorcised and passes away",
-      "When you discover her body",
-      "When she becomes a prostitute"
+      {
+        "Id": "when-she-is-exorcised-passes-away",
+        "Description": "When she is exorcised and passes away"
+      },
+      {
+        "Id": "when-you-discover-her-body",
+        "Description": "When you discover her body"
+      },
+      {
+        "Id": "when-she-becomes-prostitute-5",
+        "Description": "When she becomes a prostitute"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• In later playthroughs, Tane haunts Akuji at the start of a turn. Ignoring her for three months leads to a Game Over.\n• Tane can be exorcised through her subordinate command if Sourin is recruited, or by visiting Osaka Shrine after returning Haguro. Exorcising her prevents recruitment and Character Clear.",
@@ -17965,6 +18761,7 @@
         "IsNote": true
       },
       {
+        "Id": "once-tane-haunts-akuji-learn-where-her",
         "Description": "Once Tane haunts Akuji, learn where her body is by questioning a generic prisoner or paying the detective summoned by the medium in Itami. This unlocks \"Find Tane in Warehouse 7 第７倉庫でたねを見つける\" in Nankou.",
         "IsDone": false
       },
@@ -17973,6 +18770,7 @@
         "IsNote": true
       },
       {
+        "Id": "complete-event-send-her-directly-brothel",
         "Description": "Complete the event to send her directly to the brothel",
         "IsDone": false
       },
@@ -17984,6 +18782,7 @@
     ],
     "Requirements": [
       {
+        "Id": "when-doing-event-find-tane-warehouse-7",
         "Description": "When doing the event \"Find Tane in Warehouse 7 第７倉庫でたねを見つける\", choose to return Tane home instead of sending her to the brothel",
         "IsDone": false
       }
@@ -18123,43 +18922,60 @@
       }
     ],
     "CGList": [
-      "Visit the Kegani Theater twice before suppressing it to get a CG"
+      {
+        "Id": "visit-kegani-theater-twice-before-suppressing-it",
+        "Description": "Visit the Kegani Theater twice before suppressing it to get a CG"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Pan'ichi.jpg",
     "CaptureRequirements": [
       {
+        "Id": "visit-kegani-theater",
         "Description": "Visit the Kegani Theater",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-first-visit"
       },
       {
+        "Id": "suppress-kegani-theater-while-tsutsui-asagao-is",
         "Description": "Suppress the Kegani Theater while Tsutsui Asagao is stationed in Haruse",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-suppress"
       },
       {
+        "Id": "choose-option-make-him-teammate-仲間にする-prison",
         "Description": "Choose the option \"Make him a teammate 仲間にする\" in prison phase",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-recruit"
       }
     ],
     "Requirements": [
       {
+        "Id": "see-his-start-turn-event-haruse",
         "Description": "See his start of turn event in Haruse",
         "IsDone": false
       },
       {
+        "Id": "talk-panichi-2",
         "Description": "Talk to Panichi",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-talk"
       },
       {
+        "Id": "then-talk-asagao",
         "Description": "Then talk to Asagao",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "asagao-talk"
       },
       {
+        "Id": "station-them-both-haruse-get-event",
         "Description": "Station them both in Haruse to get the event",
-        "IsDone": false
+        "IsDone": false,
+        "SharedStepId": "panichi-asagao-haruse"
       },
       {
+        "Id": "keep-both-panichi-asagao-as-subordinates-until",
         "Description": "Keep both Panichi and Asagao as subordinates until game clear",
         "IsDone": false
       }
@@ -18308,32 +19124,39 @@
     },
     "CaptureRequirements": [
       {
+        "Id": "occupy-suzuka",
         "Description": "Occupy Suzuka",
         "IsDone": false
       },
       {
+        "Id": "complete-event-runaway-truck-arrest-暴走トラック-逮捕",
         "Description": "Complete the event \"Runaway Truck (Arrest) 暴走トラック(逮捕)\"",
         "IsDone": false
       },
       {
+        "Id": "complete-event-runaway-truck-challenge-暴走トラック-挑戦",
         "Description": "Complete the event \"Runaway Truck (Challenge) 暴走トラック（挑戦）\" twice",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "talk-him-once-start-his-personal-event",
         "Description": "Talk to him once to start his personal event chain.",
         "IsDone": false
       },
       {
+        "Id": "after-mayoral-election-before-pm-is-defeated",
         "Description": "After the mayoral election and before PM is defeated, trigger Mizuumi Kazuki's automatic event. Complete \"Hanny Engineering (Meet)\" twice in Kusakata on separate turns, until Hanny Civil Engineering allies with the Youth Service League.",
         "IsDone": false
       },
       {
+        "Id": "once-kazuki-has-switched-sides-station-white",
         "Description": "Once Kazuki has switched sides, station White Wolf Dan in Kusakata. His love and proposal events play automatically at the start of subsequent turns.",
         "IsDone": false
       },
       {
+        "Id": "keep-him-until-clearing-game-after-seeing",
         "Description": "Keep him until clearing the game after seeing the event where he's rejected",
         "IsDone": false
       }
@@ -18472,9 +19295,18 @@
       }
     ],
     "CGList": [
-      "When completing her event \"Observatory (Yozora) 光天文台（夜空）\"",
-      "When she becomes a prostitute",
-      "After she receives 100 customers"
+      {
+        "Id": "when-completing-her-event-observatory-yozora-光天文台",
+        "Description": "When completing her event \"Observatory (Yozora) 光天文台（夜空）\""
+      },
+      {
+        "Id": "when-she-becomes-prostitute-6",
+        "Description": "When she becomes a prostitute"
+      },
+      {
+        "Id": "after-she-receives-100-customers",
+        "Description": "After she receives 100 customers"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
@@ -18485,10 +19317,12 @@
         "IsNote": true
       },
       {
+        "Id": "do-event-stargazing-girl-星を探す少女-both-koube",
         "Description": "Do the event \"The Stargazing Girl 星を探す少女\" in both Koube and Rokkou",
         "IsDone": false
       },
       {
+        "Id": "complete-observatory-yozora-光天文台-夜空-amanosato-capture",
         "Description": "Complete \"Observatory (Yozora) 光天文台（夜空）\" in Amanosato to capture her.",
         "IsDone": false
       },
@@ -18505,6 +19339,7 @@
     ],
     "Requirements": [
       {
+        "Id": "when-completing-event-observatory-yozora-光天文台-夜空",
         "Description": "When completing the event \"Observatory (Yozora) 光天文台（夜空）\" choose instead the option \"She's weird, so leave her alone 変なので放置する\" to let her get taken by the Great King",
         "IsDone": false
       }
@@ -18643,9 +19478,18 @@
       }
     ],
     "CGList": [
-      "Complete \"Hanny Engineering (Bribe) ハニー土木（裏金取り）\" for the second time. This is the first of two CGs earned by completing the event three times.",
-      "Complete \"Hanny Engineering (Bribe) ハニー土木（裏金取り）\" for the third time.",
-      "If you visit Hanny Engineering twice after conquering PM"
+      {
+        "Id": "complete-hanny-engineering-bribe-ハニー土木-裏金取り-second",
+        "Description": "Complete \"Hanny Engineering (Bribe) ハニー土木（裏金取り）\" for the second time. This is the first of two CGs earned by completing the event three times."
+      },
+      {
+        "Id": "complete-hanny-engineering-bribe-ハニー土木-裏金取り-third",
+        "Description": "Complete \"Hanny Engineering (Bribe) ハニー土木（裏金取り）\" for the third time."
+      },
+      {
+        "Id": "if-you-visit-hanny-engineering-twice-after",
+        "Description": "If you visit Hanny Engineering twice after conquering PM"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "• After defeating the City Council and electing Kanbara Yuuko as mayor, Kazuki's event chain starts automatically at the start of a turn while PM is still active.\n• Complete \"Hanny Engineering (Meet)\" in Kusakata, then repeat it on a later turn. In the second event, Satsu's glasses win Kazuki over and Hanny Civil Engineering forms a secret alliance with the Youth Service League. This is the alliance required for White Wolf Dan's Character Clear.\n• If you form the alliance and see the next two automatic events before defeating PM, Hanny Civil Engineering gives you \"Yellow Bird? 黄色い鳥？\" and \"Casette Recorder ボロラジカセ\" when PM is defeated.\n• After defeating PM, \"Hanny Engineering (Deal)\" and \"Hanny Engineering (??)\" become available in Kusakata.",
@@ -18740,32 +19584,39 @@
     "ImagePath": "images/Big_Arthur.jpg",
     "CaptureRequirements": [
       {
+        "Id": "complete-event-mysterious-battle-謎の戦い-ooana",
         "Description": "Complete the event \"Mysterious Battle? 謎の戦い？\" in Ooana",
         "IsDone": false
       },
       {
+        "Id": "complete-event-mysterious-battle-again-続-謎の戦い",
         "Description": "Complete the event \"Mysterious Battle Again? 続・謎の戦い？\" in Ooana",
         "IsDone": false
       },
       {
+        "Id": "suppress-sarutani-lab-amanosato",
         "Description": "Suppress the Sarutani lab in Amanosato",
         "IsDone": false
       },
       {
+        "Id": "choose-saruta-lab-heroes-猿田研究所-勇者のこと-select",
         "Description": "Choose \"Saruta Lab (Heroes) 猿田研究所（勇者のこと）\" and select \"Make them obey どついて従わせる\".",
         "IsDone": false
       },
       {
+        "Id": "big-arthur-is-sent-prison-if-you",
         "Description": "Big Arthur is sent to the prison if you win the resulting battle",
         "IsDone": false
       },
       {
+        "Id": "recruit-calicoliluri-he-will-join-following-turn",
         "Description": "Recruit Calicoliluri and he will join the following turn",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "station-him-same-territory-as-calicoliluri-after",
         "Description": "Station him in the same territory as Calicoliluri. After a few turns, they will return together to their original world",
         "IsDone": false
       }
@@ -18905,40 +19756,53 @@
       }
     ],
     "CGList": [
-      "Use Seduce in prison",
-      "When she becomes a prostitute"
+      {
+        "Id": "use-seduce-prison-3",
+        "Description": "Use Seduce in prison"
+      },
+      {
+        "Id": "when-she-becomes-prostitute-7",
+        "Description": "When she becomes a prostitute"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Calikoriruli.jpg",
     "CaptureRequirements": [
       {
+        "Id": "complete-event-mysterious-battle-謎の戦い-ooana-2",
         "Description": "Complete the event \"Mysterious Battle? 謎の戦い？\" in Ooana",
         "IsDone": false
       },
       {
+        "Id": "complete-event-mysterious-battle-again-続-謎の戦い-2",
         "Description": "Complete the event \"Mysterious Battle Again? 続・謎の戦い？\" in Ooana",
         "IsDone": false
       },
       {
+        "Id": "suppress-sarutani-lab-amanosato-2",
         "Description": "Suppress the Sarutani lab in Amanosato",
         "IsDone": false
       },
       {
+        "Id": "choose-saruta-lab-heroes-猿田研究所-勇者のこと-select-2",
         "Description": "Choose \"Saruta Lab (Heroes) 猿田研究所（勇者のこと）\" and select \"Make them obey どついて従わせる\".",
         "IsDone": false
       },
       {
+        "Id": "she-is-sent-prison-if-you-win",
         "Description": "She is sent to the prison if you win the resulting battle",
         "IsDone": false
       },
       {
+        "Id": "use-seduce-twice",
         "Description": "Use Seduce twice",
         "IsDone": false
       }
     ],
     "Requirements": [
       {
+        "Id": "station-her-same-territory-as-big-arthur",
         "Description": "Station her in the same territory as Big Arthur. After a few turns, they will return together to their original world",
         "IsDone": false
       }
@@ -19077,27 +19941,40 @@
       }
     ],
     "CGList": [
-      "When she becomes a prostitute",
-      "When she receives 100 customers",
-      "Character Event (JP)"
+      {
+        "Id": "when-she-becomes-prostitute-8",
+        "Description": "When she becomes a prostitute"
+      },
+      {
+        "Id": "when-she-receives-100-customers-2",
+        "Description": "When she receives 100 customers"
+      },
+      {
+        "Id": "character-event-jp",
+        "Description": "Character Event (JP)"
+      }
     ],
     "OtherEvents": "",
     "OtherNotes": "",
     "ImagePath": "images/Komatsu_Mai.jpg",
     "CaptureRequirements": [
       {
+        "Id": "complete-event-protesting-girl-反対運動の女の子-eden",
         "Description": "Complete the event \"The Protesting Girl 反対運動の女の子\" in Eden",
         "IsDone": false
       },
       {
+        "Id": "complete-event-protesting-girl-反対運動の女の子-kusakata",
         "Description": "Complete the event \"The Protesting Girl 反対運動の女の子\" in Kusakata",
         "IsDone": false
       },
       {
+        "Id": "complete-event-protesting-girl-反対運動の女の子-haruse",
         "Description": "Complete the event \"The Protesting Girl 反対運動の女の子\" in Haruse",
         "IsDone": false
       },
       {
+        "Id": "wait-city-council-request-start-turn-then",
         "Description": "Wait for a City Council request at the start of a turn, then complete \"Komatsu Mai: Abduct 小松舞を拉致\" in Eden.",
         "IsDone": false
       },
@@ -19113,14 +19990,17 @@
     ],
     "Requirements": [
       {
+        "Id": "select-event-protesting-girl-反対運動の女の子-eden",
         "Description": "Select the event \"The Protesting Girl 反対運動の女の子\" in Eden",
         "IsDone": false
       },
       {
+        "Id": "don-t-capture-her",
         "Description": "Don't capture her",
         "IsDone": false
       },
       {
+        "Id": "clear-game",
         "Description": "Clear the game",
         "IsDone": false
       }

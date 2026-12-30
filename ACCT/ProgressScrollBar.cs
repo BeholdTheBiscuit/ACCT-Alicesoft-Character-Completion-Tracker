@@ -10,16 +10,11 @@ namespace AliceSoftCharacterCompletionTracker
     // wheel settings, focus scrolling and the position of virtual rows.
     internal sealed class ProgressScrollBar : Control
     {
-        private const uint RedrawInvalidate = 0x0001;
-        private const uint RedrawNoErase = 0x0020;
-
-        [DllImport("user32.dll")]
-        private static extern bool RedrawWindow(IntPtr window, IntPtr rect, IntPtr region, uint flags);
-
         private enum Part { None, Up, Down, Before, After, Thumb }
 
         private readonly ScrollableControl page;
         private readonly ListBox list;
+        private readonly bool bufferWheelScroll;
         private readonly RichTextBox report;
         private Control Target => (Control)page ?? (Control)list ?? report;
         private readonly Action<MouseEventArgs> forwardWheel;
@@ -44,10 +39,11 @@ namespace AliceSoftCharacterCompletionTracker
             this.setPageScrollPosition = setPageScrollPosition ?? (position => page.AutoScrollPosition = position);
         }
 
-        public ProgressScrollBar(ListBox list)
+        public ProgressScrollBar(ListBox list, bool bufferWheelScroll)
             : this(null, true, null, false)
         {
             this.list = list;
+            this.bufferWheelScroll = bufferWheelScroll;
         }
 
         public ProgressScrollBar(RichTextBox report, bool light, bool horizontal)
@@ -282,21 +278,21 @@ namespace AliceSoftCharacterCompletionTracker
             int lines = SystemInformation.MouseWheelScrollLines;
             int units = listWheelRemainder + delta * (lines < 0 ? VisibleItems : lines);
             listWheelRemainder = units % wheelStep;
-            int offset = Offset;
-            int next = Math.Max(0, Math.Min(maximum, offset - units / wheelStep));
-            if (next == offset) return;
-            // Let the list repaint once at the new offset, without native scroll animation.
-            list.BeginUpdate();
-            try
+            int current = Offset;
+            int next = Math.Max(0, Math.Min(maximum, current - units / wheelStep));
+            if (next == current) return;
+            if (!bufferWheelScroll)
             {
                 MoveTo(next);
+                return;
             }
-            finally
-            {
-                list.EndUpdate();
-                // Owner-drawn rows already fill their backgrounds.
-                RedrawWindow(list.Handle, IntPtr.Zero, IntPtr.Zero, RedrawInvalidate | RedrawNoErase);
-            }
+
+            // Avoid the native first-scroll animation on LB_SETTOPINDEX.
+            // The composited tag list presents the new rows in a single paint.
+            list.BeginUpdate();
+            try { MoveTo(next); }
+            finally { list.EndUpdate(); }
+            list.Update();
         }
 
         protected override void OnMouseWheel(MouseEventArgs e)

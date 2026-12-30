@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web.Script.Serialization;
+using AliceSoftCharacterCompletionTracker.Gallery;
 
 namespace AliceSoftCharacterCompletionTracker.Validation
 {
@@ -128,13 +129,33 @@ namespace AliceSoftCharacterCompletionTracker.Validation
                 !TryReadCharacterDatabase(databasePath, out var roster, out _)) return;
 
             var profiles = roster.ToDictionary(character => character.Name, StringComparer.OrdinalIgnoreCase);
+            var sharedLinks = new Dictionary<string, string>(StringComparer.Ordinal);
+            var stepLinks = new Dictionary<CharacterRequirement, string>();
             foreach (var item in objectives)
             {
                 foreach (var link in GameProgressLayout.ProfileRewardLinks(item.Objective))
                 {
                     if (results.HasReachedErrorLimit) return;
                     profiles.TryGetValue(link.Character, out var profile);
-                    string issue = GameProgressProfileLinkError(profile, link);
+                    string issue = GameProgressProfileLinkError(profile, link, out var linkedSteps);
+                    if (issue == null)
+                    {
+                        foreach (string id in linkedSteps.Select(step => step.SharedStepId)
+                            .Where(id => !string.IsNullOrWhiteSpace(id)).Distinct(StringComparer.Ordinal))
+                        {
+                            if (sharedLinks.TryGetValue(id, out string previousTitle))
+                                issue = string.Format(T(GameProgressLayout.SharedProfileLinkConflict), previousTitle);
+                            else
+                                sharedLinks.Add(id, item.Objective.Title);
+                        }
+                        foreach (var step in linkedSteps)
+                        {
+                            if (stepLinks.TryGetValue(step, out string previousTitle))
+                                issue = issue ?? string.Format(T(GameProgressLayout.ProfileLinkConflict), previousTitle);
+                            else
+                                stepLinks.Add(step, item.Objective.Title);
+                        }
+                    }
                     if (issue != null)
                         results.Add("ERROR: " + path + " " + item.Key + FormatJsonLocation(locations, item.Key) +
                             " — " + item.Objective.Title + ": " + issue);
@@ -142,27 +163,33 @@ namespace AliceSoftCharacterCompletionTracker.Validation
             }
         }
 
-        private string GameProgressProfileLinkError(Character profile, ProfileRecruitmentLink link)
+        private string GameProgressProfileLinkError(Character profile, ProfileRecruitmentLink link,
+            out IEnumerable<CharacterRequirement> linkedSteps)
         {
+            linkedSteps = Array.Empty<CharacterRequirement>();
             if (profile == null)
                 return string.Format(T("The linked character \"{0}\" was not found."), link.Character);
-            bool recruitment = link.ProfileCg == null && link.ProfileClear == null;
+            bool recruitment = link.Scope == ProfileLinkScope.Recruitment;
             if (recruitment && profile.StartsRecruited)
                 return string.Format(T("Cannot link to recruitment for \"{0}\" because this character starts recruited."), link.Character);
 
-            string description = link.ProfileCg ?? link.ProfileClear ?? link.CaptureStep;
-            string checklist = link.ProfileCg != null ? T("CG") : link.ProfileClear != null ? T("Character Clear") : T("Recruitment");
-            var entries = link.ProfileCg != null ? profile.CGRequirements :
-                link.ProfileClear != null ? profile.Requirements : profile.CaptureRequirements;
-            var matches = (entries ?? Enumerable.Empty<CharacterRequirement>())
-                .Where(step => step != null && step.IsCheckable && (description == null || step.Description == description))
-                .Take(2).ToArray();
-            if (description == null)
-                return matches.Length > 0 ? null : string.Format(T("No checkable recruitment steps were found on \"{0}\"."), link.Character);
-            if (matches.Length > 1)
-                return string.Format(T("More than one checkbox in {0} on \"{1}\" has the linked text \"{2}\"."), checklist, link.Character, description);
-            if (matches.Length == 0 || (recruitment && (matches[0].IsNote || matches[0].IsAlternative)))
-                return string.Format(T("No eligible checkbox was found in {0} on \"{1}\" for the linked text \"{2}\"."), checklist, link.Character, description);
+            string checklist = link.Scope == ProfileLinkScope.Cg ? T("CG") :
+                link.Scope == ProfileLinkScope.CharacterClear ? T("Character Clear") : T("Recruitment");
+            var checkable = CharacterCompletion.GetProfileLinkRequirements(profile, link.Scope);
+            if (!link.HasSpecificStep)
+            {
+                linkedSteps = checkable;
+                return checkable.Any() ? null : string.Format(T("No checkable recruitment steps were found on \"{0}\"."), link.Character);
+            }
+
+            var matches = checkable.Where(step => link.MatchesStep(step.Id, step.Description)).Take(2).ToArray();
+            if (link.StepId == null && matches.Length > 1)
+                return string.Format(T("More than one checkbox in {0} on \"{1}\" has the linked text \"{2}\"."), checklist, link.Character, link.StepText);
+            if (matches.Length != 1)
+                return link.StepId != null
+                    ? string.Format(T("No eligible checkbox in {0} on “{1}” has the linked ID “{2}”."), checklist, link.Character, link.StepId)
+                    : string.Format(T("No eligible checkbox was found in {0} on \"{1}\" for the linked text \"{2}\"."), checklist, link.Character, link.StepText);
+            linkedSteps = matches;
             return null;
         }
     }

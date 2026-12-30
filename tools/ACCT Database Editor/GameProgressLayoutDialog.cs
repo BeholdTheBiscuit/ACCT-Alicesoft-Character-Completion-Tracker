@@ -75,7 +75,7 @@ namespace AcctDatabaseEditor
                 Row = row;
                 Message = message;
                 Path = string.Join(" → ", new[] { tab?.Title, section?.Title,
-                    row == null ? null : string.IsNullOrWhiteSpace(row.Title) ? "(untitled objective)" : row.Title }
+                    row == null ? null : GameProgressContents.ObjectiveCaption(section, row) }
                     .Where(part => part != null));
             }
         }
@@ -89,9 +89,13 @@ namespace AcctDatabaseEditor
         public event Action<IReadOnlyList<GameProgressSection>> SectionsRemoved;
         public Func<IReadOnlyList<GameProgressSection>, List<GameProgressTab>> ProjectRemoval { private get; set; }
 
-        public GameProgressLayoutDialog(List<GameProgressTab> tabs)
+        private readonly Func<List<GameProgressTab>, IEnumerable<(SimpleProgressObjective Row, string Message)>> profileLinkProblems;
+
+        public GameProgressLayoutDialog(List<GameProgressTab> tabs,
+            Func<List<GameProgressTab>, IEnumerable<(SimpleProgressObjective Row, string Message)>> profileLinkProblems)
         {
             this.tabs = tabs;
+            this.profileLinkProblems = profileLinkProblems;
             Text = "Game Progress Workspace";
             ClientSize = new Size(1130, 785);
             MinimumSize = dockedMinimumSize;
@@ -858,14 +862,17 @@ namespace AcctDatabaseEditor
                     PreviewableSetupOption, setupBlockers)).ToList()
             }).ToList();
             var invalidRecords = GameProgressLayout.InvalidNumberRecords(preview).ToHashSet();
-            if (invalidRecords.Count == 0) return preview;
+            var invalidGroups = GameProgressLayout.InvalidCheckboxGroups(preview).ToHashSet();
+            if (invalidRecords.Count == 0 && invalidGroups.Count == 0) return preview;
             var serializer = new System.Web.Script.Serialization.JavaScriptSerializer();
             foreach (var section in preview.SelectMany(tab => tab.Sections))
                 for (int index = 0; index < section.Objectives.Count; index++)
                 {
-                    if (!invalidRecords.Contains(section.Objectives[index])) continue;
-                    var row = serializer.Deserialize<SimpleProgressObjective>(serializer.Serialize(section.Objectives[index]));
-                    row.NumberRecord = null;
+                    var source = section.Objectives[index];
+                    if (!invalidRecords.Contains(source) && !invalidGroups.Contains(source)) continue;
+                    var row = serializer.Deserialize<SimpleProgressObjective>(serializer.Serialize(source));
+                    if (invalidRecords.Contains(source)) row.NumberRecord = null;
+                    if (invalidGroups.Contains(source)) row.CheckboxGroupMembers = null;
                     section.Objectives[index] = row;
                 }
             return preview;
@@ -919,6 +926,7 @@ namespace AcctDatabaseEditor
                         CounterLinks = row.CounterLinks.Where(link => PreviewableCounterLink(row, link)).ToArray(),
                         ExclusiveReward = row.ExclusiveReward,
                         FloorRecruitments = row.FloorRecruitments,
+                        CheckboxGroupMembers = row.CheckboxGroupMembers,
                         CheckboxBesideTitle = !row.IsInformation && section.ValidCheckboxPlacement(row) && section.CheckboxBesideTitle(row),
                         ProgressMaximum = section.ValidObjectiveProgress(row) ? row.ProgressMaximum : 0,
                         ProgressTicks = section.ValidObjectiveProgress(row) ? row.ProgressTicks : Array.Empty<int>(),
@@ -1089,7 +1097,7 @@ namespace AcctDatabaseEditor
             dialog.Show(this);
         }
 
-        private static IEnumerable<WorkspaceIssue> FindValidationProblems(List<GameProgressTab> tabs)
+        private IEnumerable<WorkspaceIssue> FindValidationProblems(List<GameProgressTab> tabs)
         {
             if (tabs.Count == 0)
             {
@@ -1117,6 +1125,8 @@ namespace AcctDatabaseEditor
 
             foreach (var issue in GameProgressLayout.InvalidMilestoneRewards(tabs)) yield return At(issue.Row, issue.Message);
             foreach (var issue in GameProgressLayout.InvalidFloorRewardLinks(tabs)) yield return At(issue.Row, issue.Message);
+            foreach (var issue in profileLinkProblems(tabs)) yield return At(issue.Row, issue.Message);
+            foreach (var row in GameProgressLayout.InvalidCheckboxGroups(tabs)) yield return At(row, GameProgressLayout.CheckboxGroupError);
             foreach (var row in GameProgressLayout.InvalidCounterLinks(tabs))
                 yield return At(row, "Open Counter links and choose an existing counter with the same tracking scope.");
             foreach (var row in GameProgressLayout.InvalidNumberRecords(tabs))

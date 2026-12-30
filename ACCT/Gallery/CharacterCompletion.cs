@@ -55,6 +55,10 @@ namespace AliceSoftCharacterCompletionTracker.Gallery
                 : CompletionVisualState.NotStarted;
         }
 
+        internal static List<CharacterRequirement> GetProfileLinkRequirements(Character character, ProfileLinkScope scope) =>
+            GetCompletionScopeRequirements(character, scope == ProfileLinkScope.Cg ? CompletionScope.CG :
+                scope == ProfileLinkScope.CharacterClear ? CompletionScope.CharacterClear : CompletionScope.Recruitment);
+
         internal static List<CharacterRequirement> GetCompletionScopeRequirements(Character character, CompletionScope scope)
         {
             switch (scope)

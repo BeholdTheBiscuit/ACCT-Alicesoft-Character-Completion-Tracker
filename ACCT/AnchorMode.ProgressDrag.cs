@@ -192,13 +192,7 @@ namespace AliceSoftCharacterCompletionTracker
             };
             uiToolTip.SetToolTip(grip, T("Drag to resize. Double-click to restore automatic height."));
             grip.Disposed += (sender, args) => uiToolTip.SetToolTip(grip, null);
-            grip.Paint += (sender, args) =>
-            {
-                using (var pen = new Pen(MainPanelDividerColor))
-                    args.Graphics.DrawLine(pen, 0, grip.Height / 2, grip.ClientSize.Width, grip.Height / 2);
-            };
-            // The composited host can retain the old divider until the next paint.
-            // Finish this six-pixel strip as soon as docking moves it.
+            // Repaint the resize strip immediately when the dock moves it.
             grip.LocationChanged += (sender, args) =>
             {
                 if (grip.IsHandleCreated && grip.Visible) grip.Refresh();

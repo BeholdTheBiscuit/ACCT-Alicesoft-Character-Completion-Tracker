@@ -13,12 +13,30 @@
       }
     ],
     "CGList": [
-      "Auto event: Divine wind (kamikaze) ceremony — Requires: (Start of turn event on Turn 3)",
-      "A god among men — Requires: Previous event done — Effect: Shibagami joins",
-      "Guardian of japan — Requires: Previous event done",
-      "Mikado's decision — Requires: Previous event done",
-      "Meeting Mikado — Requires: Japanization route only, after Mikado replaces Shibagami",
-      "The Secret — Requires: Previous event done + Mau Mau's last event + recruit Katherine + Sarah's warp gate event"
+      {
+        "Id": "auto-event-divine-wind-kamikaze-ceremony-requires",
+        "Description": "Auto event: Divine wind (kamikaze) ceremony — Requires: (Start of turn event on Turn 3)"
+      },
+      {
+        "Id": "god-among-men-requires-previous-event-done",
+        "Description": "A god among men — Requires: Previous event done — Effect: Shibagami joins"
+      },
+      {
+        "Id": "guardian-japan-requires-previous-event-done",
+        "Description": "Guardian of japan — Requires: Previous event done"
+      },
+      {
+        "Id": "mikado-s-decision-requires-previous-event-done",
+        "Description": "Mikado's decision — Requires: Previous event done"
+      },
+      {
+        "Id": "meeting-mikado-requires-japanization-route-only-after",
+        "Description": "Meeting Mikado — Requires: Japanization route only, after Mikado replaces Shibagami"
+      },
+      {
+        "Id": "secret-requires-previous-event-done-mau-mau",
+        "Description": "The Secret — Requires: Previous event done + Mau Mau's last event + recruit Katherine + Sarah's warp gate event"
+      }
     ],
     "OtherNotes": "• His first slot is fixed with \"Dog Palace,\" leaving only 330 command points spare.\n• If the Japanification Plan was accepted, Mikado will eventually replace him.\n• He does not gain levels, and therefore has no growth rate\n• In the non-Japanification route, he will disappear temporarily if you complete Mikado's Fugaku recruitment. Note that any ships equipped to him will be duplicated when he leaves, as he leaves them behind and returns after Mikado's departure with a second copy. The best options for this are the commemorative ships, particularly the nubobo, the colony ship, Mell To Laden's jellyfish, the stronger casablanca, Mau Mau's starting ships or Takeda Nozomi's AL3 ship (if you use Love on Takeda Nozomi)",
     "ImagePath": "images/Shibagami.jpg",
@@ -28,6 +46,7 @@
         "IsNote": true
       },
       {
+        "Id": "complete-recruitment-event-god-among-men-have",
         "Description": "Complete the recruitment event \"A god among men\" to have Shibagami join.",
         "IsDone": false
       }
@@ -187,14 +206,17 @@
         "IsNote": true
       },
       {
+        "Id": "accept-japanification-plan",
         "Description": "Accept the Japanification Plan.",
         "IsDone": false
       },
       {
+        "Id": "conquer-14-regions",
         "Description": "Conquer 14 regions.",
         "IsDone": false
       },
       {
+        "Id": "wait-start-turn-event-where-mikado-joins",
         "Description": "Wait for the start-of-turn event where Mikado joins.",
         "IsDone": false
       },
@@ -203,6 +225,7 @@
         "IsNote": true
       },
       {
+        "Id": "if-japanification-plan-was-refused-complete-events",
         "Description": "If the Japanification Plan was refused, complete the events involving manipulation of the Fugaku monster to have Mikado temporarily replace Shibagami; see Toluca’s events.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
@@ -359,14 +382,38 @@
       }
     ],
     "CGList": [
-      "A rebellious minister — Requires: Initial",
-      "Raise the army budget — Requires: Previous Event Done",
-      "利古里ちゃんの危機 — Requires: Previous Event Done",
-      "利古里ちゃんのお礼 — Requires: Previous Event Done — Effect: HCG, 1 time assault automatic wins",
-      "素直な利古里ちゃん — Requires: Previous Event Done",
-      "新たな戦い — Requires: Previous Event Done",
-      "開放的お誕生日 — Requires: Previous Event Done — Effect: HCG",
-      "(A Senior Officer) — Requires: Previous Event Done"
+      {
+        "Id": "rebellious-minister-requires-initial",
+        "Description": "A rebellious minister — Requires: Initial"
+      },
+      {
+        "Id": "raise-army-budget-requires-previous-event-done",
+        "Description": "Raise the army budget — Requires: Previous Event Done"
+      },
+      {
+        "Id": "利古里ちゃんの危機-requires-previous-event-done",
+        "Description": "利古里ちゃんの危機 — Requires: Previous Event Done"
+      },
+      {
+        "Id": "利古里ちゃんのお礼-requires-previous-event-done-effect-hcg",
+        "Description": "利古里ちゃんのお礼 — Requires: Previous Event Done — Effect: HCG, 1 time assault automatic wins"
+      },
+      {
+        "Id": "素直な利古里ちゃん-requires-previous-event-done",
+        "Description": "素直な利古里ちゃん — Requires: Previous Event Done"
+      },
+      {
+        "Id": "新たな戦い-requires-previous-event-done",
+        "Description": "新たな戦い — Requires: Previous Event Done"
+      },
+      {
+        "Id": "開放的お誕生日-requires-previous-event-done-effect-hcg",
+        "Description": "開放的お誕生日 — Requires: Previous Event Done — Effect: HCG"
+      },
+      {
+        "Id": "senior-officer-requires-previous-event-done",
+        "Description": "(A Senior Officer) — Requires: Previous Event Done"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Yamashita_Rikori.jpg",
@@ -474,16 +521,21 @@
       }
     ],
     "CGList": [
-      "The Relentless Diplomat — Requires: Initial — Effect: Ugaki Sakura joins"
+      {
+        "Id": "relentless-diplomat-requires-initial-effect-ugaki-sakura",
+        "Description": "The Relentless Diplomat — Requires: Initial — Effect: Ugaki Sakura joins"
+      }
     ],
     "OtherNotes": "• His 3rd form gets All Stats +20% at level 10, which can be pretty decent, except that he would be pretty useless until you put quite a bit of EXP on him..\n• His 4th form has strong bonuses for a mixed damage commander, like Yamamoto\n• The awkward 5th form combination of Cannon + HP means that instead of a submarines, you should consider a DD-THNDR + Abandoned Colony + Aircraft Carrier. Because the Abandoned Colony has its own set of disadvantages (not cheap to repair) and there are others who also want it (like Koga), consider freezing him at his 4th form if you don't have it.",
     "ImagePath": "images/Ugaki_Sakura.jpg",
     "CaptureRequirements": [
       {
+        "Id": "accept-triple-alliance",
         "Description": "Accept the triple alliance.",
         "IsDone": false
       },
       {
+        "Id": "after-cat-whisperer-start-turn-event-select",
         "Description": "After the Cat Whisperer start-of-turn event, select Ugaki’s recruitment event.",
         "IsDone": false
       },
@@ -659,12 +711,30 @@
         "Description": "After conquering Hawaii, two additional Tougou events become available.",
         "IsNote": true
       },
-      "もてもて海軍長官 (Being popular) — Requires: Initial",
-      "Family breakfast — Requires: Previous Event Done",
-      "もてもてもて海軍長官 (Being more popular) — Requires: Previous Event Done — Effect: Shipbuilding cost -5%*",
-      "もてもてもてもて海軍長官 (Being super popular) — Requires: Previous Event Done, 20 stars conquered — Effect: Shipbuilding cost -5%*",
-      "パパラッチがやってきた (The Paparazzi) — Requires: Hawaii (ハワイ) Occupied — Effect: HCG, Command +30",
-      "真希の隠し事 — Requires: Previous Event Done, Turn 30+ — Effect: Tougou’s skill becomes ”大戦術” (STac - Superb Tactician)"
+      {
+        "Id": "もてもて海軍長官-being-popular-requires-initial",
+        "Description": "もてもて海軍長官 (Being popular) — Requires: Initial"
+      },
+      {
+        "Id": "family-breakfast-requires-previous-event-done",
+        "Description": "Family breakfast — Requires: Previous Event Done"
+      },
+      {
+        "Id": "もてもてもて海軍長官-being-more-popular-requires-previous-event",
+        "Description": "もてもてもて海軍長官 (Being more popular) — Requires: Previous Event Done — Effect: Shipbuilding cost -5%*"
+      },
+      {
+        "Id": "もてもてもてもて海軍長官-being-super-popular-requires-previous-event",
+        "Description": "もてもてもてもて海軍長官 (Being super popular) — Requires: Previous Event Done, 20 stars conquered — Effect: Shipbuilding cost -5%*"
+      },
+      {
+        "Id": "パパラッチがやってきた-paparazzi-requires-hawaii-ハワイ-occupied-effect",
+        "Description": "パパラッチがやってきた (The Paparazzi) — Requires: Hawaii (ハワイ) Occupied — Effect: HCG, Command +30"
+      },
+      {
+        "Id": "真希の隠し事-requires-previous-event-done-turn-30",
+        "Description": "真希の隠し事 — Requires: Previous Event Done, Turn 30+ — Effect: Tougou’s skill becomes ”大戦術” (STac - Superb Tactician)"
+      }
     ],
     "OtherNotes": "• His first slot increases in effect by 30% by completing Dorothy Neumann's first event.\n• The two events after conquering Hawaii give Tougou +30 Command Points and upgrade his skill to \"Supreme Art of War\".\n• A powerful admiral with high command points and all-rounded bonuses. His skill and its upgrade are among the best in the game.\n• The skill \"Maki Aboard\" will only appear twice: Once on the first invasion after the event Cat Whisperer event (turn 10. at the latest), and afterwards when Tougou next invades on a turn that is a multiple of 3\n• Maki Aboard is an exceedingly useful skill, and learning how it's triggered can give you a lot of potential for a run. For example, saving it to take down the Ghost Hanny in Amazon can let you defeat this hidden boss quite early in your game. Other good options include Hawaii, Mongol, Chicago X, Washington or Indo Curry, depending on which you do earlier. You can save the first Maki Aboard by not using Tougou offensively, but consider doing so as soon as possible. You can then continue to use Tougou offensively on turns that are not a multiple of 3 while saving the second Maki Aboard for a battle of your choice.\n\nRecommended fleet formations:\n• Nagato, Standard battleship, Standard cruiser, Radar ship\nFormation is quick and usually one of the first laser fleets to fire with large laser damage, standard battleship preferred over laser battleship due to the fact that Tougou's stat modifiers already provide enough laser damage for normal enemy generics.\n\n• Nagato, Pocket battleship, x4 aircraft carrier, Radar ship\nFormation is quick and usually one of the first fleets to fire, Overall damage a bit higher than the previous formation, gives 2 shots at the enemy fleets- 1 weak air attack and 1 medium laser attack.",
     "ImagePath": "images/Tougou_Tsuyoshi.jpg",
@@ -829,8 +899,14 @@
       }
     ],
     "CGList": [
-      "The fearless punk — Requires: Initial",
-      "Guard duty madness — Requires: Previous Event Done — Effect: 3rd slot +40%, Next battle, command points +30"
+      {
+        "Id": "fearless-punk-requires-initial",
+        "Description": "The fearless punk — Requires: Initial"
+      },
+      {
+        "Id": "guard-duty-madness-requires-previous-event-done",
+        "Description": "Guard duty madness — Requires: Previous Event Done — Effect: 3rd slot +40%, Next battle, command points +30"
+      }
     ],
     "OtherNotes": "• His 2nd event increases his third slot by 40%, and gives 30 command points\n• Retia Adolf's second event increases his fourth slot by 40%\n• Coyote Mararu's 3rd event gives him 30 command points\n• Mirja's 2nd event gives him 30 command points\n• Koo Rosche's 5th event gives him 30 command points\n• The event from building Breast Shrines three times gives him 30 command points\n• Starts weak, but has the most growth events of any admiral, becoming a powerful cannon-based admiral, but only if you invest a lot of events on him: His 6% growth rate is also very high, making him a good combo to deploy with Nagumo to maximise his potential early.\n• If you haven't gotten any of his growths, consider deploying him with 2 subs and the jellyfish\n• Tanaka is a decent candidate for the Clear Love bonus\n\nRecommended fleet formations:\n• Cannon destroyer, Cannon destroyer, Anti AA ship, Anti Laser ship\nA universal fleet formation famed for being cheap and low in command points. Required 210 command points however so must have Raizou die once or twice in order to get an extra 30 command points. As Raizou's first 2 bonuses are extremely powerful, it is recommended he stick in this formation even if he ends up with 300 command points. At tier 3, 4 admirals with this formation accompanied by 4 submarine admirals can level the entire Gamerican galaxy without a single point of damage, interchanging the AA for missile depending on the system.\n\n• Submarine, Submarine\nJapan's version of Dokutsu's Rommel. The cannon bonus makes the 2 submarines work as if they were 3. Taking advantage of the skill \"Roar\" allows him to defend 2 fronts at the same time. Using submarines ensures, with the right surface fleet, that he takes no damage, allowing him to be used every turn, and nullifying the negative HP penalties of the 3rd slot (if you increase his CP enough to field a 3rd submarine).",
     "ImagePath": "images/Tanaka_Raizou.jpg",
@@ -991,10 +1067,22 @@
       }
     ],
     "CGList": [
-      "Respect your elders — Requires: Initial",
-      "Visiting grampa — Requires: Previous Event Done. Must have triggered event where Yamamoto collapses during an offensive battle.",
-      "Knocking on heavens door — Requires: Previous Event Done",
-      "Who will be my heir? — Requires: Previous Event Done — Effect: Command +30"
+      {
+        "Id": "respect-your-elders-requires-initial",
+        "Description": "Respect your elders — Requires: Initial"
+      },
+      {
+        "Id": "visiting-grampa-requires-previous-event-done-must",
+        "Description": "Visiting grampa — Requires: Previous Event Done. Must have triggered event where Yamamoto collapses during an offensive battle."
+      },
+      {
+        "Id": "knocking-heavens-door-requires-previous-event-done",
+        "Description": "Knocking on heavens door — Requires: Previous Event Done"
+      },
+      {
+        "Id": "who-will-be-my-heir-requires-previous",
+        "Description": "Who will be my heir? — Requires: Previous Event Done — Effect: Command +30"
+      }
     ],
     "OtherNotes": "• Starting on turn 20, when sent to a star region in an offensive battle (does not actually have to be deployed in a field but has to have a ship equipped), he will have a random chance of a post-battle event where his health worsens. Eventually, he will die (again by random chance) and replaced by Koga Hitomi who retains his levels.\n• Yamamoto has an amazing CP maximum - only Retia, Itou-kakka and Hanny the Admiral have higher. This makes him a valuable admiral throughout the game, if only because he can easily slot in the Anemone or Prison ship and still have space to use barrier ships or to do damage.\n\nRecommended fleet formations:\n• Laser battleship, Missile battleship, Cannon destroyer, Radar cruiser\nThis formation makes use of all of Yamamoto's bonuses and gives him the highest overall fleet damage, in the beginning part of the game. As time goes on however, laser and aircraft based ships become more powerful and capable of 1 hit kills especially when the 2nd generation of radar ships come out, making this old man obsolete, however he is still able to wipe out an entire medium strengthened star system on his own if the initial strikes fail to annihilate the enemy",
     "ImagePath": "images/Yamamoto_Mugen.jpg",
@@ -1155,13 +1243,34 @@
       }
     ],
     "CGList": [
-      "南雲艦隊は家庭的 (A domestic woman) — Requires: Initial",
-      "夫婦喧嘩？(The angry husband) — Requires: Previous Event Done",
-      "真希とお留守番(Taking care of Maki) — Requires: Previous Event Done — Effect: CG",
-      "世話好き提督(An admiral in love) — Requires: Previous Event Done",
-      "けじめの決別(Parting hurts) — Requires: Previous Event Done",
-      "未練と迷い(Regrets) — Requires: Previous Event Done",
-      "酔っ払い圭子さん(Keiko gets drunk) — Requires: Previous Event Done — Effect: HCG, Command +30"
+      {
+        "Id": "南雲艦隊は家庭的-domestic-woman-requires-initial",
+        "Description": "南雲艦隊は家庭的 (A domestic woman) — Requires: Initial"
+      },
+      {
+        "Id": "夫婦喧嘩-angry-husband-requires-previous-event-done",
+        "Description": "夫婦喧嘩？(The angry husband) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "真希とお留守番-taking-care-maki-requires-previous-event",
+        "Description": "真希とお留守番(Taking care of Maki) — Requires: Previous Event Done — Effect: CG"
+      },
+      {
+        "Id": "世話好き提督-admiral-love-requires-previous-event-done",
+        "Description": "世話好き提督(An admiral in love) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "けじめの決別-parting-hurts-requires-previous-event-done",
+        "Description": "けじめの決別(Parting hurts) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "未練と迷い-regrets-requires-previous-event-done",
+        "Description": "未練と迷い(Regrets) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "酔っ払い圭子さん-keiko-gets-drunk-requires-previous-event",
+        "Description": "酔っ払い圭子さん(Keiko gets drunk) — Requires: Previous Event Done — Effect: HCG, Command +30"
+      }
     ],
     "OtherNotes": "• Her bonuses, coupled with her growth rate, make her a strategic tank\n• \"Education\" makes her an extremely valuable character, worth deploying regularly Despite her value mostly coming from that skill, she still has a very decent CP cap, making her easy to use in various situations\n\nRecommended fleet formations:\n• Missile battleship, sonar destroyer, sonar destroyer, Laser barrier ship\nFast fleet formation gives immunity to the most common used attack in the game, able to counter and destroy most missile and cannon using enemies while withstanding attacks from lasers and aircraft, ideal in M pollen situations and against the Soviets and the Dokutsu who enjoy using lasers, submarines and cannons.",
     "ImagePath": "images/Nagumo_Keiko.jpg",
@@ -1322,15 +1431,42 @@
       }
     ],
     "CGList": [
-      "電脳娘の秘密 (Ozawa's secret) — Requires: Initial",
-      "捜し物は何？(What are you looking for? / Looking for something?) — Requires: Previous Event Done",
-      "腐女子の業 — Requires: Previous Event Done",
-      "×妄想が暴走(Delusion) — Requires: Previous Event Done",
-      "ハッキング大作戦(Hacking Operation) — Requires: Previous Event Done — Effect: HCG,Second Slot becomes Aircraft +20%",
-      "三次元の長官ラブ(3D Love Minister) — Requires: Previous Event Done",
-      "恋のライバル(Love rivals) — Requires: Previous Event Done",
-      "メスブタと罵って下さい(Please abuse me) — Requires: Previous Event Done — Effect: HCG, Command +30",
-      "Auto event: Aerial Superiority — Requires: aircraft carriers become available — Effect: Ozawa gains Aerial Superiority."
+      {
+        "Id": "電脳娘の秘密-ozawa-s-secret-requires-initial",
+        "Description": "電脳娘の秘密 (Ozawa's secret) — Requires: Initial"
+      },
+      {
+        "Id": "捜し物は何-what-are-you-looking-looking-something",
+        "Description": "捜し物は何？(What are you looking for? / Looking for something?) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "腐女子の業-requires-previous-event-done",
+        "Description": "腐女子の業 — Requires: Previous Event Done"
+      },
+      {
+        "Id": "妄想が暴走-delusion-requires-previous-event-done",
+        "Description": "×妄想が暴走(Delusion) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "ハッキング大作戦-hacking-operation-requires-previous-event-done",
+        "Description": "ハッキング大作戦(Hacking Operation) — Requires: Previous Event Done — Effect: HCG,Second Slot becomes Aircraft +20%"
+      },
+      {
+        "Id": "三次元の長官ラブ-3d-love-minister-requires-previous-event",
+        "Description": "三次元の長官ラブ(3D Love Minister) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "恋のライバル-love-rivals-requires-previous-event-done",
+        "Description": "恋のライバル(Love rivals) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "メスブタと罵って下さい-please-abuse-me-requires-previous-event",
+        "Description": "メスブタと罵って下さい(Please abuse me) — Requires: Previous Event Done — Effect: HCG, Command +30"
+      },
+      {
+        "Id": "auto-event-aerial-superiority-requires-aircraft-carriers",
+        "Description": "Auto event: Aerial Superiority — Requires: aircraft carriers become available — Effect: Ozawa gains Aerial Superiority."
+      }
     ],
     "OtherNotes": "An extremely fast admiral due to her first slot\n\nRecommended fleet formations:\n• Radar ship, x9 aircraft carrier, x4 aircraft carrier, wisp\nFormation gives the fastest and a very powerful 1 hit carrier strike force, with an extra canadian wisp fish (0 command points) for extra firepower. Can replace the x4 aircraft carrier with an x9 aircraft carrier after completing all events and obtaining 390 command points",
     "ImagePath": "images/Ozawa_Matsuri.jpg",
@@ -1707,13 +1843,34 @@
       }
     ],
     "CGList": [
-      "勉強中の新米提督(a grad student) — Requires: Keep sortieing Yamamoto Mugen in offensive battles, and eventually an event where he vomits blood occurs. Take him into battle again, and he dies and Koga Hitomi becomes an admiral. — Effect: Yamamoto Mugen dies",
-      "眠っていた資質(Natural desires) — Requires: After Previous Event Done, have her participate in a battle, allowing her fleet to be damaged. At the start of her 2nd phase of said battle, a scene should occur, after which this event becomes available.",
-      "表人格の悩み(Worries) — Requires: Previous Event Done",
-      "裏人格は鬼軍曹(The drill seargent) — Requires: Previous Event Done",
-      "不安を癒そう(Let me heal your soul) — Requires: Previous Event Done — Effect: HCG",
-      "裏人格と丁半勝負(An odd gamble) — Requires: Previous Event Done",
-      "裏人格と再勝負(Rematch, please!) — Requires: Previous Event Done — Effect: HCG, Command +30"
+      {
+        "Id": "勉強中の新米提督-grad-student-requires-keep-sortieing-yamamoto",
+        "Description": "勉強中の新米提督(a grad student) — Requires: Keep sortieing Yamamoto Mugen in offensive battles, and eventually an event where he vomits blood occurs. Take him into battle again, and he dies and Koga Hitomi becomes an admiral. — Effect: Yamamoto Mugen dies"
+      },
+      {
+        "Id": "眠っていた資質-natural-desires-requires-after-previous-event",
+        "Description": "眠っていた資質(Natural desires) — Requires: After Previous Event Done, have her participate in a battle, allowing her fleet to be damaged. At the start of her 2nd phase of said battle, a scene should occur, after which this event becomes available."
+      },
+      {
+        "Id": "表人格の悩み-worries-requires-previous-event-done",
+        "Description": "表人格の悩み(Worries) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "裏人格は鬼軍曹-drill-seargent-requires-previous-event-done",
+        "Description": "裏人格は鬼軍曹(The drill seargent) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "不安を癒そう-let-me-heal-your-soul-requires",
+        "Description": "不安を癒そう(Let me heal your soul) — Requires: Previous Event Done — Effect: HCG"
+      },
+      {
+        "Id": "裏人格と丁半勝負-odd-gamble-requires-previous-event-done",
+        "Description": "裏人格と丁半勝負(An odd gamble) — Requires: Previous Event Done"
+      },
+      {
+        "Id": "裏人格と再勝負-rematch-please-requires-previous-event-done",
+        "Description": "裏人格と再勝負(Rematch, please!) — Requires: Previous Event Done — Effect: HCG, Command +30"
+      }
     ],
     "OtherNotes": "• Like Yamamoto, Koga is a go to for Anemone or the Prison ship since she has one of the highest CP caps in the game (tied with Lolikov and Zhukov, and only inferior to Itou Kakka, Retia and Hanny the Admiral).\n• Her bonuses are inferior to Yamamoto Mugen's, but she has the hidden \"Berserk\" skill in addition to Public Peace Boost. However, this skill is hard to efficiently use since taking damage means spending resources or turns for healing. If you are trying to trigger Berserk another strategy is to equip Koga with the Abandoned Colony (get the ship from an event that appears starting turn 24). If you do choose to use the Abandoned Colony on Koga, consider leaving Ugaki Sakura in his 4th form, or not recruiting him at all, as his 5th form is also somewhat dependent on this ship. One advantage of using this on Koga is that she has 4 ship slots, allowing her to add a tange dog or maintenance ship, which can help with the colony's high cost repairs.\n• Koga is a decent candidate for the Love clear bonus.\n\nRecommended fleet formations:\n• Laser battleship, Missile battleship, Cannon destroyer, Radar cruiser\nThis formation makes use of all of Hitomi's bonuses and gives her the highest overall fleet damage, in the beginning part of the game. As time goes on however, laser and aircraft based ships become more powerful and capable of 1 hit kills especially when the 2nd generation of radar ships come out, making this fleet obsolete, however, it still has 3 powerful attacks capable of wiping out an entire medium strengthened star system on her own, augmented by her skill of if she gets hit she becomes 20% more deadly",
     "ImagePath": "images/Koga_Hitomi.jpg",
@@ -1723,10 +1880,12 @@
         "IsNote": true
       },
       {
+        "Id": "send-yamamoto-mugen-into-offensive-battles-until",
         "Description": "Send Yamamoto Mugen into offensive battles until his random exhaustion post-battle event has occurred twice.",
         "IsDone": false
       },
       {
+        "Id": "wait-start-turn-event-where-yamamoto-dies",
         "Description": "Wait for the start-of-turn event where Yamamoto dies and Koga replaces him.",
         "IsDone": false
       }
@@ -1885,12 +2044,30 @@
       }
     ],
     "CGList": [
-      "The cat whisperer — Requires: Turn 5 and at least 2 planets — Effect: Unlocks tier 2 ships and Tougou will have Maki on his next invasion",
-      "久重いないと困る — Requires: Previous Event Done",
-      "A love interest — Requires: Previous Event Done",
-      "No progress? — Requires: Previous Event Done",
-      "Hisashige is gone — Requires: Previous Event Done — Effect: HCG",
-      "A great opportunity — Requires: Previous Event Done — Effect: HCG, Invention cost -10%*"
+      {
+        "Id": "cat-whisperer-requires-turn-5-least-2",
+        "Description": "The cat whisperer — Requires: Turn 5 and at least 2 planets — Effect: Unlocks tier 2 ships and Tougou will have Maki on his next invasion"
+      },
+      {
+        "Id": "久重いないと困る-requires-previous-event-done",
+        "Description": "久重いないと困る — Requires: Previous Event Done"
+      },
+      {
+        "Id": "love-interest-requires-previous-event-done",
+        "Description": "A love interest — Requires: Previous Event Done"
+      },
+      {
+        "Id": "no-progress-requires-previous-event-done",
+        "Description": "No progress? — Requires: Previous Event Done"
+      },
+      {
+        "Id": "hisashige-is-gone-requires-previous-event-done",
+        "Description": "Hisashige is gone — Requires: Previous Event Done — Effect: HCG"
+      },
+      {
+        "Id": "great-opportunity-requires-previous-event-done-effect",
+        "Description": "A great opportunity — Requires: Previous Event Done — Effect: HCG, Invention cost -10%*"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Hiraga_Tsunami.jpg",
@@ -2087,8 +2264,14 @@
       }
     ],
     "CGList": [
-      "The experiment — Requires: Japanification plan, 7+ planets — Effect: HCG",
-      "お疲れ本部長 — Requires: Previous event done — Effect: HCG"
+      {
+        "Id": "experiment-requires-japanification-plan-7-planets-effect",
+        "Description": "The experiment — Requires: Japanification plan, 7+ planets — Effect: HCG"
+      },
+      {
+        "Id": "お疲れ本部長-requires-previous-event-done-effect-hcg",
+        "Description": "お疲れ本部長 — Requires: Previous event done — Effect: HCG"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Gotou_Misaki.jpg",
@@ -2200,6 +2383,7 @@
     "ImagePath": "images/Taira_Eichi.jpg",
     "CaptureRequirements": [
       {
+        "Id": "accept-japanification-plan-wait-taira-join-automatically",
         "Description": "Accept the Japanification Plan and wait for Taira to join automatically.",
         "IsDone": false
       }
@@ -2369,11 +2553,26 @@
         "Description": "Complete Izumi’s first three events to prevent her from following Taira when he rebels. Retake Manilla 2000 before completing her event sequence.",
         "IsNote": true
       },
-      "Auto event — Requires: Japanization route — Effect: Fukuhara Izumi joins",
-      "憂国の日本女性 — Requires: Requires Fukuhara Izumi to be in the fleet",
-      "頑固な誘惑 — Requires: Previous Event Done — Effect: HCG",
-      "平良への疑問 — Requires: Previous Event Done — Effect: Izumi won't leave with Taira",
-      "Time to move on — Requires: Izumi in fleet, True Japan appears — Effect: HCG, Command points +30"
+      {
+        "Id": "auto-event-requires-japanization-route-effect-fukuhara",
+        "Description": "Auto event — Requires: Japanization route — Effect: Fukuhara Izumi joins"
+      },
+      {
+        "Id": "憂国の日本女性-requires-requires-fukuhara-izumi-be-fleet",
+        "Description": "憂国の日本女性 — Requires: Requires Fukuhara Izumi to be in the fleet"
+      },
+      {
+        "Id": "頑固な誘惑-requires-previous-event-done-effect-hcg",
+        "Description": "頑固な誘惑 — Requires: Previous Event Done — Effect: HCG"
+      },
+      {
+        "Id": "平良への疑問-requires-previous-event-done-effect-izumi",
+        "Description": "平良への疑問 — Requires: Previous Event Done — Effect: Izumi won't leave with Taira"
+      },
+      {
+        "Id": "time-move-requires-izumi-fleet-true-japan",
+        "Description": "Time to move on — Requires: Izumi in fleet, True Japan appears — Effect: HCG, Command points +30"
+      }
     ],
     "OtherNotes": "If you do not plan to keep her, consider reducing her battles so she does not take EXP before leaving.",
     "ImagePath": "images/Fukuhara_Izumi.jpg",
@@ -2383,6 +2582,7 @@
         "IsNote": true
       },
       {
+        "Id": "wait-automatic-event-where-fukuhara-izumi-joins",
         "Description": "Wait for the automatic event where Fukuhara Izumi joins.",
         "IsDone": false
       }
@@ -2547,11 +2747,26 @@
       }
     ],
     "CGList": [
-      "Ask a Ninja — Requires: (will automatically happen eventually as a start of turn event)",
-      "Ask for resources — Requires: \"Ask a Ninja\" event done — Effect: Receive between 3k-30k res based on number of conquered stars*",
-      "Ask for tech — Requires: \"Ask a Ninja\" event done — Effect: Receive between 3k-30k tech based on number of conquered stars*",
-      "Fully repair all ships — Requires: \"Ask a Ninja\" event done — Effect: All admirals are repaired*",
-      "Ask for help — Requires: \"Ask a Ninja\" event done — Effect: Akashi (30HP; 1800 radar; 900 of each damage type) appears in your defensive battles this turn*"
+      {
+        "Id": "ask-ninja-requires-will-automatically-happen-eventually",
+        "Description": "Ask a Ninja — Requires: (will automatically happen eventually as a start of turn event)"
+      },
+      {
+        "Id": "ask-resources-requires-ask-ninja-event-done",
+        "Description": "Ask for resources — Requires: \"Ask a Ninja\" event done — Effect: Receive between 3k-30k res based on number of conquered stars*"
+      },
+      {
+        "Id": "ask-tech-requires-ask-ninja-event-done",
+        "Description": "Ask for tech — Requires: \"Ask a Ninja\" event done — Effect: Receive between 3k-30k tech based on number of conquered stars*"
+      },
+      {
+        "Id": "fully-repair-all-ships-requires-ask-ninja",
+        "Description": "Fully repair all ships — Requires: \"Ask a Ninja\" event done — Effect: All admirals are repaired*"
+      },
+      {
+        "Id": "ask-help-requires-ask-ninja-event-done",
+        "Description": "Ask for help — Requires: \"Ask a Ninja\" event done — Effect: Akashi (30HP; 1800 radar; 900 of each damage type) appears in your defensive battles this turn*"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Colonel_Akashi.jpg",
@@ -2561,6 +2776,7 @@
         "IsNote": true
       },
       {
+        "Id": "invite-colonel-akashi-through-his-repeatable-event",
         "Description": "Invite Colonel Akashi through his repeatable event.",
         "IsDone": false
       }
@@ -2899,11 +3115,26 @@
       }
     ],
     "CGList": [
-      "The tough girl — Requires: Hannah Rock freed — Effect: Hannah Rock recruited",
-      "The haunted dock — Requires: Previous event done",
-      "Streets of chicagoX — Requires: Previous event done",
-      "Back in chicagoX — Requires: Previous event done",
-      "Good times — Requires: Previous event done and sortie 5 times — Effect: HCG, Command points +30"
+      {
+        "Id": "tough-girl-requires-hannah-rock-freed-effect",
+        "Description": "The tough girl — Requires: Hannah Rock freed — Effect: Hannah Rock recruited"
+      },
+      {
+        "Id": "haunted-dock-requires-previous-event-done",
+        "Description": "The haunted dock — Requires: Previous event done"
+      },
+      {
+        "Id": "streets-chicagox-requires-previous-event-done",
+        "Description": "Streets of chicagoX — Requires: Previous event done"
+      },
+      {
+        "Id": "back-chicagox-requires-previous-event-done",
+        "Description": "Back in chicagoX — Requires: Previous event done"
+      },
+      {
+        "Id": "good-times-requires-previous-event-done-sortie",
+        "Description": "Good times — Requires: Previous event done and sortie 5 times — Effect: HCG, Command points +30"
+      }
     ],
     "OtherNotes": "• One of the harder admirals to get\n• Hannah is a top class carrier commander, despite having no skill. Between her good CP cap and 4 slot bonuses, she an be very powerful with 1 Type 99 heavy carrier and 2 Type 94 carriers. Only Douglas, Retia and Zhukov can match her in terms of pure fighter damage. However, against Aeris, you are usually likely better off with 2 Type 99 carriers and radar, while against UHOS, you might want 2 Type 99s with SNR or CR ships",
     "ImagePath": "images/Hannah_Rock.jpg",
@@ -2913,18 +3144,22 @@
         "IsNote": true
       },
       {
+        "Id": "find-path-between-hawaii-canada",
         "Description": "Find the path between Hawaii and Canada.",
         "IsDone": false
       },
       {
+        "Id": "conquer-canada-before-usj",
         "Description": "Conquer Canada before USJ.",
         "IsDone": false
       },
       {
+        "Id": "president-revolt-method-after-conquering-washington-have",
         "Description": "President Revolt method: After conquering Washington, have Koo Rosche recruited and select Hannah's recruitment event during the Event Phase.",
         "IsDone": false
       },
       {
+        "Id": "core-method-conquer-core-controlled-chicago-x",
         "Description": "CORE method: Conquer CORE-controlled Chicago X to free Hannah. With Koo Rosche recruited, select \"The Tough Girl\" during the Event Phase to recruit her.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
@@ -3085,13 +3320,34 @@
       }
     ],
     "CGList": [
-      "The cute captive — Requires: President gone rogue or core revolt started — Effect: Koo Rosche joins as admiral",
-      "The masterplan — Requires: 10000 resources in store & sortie once — Effect: Resources decrease by 10000",
-      "Childhood friends: — Requires: Hannah Rock recruited — Effect: HCG",
-      "The interim report — Requires: Previous event done — Effect: Resources increased by 2500",
-      "Evolution — Requires: Previous event done — Effect: Tanaka Raizou's command points +30",
-      "She's a shemale — Requires: Previous event done — Effect: HCG, command points +30",
-      "Good results — Requires: Previous event done — Effect: Resources increased by 17500"
+      {
+        "Id": "cute-captive-requires-president-gone-rogue-or",
+        "Description": "The cute captive — Requires: President gone rogue or core revolt started — Effect: Koo Rosche joins as admiral"
+      },
+      {
+        "Id": "masterplan-requires-10000-resources-store-sortie-once",
+        "Description": "The masterplan — Requires: 10000 resources in store & sortie once — Effect: Resources decrease by 10000"
+      },
+      {
+        "Id": "childhood-friends-requires-hannah-rock-recruited-effect",
+        "Description": "Childhood friends: — Requires: Hannah Rock recruited — Effect: HCG"
+      },
+      {
+        "Id": "interim-report-requires-previous-event-done-effect",
+        "Description": "The interim report — Requires: Previous event done — Effect: Resources increased by 2500"
+      },
+      {
+        "Id": "evolution-requires-previous-event-done-effect-tanaka",
+        "Description": "Evolution — Requires: Previous event done — Effect: Tanaka Raizou's command points +30"
+      },
+      {
+        "Id": "she-s-shemale-requires-previous-event-done",
+        "Description": "She's a shemale — Requires: Previous event done — Effect: HCG, command points +30"
+      },
+      {
+        "Id": "good-results-requires-previous-event-done-effect",
+        "Description": "Good results — Requires: Previous event done — Effect: Resources increased by 17500"
+      }
     ],
     "OtherNotes": "• One of them gives Tanaka Raizou +30CP\n• Koo's clear gives them +30CP\n• The other events will first take 10k res, then give back 2.5k and later 17.5k, giving you 10k net\n• A heavily EXP dependent admiral, Koo is somewhat awkward to use. Their HP bonuses make them effective at defence early on, but since that gives less EXP than offence, it's hard to take advantage of their 390 CP and +30% all stats bonuses at level 10, which would make them a great offensive admiral. Between their EXP dependence for All Stat bonuses, lack of a skill, and 360 (390) CP cap (on the higher side, but lowest of the 4 Green Grass members), Koo is the least effective of the Green Grass society members.",
     "ImagePath": "images/Koo_Rosche.png",
@@ -3101,6 +3357,7 @@
         "IsNote": true
       },
       {
+        "Id": "select-runaway-from-green-grass-society-若草会から来た逃亡者",
         "Description": "Select \"Runaway from the Green Grass Society\" (若草会から来た逃亡者) to recruit Koo.",
         "IsDone": false
       },
@@ -3256,12 +3513,30 @@
         "Description": "Unlock Carol's third and fifth events require sending her into combat three times",
         "IsNote": true
       },
-      "Family issues — Requires: Carol Kiring captured — Effect: Carol Kiring recruited",
-      "Allergic to Tougou — Requires: Previous event done",
-      "The warship freak — Requires: Previous event done",
-      "Good relations — Requires: Previous event done",
-      "Too close — Requires: Previous event done. — Effect: HCG",
-      "Acceptance — Requires: Previous event done — Effect: Command points +30"
+      {
+        "Id": "family-issues-requires-carol-kiring-captured-effect",
+        "Description": "Family issues — Requires: Carol Kiring captured — Effect: Carol Kiring recruited"
+      },
+      {
+        "Id": "allergic-tougou-requires-previous-event-done",
+        "Description": "Allergic to Tougou — Requires: Previous event done"
+      },
+      {
+        "Id": "warship-freak-requires-previous-event-done",
+        "Description": "The warship freak — Requires: Previous event done"
+      },
+      {
+        "Id": "good-relations-requires-previous-event-done",
+        "Description": "Good relations — Requires: Previous event done"
+      },
+      {
+        "Id": "too-close-requires-previous-event-done-effect",
+        "Description": "Too close — Requires: Previous event done. — Effect: HCG"
+      },
+      {
+        "Id": "acceptance-requires-previous-event-done-effect-command",
+        "Description": "Acceptance — Requires: Previous event done — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• Like Retia, Carol can bring Yubari back from the junkyard when Yubari is destroyed\n• Carol is one of the main heroines required for clear ending 1 (but she is replaced by Scarlett for Ending 2)\n• Carol's skill stacks with repair boats, so just adding a maintenance boat to her means she'll get back to 100% health if you wait a turn. This makes her a very strong commander if you're trying to do quick runs with low res, such as Japanification+Ultimate Idol, it can also be cheap just to simply give her a Kabuki and maintenance boat, making her the perfect self-repairing decoy.",
     "ImagePath": "images/Carol_Kiring.png",
@@ -3275,18 +3550,22 @@
         "IsNote": true
       },
       {
+        "Id": "invade-usj-through-kanada",
         "Description": "Invade USJ through Kanada.",
         "IsDone": false
       },
       {
+        "Id": "after-president-frank-rews-revolts-wait-event",
         "Description": "After President Frank Rews revolts, wait for the event where Douglas saves Carol and sends her to Japan.",
         "IsDone": false
       },
       {
+        "Id": "complete-carol-s-recruitment-event",
         "Description": "Complete Carol’s recruitment event.",
         "IsDone": false
       },
       {
+        "Id": "core-method-invade-usj-within-one-turn",
         "Description": "CORE method: Invade USJ within one turn after being pushed back to Hawaii to save Carol from CORE, then select \"Family Issues\" during the Event Phase to recruit her.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
@@ -3439,20 +3718,37 @@
       }
     ],
     "CGList": [
-      "The colony — Requires: Conquer Gamerica — Effect: Dorothy Neumann, Deganawidah, Blackhorse joins, Tougou slot 1 +30%",
-      "Interested in love? — Requires: Dorothy Neumann recruited",
-      "Companion — Requires: Previous Event Done(Most Likely requires Ozawa's first event)",
-      "The Lonely Nerd — Requires: Previous Event Done , 1-3 turns after Ozawa's \"Please abuse me\" event or after a start-of-turn autoevent for Ozawa that requires Ozawa's \"Please abuse me\" event. — Effect: HCG",
-      "Taming a Wierdo — Requires: Previous Event Done — Effect: HCG, Command Points +30"
+      {
+        "Id": "colony-requires-conquer-gamerica-effect-dorothy-neumann",
+        "Description": "The colony — Requires: Conquer Gamerica — Effect: Dorothy Neumann, Deganawidah, Blackhorse joins, Tougou slot 1 +30%"
+      },
+      {
+        "Id": "interested-love-requires-dorothy-neumann-recruited",
+        "Description": "Interested in love? — Requires: Dorothy Neumann recruited"
+      },
+      {
+        "Id": "companion-requires-previous-event-done-most-likely",
+        "Description": "Companion — Requires: Previous Event Done(Most Likely requires Ozawa's first event)"
+      },
+      {
+        "Id": "lonely-nerd-requires-previous-event-done-1",
+        "Description": "The Lonely Nerd — Requires: Previous Event Done , 1-3 turns after Ozawa's \"Please abuse me\" event or after a start-of-turn autoevent for Ozawa that requires Ozawa's \"Please abuse me\" event. — Effect: HCG"
+      },
+      {
+        "Id": "taming-wierdo-requires-previous-event-done-effect",
+        "Description": "Taming a Wierdo — Requires: Previous Event Done — Effect: HCG, Command Points +30"
+      }
     ],
     "OtherNotes": "• Starts with +20% bonuses on each type of damage, and has a decent +4% growth rate, making her a great commander.\n• She's worth recruiting just for Tougou's bonus/free heal and Deganawidah and Blackhorse who are recruited through the same event. It's essentially a 4 for 1 deal. Not to mention the conditions are much easier to achieve than the other Green Grass society members.",
     "ImagePath": "images/Dorothy_Neumann.jpg",
     "CaptureRequirements": [
       {
+        "Id": "conquer-gamerica",
         "Description": "Conquer Gamerica.",
         "IsDone": false
       },
       {
+        "Id": "select-colony-recruit-dorothy",
         "Description": "Select \"The Colony\" to recruit Dorothy.",
         "IsDone": false
       },
@@ -3611,18 +3907,29 @@
       }
     ],
     "CGList": [
-      "The Cyborg Commander — Requires: USJ conquered before Kanada — Effect: Devil Dwight recruited",
-      "Customization — Requires: Previous Event Done — Effect: Command points +30",
-      "A sense of beauty — Requires: Previous Event Done — Effect: Fixed slot ship customized*"
+      {
+        "Id": "cyborg-commander-requires-usj-conquered-before-kanada",
+        "Description": "The Cyborg Commander — Requires: USJ conquered before Kanada — Effect: Devil Dwight recruited"
+      },
+      {
+        "Id": "customization-requires-previous-event-done-effect-command",
+        "Description": "Customization — Requires: Previous Event Done — Effect: Command points +30"
+      },
+      {
+        "Id": "sense-beauty-requires-previous-event-done-effect",
+        "Description": "A sense of beauty — Requires: Previous Event Done — Effect: Fixed slot ship customized*"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Devil_Dwight.jpg",
     "CaptureRequirements": [
       {
+        "Id": "conquer-usj-before-event-which-neumann-laboratory",
         "Description": "Conquer USJ before the event in which the Neumann laboratory in Canada is destroyed.",
         "IsDone": false
       },
       {
+        "Id": "meet-dwight-recruit-him",
         "Description": "Meet Dwight to recruit him.",
         "IsDone": false
       },
@@ -3791,10 +4098,22 @@
         "Description": "Eagle Douglas can only be cleared in Japanization route. Otherwise you cannot get his final 2 events and it is a waste of time to do his events.",
         "IsNote": true
       },
-      "The gamerican spirit — Requires: Eagle Douglas recruited",
-      "The basketball match — Requires: Previous event done",
-      "Aiming for the top — Requires: Previous event done (Wait one turn?)",
-      "Running for governer — Requires: Previous event done,Japanization route — Effect: Command points +30"
+      {
+        "Id": "gamerican-spirit-requires-eagle-douglas-recruited",
+        "Description": "The gamerican spirit — Requires: Eagle Douglas recruited"
+      },
+      {
+        "Id": "basketball-match-requires-previous-event-done",
+        "Description": "The basketball match — Requires: Previous event done"
+      },
+      {
+        "Id": "aiming-top-requires-previous-event-done-wait",
+        "Description": "Aiming for the top — Requires: Previous event done (Wait one turn?)"
+      },
+      {
+        "Id": "running-governer-requires-previous-event-done-japanization",
+        "Description": "Running for governer — Requires: Previous event done,Japanization route — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• Completing Douglas’s event sequence gives +30 Command Points.\n• His slot bonuses are very good, giving him better damage output than Koga/Zhukov or even sometimes Retia.\n• Good candidate for the Love clear bonus, since it pushes his CP into top tier territory, frees up his 4th slot, and pushes his 3 All Stat slots up, making it very efficient.\n• His starting ship Battleship Enterprise is not fixed, which is great for both his customisation and to use it on other characters.",
     "ImagePath": "images/Eagle_Douglas.jpg",
@@ -3804,6 +4123,7 @@
         "IsNote": true
       },
       {
+        "Id": "conquer-washington-president-revolt-route-wait-post",
         "Description": "Conquer Washington on the President Revolt route. Wait for the post-surrender event in which Eagle Douglas joins.",
         "IsDone": false
       }
@@ -3956,9 +4276,18 @@
         "Description": "The second event after recruitment requires Lanhua and her event \"80% Honest\".",
         "IsNote": true
       },
-      "Gamerica Narcissus — Requires: David captured — Effect: David Recruited",
-      "The 2nd time in Japan — Requires: Previous event done",
-      "An old acquaintance — Requires: Previous event done, Lanhua's events \"80% Honest\" — Effect: Command points +30, Skill \"Lady\" become \"Lady 2\""
+      {
+        "Id": "gamerica-narcissus-requires-david-captured-effect-david",
+        "Description": "Gamerica Narcissus — Requires: David captured — Effect: David Recruited"
+      },
+      {
+        "Id": "2nd-time-japan-requires-previous-event-done",
+        "Description": "The 2nd time in Japan — Requires: Previous event done"
+      },
+      {
+        "Id": "old-acquaintance-requires-previous-event-done-lanhua",
+        "Description": "An old acquaintance — Requires: Previous event done, Lanhua's events \"80% Honest\" — Effect: Command points +30, Skill \"Lady\" become \"Lady 2\""
+      }
     ],
     "OtherNotes": "• David’s second event after recruitment upgrades his skill and gives +30 Command Points.\n• His skill is hard to use well, and his bonuses aren't great either, while his growth rate sucks. Although 330CP isn't bad, it's nothing stand out either. Use him as a defensive extra, or if you really want, give him an aircraft carrier and anti-cold ship when fighting UHOS.\n• His redeeming bonus is the JMR-Goth ship which he comes with. It's great to get an AM2 early in your playthrough if you do Gamerica first, particularly if you are low on Tech or planet count.",
     "ImagePath": "images/David_Kahnhawk.png",
@@ -3968,14 +4297,17 @@
         "IsNote": true
       },
       {
+        "Id": "wait-david-attack",
         "Description": "Wait for David to attack.",
         "IsDone": false
       },
       {
+        "Id": "annihilate-his-fleet-capture-him",
         "Description": "Annihilate his fleet to capture him.",
         "IsDone": false
       },
       {
+        "Id": "talk-david-recruit-him",
         "Description": "Talk to David to recruit him.",
         "IsDone": false
       }
@@ -4118,30 +4450,55 @@
       }
     ],
     "CGList": [
-      "Capture when she invades hawaii from Canada — Requires: Halsey captured",
-      "Witch Hunt — Requires: Halsey captured — Effect: Halsey joins",
-      "Fortune Telling — Requires: Previous Event Done",
-      "Spellbound — Requires: Previous Event Done",
-      "No satisfaction — Requires: Previous Event Done",
-      "Taking responsibility — Requires: Previous Event Done — Effect: HCG, Command points +30",
-      "Time to get serious — Requires: Previous Event Done"
+      {
+        "Id": "capture-when-she-invades-hawaii-from-canada",
+        "Description": "Capture when she invades hawaii from Canada — Requires: Halsey captured"
+      },
+      {
+        "Id": "witch-hunt-requires-halsey-captured-effect-halsey",
+        "Description": "Witch Hunt — Requires: Halsey captured — Effect: Halsey joins"
+      },
+      {
+        "Id": "fortune-telling-requires-previous-event-done",
+        "Description": "Fortune Telling — Requires: Previous Event Done"
+      },
+      {
+        "Id": "spellbound-requires-previous-event-done",
+        "Description": "Spellbound — Requires: Previous Event Done"
+      },
+      {
+        "Id": "no-satisfaction-requires-previous-event-done",
+        "Description": "No satisfaction — Requires: Previous Event Done"
+      },
+      {
+        "Id": "taking-responsibility-requires-previous-event-done-effect",
+        "Description": "Taking responsibility — Requires: Previous Event Done — Effect: HCG, Command points +30"
+      },
+      {
+        "Id": "time-get-serious-requires-previous-event-done",
+        "Description": "Time to get serious — Requires: Previous Event Done"
+      }
     ],
     "OtherNotes": "• Frith is a very strong admiral with solid bonuses for a carrier focused admiral and a decent CP cap.\n• Her starting ship, the CV-Essex is a strong ship, particularly if you go for Gamerica early on.\n• As the game randomly chooses when to send Frith in attack against Hawaii... it can be quite a long wait, totally up to luck. (Reloading a save a couple turns before doesn't appear to have an effect on her RNG)",
     "ImagePath": "images/Frith_Halsey.jpg",
     "CaptureRequirements": [
       {
+        "Id": "complete-warp-gate-event-from-hawaii",
         "Description": "Complete the warp gate event from Hawaii.",
         "IsDone": false
       },
       {
+        "Id": "wait-frith-attack-from-canada",
         "Description": "Wait for Frith to attack from Canada.",
         "IsDone": false
       },
       {
+        "Id": "defeat-her",
         "Description": "Defeat her.",
         "IsDone": false
       },
       {
+        "Id": "talk-her-event-phase-recruit-her",
         "Description": "Talk to her in the Event Phase to recruit her.",
         "IsDone": false
       },
@@ -4309,25 +4666,46 @@
       }
     ],
     "CGList": [
-      "A stubborn tomboy — Requires: Kathy has been captured",
-      "面会希望 — Requires: Previous Event Done — Effect: Kathy Bradley joins",
-      "初めての純情 — Requires: Previous Event Done",
-      "I don't know love — Requires: Previous Event Done",
-      "Reading hentai — Requires: Previous Event Done — Effect: Admiral skill \"Pen\" acquired",
-      "Time to get serious — Requires: Previous Event Done — Effect: HCG, Command points +30"
+      {
+        "Id": "stubborn-tomboy-requires-kathy-has-been-captured",
+        "Description": "A stubborn tomboy — Requires: Kathy has been captured"
+      },
+      {
+        "Id": "面会希望-requires-previous-event-done-effect-kathy",
+        "Description": "面会希望 — Requires: Previous Event Done — Effect: Kathy Bradley joins"
+      },
+      {
+        "Id": "初めての純情-requires-previous-event-done",
+        "Description": "初めての純情 — Requires: Previous Event Done"
+      },
+      {
+        "Id": "i-don-t-know-love-requires-previous",
+        "Description": "I don't know love — Requires: Previous Event Done"
+      },
+      {
+        "Id": "reading-hentai-requires-previous-event-done-effect",
+        "Description": "Reading hentai — Requires: Previous Event Done — Effect: Admiral skill \"Pen\" acquired"
+      },
+      {
+        "Id": "time-get-serious-requires-previous-event-done-2",
+        "Description": "Time to get serious — Requires: Previous Event Done — Effect: HCG, Command points +30"
+      }
     ],
     "OtherNotes": "• Kathy's one of the best early game admirals. Unfortunately, it takes 2 events to recruit her though...\n• Despite the 2nd and 3rd slots that are always negative and the low command points, she has a powerful bonus on her first slot, and a good 4% growth rate that brings it up to 100%.\n• Once recruited, it doesn't take many events to get her \"penetration\" skill, which works great against Aeris, and her CP bonus, so she's an efficient admiral to do events for power ups.\n• Against UHOS, she can still pack a punch in her first slot while carrying a CR boat and even an AL2 ship in her last 2 slots\n\nRecommended fleet formations:\n• 165 Carrier, Radar ship, Clione\nAnother approach in late game is to ignore her ability and maximise her high attack bonus on her first ship slot with a carrier. The clione fish is a good fit for her last slot as it has a 0CP cost and low HP anyway, but can add an extra little bonus to her fighter damage.",
     "ImagePath": "images/Kathy_Bradley.jpg",
     "CaptureRequirements": [
       {
+        "Id": "conquer-micronesia",
         "Description": "Conquer Micronesia.",
         "IsDone": false
       },
       {
+        "Id": "talk-kathy-first-time",
         "Description": "Talk to Kathy for the first time.",
         "IsDone": false
       },
       {
+        "Id": "talk-kathy-again-recruit-her",
         "Description": "Talk to Kathy again to recruit her.",
         "IsDone": false
       }
@@ -4475,10 +4853,22 @@
       }
     ],
     "CGList": [
-      "待遇の変更を要求します — Requires: USJ conquered and Kuchiki — Effect: Kuchiki Isabella recruited",
-      "Delicious food — Requires: Previous Event Done",
-      "A hybrid admiral — Requires: Previous Event Done — Effect: Gain admiral skill \"Edu\"",
-      "At the hot springs — Requires: Previous Event Done — Effect: HCG, Command points +30"
+      {
+        "Id": "待遇の変更を要求します-requires-usj-conquered-kuchiki-effect-kuchiki",
+        "Description": "待遇の変更を要求します — Requires: USJ conquered and Kuchiki — Effect: Kuchiki Isabella recruited"
+      },
+      {
+        "Id": "delicious-food-requires-previous-event-done",
+        "Description": "Delicious food — Requires: Previous Event Done"
+      },
+      {
+        "Id": "hybrid-admiral-requires-previous-event-done-effect",
+        "Description": "A hybrid admiral — Requires: Previous Event Done — Effect: Gain admiral skill \"Edu\""
+      },
+      {
+        "Id": "hot-springs-requires-previous-event-done-effect",
+        "Description": "At the hot springs — Requires: Previous Event Done — Effect: HCG, Command points +30"
+      }
     ],
     "OtherNotes": "• Complete 2 events after recruiting Isabella to get her Education skill upgrade (a third event for her +30CP)\n• Her starting skill Fort can be powerful, but it's mostly just well suited to defensive battles. As a result, Isabella is very much a second rate character, her BB-Iowa is not worth much either, as it's identical to a standard generation 2 battleship.\n• For invasions, the Education upgrade is useful, although Nagumo and later Goepe can also provide Education.",
     "ImagePath": "images/Kuchiki_Isabella.jpg",
@@ -4488,18 +4878,22 @@
         "IsNote": true
       },
       {
+        "Id": "wait-isabella-appear-invasion",
         "Description": "Wait for Isabella to appear in an invasion.",
         "IsDone": false
       },
       {
+        "Id": "destroy-her-fleet-capture-her",
         "Description": "Destroy her fleet to capture her.",
         "IsDone": false
       },
       {
+        "Id": "conquer-usj",
         "Description": "Conquer USJ.",
         "IsDone": false
       },
       {
+        "Id": "select-isabella-s-event-recruit-her",
         "Description": "Select Isabella’s event to recruit her.",
         "IsDone": false
       },
@@ -4658,14 +5052,17 @@
     "ImagePath": "images/Johnny_A_Nexon.jpg",
     "CaptureRequirements": [
       {
+        "Id": "defeat-johnny-nexon-twice-when-he-attacks",
         "Description": "Defeat Johnny A Nexon twice when he attacks from Rabaul with the Gamerican invasion forces.",
         "IsDone": false
       },
       {
+        "Id": "conquer-rabaul-then-trigger-capture-flat-faced",
         "Description": "Conquer Rabaul, then trigger \"Capture the flat-faced admiral\".",
         "IsDone": false
       },
       {
+        "Id": "following-turn-trigger-his-second-recruitment-event",
         "Description": "On the following turn, trigger his second recruitment event.",
         "IsDone": false
       },
@@ -4761,6 +5158,7 @@
     ],
     "CGList": [
       {
+        "Id": "after-conquering-hawaii-select-lisa-litton-s",
         "Description": "After conquering Hawaii, select Lisa Litton's event in the Event Phase to have Tougou H her."
       },
       {
@@ -4874,17 +5272,25 @@
       }
     ],
     "CGList": [
-      "Political decisions — Requires: Deganawidah recruited",
-      "A wild night — Requires: Previous event done — Effect: HCG, Command points +30"
+      {
+        "Id": "political-decisions-requires-deganawidah-recruited",
+        "Description": "Political decisions — Requires: Deganawidah recruited"
+      },
+      {
+        "Id": "wild-night-requires-previous-event-done-effect",
+        "Description": "A wild night — Requires: Previous event done — Effect: HCG, Command points +30"
+      }
     ],
     "OtherNotes": "• Very good bonuses though very average CP. Makes a good submarine commander but flexible enough to use all ship types.\n• Only need 2 events to get her bonus and H-scene, compared to most other characters.",
     "ImagePath": "images/Deganawidah.png",
     "CaptureRequirements": [
       {
+        "Id": "conquer-gamerica-2",
         "Description": "Conquer Gamerica.",
         "IsDone": false
       },
       {
+        "Id": "select-colony-same-event-used-recruit-dorothy",
         "Description": "Select \"The Colony\", the same event used to recruit Dorothy Neumann.",
         "IsDone": false
       },
@@ -5024,17 +5430,25 @@
       }
     ],
     "CGList": [
-      "The proud warrior — Requires: Blackhorse recruited — Effect: Admiral skill \"Spir\" gained",
-      "The awakened warrior — Requires: Previous event done — Effect: Command points +30"
+      {
+        "Id": "proud-warrior-requires-blackhorse-recruited-effect-admiral",
+        "Description": "The proud warrior — Requires: Blackhorse recruited — Effect: Admiral skill \"Spir\" gained"
+      },
+      {
+        "Id": "awakened-warrior-requires-previous-event-done-effect",
+        "Description": "The awakened warrior — Requires: Previous event done — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• Only requires 2 events to get both the skill and command points bonus, so little investment is needed. Great \"budget\" admiral.\n• Can only use 2 ships but can deal very high damage with his skill anyway. Because of the 50% cap, you should be aiming to station 10 female admirals with him. One good option is to station him with a whole bunch of your female generic admirals, if you've been using the prison ships. This can make good late game use of those generics who all fall off.\n• Command Points are enough to use 2 small carriers. If you clear him, you can use 2 large carriers.\n• A decent candidate for the clear bonus \"Love\", if not one of the best, since you can unlock 2 slots, and his second slot has an all attack bonus which is useful to boost. You should probably keep to the aircraft carriers, but you can add in some defensive ships and make use of his HP bonus as well.",
     "ImagePath": "images/Blackhorse.jpg",
     "CaptureRequirements": [
       {
+        "Id": "conquer-gamerica-3",
         "Description": "Conquer Gamerica.",
         "IsDone": false
       },
       {
+        "Id": "select-colony-same-event-used-recruit-dorothy-2",
         "Description": "Select \"The Colony\", the same event used to recruit Dorothy Neumann.",
         "IsDone": false
       },
@@ -5205,10 +5619,12 @@
         "IsNote": true
       },
       {
+        "Id": "conquer-manilla-2000",
         "Description": "Conquer Manilla 2000.",
         "IsDone": false
       },
       {
+        "Id": "meet-lara-her-h-event",
         "Description": "Meet Lara for her H-event.",
         "IsDone": false
       }
@@ -5368,14 +5784,17 @@
     "ImagePath": "images/Giga_Macro.png",
     "CaptureRequirements": [
       {
+        "Id": "conquer-micronesia-complete-colorless-event-where-microlita",
         "Description": "Conquer Micronesia and complete the colorless event where Microlita appears.",
         "IsDone": false
       },
       {
+        "Id": "conquer-rabaul-complete-its-microlita-colorless-event",
         "Description": "Conquer Rabaul and complete its Microlita colorless event.",
         "IsDone": false
       },
       {
+        "Id": "complete-girl-n-space-again-before-conquering",
         "Description": "Complete \"Girl n space\" again before conquering Hawaii.",
         "IsDone": false
       },
@@ -5384,6 +5803,7 @@
         "IsNote": true
       },
       {
+        "Id": "complete-next-two-events",
         "Description": "Complete the next two events.",
         "IsDone": false
       },
@@ -5392,10 +5812,12 @@
         "IsNote": true
       },
       {
+        "Id": "conquer-hawaii",
         "Description": "Conquer Hawaii.",
         "IsDone": false
       },
       {
+        "Id": "complete-final-event-recruit-giga-macro",
         "Description": "Complete the final event to recruit Giga Macro.",
         "IsDone": false
       }
@@ -5531,19 +5953,33 @@
       }
     ],
     "CGList": [
-      "A New Admiral — Requires: Choose \"innocent\" after conquest of UHOS",
-      "What I Like — Requires: Sortie once, Mirja's Event \"Advisor Mirja\"",
-      "Sins of the Past — Requires: Mirja's Event \"My Katherine\"",
-      "The Invitation — Requires: Mirja's Event \"Share The Love\" — Effect: CG, Command +30"
+      {
+        "Id": "new-admiral-requires-choose-innocent-after-conquest",
+        "Description": "A New Admiral — Requires: Choose \"innocent\" after conquest of UHOS"
+      },
+      {
+        "Id": "what-i-like-requires-sortie-once-mirja",
+        "Description": "What I Like — Requires: Sortie once, Mirja's Event \"Advisor Mirja\""
+      },
+      {
+        "Id": "sins-past-requires-mirja-s-event-my",
+        "Description": "Sins of the Past — Requires: Mirja's Event \"My Katherine\""
+      },
+      {
+        "Id": "invitation-requires-mirja-s-event-share-love",
+        "Description": "The Invitation — Requires: Mirja's Event \"Share The Love\" — Effect: CG, Command +30"
+      }
     ],
     "OtherNotes": "• Katherine has the highest growth rate in the game after Yubari. Pairing her with Goepe (or Nagumo/Isabella) to take advantage of Edu is a must if you're going to use her.\n• Particularly if you're aiming for True Endings 1 or 2, she is one of the best candidates for the \"Love\" clear bonus. With her clear CP bonus, this will give her 270 command points, allowing her to equip either: Offensively with an x4 aircraft carrier + 2 clione fish or a clione+flying fish or Defensively with up to two defensive barrier ships and 30 points still remaining. In this set up, you should consider equipping Mirja with submarines\n• Note that Love will not unlock her flagship, so she cannot be used as a submarine commander.",
     "ImagePath": "images/Katherine.png",
     "CaptureRequirements": [
       {
+        "Id": "take-over-uhos",
         "Description": "Take over UHOS.",
         "IsDone": false
       },
       {
+        "Id": "declare-katherine-not-guilty-her-trial",
         "Description": "Declare Katherine \"Not guilty\" at her trial.",
         "IsDone": false
       }
@@ -5685,16 +6121,32 @@
       }
     ],
     "CGList": [
-      "Advisor Mirja — Requires: Katherine's Event \"A new Admiral\"",
-      "Autoevent — Requires: Previous Event Done — Effect: Tanaka Raizou Command +30",
-      "My Katherine — Requires: Katherine's Event \"What I Like\"",
-      "Share the Love — Requires: Katherine's Event \"Sins of the Past\"",
-      "Happy Mirja — Requires: Katherine's Event \" The Invitation\" — Effect: Command + 30"
+      {
+        "Id": "advisor-mirja-requires-katherine-s-event-new",
+        "Description": "Advisor Mirja — Requires: Katherine's Event \"A new Admiral\""
+      },
+      {
+        "Id": "autoevent-requires-previous-event-done-effect-tanaka",
+        "Description": "Autoevent — Requires: Previous Event Done — Effect: Tanaka Raizou Command +30"
+      },
+      {
+        "Id": "my-katherine-requires-katherine-s-event-what",
+        "Description": "My Katherine — Requires: Katherine's Event \"What I Like\""
+      },
+      {
+        "Id": "share-love-requires-katherine-s-event-sins",
+        "Description": "Share the Love — Requires: Katherine's Event \"Sins of the Past\""
+      },
+      {
+        "Id": "happy-mirja-requires-katherine-s-event-invitation",
+        "Description": "Happy Mirja — Requires: Katherine's Event \" The Invitation\" — Effect: Command + 30"
+      }
     ],
     "OtherNotes": "• A start of turn event after seeing Mirja's 1st event will give Tanaka +30CP\n• Essentially the same as Katherine but without the fixed ship. Technically, this makes her better, but as you need to use them as a pair for their skills to work, and Mirja can't be used for the Endings 1 and 2 boss fights, it's generally better to put the clear bonus \"Love\" on Katherine, and pair Mirja with submarines.",
     "ImagePath": "images/Mirja.png",
     "CaptureRequirements": [
       {
+        "Id": "recruit-katherine-mirja-joins-alongside-her",
         "Description": "Recruit Katherine; Mirja joins alongside her.",
         "IsDone": false
       }
@@ -5831,14 +6283,24 @@
       }
     ],
     "CGList": [
-      "A New Family — Requires: Choose \"innocent\" after conquest of UHOS",
-      "My Children — Requires: Sortie Once - Careful! Goepe is going to face a battle alone",
-      "Day of Promise — Requires: 3 to 4 sorties? — Effect: HCG, Command + 30"
+      {
+        "Id": "new-family-requires-choose-innocent-after-conquest",
+        "Description": "A New Family — Requires: Choose \"innocent\" after conquest of UHOS"
+      },
+      {
+        "Id": "my-children-requires-sortie-once-careful-goepe",
+        "Description": "My Children — Requires: Sortie Once - Careful! Goepe is going to face a battle alone"
+      },
+      {
+        "Id": "day-promise-requires-3-4-sorties-effect",
+        "Description": "Day of Promise — Requires: 3 to 4 sorties? — Effect: HCG, Command + 30"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Mir_Goepe.jpg",
     "CaptureRequirements": [
       {
+        "Id": "recruit-katherine-mir-goepe-joins-together-with",
         "Description": "Recruit Katherine; Mir Goepe joins together with her.",
         "IsDone": false
       }
@@ -6089,14 +6551,17 @@
     "ImagePath": "images/Lolikov_Banra.png",
     "CaptureRequirements": [
       {
+        "Id": "take-over-soviet-territories",
         "Description": "Take over the Soviet territories.",
         "IsDone": false
       },
       {
+        "Id": "declare-katherine-not-guilty-her-trial-2",
         "Description": "Declare Katherine \"Not guilty\" at her trial.",
         "IsDone": false
       },
       {
+        "Id": "select-amazing-katherine-recruit-lolikov",
         "Description": "Select \"Amazing Katherine\" to recruit Lolikov.",
         "IsDone": false
       }
@@ -6252,19 +6717,33 @@
       }
     ],
     "CGList": [
-      "Freeze — Requires: Final auto event when UHOS tries to take over Japan internally — Effect: Ryuuko Banra recruited",
-      "Let's play together — Requires: Sortie Once",
-      "Mr.Impetient — Requires: Previous event done",
-      "A smooth criminal — Requires: Previous event done — Effect: HCG, Command point +30"
+      {
+        "Id": "freeze-requires-final-auto-event-when-uhos",
+        "Description": "Freeze — Requires: Final auto event when UHOS tries to take over Japan internally — Effect: Ryuuko Banra recruited"
+      },
+      {
+        "Id": "let-s-play-together-requires-sortie-once",
+        "Description": "Let's play together — Requires: Sortie Once"
+      },
+      {
+        "Id": "mr-impetient-requires-previous-event-done",
+        "Description": "Mr.Impetient — Requires: Previous event done"
+      },
+      {
+        "Id": "smooth-criminal-requires-previous-event-done-effect",
+        "Description": "A smooth criminal — Requires: Previous event done — Effect: HCG, Command point +30"
+      }
     ],
     "OtherNotes": "• The 1 slot makes it very hard to use her effectively. Add onto that, her skill isn't very useful.\n• Using Love on her would make a lot of sense - it helps with her CP, unlocks 3 slots and gets her a +170% all attack bonus in her first slot. She gets so much use out of it and it can make her a pretty good admiral... but it's ultimately a waste considering there are so many better candidates including 3 from UHOS (Katherine, Lolikov, Unagi)\n• But, she has an amazing slot bonus of +90% attack, growing to +150% attack at level 10... It just feels like such a waste to use her to suppress revels... Your options are either to:\n• Use her as her skill intends, letting her easily take down rebels. The best option for this is an AL1 BB class ship after you've done her events for the 180 CP, or a fighter ship\n• Equip her with the fighter sub (doesn't require her CP bonus and gives her a form of defence) to make use of her offensively (it can be decent if you're short on good characters.... but you're really better off using option 1 most of the time)",
     "ImagePath": "images/Ryuuko_Banra.jpg",
     "CaptureRequirements": [
       {
+        "Id": "conquer-moscow",
         "Description": "Conquer Moscow.",
         "IsDone": false
       },
       {
+        "Id": "wait-start-turn-event-where-big-sorge",
         "Description": "Wait for the start-of-turn event where Big Sorge and Ryuuko fight Colonel Akashi.",
         "IsDone": false
       },
@@ -6273,6 +6752,7 @@
         "IsNote": true
       },
       {
+        "Id": "talk-ryuuko-after-incident",
         "Description": "Talk to Ryuuko after the incident.",
         "IsDone": false
       }
@@ -6416,16 +6896,21 @@
       }
     ],
     "CGList": [
-      "Bad end: Snow melts — Deploy Snow to North Africa; she melts and dies."
+      {
+        "Id": "bad-end-snow-melts-deploy-snow-north",
+        "Description": "Bad end: Snow melts — Deploy Snow to North Africa; she melts and dies."
+      }
     ],
     "OtherNotes": "• What a frustrating admiral... At first glance, she seems so good. Her skill would be awesome when fighting UHOS, she has all 4 slots, and her CP is towards the high end... but exp is worthless on her, even at level 10, she has an HP penalty, and you only get her after defeating almost all of UHOS, making her skill useless for anything left on the map.\n• At least you get a decent ship from her.\n• Just leave her in the northern planets for use against rebels, warp gates, etc. (Maybe you can get some use out of her skill on Endings 1 and 2 in Chernob? Likely better to use other admirals for that though...)\n• All that being said, if you conquer UHOS before Gamerica or Aeris, she might still be a decent mid-game admiral if only because her high CP makes her decently customizable.",
     "ImagePath": "images/Snow.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-snow-during-russian-plains-invasion",
         "Description": "Capture Snow during the Russian Plains invasion.",
         "IsDone": false
       },
       {
+        "Id": "talk-snow-recruit-her",
         "Description": "Talk to Snow to recruit her.",
         "IsDone": false
       }
@@ -6560,15 +7045,28 @@
       }
     ],
     "CGList": [
-      "For the homeland — Requires: Juzan Zhukov captured — Effect: Juzan Zhukov recruited",
-      "Watching japan — Requires: Sortie once",
-      "Remnants — Requires: Defeat UHOS — Effect: Command points +30",
-      "The former mentor — Requires: Recruit Lolikov Banra"
+      {
+        "Id": "homeland-requires-juzan-zhukov-captured-effect-juzan",
+        "Description": "For the homeland — Requires: Juzan Zhukov captured — Effect: Juzan Zhukov recruited"
+      },
+      {
+        "Id": "watching-japan-requires-sortie-once",
+        "Description": "Watching japan — Requires: Sortie once"
+      },
+      {
+        "Id": "remnants-requires-defeat-uhos-effect-command-points",
+        "Description": "Remnants — Requires: Defeat UHOS — Effect: Command points +30"
+      },
+      {
+        "Id": "former-mentor-requires-recruit-lolikov-banra",
+        "Description": "The former mentor — Requires: Recruit Lolikov Banra"
+      }
     ],
     "OtherNotes": "• Between his great first slot bonus and awesome CP, he's a very flexible and competent admiral. His CP is tied with Lolikov and Koga, the only ones with higher CP are Retia, Itou Kakka and Hanny the Admiral.\n• His starting ship is also great, packing lots of damage on top of AA1, it's just a bit expensive, so limited in use if you are taking UHOS early in the game.",
     "ImagePath": "images/Juzan_Zhukov.png",
     "CaptureRequirements": [
       {
+        "Id": "capture-zhukov-during-moscow-invasion",
         "Description": "Capture Zhukov during the Moscow invasion.",
         "IsDone": false
       }
@@ -6728,19 +7226,33 @@
       }
     ],
     "CGList": [
-      "Lidiya's sins — Requires: Lidiya destroyed and captured — Effect: Lidiya recruited",
-      "Borscht friends — Requires: Sortie once",
-      "Like a manager — Requires: Previous event done",
-      "Bathe together — Requires: Previous event done — Effect: HCG, Command points +30"
+      {
+        "Id": "lidiya-s-sins-requires-lidiya-destroyed-captured",
+        "Description": "Lidiya's sins — Requires: Lidiya destroyed and captured — Effect: Lidiya recruited"
+      },
+      {
+        "Id": "borscht-friends-requires-sortie-once",
+        "Description": "Borscht friends — Requires: Sortie once"
+      },
+      {
+        "Id": "like-manager-requires-previous-event-done",
+        "Description": "Like a manager — Requires: Previous event done"
+      },
+      {
+        "Id": "bathe-together-requires-previous-event-done-effect",
+        "Description": "Bathe together — Requires: Previous event done — Effect: HCG, Command points +30"
+      }
     ],
     "OtherNotes": "• Recruiting Lidiya early in Siberia gives her time to level up her three cannon slots. She has no fixed ship and can field submarines in all four slots after her character clear.\n• Public Peace Boost also helps when Lidiya stays behind in a region while other admirals invade.",
     "ImagePath": "images/Lidiya_Rokossovsky.png",
     "CaptureRequirements": [
       {
+        "Id": "capture-her-during-invasion-siberia",
         "Description": "Capture her during the invasion of Siberia.",
         "IsDone": false
       },
       {
+        "Id": "talk-her-recruit-her",
         "Description": "Talk to her to recruit her.",
         "IsDone": false
       }
@@ -6839,15 +7351,28 @@
       }
     ],
     "CGList": [
-      "About Katherine — Requires: Mallon captured — Effect: Mallon recruited",
-      "Japanese culture — Requires: sortie once",
-      "Watching the stars — Requires: Previous event done",
-      "Way too drunk! — Requires: Previous event done — Effect: Command points +30"
+      {
+        "Id": "about-katherine-requires-mallon-captured-effect-mallon",
+        "Description": "About Katherine — Requires: Mallon captured — Effect: Mallon recruited"
+      },
+      {
+        "Id": "japanese-culture-requires-sortie-once",
+        "Description": "Japanese culture — Requires: sortie once"
+      },
+      {
+        "Id": "watching-stars-requires-previous-event-done",
+        "Description": "Watching the stars — Requires: Previous event done"
+      },
+      {
+        "Id": "way-too-drunk-requires-previous-event-done",
+        "Description": "Way too drunk! — Requires: Previous event done — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• For one of the more prominent storyline characters in UHOS... this drunkard is disappointing. He has a 2% growth rate, it takes 4 events to get his +30CP, he has an all stats minus in his 4th slot that only gets to 0 at level 10 and he specializes in missiles.\n• That being said, he's not terrible - although 330CP isn't high, it's still fairly decent, and his last slot is evidently supposed to be used with a barrier ship so he can defend and launch a missile payload. Not my first choice though... Alps will outclass him in 90% of scenarios as a missile admiral, and is easier to recruit.\n• Even his starting ship is disappointing..., but it is a unique, so if you're collecting those UHOS design ships, he still gives you something.",
     "ImagePath": "images/Mallon_Kondratenko.png",
     "CaptureRequirements": [
       {
+        "Id": "capture-mallon-during-russian-plains-invasion",
         "Description": "Capture Mallon during the Russian Plains invasion.",
         "IsDone": false
       },
@@ -7010,17 +7535,50 @@
       }
     ],
     "CGList": [
-      "A broken leader — Requires: Retia rescued",
-      "Tanaka's date — Requires: Previous event done — Effect: Tanaka Raizou's 4th slot +40%",
-      "The great comeback — Requires: Dönitz's \"Anxious Adolf event\" — Effect: Retia joins the fleet",
-      "The conference — Requires: Previous event done",
-      "A genius on the move — Requires: Previous event done",
-      "Dönitz!? — Requires: Previous event done, Dönitz's events cleared",
-      "A crush on Tougou — Requires: Previous event done",
-      "A casual date — Requires: Previous event done",
-      "A revenge date — Requires: Previous event done — Effect: HCG",
-      "Shameless Advertising — Requires: Grecia's \"A partner for Retia? event\" — Effect: HCG",
-      "A bold invitation — Requires: Previous event done — Effect: HCG, Retia,Dönitz's command points +30"
+      {
+        "Id": "broken-leader-requires-retia-rescued",
+        "Description": "A broken leader — Requires: Retia rescued"
+      },
+      {
+        "Id": "tanaka-s-date-requires-previous-event-done",
+        "Description": "Tanaka's date — Requires: Previous event done — Effect: Tanaka Raizou's 4th slot +40%"
+      },
+      {
+        "Id": "great-comeback-requires-dönitz-s-anxious-adolf",
+        "Description": "The great comeback — Requires: Dönitz's \"Anxious Adolf event\" — Effect: Retia joins the fleet"
+      },
+      {
+        "Id": "conference-requires-previous-event-done",
+        "Description": "The conference — Requires: Previous event done"
+      },
+      {
+        "Id": "genius-move-requires-previous-event-done",
+        "Description": "A genius on the move — Requires: Previous event done"
+      },
+      {
+        "Id": "dönitz-requires-previous-event-done-dönitz-s",
+        "Description": "Dönitz!? — Requires: Previous event done, Dönitz's events cleared"
+      },
+      {
+        "Id": "crush-tougou-requires-previous-event-done",
+        "Description": "A crush on Tougou — Requires: Previous event done"
+      },
+      {
+        "Id": "casual-date-requires-previous-event-done",
+        "Description": "A casual date — Requires: Previous event done"
+      },
+      {
+        "Id": "revenge-date-requires-previous-event-done-effect",
+        "Description": "A revenge date — Requires: Previous event done — Effect: HCG"
+      },
+      {
+        "Id": "shameless-advertising-requires-grecia-s-partner-retia",
+        "Description": "Shameless Advertising — Requires: Grecia's \"A partner for Retia? event\" — Effect: HCG"
+      },
+      {
+        "Id": "bold-invitation-requires-previous-event-done-effect",
+        "Description": "A bold invitation — Requires: Previous event done — Effect: HCG, Retia,Dönitz's command points +30"
+      }
     ],
     "OtherNotes": "• She has the third highest Command Points after Hanny the Admiral and Itou-kakka (technically Shibagami and some others have higher, but they can't use it because of fixed ships). While Retia Adolf has no ability and lower ship slot stats than some admirals, her huge amount of command points allow for a great deal of versitality.\n• She may be outfitted to suit various situations—such as weather conditions and tough enemy formations. Her only real downside is having no inherent skills, as even her slot bonuses are very good for a high CP commander.\n• With her high CP and her all stat bonus, she is a great candidate for the Habatoto prize ship, if you go for it.\n• A great candidate for the Love Clear Bonus\n\nRecommended fleet formations:\n• x9 aircraft carrier, x9 aircraft carrier, Radar ship, x4 aircraft carrier\nThe most powerful carrier fleet in Daiteikoku, the radar ship giving it a decent radar range while the 3 carriers give it an enormous firepower. At 570 command points, she can exchange the x4 carrier for an x9 carrier... if you need 1632 fighter damage for some reason...",
     "ImagePath": "images/Retia_Adolf.jpg",
@@ -7030,26 +7588,32 @@
         "IsNote": true
       },
       {
+        "Id": "accept-triple-alliance-2",
         "Description": "Accept the triple alliance.",
         "IsDone": false
       },
       {
+        "Id": "complete-ermi-dönitz-s-first-two-events",
         "Description": "Complete Ermi Dönitz’s first two events.",
         "IsDone": false
       },
       {
+        "Id": "allow-dönitz-return-berlin-rescue-retia",
         "Description": "Allow Dönitz to return to Berlin and rescue Retia.",
         "IsDone": false
       },
       {
+        "Id": "complete-retia-s-two-events-involving-tanaka",
         "Description": "Complete Retia’s two events involving Tanaka Raizou.",
         "IsDone": false
       },
       {
+        "Id": "complete-dönitz-s-subsequent-event-unlock-retia",
         "Description": "Complete Dönitz’s subsequent event to unlock Retia’s recruitment event.",
         "IsDone": false
       },
       {
+        "Id": "complete-retia-s-recruitment-event",
         "Description": "Complete Retia’s recruitment event.",
         "IsDone": false
       }
@@ -7191,18 +7755,29 @@
       }
     ],
     "CGList": [
-      "Full of ambition — Requires: Retia rescued",
-      "Time to act — Requires: Retia's \"The conference\"",
-      "A partner for Retia? — Requires: Retia's \"A revenge date event\" — Effect: HCG"
+      {
+        "Id": "full-ambition-requires-retia-rescued",
+        "Description": "Full of ambition — Requires: Retia rescued"
+      },
+      {
+        "Id": "time-act-requires-retia-s-conference",
+        "Description": "Time to act — Requires: Retia's \"The conference\""
+      },
+      {
+        "Id": "partner-retia-requires-retia-s-revenge-date",
+        "Description": "A partner for Retia? — Requires: Retia's \"A revenge date event\" — Effect: HCG"
+      }
     ],
     "OtherNotes": "• It's Göbbels with a wig, but she doesn't have any events, which is a shame...\n• Her skill is great, (the same as Tougou at the start) and stacks with his. Her CP cap is also decent, and her slot bonus is great.\n• But... having only 1 slot is a major pain, because it makes her really fragile. Try:\n• A battleship, especially barrier ships or the first super battleship, Yamato (at exactly 360 command points)\n• A submarine, which will allow her to stay safe from attacks.\n• A fish ship that is cheap to repair (Boss or Aoxotl are both decent picks, because of their high damage and Aoxotl's AM1)\n• She's one of the best candidates for the Love clear game bonus (assuming you're not going for Endings 1/2): With 4 unlocked slots, a CP cap of 450, +70% all stats in her first slot at level 10 and her skill (which does +87% when combined with her first slot for her first slot damage), she is immediately powerful and pretty decent even in late game.\n• She will fall off in late game though, so it's better to save it for someone else if you're planning to do the hidden bosses. In the end, Hapsburg Lady doesn't have anything that Tougou can't do better. Still, she's one of the best candidates since you can get her at start of game and she's immediately powerful, while by mid-game, the value of Love's bonus drops off, since you get good admirals anyway.\n• Even in late game, her skill is still valuable (+10% is more damage on late game firepower) and she'll have the CP to equip 3 fighter submarines, which, with her first slot bonus, makes her a force to contend with",
     "ImagePath": "images/Grecia_Göbbels.png",
     "CaptureRequirements": [
       {
+        "Id": "obtain-ending-8-ultimate-idol",
         "Description": "Obtain Ending 8 (Ultimate Idol).",
         "IsDone": false
       },
       {
+        "Id": "select-friend-or-foe-敵かな味方かな-event-phase",
         "Description": "Select \"Friend or foe\" (敵かな味方かな) in the Event Phase.",
         "IsDone": false
       }
@@ -7343,9 +7918,18 @@
       }
     ],
     "CGList": [
-      "A fox on the Prowl — Requires: Rommel liberated — Effect: Rommel recruited",
-      "Dog likes Cats — Requires: Previous event done — Effect: Command points +30",
-      "Reunion with Adolf — Requires: Retia in fleet? — Effect: BB-E Rommel research option"
+      {
+        "Id": "fox-prowl-requires-rommel-liberated-effect-rommel",
+        "Description": "A fox on the Prowl — Requires: Rommel liberated — Effect: Rommel recruited"
+      },
+      {
+        "Id": "dog-likes-cats-requires-previous-event-done",
+        "Description": "Dog likes Cats — Requires: Previous event done — Effect: Command points +30"
+      },
+      {
+        "Id": "reunion-with-adolf-requires-retia-fleet-effect",
+        "Description": "Reunion with Adolf — Requires: Retia in fleet? — Effect: BB-E Rommel research option"
+      }
     ],
     "OtherNotes": "• Rommel is specialized for radar. He has two strong radar bonuses and two all stat bonuses making him very flexible that make him very flexible with his 420CP cap.\n• He also comes with a unique option to unlock a special Rommel battleship to research and build (180HP, 480 radar, 360 laser, 135CP) Despite the low laser power compared to other late game ships... this ship is better considered a type of pocket battleship with its 135CP cost, and additionally has a really strong radar value, fitting very neatly with El Rommel's strong points. As such, it's comparable to 6th gen ships, for its flexibility and speed, while still bringing good laser power to the table.\n• Consider using 2 of his special ships along with another BB class ship to give him high laser high speed. Or, another way to use him is simply to make him into a carrier admiral, considering his CP and bonuses all work well for that too. He's even stand out as a submarine admiral, so he's very easy to use as you need.",
     "ImagePath": "images/El_Rommel.jpg",
@@ -7355,14 +7939,17 @@
         "IsNote": true
       },
       {
+        "Id": "wait-until-dokutsu-falls-has-no-regions",
         "Description": "Wait until Dokutsu falls and has no regions left.",
         "IsDone": false
       },
       {
+        "Id": "attack-north-africa-eliminate-fleet-far-left",
         "Description": "Attack North Africa and eliminate the fleet on the far left to rescue Rommel.",
         "IsDone": false
       },
       {
+        "Id": "talk-rommel-recruit-him",
         "Description": "Talk to Rommel to recruit him.",
         "IsDone": false
       }
@@ -7528,20 +8115,37 @@
       }
     ],
     "CGList": [
-      "Sharism forever — Requires: Captured Manstein",
-      "Pissed off — Requires: Retia's event \"The conference\" — Effect: Manstein recruited",
-      "New in the navy — Requires: Previous event done",
-      "A heart of iron — Requires: Previous event done",
-      "Manstein in Japan — Requires: Previous event done — Effect: Command points +30"
+      {
+        "Id": "sharism-forever-requires-captured-manstein",
+        "Description": "Sharism forever — Requires: Captured Manstein"
+      },
+      {
+        "Id": "pissed-off-requires-retia-s-event-conference",
+        "Description": "Pissed off — Requires: Retia's event \"The conference\" — Effect: Manstein recruited"
+      },
+      {
+        "Id": "new-navy-requires-previous-event-done",
+        "Description": "New in the navy — Requires: Previous event done"
+      },
+      {
+        "Id": "heart-iron-requires-previous-event-done",
+        "Description": "A heart of iron — Requires: Previous event done"
+      },
+      {
+        "Id": "manstein-japan-requires-previous-event-done-effect",
+        "Description": "Manstein in Japan — Requires: Previous event done — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• He has a great CP cap, and one of the better fixed ships paired with a great first slot bonus, so he's very much worth using. The fixed ship is decent even into the late game, similar to (but not quite as much as) Sarah\n• He also comes with a unique skill that complements his 2nd slot bonus, but is rather hard to use effectively One use case is in sandstorms, since the pairing of his skill+the sandstorm condition causes enemy cannon damage to be nullified completely.\n• Alternatively, just think of him as an all-round defence, since you can give him HP and various shield ships for other types of damage, and still have cannon damage reduction\n• Otherwise, just use him for his laser damage and try to buff his radar somewhat.",
     "ImagePath": "images/Eisen_Manstein.jpg",
     "CaptureRequirements": [
       {
+        "Id": "after-soviet-counterattack-against-dokutsu-begins-wait",
         "Description": "After the Soviet counterattack against Dokutsu begins, wait for the start-of-turn event.",
         "IsDone": false
       },
       {
+        "Id": "after-white-hole-ends-defeat-manstein-s",
         "Description": "After the white hole ends, defeat Manstein’s fleet when he attacks Chernob to capture him.",
         "IsDone": false
       },
@@ -7550,10 +8154,12 @@
         "IsNote": true
       },
       {
+        "Id": "recruit-retia-adolf-complete-her-second-event",
         "Description": "Recruit Retia Adolf and complete her second event.",
         "IsDone": false
       },
       {
+        "Id": "complete-manstein-s-recruitment-event",
         "Description": "Complete Manstein’s recruitment event.",
         "IsDone": false
       },
@@ -7706,22 +8312,45 @@
       }
     ],
     "CGList": [
-      "Auto event: Dönitz joins — Requires: Triple alliance — Effect: Dönitz joins the fleet",
-      "Are you lonely? — Requires: Dönitz in the fleet",
-      "Lunchbreak — Requires: Previous event done",
-      "Auto event: Dönitz rescues Retia — Requires: Previous event done — Effect: Retia rescued",
-      "A second home — Requires: Previous Auto event done",
-      "Anxious Adolf — Requires: Retia's \"Tanaka's date event\"",
-      "Returning the favor — Requires: Retia's \"The great comeback event\" — Effect: HCG, 1st slot +30%"
+      {
+        "Id": "auto-event-dönitz-joins-requires-triple-alliance",
+        "Description": "Auto event: Dönitz joins — Requires: Triple alliance — Effect: Dönitz joins the fleet"
+      },
+      {
+        "Id": "are-you-lonely-requires-dönitz-fleet",
+        "Description": "Are you lonely? — Requires: Dönitz in the fleet"
+      },
+      {
+        "Id": "lunchbreak-requires-previous-event-done",
+        "Description": "Lunchbreak — Requires: Previous event done"
+      },
+      {
+        "Id": "auto-event-dönitz-rescues-retia-requires-previous",
+        "Description": "Auto event: Dönitz rescues Retia — Requires: Previous event done — Effect: Retia rescued"
+      },
+      {
+        "Id": "second-home-requires-previous-auto-event-done",
+        "Description": "A second home — Requires: Previous Auto event done"
+      },
+      {
+        "Id": "anxious-adolf-requires-retia-s-tanaka-s",
+        "Description": "Anxious Adolf — Requires: Retia's \"Tanaka's date event\""
+      },
+      {
+        "Id": "returning-favor-requires-retia-s-great-comeback",
+        "Description": "Returning the favor — Requires: Retia's \"The great comeback event\" — Effect: HCG, 1st slot +30%"
+      }
     ],
     "OtherNotes": "• After an event the bonus will be upgraded to \"All stats +60%.\" This gives her a significant boost, if not enough to make her as good as other commanders with at least 300 Command Points and better bonus/abilities\n• Her removable U-boats are weaker than even the initial Japanese submarines, but also obtained earlier. Consider replacing them when the first Japanese subs are researched and you can spare the resources for replacements. Consider equipping them to Tanaka Raizou until you get better subs\n• Her locked ship is unique (in all routes except Ultimate Idol, see VTVN) in that it is a submarine ship with laser (only certain fish units have this) and missile attacks (only some Dokutsu ships have this) Because of her laser and missile payloads, the lantern fish is a good choice on her, particularly in early game, for its radar boost\n• Although her mid game is weak, with 390CP after clearing Adolf, she can equip 2 type 400 carrier submarines. Along with her improved first slot ship and a jellyfish, she has a pretty good late game with 600 aircraft, 150 lasers, 240 missiles which give her 3 pre-cannon attacks per battle phase",
     "ImagePath": "images/Ermi_Dönitz.jpg",
     "CaptureRequirements": [
       {
+        "Id": "sign-triple-alliance-with-italin-dokutsu",
         "Description": "Sign the triple alliance with Italin and Dokutsu.",
         "IsDone": false
       },
       {
+        "Id": "wait-two-turns-dönitz-join",
         "Description": "Wait two turns for Dönitz to join.",
         "IsDone": false
       }
@@ -7872,10 +8501,22 @@
       }
     ],
     "CGList": [
-      "Retia's Teacher — Requires: VTVN captured in Gamerica, Ultimate idol route — Effect: VTVN recruited",
-      "The Street Artist — Requires: Previous event done",
-      "An Artist's Solitude — Requires: Previous event done",
-      "Good Old Times — Requires: Previous event done — Effect: Command Point +30"
+      {
+        "Id": "retia-s-teacher-requires-vtvn-captured-gamerica",
+        "Description": "Retia's Teacher — Requires: VTVN captured in Gamerica, Ultimate idol route — Effect: VTVN recruited"
+      },
+      {
+        "Id": "street-artist-requires-previous-event-done",
+        "Description": "The Street Artist — Requires: Previous event done"
+      },
+      {
+        "Id": "artist-s-solitude-requires-previous-event-done",
+        "Description": "An Artist's Solitude — Requires: Previous event done"
+      },
+      {
+        "Id": "good-old-times-requires-previous-event-done",
+        "Description": "Good Old Times — Requires: Previous event done — Effect: Command Point +30"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/VTVN.png",
@@ -7885,10 +8526,12 @@
         "IsNote": true
       },
       {
+        "Id": "capture-him-when-he-attacks-chicago-x",
         "Description": "Capture him when he attacks Chicago X from Washington, or when he attacks USJ from Chicago X.",
         "IsDone": false
       },
       {
+        "Id": "complete-his-first-event",
         "Description": "Complete his first event.",
         "IsDone": false
       }
@@ -8045,10 +8688,22 @@
       }
     ],
     "CGList": [
-      "The Iron Lady — Requires: Eisen Manstein death event occured, Ultimate idol route — Effect: Trieste Stettin recruited",
-      "Can We Emigrate? — Requires: Previous Event Done, Sortie once — Effect: Skill becomes \"Rvng\"",
-      "A Popular Lady — Requires: Previous Event Done, Sortie a few more times",
-      "Melting Iron Hearts — Requires: Previous Event Done, Sortie 2 times — Effect: HCG, Command +30"
+      {
+        "Id": "iron-lady-requires-eisen-manstein-death-event",
+        "Description": "The Iron Lady — Requires: Eisen Manstein death event occured, Ultimate idol route — Effect: Trieste Stettin recruited"
+      },
+      {
+        "Id": "can-we-emigrate-requires-previous-event-done",
+        "Description": "Can We Emigrate? — Requires: Previous Event Done, Sortie once — Effect: Skill becomes \"Rvng\""
+      },
+      {
+        "Id": "popular-lady-requires-previous-event-done-sortie",
+        "Description": "A Popular Lady — Requires: Previous Event Done, Sortie a few more times"
+      },
+      {
+        "Id": "melting-iron-hearts-requires-previous-event-done",
+        "Description": "Melting Iron Hearts — Requires: Previous Event Done, Sortie 2 times — Effect: HCG, Command +30"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Trieste_Stettin.png",
@@ -8058,10 +8713,12 @@
         "IsNote": true
       },
       {
+        "Id": "after-map-splits-wait-event-where-manstein",
         "Description": "After the map splits, wait for the event where Manstein disagrees with Himmler and is executed.",
         "IsDone": false
       },
       {
+        "Id": "trigger-trieste-s-recruitment-event",
         "Description": "Trigger Trieste's recruitment event.",
         "IsDone": false
       }
@@ -8277,19 +8934,33 @@
         "Description": "One notable feature of Muccilini is that she will let you recruit 4 admirals from her 3rd event (but the piggies aren't very useful either, and you have to sortie her in battle a couple times).",
         "IsNote": true
       },
-      "Save the leader — Requires: Conquer Itarin — Effect: Muccilini Venice joins",
-      "Getting it done — Requires: Sortie Once — Effect: HCG",
-      "Risotto — Requires: Previous event — Effect: Command +30",
-      "3 Little Piggies — Requires: Previous event + fight once (+ wait 1-2 turns?) — Effect: Major Otto, Straw, Clay and Brick joins (Itarin generic admirals + Dokutsu generic admiral)"
+      {
+        "Id": "save-leader-requires-conquer-itarin-effect-muccilini",
+        "Description": "Save the leader — Requires: Conquer Itarin — Effect: Muccilini Venice joins"
+      },
+      {
+        "Id": "getting-it-done-requires-sortie-once-effect",
+        "Description": "Getting it done — Requires: Sortie Once — Effect: HCG"
+      },
+      {
+        "Id": "risotto-requires-previous-event-effect-command-30",
+        "Description": "Risotto — Requires: Previous event — Effect: Command +30"
+      },
+      {
+        "Id": "3-little-piggies-requires-previous-event-fight",
+        "Description": "3 Little Piggies — Requires: Previous event + fight once (+ wait 1-2 turns?) — Effect: Major Otto, Straw, Clay and Brick joins (Itarin generic admirals + Dokutsu generic admiral)"
+      }
     ],
     "OtherNotes": "• Muccilini has identical CP, slot bonuses and growth to Nagumo. The only thing that's different is that she has Peace instead of EDU.\n• Considering she comes near the end of an Aeris conquest, Peace is actually pretty decent if you got her early on. Use her for her skill, and keep her out of the front lines. In a pinch, she can do defensive or disaster battles.\n• It's a shame she comes with no Italin ship...",
     "ImagePath": "images/Muccilini_Venice.jpg",
     "CaptureRequirements": [
       {
+        "Id": "conquer-italy",
         "Description": "Conquer Italy.",
         "IsDone": false
       },
       {
+        "Id": "complete-event-free-muccilini",
         "Description": "Complete the event to free Muccilini.",
         "IsDone": false
       }
@@ -8439,24 +9110,42 @@
       }
     ],
     "CGList": [
-      "Itarin Soldier — Requires: Conquer Itarin — Effect: Yuri Julius recruited",
-      "Damn Pigs — Requires: Yuri Julius Captured (Ultimate Idol route) — Effect: Yuri Julius recruited",
-      "Friends in Japan — Requires: Yuri Julius recruited",
-      "Have my Child — Requires: Sortie Once — Effect: HCG",
-      "I Lied to You — Requires: Previous Event Done — Effect: HCG, Command + 30"
+      {
+        "Id": "itarin-soldier-requires-conquer-itarin-effect-yuri",
+        "Description": "Itarin Soldier — Requires: Conquer Itarin — Effect: Yuri Julius recruited"
+      },
+      {
+        "Id": "damn-pigs-requires-yuri-julius-captured-ultimate",
+        "Description": "Damn Pigs — Requires: Yuri Julius Captured (Ultimate Idol route) — Effect: Yuri Julius recruited"
+      },
+      {
+        "Id": "friends-japan-requires-yuri-julius-recruited",
+        "Description": "Friends in Japan — Requires: Yuri Julius recruited"
+      },
+      {
+        "Id": "have-my-child-requires-sortie-once-effect",
+        "Description": "Have my Child — Requires: Sortie Once — Effect: HCG"
+      },
+      {
+        "Id": "i-lied-you-requires-previous-event-done",
+        "Description": "I Lied to You — Requires: Previous Event Done — Effect: HCG, Command + 30"
+      }
     ],
     "OtherNotes": "• Yuri comes with all 4 slots filled, giving you a bunch of unique ships. Additionally, her Italin ships have slightly higher Radar than other ships of the same generation, though they are unfortunately 2nd generation which makes them not so useful at this point.\n• She is somewhat similar to Quattro, with a high radar+vanguard+all stats combo, but has much more CP, but an admittedly weaker fixed ship",
     "ImagePath": "images/Yuri_Julius.jpg",
     "CaptureRequirements": [
       {
+        "Id": "wait-great-rome-be-taken-over-empire",
         "Description": "Wait for Great Rome to be taken over by the Empire of Aeris.",
         "IsDone": false
       },
       {
+        "Id": "recapture-great-rome-enable-yuri-s-recruitment",
         "Description": "Recapture Great Rome to enable Yuri’s recruitment.",
         "IsDone": false
       },
       {
+        "Id": "ultimate-idol-method-defeat-capture-yuri-defensive",
         "Description": "Ultimate Idol method: Defeat and capture Yuri in a defensive battle, then select \"Damn Pigs\" during the Event Phase to recruit her.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
@@ -8880,12 +9569,30 @@
       }
     ],
     "CGList": [
-      "Resistance — Requires: Ultimate idol route, rebellion in Madarascal autoevent occured, Japanisation accepted, Charlotte Partheney captured — Effect: Charlotte Partheney Recruited",
-      "Save your efforts! — Requires: Previous Event Done",
-      "The Uncle Visits — Requires: Previous Event Done",
-      "Autoevent — Requires: Previous Event Done, Sortie once — Effect: Command +30, Skill becomes \"Brm\"",
-      "Her First Date — Requires: Previous Event Done — Effect: HCG, Command +30",
-      "Her First Time — Requires: Previous Event Done, Paris conquered — Effect: HCG, Command +30"
+      {
+        "Id": "resistance-requires-ultimate-idol-route-rebellion-madarascal",
+        "Description": "Resistance — Requires: Ultimate idol route, rebellion in Madarascal autoevent occured, Japanisation accepted, Charlotte Partheney captured — Effect: Charlotte Partheney Recruited"
+      },
+      {
+        "Id": "save-your-efforts-requires-previous-event-done",
+        "Description": "Save your efforts! — Requires: Previous Event Done"
+      },
+      {
+        "Id": "uncle-visits-requires-previous-event-done",
+        "Description": "The Uncle Visits — Requires: Previous Event Done"
+      },
+      {
+        "Id": "autoevent-requires-previous-event-done-sortie-once",
+        "Description": "Autoevent — Requires: Previous Event Done, Sortie once — Effect: Command +30, Skill becomes \"Brm\""
+      },
+      {
+        "Id": "her-first-date-requires-previous-event-done",
+        "Description": "Her First Date — Requires: Previous Event Done — Effect: HCG, Command +30"
+      },
+      {
+        "Id": "her-first-time-requires-previous-event-done",
+        "Description": "Her First Time — Requires: Previous Event Done, Paris conquered — Effect: HCG, Command +30"
+      }
     ],
     "OtherNotes": "• After her 2nd event, put her in battle and she gains 30 Command Points and the Birume Skill (Birume, the name of her skill, is Birume Miya, the buxom cat woman who appears in Madarascal)\n• Doing her 4th and 5th events also raise her Command Points by 30 each, bringing her to a still sub-par 240.\n• A strong candidate for the \"Love\" clear bonus, as you can bring her up to 330CP, and maximise her skill's potential, and also unlock her 4th slot. The All Damage is actually a perfect slot bonus for her, since it won't affect her HP, as an All Stat bonus would have. Like Mell To Laden, Charlotte with Love will gain positive slots at level 7 instead of 9, and cap out at +30% all damage, which is very strong, particularly since she can then multiply it by 2.\n• Birume can be a very good skill, essentially functioning like Katherine's 'Friends', another Love clear bonus candidate who cannot be recruited on Ultimate Idol route. You can take greater advantage of the +100% damage by having 330CP, making her a potentially great admiral.\n• Note Charlotte, like Katherine, is only useful if you focus on levelling her. Make sure to deploy her as much as possible with an admiral with EDU (as you can't get both Charlotte and Goepe, this means Nagumo or cleared Isabella)\n• As she is only available in Ultimate Idol, her shining moment of glory is against the space monster Zalamander, using 4 subs. She can do double damage, dealing over 4000 damage in one hit. Otherwise, or without Love, you might want to consider farming some Cliones from Laguri to arm her with low HP fighter damage for low CP cost.",
     "ImagePath": "images/Charlotte_Partheney.jpg",
@@ -8895,18 +9602,22 @@
         "IsNote": true
       },
       {
+        "Id": "accept-japanification-plan-2",
         "Description": "Accept the Japanification Plan.",
         "IsDone": false
       },
       {
+        "Id": "save-dokutsu",
         "Description": "Save Dokutsu.",
         "IsDone": false
       },
       {
+        "Id": "see-event-where-o-france-soldiers-take",
         "Description": "See the event where O’France soldiers take Charlotte away.",
         "IsDone": false
       },
       {
+        "Id": "conquer-madarascal-before-ultimate-idol-map-update",
         "Description": "Conquer Madarascal before the Ultimate Idol map update.",
         "IsDone": false
       },
@@ -9172,12 +9883,14 @@
         "IsNote": true
       },
       {
+        "Id": "suez-method-capture-eliza-conquering-suez-within",
         "Description": "Suez method: Capture Eliza by conquering Suez within 3 turns of taking Arabia. Occupy every Aeris territory except London. Trigger Eliza's \"Quiet Rejection\" event, then the important event in which former Queen Eliza makes her proposal. Conquer London and defeat Sarah so Eliza persuades her to surrender. Complete \"The Troubled Former Queen\" to recruit Sarah.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
         "IsDone": false
       },
       {
+        "Id": "warp-gate-method-after-taking-arabia-wait",
         "Description": "Warp-gate method: After taking Arabia, wait 3 turns or attack Madagascar. Attack a territory adjacent to Paris to trigger the hidden warp gates. Continue until the event where Sarah's Queen Elizabeth collides with Tougou's Nagato at a warp gate; Sarah and Eliza join one turn later.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
@@ -9352,10 +10065,12 @@
     "ImagePath": "images/Mary_Britain.png",
     "CaptureRequirements": [
       {
+        "Id": "conquer-arabia",
         "Description": "Conquer Arabia.",
         "IsDone": false
       },
       {
+        "Id": "wait-two-start-turn-events-that-station",
         "Description": "Wait for the two start-of-turn events that station Mary in South Africa.",
         "IsDone": false
       },
@@ -9364,6 +10079,7 @@
         "IsNote": true
       },
       {
+        "Id": "invade-south-africa-destroy-mary-s-fleet",
         "Description": "Invade South Africa and destroy Mary’s fleet.",
         "IsDone": false
       }
@@ -9522,12 +10238,14 @@
         "IsNote": true
       },
       {
+        "Id": "suez-method-capture-eliza-conquering-suez-within-2",
         "Description": "Suez method: Capture Eliza by conquering Suez within 3 turns of taking Arabia. Occupy every Aeris territory except London. Trigger Eliza's \"Quiet Rejection\" event, then the important event in which former Queen Eliza makes her proposal. Conquer London and defeat Sarah so Eliza persuades her to surrender. Complete \"A mother who acts when a mother should\" to recruit Eliza.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
         "IsDone": false
       },
       {
+        "Id": "warp-gate-method-after-taking-arabia-wait-2",
         "Description": "Warp-gate method: After taking Arabia, wait 3 turns or attack Madagascar. Attack a territory adjacent to Paris to trigger the hidden warp gates. Continue until the event where Sarah's Queen Elizabeth collides with Tougou's Nagato at a warp gate; Sarah and Eliza join one turn later.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
@@ -9681,22 +10399,34 @@
       }
     ],
     "CGList": [
-      "Auto event — Requires: Sarah Britain recruited — Effect: John Lawrence joins",
-      "Why so serious? — Requires: Previous event done",
-      "A rotten gift. — Requires: Previous event done — Effect: Command points +30"
+      {
+        "Id": "auto-event-requires-sarah-britain-recruited-effect",
+        "Description": "Auto event — Requires: Sarah Britain recruited — Effect: John Lawrence joins"
+      },
+      {
+        "Id": "why-so-serious-requires-previous-event-done",
+        "Description": "Why so serious? — Requires: Previous event done"
+      },
+      {
+        "Id": "rotten-gift-requires-previous-event-done-effect",
+        "Description": "A rotten gift. — Requires: Previous event done — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• It only takes 2 events to get his +30CP\n• Like the other Aeris admirals, he comes with a fixed ship, which is a double edged sword... on the one hand, its cost effective and useful to have sonar, on the other, it makes him less customizable.\n• His skill sounds complicated, but it's really quite simple to use. Send him into battles and he'll do more damage. In certain cases, his skill can really make a difference, so he's actually a good option for your main invasion team, particularly when facing UHOS.\n• Consider arming him with a laser battleship (a pink hippo or guppy works well in mid-game as well) and a radar or barrier ship. A low CP cost ship can take up his final slot.",
     "ImagePath": "images/John_Lawrence.png",
     "CaptureRequirements": [
       {
+        "Id": "recruit-sarah-britain",
         "Description": "Recruit Sarah Britain.",
         "IsDone": false
       },
       {
+        "Id": "suez-method-select-john-s-event-recruit",
         "Description": "Suez method: select John’s event to recruit him.",
         "IsDone": false
       },
       {
+        "Id": "warp-gate-method-after-recruiting-sarah-wait",
         "Description": "Warp Gate method: after recruiting Sarah, wait for John’s automatic start-of-turn joining event.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
@@ -9838,11 +10568,26 @@
       }
     ],
     "CGList": [
-      "騎士提督が見た日本 — Requires: Capture at Battle in Arabia, Japanisation accepted",
-      "目指す理想の為に — Requires: Previous event done — Effect: Admiral Nelson joins",
-      "A game of chess — Requires: Admiral Nelson in the fleet",
-      "The Handsome Snob — Requires: Previous Event Done",
-      "The Complaint — Requires: Mary Britain in the fleet — Effect: Command points +30"
+      {
+        "Id": "騎士提督が見た日本-requires-capture-battle-arabia-japanisation-accepted",
+        "Description": "騎士提督が見た日本 — Requires: Capture at Battle in Arabia, Japanisation accepted"
+      },
+      {
+        "Id": "目指す理想の為に-requires-previous-event-done-effect-admiral",
+        "Description": "目指す理想の為に — Requires: Previous event done — Effect: Admiral Nelson joins"
+      },
+      {
+        "Id": "game-chess-requires-admiral-nelson-fleet",
+        "Description": "A game of chess — Requires: Admiral Nelson in the fleet"
+      },
+      {
+        "Id": "handsome-snob-requires-previous-event-done",
+        "Description": "The Handsome Snob — Requires: Previous Event Done"
+      },
+      {
+        "Id": "complaint-requires-mary-britain-fleet-effect-command",
+        "Description": "The Complaint — Requires: Mary Britain in the fleet — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• A very solid admiral with his CP, skill and slot bonuses. He's pretty flexible because he has all attack bonuses and the radar bonus lends itself well to barrier or sonar ships.\n• The only thing that's disappointing is that as an enemy, Victory is iconic for using barrier ships... and yet he's the only one of the main Aeris admirals whose fixed ship doesn't have a defensive skill...",
     "ImagePath": "images/Victory_Nelson.png",
@@ -9852,14 +10597,17 @@
         "IsNote": true
       },
       {
+        "Id": "conquer-arabia-capture-victory-nelson",
         "Description": "Conquer Arabia to capture Victory Nelson.",
         "IsDone": false
       },
       {
+        "Id": "talk-him-first-time-event-phase",
         "Description": "Talk to him for the first time in the Event Phase.",
         "IsDone": false
       },
       {
+        "Id": "talk-him-again-event-phase-recruit-him",
         "Description": "Talk to him again in the Event Phase to recruit him.",
         "IsDone": false
       }
@@ -10024,18 +10772,22 @@
         "IsNote": true
       },
       {
+        "Id": "capture-eliza-suez",
         "Description": "Capture Eliza in Suez.",
         "IsDone": false
       },
       {
+        "Id": "occupy-north-africa-after-montgomery-is-stationed",
         "Description": "Occupy North Africa after Montgomery is stationed there to capture him.",
         "IsDone": false
       },
       {
+        "Id": "talk-him-first-time-event-phase-2",
         "Description": "Talk to him for the first time in the Event Phase.",
         "IsDone": false
       },
       {
+        "Id": "talk-him-again-event-phase",
         "Description": "Talk to him again in the Event Phase.",
         "IsDone": false
       }
@@ -10305,14 +11057,17 @@
     "ImagePath": "images/Palpuna_Coloured.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-eliza-suez-2",
         "Description": "Capture Eliza at Suez.",
         "IsDone": false
       },
       {
+        "Id": "conquer-south-africa",
         "Description": "Conquer South Africa.",
         "IsDone": false
       },
       {
+        "Id": "talk-twice-with-former-south-africa-governor",
         "Description": "Talk twice with the former South Africa governor.",
         "IsDone": false
       }
@@ -10667,12 +11422,30 @@
       }
     ],
     "CGList": [
-      "引き取られていらいら — Requires: Fleet destroyed, Pay 10,000 Resources — Effect: Clione Captured",
-      "Back to business — Requires: Previous Event Done",
-      "Punishment — Requires: Three turns after previous event — Effect: HCG",
-      "Unpleasant chores — Requires: Three turns after previous event — Effect: HCG",
-      "It's hopeless — Requires: Three turns after previous event — Effect: HCG",
-      "I'm free of debt! — Requires: Three turns after previous event — Effect: 15,000"
+      {
+        "Id": "引き取られていらいら-requires-fleet-destroyed-pay-10-000",
+        "Description": "引き取られていらいら — Requires: Fleet destroyed, Pay 10,000 Resources — Effect: Clione Captured"
+      },
+      {
+        "Id": "back-business-requires-previous-event-done",
+        "Description": "Back to business — Requires: Previous Event Done"
+      },
+      {
+        "Id": "punishment-requires-three-turns-after-previous-event",
+        "Description": "Punishment — Requires: Three turns after previous event — Effect: HCG"
+      },
+      {
+        "Id": "unpleasant-chores-requires-three-turns-after-previous",
+        "Description": "Unpleasant chores — Requires: Three turns after previous event — Effect: HCG"
+      },
+      {
+        "Id": "it-s-hopeless-requires-three-turns-after",
+        "Description": "It's hopeless — Requires: Three turns after previous event — Effect: HCG"
+      },
+      {
+        "Id": "i-m-free-debt-requires-three-turns",
+        "Description": "I'm free of debt! — Requires: Three turns after previous event — Effect: 15,000"
+      }
     ],
     "OtherNotes": "• Clearing her events get you 15,000 res, a small return on paying her debt. It takes 5 events to do it though and the events can't be done immediately after one another... (with 3 H scenes, she's also one of the girls with the most content)\n• Clione is pretty good. She comes with high CP and no fixed ship. Don't worry too much about the negative slots 3 and 4, just use those for skills like anti-sandstorm or anti-cold, or sonar or barriers, etc. Still, it's hard not to compare Clione to Rasshara who you can get even earlier. Rasshara fulfils much the same niche (high CP) and doesn't have the negative slots, so is more customizable. Still, Clione is strong, and can use aircraft carriers in late game.",
     "ImagePath": "images/Clione_Al_Iman.png",
@@ -10682,14 +11455,17 @@
         "IsNote": true
       },
       {
+        "Id": "conquer-arabia-2",
         "Description": "Conquer Arabia.",
         "IsDone": false
       },
       {
+        "Id": "agree-pay-clione-s-debts-pluepet-when",
         "Description": "Agree to pay Clione’s debts to Pluepet when prompted.",
         "IsDone": false
       },
       {
+        "Id": "complete-clione-s-recruitment-event",
         "Description": "Complete Clione’s recruitment event.",
         "IsDone": false
       }
@@ -10825,17 +11601,36 @@
       }
     ],
     "CGList": [
-      "The curry girl — Requires: Saffron recruited",
-      "A hidden enemy — Requires: Fight using her once (?)",
-      "The Last Resort — Requires: HCG",
-      "Grow more Breast! — Requires: HCG, Command +30",
-      "Eternal Happiness — Requires: Must be sortied at least once. Must build 1 breast shrine. — Effect: HCG",
-      "Saffron's 6th event — Requires: Build a Boob Shrine — Unlocks: second HCG and CG update; grants a skill with no gameplay effect."
+      {
+        "Id": "curry-girl-requires-saffron-recruited",
+        "Description": "The curry girl — Requires: Saffron recruited"
+      },
+      {
+        "Id": "hidden-enemy-requires-fight-using-her-once",
+        "Description": "A hidden enemy — Requires: Fight using her once (?)"
+      },
+      {
+        "Id": "last-resort-requires-hcg",
+        "Description": "The Last Resort — Requires: HCG"
+      },
+      {
+        "Id": "grow-more-breast-requires-hcg-command-30",
+        "Description": "Grow more Breast! — Requires: HCG, Command +30"
+      },
+      {
+        "Id": "eternal-happiness-requires-must-be-sortied-least",
+        "Description": "Eternal Happiness — Requires: Must be sortied at least once. Must build 1 breast shrine. — Effect: HCG"
+      },
+      {
+        "Id": "saffron-s-6th-event-requires-build-boob",
+        "Description": "Saffron's 6th event — Requires: Build a Boob Shrine — Unlocks: second HCG and CG update; grants a skill with no gameplay effect."
+      }
     ],
     "OtherNotes": "• It takes 5 events to get her +30CP, so this isn't too worth it...\n• An all-rounder, Saffron isn't really a stand out late game admiral, but she is pretty decent and highly customisable. She's good from the time you get her, which makes her a welcome recruit if you get her early, and she is a fast hitter with her radar/fighter/laser set up, worth leveling with 4% growth, and her 360CP also allows for a good submarine build. She's one of the better Aeris admirals.",
     "ImagePath": "images/Saffron_Veda.png",
     "CaptureRequirements": [
       {
+        "Id": "capture-indocurry-enable-saffron-s-recruitment",
         "Description": "Capture Indocurry to enable Saffron’s recruitment.",
         "IsDone": false
       }
@@ -10995,28 +11790,47 @@
         "Description": "If you do his first event after recruitment before Saffron's 6th event, he will leave, so don't do that. Instead, complete Saffron's 6th event (miracle skill obtained) to unlock his character clear.",
         "IsNote": true
       },
-      "An abandoned puppy — Requires: Clione's \"It's hopeless\" event — Effect: Agni recruited",
-      "Puppy's revenge — Requires: Agni leaves",
-      "Goldfinger — Requires: Saffron Veda's \"Eternal Happiness\" event",
-      "Getting groped — Requires: Command +30",
-      "Like a man — Requires: Agni Pushan's Skill becomes \"Ass\""
+      {
+        "Id": "abandoned-puppy-requires-clione-s-it-s",
+        "Description": "An abandoned puppy — Requires: Clione's \"It's hopeless\" event — Effect: Agni recruited"
+      },
+      {
+        "Id": "puppy-s-revenge-requires-agni-leaves",
+        "Description": "Puppy's revenge — Requires: Agni leaves"
+      },
+      {
+        "Id": "goldfinger-requires-saffron-veda-s-eternal-happiness",
+        "Description": "Goldfinger — Requires: Saffron Veda's \"Eternal Happiness\" event"
+      },
+      {
+        "Id": "getting-groped-requires-command-30",
+        "Description": "Getting groped — Requires: Command +30"
+      },
+      {
+        "Id": "like-man-requires-agni-pushan-s-skill",
+        "Description": "Like a man — Requires: Agni Pushan's Skill becomes \"Ass\""
+      }
     ],
     "OtherNotes": "• After Saffron’s sixth event unlocks Agni’s sequence, three events give him +30 Command Points and a fourth upgrades his skill. What an event hungry character...\n• Completing Clione’s events also earns resources.\n• After all that trouble... he's essentially an inferior version of Saffron... Theoretically, with his great growth rate and 3 skill slots, he could become a very powerful character, and add onto that his unique Ass Attack, and he can do really high damage... but even if you raise him well, he ends up being awkward since he only has 3 slots, the radar doesn't matter as much with his slow missiles/cannon slots. It's probably better just to use him as a submarine commander, but even like this, his CP isn't enough to really take advantage of aircraft subs in late game. If only he was attainable earlier in the game, he would have been a decent option, as it is, he has an awkward potential that takes too much effort to unlock.\n• He does come with a unique ship though, which are always fun to collect... it's just a 1st generation CL class though...",
     "ImagePath": "images/Agni_Pushan.jpg",
     "CaptureRequirements": [
       {
+        "Id": "capture-indocurry",
         "Description": "Capture Indocurry.",
         "IsDone": false
       },
       {
+        "Id": "complete-agni-s-first-event",
         "Description": "Complete Agni’s first event.",
         "IsDone": false
       },
       {
+        "Id": "complete-clione-s-fifth-event",
         "Description": "Complete Clione’s fifth event.",
         "IsDone": false
       },
       {
+        "Id": "talk-agni-again-recruit-him",
         "Description": "Talk to Agni again to recruit him.",
         "IsDone": false
       },
@@ -11172,14 +11986,38 @@
       }
     ],
     "CGList": [
-      "祖国解放後の闘士 — Requires: Japanization Only, Take Malay before she dies — Effect: Rasshara joins",
-      "免疫がない — Requires: Previous Event Done",
-      "逃げ腰そわそわ — Requires: Previous Event Done",
-      "The offer — Requires: Previoius Event Done — Effect: HCG",
-      "Private unrest — Requires: Previous Event Done",
-      "A pink mist — Requires: Previous Event Done — Effect: HCG",
-      "Freedom fighter — Requires: Aeris Empire defeated — Effect: HCG command point +30",
-      "Auto-event: Plushie — Requires: Rasshara joined — Effect: Get the ship CW-Chandler (240HP; 30radar; 240laser; 165CP)"
+      {
+        "Id": "祖国解放後の闘士-requires-japanization-only-take-malay-before",
+        "Description": "祖国解放後の闘士 — Requires: Japanization Only, Take Malay before she dies — Effect: Rasshara joins"
+      },
+      {
+        "Id": "免疫がない-requires-previous-event-done",
+        "Description": "免疫がない — Requires: Previous Event Done"
+      },
+      {
+        "Id": "逃げ腰そわそわ-requires-previous-event-done",
+        "Description": "逃げ腰そわそわ — Requires: Previous Event Done"
+      },
+      {
+        "Id": "offer-requires-previoius-event-done-effect-hcg",
+        "Description": "The offer — Requires: Previoius Event Done — Effect: HCG"
+      },
+      {
+        "Id": "private-unrest-requires-previous-event-done",
+        "Description": "Private unrest — Requires: Previous Event Done"
+      },
+      {
+        "Id": "pink-mist-requires-previous-event-done-effect",
+        "Description": "A pink mist — Requires: Previous Event Done — Effect: HCG"
+      },
+      {
+        "Id": "freedom-fighter-requires-aeris-empire-defeated-effect",
+        "Description": "Freedom fighter — Requires: Aeris Empire defeated — Effect: HCG command point +30"
+      },
+      {
+        "Id": "auto-event-plushie-requires-rasshara-joined-effect",
+        "Description": "Auto-event: Plushie — Requires: Rasshara joined — Effect: Get the ship CW-Chandler (240HP; 30radar; 240laser; 165CP)"
+      }
     ],
     "OtherNotes": "• Restore public peace in Tiger of Malay to receive the unique CW-Chandler through the Plushie event.\n• Rasshara leaves if public peace in Tiger of Malay drops below three bars twice. Each drop triggers an event.\n• Rasshara joins early with four fleet slots, good growth and up to 390 CP. On offense, her cannon bonus suits submarines, and she can also field a shield with missile or thunder ships. On defense, her skill makes her a natural fit for suppressing rebels.\n• At 390 CP she can equip the Anemone, using her entire allowance. She can also command a fighter fleet, though dedicated fighter admirals such as Eliza and Retia are stronger in that role.",
     "ImagePath": "images/Rasshara.jpg",
@@ -11189,10 +12027,12 @@
         "IsNote": true
       },
       {
+        "Id": "conquer-planet-adjacent-tiger-malay",
         "Description": "Conquer a planet adjacent to Tiger of Malay.",
         "IsDone": false
       },
       {
+        "Id": "conquer-tiger-malay-within-three-turns",
         "Description": "Conquer Tiger of Malay within three turns.",
         "IsDone": false
       }
@@ -11358,21 +12198,41 @@
       }
     ],
     "CGList": [
-      "The rain maker — Requires: Femu Beko captured — Effect: Femu Beko recruited",
-      "雨が降る理由 — Requires: Sortie once",
-      "Weather experiments — Requires: Previous event done",
-      "Don't catch a cold — Requires: Previous event done — Effect: HCG",
-      "The wet goddess — Requires: Previous event done",
-      "Frogs! — Requires: Previous event done — Effect: Command points +30"
+      {
+        "Id": "rain-maker-requires-femu-beko-captured-effect",
+        "Description": "The rain maker — Requires: Femu Beko captured — Effect: Femu Beko recruited"
+      },
+      {
+        "Id": "雨が降る理由-requires-sortie-once",
+        "Description": "雨が降る理由 — Requires: Sortie once"
+      },
+      {
+        "Id": "weather-experiments-requires-previous-event-done",
+        "Description": "Weather experiments — Requires: Previous event done"
+      },
+      {
+        "Id": "don-t-catch-cold-requires-previous-event",
+        "Description": "Don't catch a cold — Requires: Previous event done — Effect: HCG"
+      },
+      {
+        "Id": "wet-goddess-requires-previous-event-done",
+        "Description": "The wet goddess — Requires: Previous event done"
+      },
+      {
+        "Id": "frogs-requires-previous-event-done-effect-command",
+        "Description": "Frogs! — Requires: Previous event done — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• Femu is a really special admiral. Her -50% damage has so many interesting ways to be used, but it can be a liability just as easily as a bonus if you try to deploy her willy nilly.\n• She's great used against UHOS because of the Freezing weather effect. Just calculate the amount needed to take out the enemy CR ship, and the remaining enemies won't be able to do any damage.\n• Similarly, though more situationally, in sandstorms against cannons or aircrafts.\n• In Lucidity, since she counters that weather effect\n• Man Hell is another great effect to use her with, since she and other female admirals are unaffected and any male enemies' attack are nullified This is one of the tactics you can use against Yokozuna or Eazauna\n• Even without weather effects, Femu pairs well with sub or even just DD-Thndr teams.\n• Consider using her and a cannon heavy team against Gamerican aircraft formations since a single AA1 can negate pretty much anything they throw at you\n• If you can't be bothered to find those niche situations where she excels though, Femu can also be pretty decent in defensive battles. Just equip her and her team with maintenance ships and cannons and they should be able to heal whatever damage they take\n• It takes a lot more effort, but Femu is also great if you can calculate her HP so she dies right before a submarine admiral can launch an attack. If you can time it properly, she'll tank beautifully and your admirals can then attack at full power to finish a high HP enemy off.\n• She has an immediate use this way after recruitment against Indo Curry. Indo Curry is a pretty difficult planet for no bonus games because unless you got Hurricane or rushed Plupet, you probably won't have any AL1 ship. This usually makes Hyderabad a candidate for Maki, but you can save Tougou for later if you use Femu. Femu with a single submarine admiral (Dönitz or Tanaka) can take out Hyderabad as long as she has just enough health (should be between 540-600ish to tank the aircraft hit + 4 laser hits over 2 rounds). Between Shibagami for the curry bonus and 5 other admirals, you should be able to take all 4 fields. (Of course, instead of going to all this trouble with Femu or Maki, you could just drop the Aeris Ship bonus, since the Tata A is terrible... Make sure to get the curry bonus though, one of the best in the game.)",
     "ImagePath": "images/Femu_Beko.png",
     "CaptureRequirements": [
       {
+        "Id": "occupy-vietnam",
         "Description": "Occupy Vietnam.",
         "IsDone": false
       },
       {
+        "Id": "select-femu-s-recruitment-event",
         "Description": "Select Femu’s recruitment event.",
         "IsDone": false
       }
@@ -11524,12 +12384,30 @@
       }
     ],
     "CGList": [
-      "Don't sink her ship when invade Kenya — Requires: Mau Mau joins",
-      "Mau Mau! — Requires: Previous Event Done",
-      "A divine secret — Requires: Previous Event Done",
-      "The unveiled truth — Requires: Previous Event Done — Effect: HCG",
-      "How bad is it? — Requires: Previous Event Done — Effect: HCG, Command Points +30",
-      "The Holy Land — Requires: Previous Event Done — Effect: CG"
+      {
+        "Id": "don-t-sink-her-ship-when-invade",
+        "Description": "Don't sink her ship when invade Kenya — Requires: Mau Mau joins"
+      },
+      {
+        "Id": "mau-mau-requires-previous-event-done",
+        "Description": "Mau Mau! — Requires: Previous Event Done"
+      },
+      {
+        "Id": "divine-secret-requires-previous-event-done",
+        "Description": "A divine secret — Requires: Previous Event Done"
+      },
+      {
+        "Id": "unveiled-truth-requires-previous-event-done-effect",
+        "Description": "The unveiled truth — Requires: Previous Event Done — Effect: HCG"
+      },
+      {
+        "Id": "how-bad-is-it-requires-previous-event",
+        "Description": "How bad is it? — Requires: Previous Event Done — Effect: HCG, Command Points +30"
+      },
+      {
+        "Id": "holy-land-requires-previous-event-done-effect",
+        "Description": "The Holy Land — Requires: Previous Event Done — Effect: CG"
+      }
     ],
     "OtherNotes": "• As one of the key storyline character, you must recruit her and complete all her events to complete the true endings 1 or 2. Otherwise, she's something of a niche admiral. The 30k resources is a better choice during low turn count games.\n• Great high stats paired with low command points. She's not really that great an admiral.\n• If there's a reason to recruit her other than endings 1 and 2, it's her starting ships. The Umambos cannot be obtained in any other way, and the 3 of them are 15CP ships with very good stats for such low CP.\n• If you want to use her as an admiral, consider the following options:\n• Use her as is with her starting ships\n• Use her as a decoy with PROV (this can be great if you want to include her in invasions but don't want her to be a liability)\n• With her bonuses, she can be very effective with the commemorative ships, like Nubobo or Hurricane, or the Clione fish (Laguri) or Manatee (Rabaul), and the Tange dog works well on her to keep commemorative ship repair costs low.\n• She's not a bad candidate (but also not the best) for the Love clear bonus, as she has all 4 slots with the best \"All stats\" bonus and desperately needs the CP.",
     "ImagePath": "images/Mau_Mau.jpg",
@@ -11539,6 +12417,7 @@
         "IsNote": true
       },
       {
+        "Id": "win-battle-kenya-without-damaging-mau-mau",
         "Description": "Win the battle for Kenya without damaging Mau Mau's fleet. She joins in the occupation event.",
         "IsDone": false
       }
@@ -11991,10 +12870,12 @@
     "ImagePath": "images/Linhua.jpg",
     "CaptureRequirements": [
       {
+        "Id": "defeat-linhua-beijing",
         "Description": "Defeat Linhua in Beijing.",
         "IsDone": false
       },
       {
+        "Id": "choose-linhua-event-phase",
         "Description": "Choose Linhua in the Event Phase.",
         "IsDone": false
       }
@@ -12137,10 +13018,12 @@
     "ImagePath": "images/Lanhua.jpg",
     "CaptureRequirements": [
       {
+        "Id": "conquer-nanjing-mon",
         "Description": "Conquer Nanjing Mon.",
         "IsDone": false
       },
       {
+        "Id": "complete-hiraga-tsunami-s-introductory-event",
         "Description": "Complete Hiraga Tsunami's introductory event.",
         "IsDone": false
       },
@@ -12149,6 +13032,7 @@
         "IsNote": true
       },
       {
+        "Id": "select-lanhua-s-recruitment-event-反日教育のたまもの",
         "Description": "Select Lanhua’s recruitment event, 「反日教育のたまもの」.",
         "IsDone": false
       }
@@ -12308,26 +13192,50 @@
       }
     ],
     "CGList": [
-      "A meeting in beijing — Requires: Tougou in beijing — Effect: HCG",
-      "Auto event: Hanitora spreads photos — Requires: 2 turns after \"A meeting in beijing\"",
-      "Auto event: Hanitora tries to kidnap Mikado — Requires: Peace restored in all former Chun territories, Previous Event Done",
-      "The famous spy — Requires: Previous Event Done — Effect: Hanitora recruited",
-      "艦隊戦は専門外 — Requires: Previous Event Done — Effect: 2nd fleet bonus +40%",
-      "More growth — Requires: Previous Event Done and 5 sorties — Effect: 3rd fleet bonus +40%, Command points +30",
-      "Complete obedience — Requires: Previous Event Done and 5 sorties — Effect: 4th fleet bonus +40%, Admiral skill change to Man2 or Woman2- random"
+      {
+        "Id": "meeting-beijing-requires-tougou-beijing-effect-hcg",
+        "Description": "A meeting in beijing — Requires: Tougou in beijing — Effect: HCG"
+      },
+      {
+        "Id": "auto-event-hanitora-spreads-photos-requires-2",
+        "Description": "Auto event: Hanitora spreads photos — Requires: 2 turns after \"A meeting in beijing\""
+      },
+      {
+        "Id": "auto-event-hanitora-tries-kidnap-mikado-requires",
+        "Description": "Auto event: Hanitora tries to kidnap Mikado — Requires: Peace restored in all former Chun territories, Previous Event Done"
+      },
+      {
+        "Id": "famous-spy-requires-previous-event-done-effect",
+        "Description": "The famous spy — Requires: Previous Event Done — Effect: Hanitora recruited"
+      },
+      {
+        "Id": "艦隊戦は専門外-requires-previous-event-done-effect-2nd",
+        "Description": "艦隊戦は専門外 — Requires: Previous Event Done — Effect: 2nd fleet bonus +40%"
+      },
+      {
+        "Id": "more-growth-requires-previous-event-done-5",
+        "Description": "More growth — Requires: Previous Event Done and 5 sorties — Effect: 3rd fleet bonus +40%, Command points +30"
+      },
+      {
+        "Id": "complete-obedience-requires-previous-event-done-5",
+        "Description": "Complete obedience — Requires: Previous Event Done and 5 sorties — Effect: 4th fleet bonus +40%, Admiral skill change to Man2 or Woman2- random"
+      }
     ],
     "OtherNotes": "• Deploy her once for the event to increase her second slot by 40%\n• After her 5th (offensive) battle, her third slot increases by 40%, and she gains 30CP\n• After her 10th battle, her fourth slot increases by 40%, and her skill changes to Man Slayer 2\n• Consider leaving Celebrity as her skill, since she has low command points and Celebrity is a very nice skill to have",
     "ImagePath": "images/Hanitora.png",
     "CaptureRequirements": [
       {
+        "Id": "conquer-beijing",
         "Description": "Conquer Beijing.",
         "IsDone": false
       },
       {
+        "Id": "complete-meeting-beijing",
         "Description": "Complete \"A Meeting in Beijing\".",
         "IsDone": false
       },
       {
+        "Id": "wait-start-turn-event-where-lewd-photos",
         "Description": "Wait for the start-of-turn event where lewd photos are spread.",
         "IsDone": false
       },
@@ -12336,10 +13244,12 @@
         "IsNote": true
       },
       {
+        "Id": "restore-full-peace-all-former-chun-planets",
         "Description": "Restore full peace in all former Chun planets.",
         "IsDone": false
       },
       {
+        "Id": "complete-hanitora-s-recruitment-event",
         "Description": "Complete Hanitora’s recruitment event.",
         "IsDone": false
       },
@@ -12499,6 +13409,7 @@
     "ImagePath": "images/Alwilda.png",
     "CaptureRequirements": [
       {
+        "Id": "few-turns-after-alwilda-is-introduced-wait",
         "Description": "A few turns after Alwilda is introduced, wait for her random attack on one of your territories.",
         "IsDone": false
       }
@@ -12606,21 +13517,41 @@
       }
     ],
     "CGList": [
-      "The Bored General of Ise — Requires: Support Felipe and defeat Rosa",
-      "The ladykiller — Requires: Previous Event Done — Effect: Felipe joins",
-      "Housewife Rosa — Requires: Previous Event Done",
-      "Black and red — Requires: Previous Event Done",
-      "A handsome stranger — Requires: Previous Event Done",
-      "The climax — Requires: Previous Event Done — Effect: Command points +30"
+      {
+        "Id": "bored-general-ise-requires-support-felipe-defeat",
+        "Description": "The Bored General of Ise — Requires: Support Felipe and defeat Rosa"
+      },
+      {
+        "Id": "ladykiller-requires-previous-event-done-effect-felipe",
+        "Description": "The ladykiller — Requires: Previous Event Done — Effect: Felipe joins"
+      },
+      {
+        "Id": "housewife-rosa-requires-previous-event-done",
+        "Description": "Housewife Rosa — Requires: Previous Event Done"
+      },
+      {
+        "Id": "black-red-requires-previous-event-done",
+        "Description": "Black and red — Requires: Previous Event Done"
+      },
+      {
+        "Id": "handsome-stranger-requires-previous-event-done",
+        "Description": "A handsome stranger — Requires: Previous Event Done"
+      },
+      {
+        "Id": "climax-requires-previous-event-done-effect-command",
+        "Description": "The climax — Requires: Previous Event Done — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Felipe_España.jpg",
     "CaptureRequirements": [
       {
+        "Id": "agree-assist-felipe-when-given-conversation-choice",
         "Description": "Agree to assist Felipe when given the conversation choice.",
         "IsDone": false
       },
       {
+        "Id": "invade-isejima",
         "Description": "Invade Isejima.",
         "IsDone": false
       }
@@ -12760,20 +13691,37 @@
       }
     ],
     "CGList": [
-      "Temperament — Requires: Support Rosa and defeat Felipe — Effect: Rosa joins",
-      "Dinner for two — Requires: Previous Event Done",
-      "Felipe the macho — Requires: Previous Event Done",
-      "Passionate love — Requires: Previous Event Done — Effect: HCG",
-      "Always bet on Rosa — Requires: Previous Event Done — Effect: Command points +30"
+      {
+        "Id": "temperament-requires-support-rosa-defeat-felipe-effect",
+        "Description": "Temperament — Requires: Support Rosa and defeat Felipe — Effect: Rosa joins"
+      },
+      {
+        "Id": "dinner-two-requires-previous-event-done",
+        "Description": "Dinner for two — Requires: Previous Event Done"
+      },
+      {
+        "Id": "felipe-macho-requires-previous-event-done",
+        "Description": "Felipe the macho — Requires: Previous Event Done"
+      },
+      {
+        "Id": "passionate-love-requires-previous-event-done-effect",
+        "Description": "Passionate love — Requires: Previous Event Done — Effect: HCG"
+      },
+      {
+        "Id": "always-bet-rosa-requires-previous-event-done",
+        "Description": "Always bet on Rosa — Requires: Previous Event Done — Effect: Command points +30"
+      }
     ],
     "OtherNotes": "• Identical to Felipe, except with the reverse skill. However, whereas Felipe is 1 of 5 admirals with Lady Killer, Rosa is 1 of 3 with Man Slayer, and Hanitora is better off not getting it, while Fukuhara can only be obtained in Japanification, so Rosa is marginally more valuable than her husband.\n• Even the 4 events it takes to unlock their +30CP is the same number.",
     "ImagePath": "images/Rosa_España.jpg",
     "CaptureRequirements": [
       {
+        "Id": "agree-assist-rosa-when-given-conversation-choice",
         "Description": "Agree to assist Rosa when given the conversation choice.",
         "IsDone": false
       },
       {
+        "Id": "invade-isejima-2",
         "Description": "Invade Isejima.",
         "IsDone": false
       }
@@ -12920,10 +13868,12 @@
     "ImagePath": "images/Mell_To_Laden.png",
     "CaptureRequirements": [
       {
+        "Id": "conquer-suez-unlock-events-leading-conflict-turkey",
         "Description": "Conquer Suez to unlock the events leading to conflict in Turkey.",
         "IsDone": false
       },
       {
+        "Id": "conquer-turkey-once-it-becomes-hostile-mell",
         "Description": "Conquer Turkey once it becomes hostile. Mell To Laden joins automatically; no conversation is required.",
         "IsDone": false
       }
@@ -13109,18 +14059,22 @@
     "ImagePath": "images/Takeda_Nozomi.png",
     "CaptureRequirements": [
       {
+        "Id": "occupy-amazon",
         "Description": "Occupy Amazon.",
         "IsDone": false
       },
       {
+        "Id": "complete-takeda-nozomi-s-event-phase-events",
         "Description": "Complete Takeda Nozomi’s Event Phase events until her H-scene.",
         "IsDone": false
       },
       {
+        "Id": "wait-few-turns-her-recruitment-event",
         "Description": "Wait a few turns for her recruitment event.",
         "IsDone": false
       },
       {
+        "Id": "complete-her-recruitment-event",
         "Description": "Complete her recruitment event.",
         "IsDone": false
       },
@@ -13251,23 +14205,38 @@
         "Description": "You need to let her get destroyed 3 times during offensive battles (each time a scene will occur during which she loses more and more clothing) in order to get her final event, which makes it harder to clear her. Also, if she is destroyed too many times, she will leave prematurely.",
         "IsNote": true
       },
-      "Cute Mercenary — Requires: Alps recruited",
-      "The Letter — Requires: Previous Event Done",
-      "The Pink Stamp — Requires: Previous Event Done",
-      "Self Destruction — Requires: Alps is destroyed in offensive battle 3 times (each time she will lose a piece of clothing.) — Effect: HCG, Command +30"
+      {
+        "Id": "cute-mercenary-requires-alps-recruited",
+        "Description": "Cute Mercenary — Requires: Alps recruited"
+      },
+      {
+        "Id": "letter-requires-previous-event-done",
+        "Description": "The Letter — Requires: Previous Event Done"
+      },
+      {
+        "Id": "pink-stamp-requires-previous-event-done",
+        "Description": "The Pink Stamp — Requires: Previous Event Done"
+      },
+      {
+        "Id": "self-destruction-requires-alps-is-destroyed-offensive",
+        "Description": "Self Destruction — Requires: Alps is destroyed in offensive battle 3 times (each time she will lose a piece of clothing.) — Effect: HCG, Command +30"
+      }
     ],
     "OtherNotes": "As Alps focuses on missiles, she is a bit harder to use than Visber... However, it's still worth getting her first if you are looking to use the duplication trick.\nThe best options for the duplication trick are the commemorative ships, particularly the nubobo, the colony ship, Mell To Laden's jellyfish, the stronger casablanca, Mau Mau's starting ships or Takeda Nozomi's AL3 ship (if you use Love on Takeda Nozomi)",
     "ImagePath": "images/Alps.jpg",
     "CaptureRequirements": [
       {
+        "Id": "talk-pluepet-during-event-phase",
         "Description": "Talk to Pluepet during the Event Phase.",
         "IsDone": false
       },
       {
+        "Id": "wait-few-turns-his-shop-open",
         "Description": "Wait a few turns for his shop to open.",
         "IsDone": false
       },
       {
+        "Id": "choose-his-event-select-second-option-alps",
         "Description": "Choose his event and select the second option (Alps), paying 100 resources.",
         "IsDone": false
       }
@@ -13418,27 +14387,43 @@
       }
     ],
     "CGList": [
-      "Devotion — Requires: Visber recruited",
-      "The Receipt — Requires: Previous Event Done",
-      "Shocking Deposits — Requires: Previous Event Done",
-      "I got it all Wrong — Requires: Previous Event Done — Effect: HCG, Command +30"
+      {
+        "Id": "devotion-requires-visber-recruited",
+        "Description": "Devotion — Requires: Visber recruited"
+      },
+      {
+        "Id": "receipt-requires-previous-event-done",
+        "Description": "The Receipt — Requires: Previous Event Done"
+      },
+      {
+        "Id": "shocking-deposits-requires-previous-event-done",
+        "Description": "Shocking Deposits — Requires: Previous Event Done"
+      },
+      {
+        "Id": "i-got-it-all-wrong-requires-previous",
+        "Description": "I got it all Wrong — Requires: Previous Event Done — Effect: HCG, Command +30"
+      }
     ],
     "OtherNotes": "",
     "ImagePath": "images/Visber.png",
     "CaptureRequirements": [
       {
+        "Id": "talk-pluepet-during-event-phase-2",
         "Description": "Talk to Pluepet during the Event Phase.",
         "IsDone": false
       },
       {
+        "Id": "wait-few-turns-his-shop-open-2",
         "Description": "Wait a few turns for his shop to open.",
         "IsDone": false
       },
       {
+        "Id": "choose-his-event-select-first-option-visber",
         "Description": "Choose his event and select the first option (Visber), paying 100 resources.",
         "IsDone": false
       },
       {
+        "Id": "buy-pluepet-s-10-000-resource-ship",
         "Description": "Buy Pluepet’s 10,000-resource ship, then recruit Visber for 100 resources.",
         "IsAlternative": true,
         "AlternativeScope": "wholeSection",
@@ -13576,10 +14561,12 @@
     "ImagePath": "images/Gua_Maral.png",
     "CaptureRequirements": [
       {
+        "Id": "defeat-yuan",
         "Description": "Defeat the Yuan.",
         "IsDone": false
       },
       {
+        "Id": "talk-gua-maral-once-recruit-her",
         "Description": "Talk to Gua Maral once to recruit her.",
         "IsDone": false
       },

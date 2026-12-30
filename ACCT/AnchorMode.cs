@@ -695,7 +695,8 @@ namespace AliceSoftCharacterCompletionTracker
                 anchorLeftWindow.Opacity = 0;
                 anchorRightWindow.Opacity = 0;
                 PrepareAnchorPanels(gameBounds);
-                if (gameProgressForm?.Visible == true) TryDockAnchorGameProgress(gameProgressForm);
+                if (gameProgressForm?.Visible == true && gameProgressForm.WindowState != FormWindowState.Minimized)
+                    TryDockAnchorGameProgress(gameProgressForm);
                 FinishAnchorProfileLayout();
                 PaintAnchorTransition(anchorLeftWindow);
                 PaintAnchorTransition(anchorRightWindow);
@@ -1317,9 +1318,52 @@ namespace AliceSoftCharacterCompletionTracker
                 return null;
             }
 
-            public static GalleryTransitionFrame ShowOver(Form pane, bool independent = false)
+            [DllImport("dwmapi.dll")]
+            private static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out NativeFrameBounds bounds, int size);
+
+            [StructLayout(LayoutKind.Sequential)]
+            private struct NativeFrameBounds
             {
-                var image = CaptureBitmap(pane, clientOnly: independent);
+                public int Left, Top, Right, Bottom;
+            }
+
+            private static Bitmap CaptureThemeFrame(Form pane, Rectangle clientBounds, out Rectangle bounds)
+            {
+                bounds = clientBounds;
+                var client = CaptureBitmap(pane, clientOnly: true);
+                if (client == null) return null;
+                const int extendedFrameBounds = 9;
+                if (DwmGetWindowAttribute(pane.Handle, extendedFrameBounds, out var frame, 16) != 0 ||
+                    frame.Bottom != clientBounds.Bottom + 1)
+                    return client;
+
+                // Cloaking hides the one-pixel native bottom edge too. Preserve
+                // that row along with the client without copying the resize grip.
+                var extended = new Rectangle(clientBounds.Location, new Size(client.Width, client.Height + 1));
+                var snapshot = new Bitmap(extended.Width, extended.Height);
+                try
+                {
+                    using (var graphics = Graphics.FromImage(snapshot))
+                    {
+                        graphics.DrawImageUnscaled(client, 0, 0);
+                        graphics.CopyFromScreen(clientBounds.Left, clientBounds.Bottom,
+                            0, client.Height, new Size(client.Width, 1));
+                    }
+                }
+                catch (System.ComponentModel.Win32Exception)
+                {
+                    snapshot.Dispose();
+                    return client;
+                }
+                client.Dispose();
+                bounds = extended;
+                return snapshot;
+            }
+            public static GalleryTransitionFrame ShowOver(Form pane, bool independent = false, bool preserveThemeBottomEdge = false)
+            {
+                Rectangle bounds = independent ? pane.RectangleToScreen(pane.ClientRectangle) : pane.Bounds;
+                var image = preserveThemeBottomEdge ? CaptureThemeFrame(pane, bounds, out bounds)
+                    : CaptureBitmap(pane, clientOnly: independent);
                 if (image == null) return null;
                 GalleryTransitionFrame frame = null;
                 try
@@ -1328,7 +1372,7 @@ namespace AliceSoftCharacterCompletionTracker
                     if (independent)
                     {
                         // A cloaked owner also hides its owned windows during maximize.
-                        frame.Bounds = pane.RectangleToScreen(pane.ClientRectangle);
+                        frame.Bounds = bounds;
                         frame.TopMost = pane.TopMost;
                         frame.Show();
                     }
@@ -2145,7 +2189,8 @@ namespace AliceSoftCharacterCompletionTracker
             }
             if (anchorAppWasMinimized) return;
 
-            Rectangle workArea = Screen.FromRectangle(gameBounds).WorkingArea;
+            var screen = Screen.FromRectangle(gameBounds);
+            Rectangle workArea = screen.WorkingArea;
             bool gameIsMoving = IsMovingOrSizingWindow(threadId);
             if (!anchorGameWasMinimized && anchorLeftWindow.Opacity > 0)
             {
@@ -2155,6 +2200,11 @@ namespace AliceSoftCharacterCompletionTracker
             if (!TryFitAnchorPanels(gameBounds, workArea))
             {
                 if (gameIsMoving) return;
+                if (CoversAnchorScreen(gameBounds, screen.Bounds))
+                {
+                    EndAnchorMode(closingApplication: false, restoreWithoutActivation: true);
+                    return;
+                }
                 if (!TryFitOrRepositionAnchor(gameWindow, ref gameBounds, workArea, anchorCanRepositionWindow))
                 {
                     StopAnchorMode();
@@ -2794,9 +2844,15 @@ namespace AliceSoftCharacterCompletionTracker
             Close();
         }
 
+        private static bool CoversAnchorScreen(Rectangle windowBounds, Rectangle screenBounds) =>
+            windowBounds.Contains(Rectangle.Inflate(screenBounds, -2, -2));
+
+        private bool restoringAnchorWithoutActivation;
+        protected override bool ShowWithoutActivation => restoringAnchorWithoutActivation || base.ShowWithoutActivation;
+
         private void StopAnchorMode() => EndAnchorMode(closingApplication: false);
 
-        private void EndAnchorMode(bool closingApplication)
+        private void EndAnchorMode(bool closingApplication, bool restoreWithoutActivation = false)
         {
             if (!isAnchorModeActive || isStoppingAnchorMode) return;
             isStoppingAnchorMode = true;
@@ -2850,12 +2906,13 @@ namespace AliceSoftCharacterCompletionTracker
                 ConfigureAnchorProgressDragHandle();
                 // The gallery and scrollbars need visible controls to measure the normal layout.
                 double previousOpacity = Opacity;
+                restoringAnchorWithoutActivation = restoreWithoutActivation;
                 try
                 {
                     Opacity = 0;
                     WindowState = FormWindowState.Normal;
                     Show();
-                    BringToFront();
+                    if (!restoreWithoutActivation) BringToFront();
                     mainGalleryResizeGrip.Visible = true;
                     mainGalleryResizeGrip.BringToFront();
                     ApplyUiLanguage();
@@ -2867,6 +2924,7 @@ namespace AliceSoftCharacterCompletionTracker
                 }
                 finally
                 {
+                    restoringAnchorWithoutActivation = false;
                     Opacity = previousOpacity;
                 }
                 Refresh();

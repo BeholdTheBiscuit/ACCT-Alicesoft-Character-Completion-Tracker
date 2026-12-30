@@ -48,6 +48,7 @@
     <Compile Include="..\..\ACCT\PrototypeFont.cs" Link="PrototypeFont.cs" />
     <Compile Include="..\..\ACCT\InlineEmphasis.cs" Link="InlineEmphasis.cs" />
     <Compile Include="TextEmphasisToolbar.cs" />
+    <Compile Include="..\..\ACCT\Validation\ChecklistIdValidation.cs" Link="Validation\ChecklistIdValidation.cs" />
     <Compile Include="..\..\ACCT\Validation\JsonSourceLocationIndex.cs" Link="Validation\JsonSourceLocationIndex.cs" />
     <Compile Include="..\..\ACCT\Validation\ProfileImageFile.cs" Link="Validation\ProfileImageFile.cs" />
     <Compile Include="JsonDuplicateKeyValidation.cs" />

@@ -73,9 +73,23 @@ In the character's Recruitment, Character Clear, or CG checklist, select a check
 
 The **Game Progress Workspace** can link objectives through prerequisites and reward rules. For a dungeon, use **Reward links…** and choose a floor. **Automatic recruitment…** can target recruitment, and **Automatic CG / Clear…** can target those profile checklist steps.
 
+For a regular Game Progress checkbox, select **Link This run…** to link it to a profile checklist step. When you apply the workspace, the editor assigns a readable `Id` to any linked step that needs one. It suggests the ID from the step text and adds `-2`, `-3`, and so on when the ID is already in use. The editor keeps IDs that you entered by hand and IDs on steps whose text you later edit. **Save profile** writes the linked files together.
+
+If you edit JSON directly, give the step an `Id` that is unique across all checklists in the profile. Reference the same value with `CaptureStepId` for recruitment, `ProfileClearId` for Character Clear, or `ProfileCgId` for CG. For example, a requirement with `"Id": "maid-cemetery-fiendish-pot"` can be linked with `"Character": "Archfriend", "CaptureStepId": "maid-cemetery-fiendish-pot"`. Keep the ID when changing the description. `SharedStepId` still identifies a shared checkmark across profiles, and that group can have only one Game Progress link.
+
+Older text links (`CaptureStep`, `ProfileClear`, and `ProfileCg`) still load. Opening an older profile in the editor upgrades unambiguous text links when you next save. A link with an explicit ID always uses that ID. A recruitment link that targets the entire checklist can still use the character name alone.
+
 A reward linked to a counter milestone needs that milestone to keep a positive **Threshold**. To make the milestone manual, change or remove its reward link in **Reward links…** before applying the workspace with a threshold of zero.
 
 Players can choose **Options → Don't update linked checkboxes** in ACCT to edit linked checkboxes independently. The profile keeps its link definitions. Turning the option off restores their automatic behavior.
+
+## Checkbox groups in Game Progress
+
+1. Open **File → Game Progress Workspace…**. Create the member checkboxes, then create or select the checkbox you want to use as the summary.
+2. With the summary selected, choose **Checkbox group…** and check the objectives you want to include. You can pick standalone checkboxes across tabs and sections. Each member must track every column the summary tracks, **Ever**, **This run**, or both.
+3. Choose **Apply**, then **Apply workspace** and **File → Save profile**. To remove the group later, clear the member selection in **Checkbox group…** and apply the changes.
+
+In ACCT, the summary checks itself when all its members are checked. Checking it manually temporarily checks all the members in that column. Clearing it restores the manual marks, even after restarting ACCT. If three out of ten were checked manually, those same three remain checked.
 
 ## Checkable alternative methods
 
@@ -223,7 +237,9 @@ By default, **Affiliations** uses the field with key `area`. Use **Affiliations 
 
 ## Adding statistics, notes, and multiple tables
 
-Add an optional `StatisticsContent` array to a character record to show a collapsible section below its CG section. Its entries are ordered content blocks, so a section can contain a table, explanatory text, and further tables. A `text` block uses `Text` and may have an optional `Title`. A `table` block uses `Columns` for its headings and `Rows` for its cell values; each row must have exactly one text value per heading. A table can have any number of columns and rows; there is no four-column limit in this format. ACCT divides the available width evenly among the columns and wraps cell text, so tables with many columns or long headings will be cramped or taller. Split unrelated information into separate tables when that makes it easier to read. Values are text so markers such as `R`, `?`, or `3*` are preserved exactly.
+Add an optional `StatisticsContent` array to a character record to show a collapsible section below its CG section. Its entries are ordered content blocks, so a section can contain a table, explanatory text, and further tables. A `text` block uses `Text` and may have an optional `Title`. A `table` block uses `Columns` for its headings and `Rows` for its cell values. Each row must have exactly one text value per heading. Tables can have any number of columns and rows. Values are text so markers such as `R`, `?`, or `3*` are preserved exactly.
+
+ACCT starts with equal column widths. When a heading or cell value needs extra space to fit on one line, its column can borrow room from neighboring columns with space to spare. If the table still lacks room, the text wraps within its cell. Split unrelated information into separate tables when that makes it easier to read.
 
 ```json
 "StatisticsContent": [

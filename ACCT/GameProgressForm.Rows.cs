@@ -992,6 +992,17 @@ namespace AliceSoftCharacterCompletionTracker
                     RefreshChecks();
                     return;
                 }
+                if (entry.IsCheckboxGroup)
+                {
+                    owner.SetCheckboxGroup(entry, current, check.Checked);
+                    RefreshChecks();
+                    return;
+                }
+                if (!check.Checked && owner.ClearCheckboxGroupMember(entry, current))
+                {
+                    RefreshChecks();
+                    return;
+                }
                 if (owner.HasObjectivePrerequisite(entry))
                 {
                     owner.SetPrerequisiteCompletion(entry, current, check.Checked);
@@ -1052,18 +1063,7 @@ namespace AliceSoftCharacterCompletionTracker
                     RefreshChecks();
                     return;
                 }
-                var state = owner.completedThisPlaythrough;
-                bool wasEver = owner.completed.Contains(id);
-                if (check.Checked)
-                {
-                    state.Add(id);
-                    if (entry.TrackEver) owner.completed.Add(id);
-                }
-                else state.Remove(id);
-                if (owner.SaveProgress()) return;
-                if (check.Checked) state.Remove(id); else state.Add(id);
-                if (!wasEver) owner.completed.Remove(id);
-                RefreshChecks();
+                if (!owner.SetThisRunCompletion(entry, check.Checked)) RefreshChecks();
             }
         }
     }

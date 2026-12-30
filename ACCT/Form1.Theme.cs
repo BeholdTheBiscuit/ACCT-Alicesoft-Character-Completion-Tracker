@@ -154,7 +154,21 @@ namespace AliceSoftCharacterCompletionTracker
             }
 
             private void UpdateNativeHint() =>
-                SendMessage(Handle, EM_SETCUEBANNER, (IntPtr)1, dark ? "" : hint ?? "");
+                SendMessage(Handle, EM_SETCUEBANNER, IntPtr.Zero, dark ? "" : hint ?? "");
+
+            private bool DrawDarkHint => dark && !Focused && TextLength == 0;
+
+            protected override void OnGotFocus(EventArgs e)
+            {
+                base.OnGotFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnLostFocus(EventArgs e)
+            {
+                base.OnLostFocus(e);
+                Invalidate();
+            }
 
             private void DrawHint(Graphics graphics) =>
                 TextRenderer.DrawText(graphics, hint, Font, ClientRectangle,
@@ -164,14 +178,14 @@ namespace AliceSoftCharacterCompletionTracker
             protected override void OnPaint(PaintEventArgs e)
             {
                 base.OnPaint(e);
-                if (BufferEmptyHint && dark && !Focused && TextLength == 0) DrawHint(e.Graphics);
+                if (BufferEmptyHint && DrawDarkHint) DrawHint(e.Graphics);
             }
 
             protected override void WndProc(ref Message message)
             {
                 const int WM_PAINT = 0x000F;
                 // Buffer only the idle placeholder. Keep native editing, selection and caret painting.
-                if (message.Msg == WM_PAINT && BufferEmptyHint && dark && !Focused && TextLength == 0)
+                if (message.Msg == WM_PAINT && BufferEmptyHint && DrawDarkHint)
                 {
                     SetStyle(ControlStyles.UserPaint, true);
                     try { base.WndProc(ref message); }
@@ -179,7 +193,7 @@ namespace AliceSoftCharacterCompletionTracker
                     return;
                 }
                 base.WndProc(ref message);
-                if (message.Msg != WM_PAINT || !dark || TextLength != 0 || !IsHandleCreated) return;
+                if (message.Msg != WM_PAINT || !IsHandleCreated || !DrawDarkHint) return;
                 using (var graphics = Graphics.FromHwnd(Handle))
                     DrawHint(graphics);
             }
@@ -421,6 +435,7 @@ namespace AliceSoftCharacterCompletionTracker
             SaveGameSelection();
         }
 
+        protected override bool UseCompactFrame => true;
         protected override bool BufferWindowFrame => !isAnchorModeActive;
         protected override IDisposable CaptureZoomFrame() =>
             GalleryTransitionFrame.ShowOver(this, independent: true);
@@ -444,6 +459,9 @@ namespace AliceSoftCharacterCompletionTracker
             finally { ReleaseRestoreFrame(); }
         }
 
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmFlush();
+
         private void PaintThemeTransition(Action update)
         {
             // Embedded progress is painted by its host. Only capture each top-level window once.
@@ -453,17 +471,29 @@ namespace AliceSoftCharacterCompletionTracker
                     !IsIconic(w.Handle)).ToArray();
             var frames = new List<GalleryTransitionFrame>();
             var held = new List<IntPtr>();
+            var pending = new List<IntPtr>();
+            bool synchronizePresentation = !isAnchorModeActive;
             try
             {
                 foreach (var window in windows)
                 {
-                    var frame = GalleryTransitionFrame.ShowOver(window, independent: true);
+                    var frame = GalleryTransitionFrame.ShowOver(window, independent: true,
+                        preserveThemeBottomEdge: !isAnchorModeActive);
                     if (frame == null) continue;
                     frames.Add(frame);
                     // Keep a floating progress window behind anything that covered it.
                     SetWindowPos(frame.Handle, window.Handle, 0, 0, 0, 0,
                         SwpNoMove | SwpNoSize | SwpNoActivate);
-                    if (SetFrameCloaked(window.Handle, true)) held.Add(window.Handle);
+                    if (synchronizePresentation) pending.Add(window.Handle);
+                    else if (SetFrameCloaked(window.Handle, true)) held.Add(window.Handle);
+                }
+                if (pending.Count != 0)
+                {
+                    // Present the snapshots before hiding their windows so the
+                    // compositor always has a surface covering each client area.
+                    DwmFlush();
+                    foreach (var handle in pending)
+                        if (SetFrameCloaked(handle, true)) held.Add(handle);
                 }
                 update();
                 ApplyMainCaptionTheme();
@@ -476,6 +506,9 @@ namespace AliceSoftCharacterCompletionTracker
             finally
             {
                 foreach (var handle in held) SetFrameCloaked(handle, false);
+                // Let the repainted windows become visible before removing
+                // the snapshots that cover the transition.
+                if (synchronizePresentation && held.Count != 0) DwmFlush();
                 foreach (var frame in frames) frame.Dispose();
             }
         }

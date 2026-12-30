@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using AliceSoftCharacterCompletionTracker;
 using GameProgressPreview = ProgressRenderer::AliceSoftCharacterCompletionTracker.GameProgressPreview;
@@ -17,6 +18,8 @@ namespace AcctDatabaseEditor
         private GameProgressDefinition gameProgress =
             new GameProgressDefinition();
         private string originalGameProgressJson;
+        private readonly Dictionary<(string Character, ProfileLinkScope Scope, string Text), string> upgradedProgressTargets =
+            new Dictionary<(string Character, ProfileLinkScope Scope, string Text), string>();
         private readonly Dictionary<string, string> gameProgressCharacterRenames =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private GameProgressLayoutDialog gameProgressLayout;
@@ -41,7 +44,7 @@ namespace AcctDatabaseEditor
             string originalDraft = serializer.Serialize(gameProgress.Tabs ?? new List<GameProgressTab>());
             var draft = serializer.Deserialize<List<GameProgressTab>>(originalDraft);
             bool WorkspaceChanged() => !ProfileFileVersion.JsonContentEquals(originalDraft, serializer.Serialize(draft));
-            var dialog = new GameProgressLayoutDialog(draft)
+            var dialog = new GameProgressLayoutDialog(draft, FindGameProgressProfileLinkProblems)
             {
                 ProjectRemoval = sections => ProjectProgressSectionRemoval(sections, draft)
             };
@@ -83,6 +86,7 @@ namespace AcctDatabaseEditor
                 {
                     if (WorkspaceChanged())
                     {
+                        UpgradeLegacyProgressLinks(draft);
                         gameProgress.Tabs = draft;
                         MarkDirty();
                         workspaceSaveNotice.Visible = true;
@@ -133,6 +137,8 @@ namespace AcctDatabaseEditor
                     row.EarnedAtFloor = 0;
                 }
                 row.CounterLinks = row.CounterLinks.Where(link => !removedIds.Contains(link.CounterId)).ToArray();
+                if (GameProgressLayout.HasCheckboxGroup(row))
+                    row.CheckboxGroupMembers = row.CheckboxGroupMembers.Where(id => !removedIds.Contains(id)).ToArray();
                 if (row.SetupBlockedBy != null)
                     foreach (string id in removedIds) row.SetupBlockedBy.Remove(id);
                 var rewards = row.ExclusiveReward;
@@ -161,7 +167,20 @@ namespace AcctDatabaseEditor
                 id => AuthoredRows().Any(row => row.EarnedAtMilestoneId == id),
                 LastLinkedFloor,
                 id => AuthoredRows().Any(row => row.ExclusiveReward?.RewardIds.Contains(id) == true),
-                (owner, source) => EditProgressRewards(owner, source, draft, LastLinkedFloor(source.Id)));
+                (owner, source) =>
+                {
+                    if (source.ThisRunProfileLink == null && (source.Threshold > 0 || source.ProgressMaximum > 0))
+                    {
+                        EditProgressRewards(owner, source, draft, LastLinkedFloor(source.Id));
+                        return;
+                    }
+
+                    var reserved = AuthoredRows().Where(row => row != source)
+                        .SelectMany(GameProgressLayout.ProfileRewardLinks).ToList();
+                    source.ThisRunProfileLink = EditRecruitmentLink(owner.FindForm(), source.ThisRunProfileLink,
+                        reserved, allowProfileSteps: true, thisRun: true);
+                    owner.RefreshRewardLinks();
+                });
             gameProgressContents = contents;
             layout.SetContents(contents);
             contents.FollowSelection(layout.SelectedTab, layout.SelectedSection);
@@ -317,6 +336,48 @@ namespace AcctDatabaseEditor
                     gameProgressCharacterRenames[rename.Key] = rename.Value;
         }
 
+        private bool UpgradeLegacyProgressLinks(List<GameProgressTab> tabs)
+        {
+            if (tabs == null) return false;
+            var ids = new HashSet<string>(characters.SelectMany(character => checklistSections.SelectMany(section =>
+                GetObjectList(character, section.Key))).Select(step => GetString(step, "Id")), StringComparer.OrdinalIgnoreCase);
+            bool changed = false;
+            foreach (var link in tabs.SelectMany(tab => tab.Sections).SelectMany(section => section.Objectives)
+                .SelectMany(GameProgressLayout.ProfileRewardLinks).Where(link => link?.StepId == null && link?.StepText != null))
+            {
+                var profile = FindLinkCharacter(link.Character);
+                var matches = ResolveEditorProfileSteps(profile, link).Take(2).ToArray();
+                if (matches.Length != 1) continue;
+                var step = matches[0];
+                string id = GetString(step, "Id");
+                if (string.IsNullOrEmpty(id))
+                {
+                    const string commonWords = " a an the of to at in on for by and ";
+                    var words = Regex.Matches(InlineEmphasis.PlainText(link.StepText).ToLowerInvariant(), @"[\p{L}\p{Nd}]+")
+                        .Cast<Match>().Select(word => word.Value).Where(word => !commonWords.Contains(" " + word + " "));
+                    string basis = string.Join("-", words.Take(7));
+                    if (basis.Length == 0) basis = "step";
+                    id = basis;
+                    for (int suffix = 2; !ids.Add(id); suffix++) id = basis + "-" + suffix;
+                    step["Id"] = id;
+                    if (link.Scope == ProfileLinkScope.Cg && profile.TryGetValue("CGList", out object raw))
+                    {
+                        var entries = AsObjectList(raw);
+                        int legacyIndex = entries.FindIndex(entry => entry is string text && text == link.StepText);
+                        if (legacyIndex >= 0)
+                        {
+                            entries[legacyIndex] = step;
+                            profile["CGList"] = entries;
+                        }
+                    }
+                }
+                upgradedProgressTargets[(link.Character.ToUpperInvariant(), link.Scope, link.StepText)] = id;
+                link.UseStepId(id);
+                changed = true;
+            }
+            return changed;
+        }
+
         private string SerializeGameProgress()
         {
             if (gameProgress.Tabs == null) return originalGameProgressJson;
@@ -370,13 +431,25 @@ namespace AcctDatabaseEditor
                 if (row.TryGetValue(key, out object value) && value is string id)
                     return key + "\0" + id;
             if (!row.TryGetValue("Character", out object name) || !(name is string character)) return null;
+            string originalName = character.ToUpperInvariant();
             if (useRenamedCharacter && gameProgressCharacterRenames.TryGetValue(character, out string renamed))
                 character = renamed;
+            string capture = GetString(row, "CaptureStep"), cg = GetString(row, "ProfileCg"), clear = GetString(row, "ProfileClear");
+            string captureId = GetString(row, "CaptureStepId"), cgId = GetString(row, "ProfileCgId"), clearId = GetString(row, "ProfileClearId");
+            if (useRenamedCharacter)
+            {
+                if (captureId.Length == 0 && upgradedProgressTargets.TryGetValue((originalName, ProfileLinkScope.Recruitment, capture), out string upgradedCapture))
+                    captureId = upgradedCapture;
+                if (cgId.Length == 0 && upgradedProgressTargets.TryGetValue((originalName, ProfileLinkScope.Cg, cg), out string upgradedCg))
+                    cgId = upgradedCg;
+                if (clearId.Length == 0 && upgradedProgressTargets.TryGetValue((originalName, ProfileLinkScope.CharacterClear, clear), out string upgradedClear))
+                    clearId = upgradedClear;
+            }
             return serializer.Serialize(new
             {
                 Character = character.ToUpperInvariant(), Floor = GetString(row, "Floor"),
-                Capture = GetString(row, "CaptureStep"), Cg = GetString(row, "ProfileCg"),
-                Clear = GetString(row, "ProfileClear")
+                Capture = captureId.Length == 0 ? capture : "", CaptureId = captureId,
+                Cg = cgId.Length == 0 ? cg : "", CgId = cgId, Clear = clearId.Length == 0 ? clear : "", ClearId = clearId
             });
         }
 
@@ -391,30 +464,52 @@ namespace AcctDatabaseEditor
             if (definition.Tabs == null) return;
             foreach (var issue in GameProgressLayout.InvalidMilestoneRewards(definition.Tabs))
                 problems.Add($"Game Progress: {issue.Row.Title}. {issue.Message}");
-            foreach (var source in definition.Tabs.SelectMany(tab => tab.Sections).SelectMany(section => section.Objectives))
+            foreach (var issue in FindGameProgressProfileLinkProblems(definition.Tabs))
+                problems.Add($"Game Progress: {issue.Row.Title}. {issue.Message}");
+        }
+
+        private IEnumerable<(SimpleProgressObjective Row, string Message)> FindGameProgressProfileLinkProblems(List<GameProgressTab> tabs)
+        {
+            var sharedLinks = new Dictionary<string, string>(StringComparer.Ordinal);
+            var stepLinks = new Dictionary<(string Character, ProfileLinkScope Type, string Step), string>();
+            foreach (var source in tabs.SelectMany(tab => tab.Sections).SelectMany(section => section.Objectives))
                 foreach (var link in GameProgressLayout.ProfileRewardLinks(source))
                 {
                     if (link == null) continue;
-                    var profile = characters.FirstOrDefault(record =>
-                        string.Equals(GetString(record, "Name"), link.Character, StringComparison.OrdinalIgnoreCase));
-                    string description = link.ProfileCg ?? link.ProfileClear ?? link.CaptureStep;
-                    string stepType = link.ProfileCg != null ? "CG" :
-                        link.ProfileClear != null ? "character clear step" : "recruitment step";
-                    var entries = profile == null ? Enumerable.Empty<Dictionary<string, object>>() :
-                        link.ProfileCg != null ? GetCgEntries(profile) :
-                        link.ProfileClear != null ? GetObjectList(profile, "Requirements") : RecruitmentEntries(profile);
-                    if (description == null)
+                    var profile = FindLinkCharacter(link.Character);
+                    var type = link.Scope;
+                    string stepType = type == ProfileLinkScope.Cg ? "CG" :
+                        type == ProfileLinkScope.CharacterClear ? "character clear step" : "recruitment step";
+                    var steps = ResolveEditorProfileSteps(profile, link).ToList();
+                    if (link.HasSpecificStep && steps.Count > 1)
                     {
-                        if (!entries.Any(RequirementDialog.IsCheckable))
-                            problems.Add($"Game Progress: {source.Title} links to a missing {stepType} on {link.Character}.");
+                        yield return (source, $"Links to an ambiguous {stepType} on {link.Character}. " +
+                            $"More than one checkbox matches \"{link.StepId ?? link.StepText}\".");
                         continue;
                     }
-                    var matches = CheckableStepGroups(entries).FirstOrDefault(group => group.Key == description);
-                    if (matches != null && matches.Count() > 1)
-                        problems.Add($"Game Progress: {source.Title} links to an ambiguous {stepType} on {link.Character}. " +
-                            $"More than one checkbox has the text \"{description}\". Give the checkboxes distinct text or change the reward link.");
-                    else if (matches == null || (link.CaptureStep != null && !IsIndividualRecruitmentStep(matches.First())))
-                        problems.Add($"Game Progress: {source.Title} links to a missing {stepType} on {link.Character}.");
+                    if (steps.Count == 0)
+                    {
+                        string id = link.StepId == null ? "" : $" (ID: \"{link.StepId}\")";
+                        yield return (source, $"Links to a missing {stepType} on {link.Character}{id}.");
+                        continue;
+                    }
+                    foreach (string id in SharedStepIds(steps))
+                    {
+                        if (sharedLinks.TryGetValue(id, out string previousTitle))
+                            yield return (source, string.Format(GameProgressLayout.SharedProfileLinkConflict, previousTitle));
+                        else
+                            sharedLinks.Add(id, source.Title);
+                    }
+                    foreach (var step in steps)
+                    {
+                        string id = GetString(step, "Id");
+                        string target = id.Length == 0 ? "text:" + GetString(step, "Description") : "id:" + id.ToUpperInvariant();
+                        var key = (link.Character.ToUpperInvariant(), type, target);
+                        if (stepLinks.TryGetValue(key, out string previousTitle))
+                            yield return (source, string.Format(GameProgressLayout.ProfileLinkConflict, previousTitle));
+                        else
+                            stepLinks.Add(key, source.Title);
+                    }
                 }
         }
 

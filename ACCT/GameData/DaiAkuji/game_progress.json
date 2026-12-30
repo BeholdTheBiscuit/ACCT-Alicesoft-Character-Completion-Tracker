@@ -286,7 +286,7 @@
                   "netherworld-henri": [
                     {
                       "Character": "Henri Pelori",
-                      "ProfileCg": "Marry Henri."
+                      "ProfileCgId": "marry-henri"
                     }
                   ]
                 }
@@ -304,7 +304,7 @@
                   "Floor": 12,
                   "Character": "Archfriend",
                   "ConfirmRecruitmentLoss": true,
-                  "CaptureStep": "Clear floor 12 of the Maid Cemetery in New Shin-Koube to obtain the Fiend-ish Pot."
+                  "CaptureStepId": "clear-floor-12-maid-cemetery-new-shin"
                 }
               ],
               "TrackEver": true,

@@ -16,8 +16,20 @@ namespace AcctDatabaseEditor
 
         private static readonly AllRecruitmentStepsOption allRecruitmentSteps = new AllRecruitmentStepsOption();
 
-        private static string ProfileLinkStep(ProfileRecruitmentLink link) =>
-            link.ProfileCg ?? link.ProfileClear ?? link.CaptureStep ?? allRecruitmentSteps.ToString();
+        private string ProfileLinkStep(ProfileRecruitmentLink link)
+        {
+            if (!link.HasSpecificStep) return allRecruitmentSteps.ToString();
+            var step = ResolveEditorProfileSteps(FindLinkCharacter(link.Character), link).FirstOrDefault();
+            return step == null ? link.StepId ?? link.StepText : GetString(step, "Description");
+        }
+
+        private sealed class ProfileStepChoice
+        {
+            internal string Text { get; set; }
+            internal string Id { get; set; }
+            internal bool AmbiguousText { get; set; }
+            public override string ToString() => AmbiguousText ? Text + " [" + Id + "]" : Text;
+        }
 
         private sealed class RewardOptionsList : CheckedListBox
         {
@@ -179,6 +191,7 @@ namespace AcctDatabaseEditor
                 .Where(row => row != source && row.ExclusiveReward != null)
                 .SelectMany(row => row.ExclusiveReward.RewardIds.SelectMany(row.ExclusiveReward.LinksFor)));
             reserved.AddRange(rows.SelectMany(row => row.FloorRecruitments));
+            reserved.AddRange(rows.Select(row => row.ThisRunProfileLink).Where(link => link != null));
             using (var dialog = new Form
             {
                 Text = "Exclusive choice — " + source.Title, ClientSize = new Size(550, 440),
@@ -226,7 +239,7 @@ namespace AcctDatabaseEditor
                     if (current != null)
                         foreach (var link in current)
                         {
-                            string type = link.ProfileCg != null ? "CG" : link.ProfileClear != null ? "Character clear" : "Recruitment";
+                            string type = link.Scope == ProfileLinkScope.Cg ? "CG" : link.Scope == ProfileLinkScope.CharacterClear ? "Character clear" : "Recruitment";
                             linkList.Items.Add(type + " — " + link.Character + " — " + ProfileLinkStep(link));
                         }
                     linkList.SelectedIndex = Math.Min(linkList.Items.Count - 1, selected);
@@ -359,12 +372,13 @@ namespace AcctDatabaseEditor
             List<GameProgressTab> tabs, bool automaticProgress = false)
         {
             bool IsEditedLink(FloorRecruitment link) => link.Floor == floor &&
-                ((link.ProfileCg != null || link.ProfileClear != null) == automaticProgress);
+                ((link.Scope != ProfileLinkScope.Recruitment) == automaticProgress);
             var reserved = new List<ProfileRecruitmentLink>();
             var rows = tabs.SelectMany(tab => tab.Sections).SelectMany(section => section.Objectives).ToList();
             reserved.AddRange(rows.Where(row => row.ExclusiveReward != null)
                 .SelectMany(row => row.ExclusiveReward.RewardIds.SelectMany(row.ExclusiveReward.LinksFor)));
             reserved.AddRange(rows.SelectMany(row => row.FloorRecruitments.Where(link => row != source || !IsEditedLink(link))));
+            reserved.AddRange(rows.Select(row => row.ThisRunProfileLink).Where(link => link != null));
             var links = source.FloorRecruitments.Where(IsEditedLink).Cast<ProfileRecruitmentLink>().ToList();
             string caption = automaticProgress ? "Automatic CG / Clear" : "Automatic recruitment";
             using (var dialog = new Form
@@ -398,7 +412,7 @@ namespace AcctDatabaseEditor
                 {
                     list.Items.Clear();
                     foreach (var link in links)
-                        list.Items.Add((automaticProgress ? (link.ProfileCg != null ? "CG" : "Character clear") + " — " : "") +
+                        list.Items.Add((automaticProgress ? (link.Scope == ProfileLinkScope.Cg ? "CG" : "Character clear") + " — " : "") +
                             link.Character + " — " + ProfileLinkStep(link));
                     list.SelectedIndex = Math.Min(links.Count - 1, index);
                     RefreshActions();
@@ -435,8 +449,9 @@ namespace AcctDatabaseEditor
                 source.FloorRecruitments = source.FloorRecruitments.Where(link => !IsEditedLink(link))
                     .Concat(links.Select(link => new FloorRecruitment
                     {
-                        Floor = floor, Character = link.Character, CaptureStep = link.CaptureStep,
-                        ProfileCg = link.ProfileCg, ProfileClear = link.ProfileClear,
+                        Floor = floor, Character = link.Character, CaptureStep = link.CaptureStep, CaptureStepId = link.CaptureStepId,
+                        ProfileCg = link.ProfileCg, ProfileCgId = link.ProfileCgId,
+                        ProfileClear = link.ProfileClear, ProfileClearId = link.ProfileClearId,
                         ConfirmRecruitmentLoss = link.ConfirmRecruitmentLoss
                     }))
                     .OrderBy(link => link.Floor).ToArray();
@@ -450,43 +465,56 @@ namespace AcctDatabaseEditor
             return AsObjectList(requirements)?.OfType<Dictionary<string, object>>() ?? Enumerable.Empty<Dictionary<string, object>>();
         }
 
-        private static bool IsIndividualRecruitmentStep(Dictionary<string, object> step) =>
-            !GetBoolean(step, "IsNote") && !GetBoolean(step, "IsAlternative");
-
         private static IEnumerable<IGrouping<string, Dictionary<string, object>>> CheckableStepGroups(
             IEnumerable<Dictionary<string, object>> steps) =>
             steps.Where(step => RequirementDialog.IsCheckable(step) && !string.IsNullOrWhiteSpace(GetString(step, "Description")))
                 .GroupBy(step => GetString(step, "Description"), StringComparer.Ordinal);
 
-        private static IEnumerable<string> RecruitmentSteps(Dictionary<string, object> character) =>
-            CheckableStepGroups(RecruitmentEntries(character))
-                .Where(group => group.Count() == 1 && IsIndividualRecruitmentStep(group.First())).Select(group => group.Key);
+        private IEnumerable<Dictionary<string, object>> ProfileLinkEntries(Dictionary<string, object> profile, ProfileLinkScope type)
+        {
+            if (profile == null) return Enumerable.Empty<Dictionary<string, object>>();
+            switch (type)
+            {
+                case ProfileLinkScope.Cg: return GetCgEntries(profile);
+                case ProfileLinkScope.CharacterClear:
+                    return GetObjectList(profile, "Requirements").Where(step =>
+                        !string.Equals(GetString(step, "Description").Trim(), "none", StringComparison.OrdinalIgnoreCase));
+                default: return RecruitmentEntries(profile);
+            }
+        }
 
-        private static IEnumerable<string> CheckableCgSteps(Dictionary<string, object> character) =>
-            CheckableStepGroups(GetCgEntries(character)).Where(group => group.Count() == 1).Select(group => group.Key);
+        private Dictionary<string, object> FindLinkCharacter(string name) =>
+            characters.FirstOrDefault(record => string.Equals(GetString(record, "Name"), name, StringComparison.OrdinalIgnoreCase));
 
-        private IEnumerable<string> CheckableClearSteps(Dictionary<string, object> character) =>
-            CheckableStepGroups(GetObjectList(character, "Requirements")).Where(group => group.Count() == 1).Select(group => group.Key);
+        private IEnumerable<Dictionary<string, object>> ResolveEditorProfileSteps(Dictionary<string, object> profile, ProfileRecruitmentLink link) =>
+            ProfileLinkEntries(profile, link.Scope).Where(step => RequirementDialog.IsCheckable(step) &&
+                link.MatchesStep(GetString(step, "Id"), GetString(step, "Description")));
 
-        private enum ProfileStepType { Recruitment, Cg, CharacterClear }
+        private static IEnumerable<string> SharedStepIds(IEnumerable<Dictionary<string, object>> steps) =>
+            steps.Select(step => GetString(step, "SharedStepId")).Where(id => !string.IsNullOrWhiteSpace(id))
+                .Distinct(StringComparer.Ordinal);
 
         private ProfileRecruitmentLink EditRecruitmentLink(Form owner, ProfileRecruitmentLink existing, List<ProfileRecruitmentLink> unavailable,
-            bool allowProfileSteps = false, bool automaticProgress = false)
+            bool allowProfileSteps = false, bool automaticProgress = false, bool thisRun = false)
         {
             var profiles = characters.Where(record => GetString(record, "Name").Length > 0)
                 .OrderBy(record => GetString(record, "Name"), StringComparer.CurrentCultureIgnoreCase).ToList();
+            var reservedSharedSteps = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var link in unavailable)
+                reservedSharedSteps.UnionWith(SharedStepIds(ResolveEditorProfileSteps(FindLinkCharacter(link.Character), link)));
+
             using (var dialog = new Form
             {
-                Text = allowProfileSteps || automaticProgress ? "Link profile step" : "Link recruitment", ClientSize = new Size(520, 220),
+                Text = thisRun ? "Link This run to profile step" : allowProfileSteps || automaticProgress ? "Link profile step" : "Link recruitment", ClientSize = new Size(520, 220),
                 StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, ShowInTaskbar = false
             })
             {
                 var target = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "Profile step type" };
                 target.Items.AddRange(new[] { "Recruitment", "CG", "Character clear" });
-                if (automaticProgress) target.Items.RemoveAt((int)ProfileStepType.Recruitment);
-                target.SelectedIndex = (int)(existing?.ProfileCg != null || (automaticProgress && existing == null) ? ProfileStepType.Cg :
-                    existing?.ProfileClear != null ? ProfileStepType.CharacterClear : ProfileStepType.Recruitment) - (automaticProgress ? 1 : 0);
-                ProfileStepType TargetType() => (ProfileStepType)(target.SelectedIndex + (automaticProgress ? 1 : 0));
+                if (automaticProgress) target.Items.RemoveAt((int)ProfileLinkScope.Recruitment);
+                target.SelectedIndex = (int)(existing != null ? existing.Scope :
+                    automaticProgress ? ProfileLinkScope.Cg : ProfileLinkScope.Recruitment) - (automaticProgress ? 1 : 0);
+                ProfileLinkScope TargetType() => (ProfileLinkScope)(target.SelectedIndex + (automaticProgress ? 1 : 0));
                 var profile = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "Profile character" };
                 var step = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
                 var stepLabel = new Label { AutoSize = true, Anchor = AnchorStyles.Left };
@@ -496,44 +524,58 @@ namespace AcctDatabaseEditor
                 var remove = new Button
                 {
                     Text = "Remove link", AutoSize = true, DialogResult = DialogResult.No,
-                    Visible = existing != null && !allowProfileSteps && !automaticProgress
+                    Visible = existing != null && (thisRun || !allowProfileSteps && !automaticProgress)
                 };
                 var cancel = new Button { Text = "Cancel", AutoSize = true, DialogResult = DialogResult.Cancel };
                 var candidates = new List<(string Name, object[] Steps)>();
                 IEnumerable<object> TargetSteps(Dictionary<string, object> record)
                 {
-                    switch (TargetType())
+                    var type = TargetType();
+                    bool recruitment = type == ProfileLinkScope.Recruitment;
+                    var entries = ProfileLinkEntries(record, type).ToList();
+                    var reserved = unavailable.Where(link => link.Scope == type &&
+                        string.Equals(link.Character, GetString(record, "Name"), StringComparison.OrdinalIgnoreCase)).ToList();
+                    var individualSteps = CheckableStepGroups(entries).SelectMany(group =>
                     {
-                        case ProfileStepType.Cg: return CheckableCgSteps(record);
-                        case ProfileStepType.CharacterClear: return CheckableClearSteps(record);
-                        default:
-                            var individualSteps = RecruitmentSteps(record).Cast<object>();
-                            return RecruitmentEntries(record).Any(RequirementDialog.IsCheckable)
-                                ? individualSteps.Concat(new object[] { allRecruitmentSteps }) : individualSteps;
-                    }
+                        bool ambiguous = group.Count() > 1;
+                        return group.Where(entry => !reservedSharedSteps.Contains(GetString(entry, "SharedStepId")))
+                            .Select(entry => new ProfileStepChoice { Text = group.Key, Id = GetString(entry, "Id"), AmbiguousText = ambiguous })
+                            .Where(choice => (!ambiguous || choice.Id.Length > 0) &&
+                                !reserved.Any(link => link.MatchesStep(choice.Id, choice.Text))).Cast<object>();
+                    });
+                    if (!recruitment || thisRun || reserved.Count > 0) return individualSteps;
+                    var checkable = entries.Where(RequirementDialog.IsCheckable).ToList();
+                    return checkable.Count > 0 && !reservedSharedSteps.Overlaps(SharedStepIds(checkable))
+                        ? individualSteps.Concat(new object[] { allRecruitmentSteps }) : individualSteps;
                 }
-                ProfileRecruitmentLink CreateLink(string character, string stepText) => new ProfileRecruitmentLink
+                ProfileRecruitmentLink CreateLink(string character, ProfileStepChoice choice)
                 {
-                    Character = character,
-                    CaptureStep = TargetType() == ProfileStepType.Recruitment ? stepText : null,
-                    ProfileCg = TargetType() == ProfileStepType.Cg ? stepText : null,
-                    ProfileClear = TargetType() == ProfileStepType.CharacterClear ? stepText : null,
-                    ConfirmRecruitmentLoss = TargetType() == ProfileStepType.Recruitment && confirm.Checked
-                };
-                void RefreshProfiles(string preferredName, object preferredStep)
+                    var link = new ProfileRecruitmentLink
+                    {
+                        Character = character,
+                        CaptureStep = TargetType() == ProfileLinkScope.Recruitment ? choice?.Text : null,
+                        ProfileCg = TargetType() == ProfileLinkScope.Cg ? choice?.Text : null,
+                        ProfileClear = TargetType() == ProfileLinkScope.CharacterClear ? choice?.Text : null,
+                        ConfirmRecruitmentLoss = !thisRun && TargetType() == ProfileLinkScope.Recruitment && confirm.Checked
+                    };
+                    if (!string.IsNullOrEmpty(choice?.Id)) link.UseStepId(choice.Id);
+                    return link;
+                }
+                void RefreshProfiles(string preferredName, ProfileRecruitmentLink preferredStep)
                 {
-                    candidates = profiles.Select(record => (Name: GetString(record, "Name"),
-                        Steps: TargetSteps(record).Where(description =>
-                            !unavailable.Any(CreateLink(GetString(record, "Name"), description as string).ConflictsWith)).ToArray()))
+                    candidates = profiles.Select(record => (Name: GetString(record, "Name"), Steps: TargetSteps(record).ToArray()))
                         .Where(record => record.Steps.Length > 0).ToList();
                     profile.Items.Clear();
                     profile.Items.AddRange(candidates.Select(candidate => (object)candidate.Name).ToArray());
                     int index = candidates.FindIndex(candidate => string.Equals(candidate.Name, preferredName, StringComparison.OrdinalIgnoreCase));
                     profile.SelectedIndex = index < 0 && candidates.Count == 1 ? 0 : index;
-                    if (preferredStep != null && step.Items.Contains(preferredStep)) step.SelectedItem = preferredStep;
-                    confirm.Visible = TargetType() == ProfileStepType.Recruitment;
-                    stepLabel.Text = step.AccessibleName = TargetType() == ProfileStepType.Cg ? "CG entry" :
-                        TargetType() == ProfileStepType.CharacterClear ? "Character clear step" : "Recruitment step";
+                    if (preferredStep != null)
+                        step.SelectedItem = preferredStep.HasSpecificStep
+                            ? (object)step.Items.OfType<ProfileStepChoice>().FirstOrDefault(choice => preferredStep.MatchesStep(choice.Id, choice.Text))
+                            : allRecruitmentSteps;
+                    confirm.Visible = !thisRun && TargetType() == ProfileLinkScope.Recruitment;
+                    stepLabel.Text = step.AccessibleName = TargetType() == ProfileLinkScope.Cg ? "CG entry" :
+                        TargetType() == ProfileLinkScope.CharacterClear ? "Character clear step" : "Recruitment step";
                     help.Text = "Add a checkable entry of this type or free an existing linked entry.";
                     help.Visible = candidates.Count == 0;
                 }
@@ -548,8 +590,7 @@ namespace AcctDatabaseEditor
                 };
                 step.SelectedIndexChanged += (sender, args) => apply.Enabled = step.SelectedIndex >= 0;
                 target.SelectedIndexChanged += (sender, args) => RefreshProfiles(profile.SelectedItem as string, null);
-                string existingStep = existing?.ProfileCg ?? existing?.ProfileClear ?? existing?.CaptureStep;
-                RefreshProfiles(existing?.Character, (object)existingStep ?? (existing == null ? null : allRecruitmentSteps));
+                RefreshProfiles(existing?.Character, existing);
                 step.Enabled = step.Items.Count > 0;
                 var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(12), ColumnCount = 2, RowCount = 6 };
                 layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
@@ -579,7 +620,7 @@ namespace AcctDatabaseEditor
                 var result = dialog.ShowDialog(owner);
                 if (result == DialogResult.No) return null;
                 if (result != DialogResult.OK) return existing;
-                return CreateLink((string)profile.SelectedItem, step.SelectedItem as string);
+                return CreateLink((string)profile.SelectedItem, step.SelectedItem as ProfileStepChoice);
             }
         }
 

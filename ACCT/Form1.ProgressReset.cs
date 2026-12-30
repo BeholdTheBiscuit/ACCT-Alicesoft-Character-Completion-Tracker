@@ -45,8 +45,9 @@ namespace AliceSoftCharacterCompletionTracker
         private static IEnumerable<CharacterRequirement> GetChecklistStepsToReset(Character character, CompletionScope scope)
         {
             var steps = GetCompletionScopeRequirements(character, scope);
-            if (scope == CompletionScope.CharacterClear && CharacterRequirement.SectionComplete(steps))
+            if (scope != CompletionScope.Recruitment && CharacterRequirement.SectionComplete(steps))
                 return Enumerable.Empty<CharacterRequirement>();
+
             return steps.Where(step => step.IsDone);
         }
 
@@ -56,7 +57,7 @@ namespace AliceSoftCharacterCompletionTracker
                 .Select(step => (Character: character, Step: step))).ToList();
             if (selected.Count == 0) return;
             var affected = selected.SelectMany(member => ChecklistMembers(member.Character, member.Step)).Distinct().ToList();
-            var previousSteps = affected.ToDictionary(member => member.Step, member => member.Step.ManuallyDone);
+            var previousSteps = affected.ToDictionary(member => member.Step, member => (member.Step.ManuallyDone, member.Step.PreservedAfterRunReset));
             var previousCompletion = affected.Select(member => member.Character).Distinct()
                 .ToDictionary(character => character, character => character.IsCompleted);
 
@@ -75,7 +76,11 @@ namespace AliceSoftCharacterCompletionTracker
                     return;
             }
 
-            foreach (var member in affected) member.Step.IsDone = false;
+            foreach (var member in affected)
+            {
+                member.Step.IsDone = false;
+                member.Step.PreservedAfterRunReset = false;
+            }
             foreach (var character in previousCompletion.Keys)
                 character.IsCompleted = character.StartsCompleted || ApplicableSectionsComplete(character);
 
@@ -85,7 +90,11 @@ namespace AliceSoftCharacterCompletionTracker
             }
             catch (Exception ex)
             {
-                foreach (var previous in previousSteps) previous.Key.IsDone = previous.Value;
+                foreach (var previous in previousSteps)
+                {
+                    previous.Key.IsDone = previous.Value.ManuallyDone;
+                    previous.Key.PreservedAfterRunReset = previous.Value.PreservedAfterRunReset;
+                }
                 foreach (var previous in previousCompletion) previous.Key.IsCompleted = previous.Value;
                 ShowErrorDialog(T("Could not save progress:") + " " + ex.Message, T("Save Error"));
                 return;

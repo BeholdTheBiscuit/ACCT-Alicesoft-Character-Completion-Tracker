@@ -88,7 +88,7 @@ namespace AliceSoftCharacterCompletionTracker
         }
 
         private static bool DisplayedChecklistMark(Character character, CharacterRequirement step) =>
-            step.RecruitmentOverride == false && step.SharedStep?.HasActiveReward != true &&
+            !step.PreservedAfterRunReset && step.RecruitmentOverride == false && step.SharedStep?.HasActiveReward != true &&
                 character?.CaptureRequirements?.Contains(step) == true ? step.ManuallyDone : step.IsDone;
 
         private void RefreshLinkedChecklistControls(IEnumerable<CharacterRequirement> affected)

@@ -122,6 +122,15 @@ namespace AliceSoftCharacterCompletionTracker.Validation
                     return false;
                 }
 
+                foreach (var issue in ChecklistIdValidation.Check(parsedEntries, T))
+                    if (!AddCriticalIssue(issues, issue.Path + FormatJsonLocation(sourceLocations, "$" + issue.Path) +
+                        " — " + issue.Message)) break;
+                if (issues.Count > 0)
+                {
+                    error = Path.GetFullPath(databasePath) + Environment.NewLine + string.Join(Environment.NewLine, issues);
+                    return false;
+                }
+
                 JavaScriptSerializer serializer = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
                 string structuredUi = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(databasePath)), "ui.json");
                 string metadataUiJson = File.Exists(structuredUi) ? File.ReadAllText(structuredUi) : "{}";
@@ -315,6 +324,12 @@ namespace AliceSoftCharacterCompletionTracker.Validation
                         ValidateImageReference(character, "DetailImagePath", label, item, path, results);
                         ValidateImageReference(character, "ThumbnailPath", label, item, path, results);
                         if (results.HasReachedErrorLimit) break;
+                    }
+
+                    foreach (var issue in ChecklistIdValidation.Check(characters, T))
+                    {
+                        if (results.HasReachedErrorLimit) break;
+                        results.Add("ERROR: " + label + " " + issue.Path + " — " + issue.Message);
                     }
 
                     string structuredUi = Path.Combine(Path.GetDirectoryName(path), "ui.json");

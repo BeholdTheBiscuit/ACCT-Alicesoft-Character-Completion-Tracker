@@ -1268,7 +1268,9 @@ namespace AcctDatabaseEditor
                 rawJsonDrafts.Clear();
                 pendingCharacterRenames.Clear();
                 gameProgressCharacterRenames.Clear();
+                upgradedProgressTargets.Clear();
                 characters.Clear(); characters.AddRange(loadedCharacters);
+                bool upgradedLinks = UpgradeLegacyProgressLinks(gameProgress.Tabs);
                 uiSettings.Clear(); foreach (var pair in uiRoot) uiSettings[pair.Key] = pair.Value;
                 filePath = pairedCharactersPath; uiFilePath = pairedUiPath; dirty = false;
                 loadedFileVersions = versions;
@@ -1279,6 +1281,7 @@ namespace AcctDatabaseEditor
                 fileStatus.Text = filePath; RefreshRoster(); if (characters.Count > 0) roster.SelectedIndex = 0; else RenderCurrent();
                 PopulateUiEditor();
                 uiStatus.Text = (File.Exists(uiFilePath) ? uiFilePath : uiFilePath + " (will be created on save)");
+                if (upgradedLinks) MarkDirty();
                 RefreshGameProgressPreview(preserveProgress: false);
         }
         private void RefreshRoster(bool renderUnchangedSelection = true)
@@ -1466,8 +1469,10 @@ namespace AcctDatabaseEditor
             var clone = serializer.Deserialize<Dictionary<string, object>>(serializer.Serialize(characters[currentIndex]));
             foreach (var section in checklistSections)
                 foreach (var step in GetObjectList(clone, section.Key))
-                    foreach (string key in step.Keys.Where(key => key.Equals("SharedStepId", StringComparison.OrdinalIgnoreCase)).ToArray())
-                        step.Remove(key);
+                {
+                    RemoveInsensitive(step, "Id");
+                    RemoveInsensitive(step, "SharedStepId");
+                }
             string originalName = GetString(clone, "Name");
             var existingNames = new HashSet<string>(
                 characters.Select(character => GetString(character, "Name").Trim()), StringComparer.OrdinalIgnoreCase);
@@ -1587,6 +1592,8 @@ namespace AcctDatabaseEditor
             ValidateUiJson(uiJson, problems, profilePath, imageStatuses);
             problems.AddRange(StructuredMetadataValidation.Check(serializer.Serialize(characters), uiJson));
             ValidateCharacterRoutes(problems);
+            foreach (var issue in ChecklistIdValidation.Check(characters, key => key))
+                problems.Add(issue.Path + " — " + issue.Message);
             ValidateGameProgressLayout(gameProgress, problems);
             if (fullValidation && !string.IsNullOrEmpty(profilePath))
             {
@@ -2323,6 +2330,7 @@ namespace AcctDatabaseEditor
             if (retainedDefinition != null) gameProgress = retainedDefinition;
             originalGameProgressJson = progressJson;
             gameProgressCharacterRenames.Clear();
+            upgradedProgressTargets.Clear();
             filePath = fullCharactersPath; uiFilePath = fullUiPath;
             if (assets != null)
             {

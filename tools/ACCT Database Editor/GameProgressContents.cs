@@ -154,6 +154,7 @@ namespace AcctDatabaseEditor
         private readonly Button rewards = new Button { Text = "Reward links…", AutoSize = true };
         private readonly Button acquisitionSources = new Button { Text = "Obtained via…", AutoSize = true };
         private readonly Button counterLinks = new Button { Text = "Counter links…", AutoSize = true };
+        private readonly Button checkboxGroup = new Button { Text = "Checkbox group…", AutoSize = true };
         private readonly FlowLayoutPanel objectiveActions = new FlowLayoutPanel
         {
             Dock = DockStyle.Fill, AutoSize = true, Margin = Padding.Empty, AccessibleName = "Selected objective actions"
@@ -173,6 +174,15 @@ namespace AcctDatabaseEditor
         private bool loading;
         private SimpleProgressObjective Selected => list.SelectedItem as SimpleProgressObjective;
         public event Action DraftChanged;
+        internal static string ObjectiveCaption(GameProgressSection section, SimpleProgressObjective row)
+        {
+            if (!string.IsNullOrWhiteSpace(row.Title)) return row.Title;
+            int index = section?.Objectives.IndexOf(row) ?? -1;
+            if (index < 0) return row.ToString();
+            int number = section.Objectives.Take(index).Count(objective => string.IsNullOrWhiteSpace(objective.Title)) + 1;
+            return $"(untitled objective {number})";
+        }
+
         public static bool ValidObjective(SimpleProgressObjective row) =>
             !string.IsNullOrWhiteSpace(row.Title) && (row.IsSetupChoice || row.IsInformation || row.TrackEver || row.TrackCurrentPlaythrough);
         public static bool ValidCounter(GameProgressSection section) => section.Counter == null ||
@@ -324,7 +334,7 @@ namespace AcctDatabaseEditor
             fields.Controls.Add(prerequisiteEditor, 0, 10);
             milestoneThreshold.Controls.AddRange(new Control[] { thresholdLabel, threshold });
             objectiveActions.Controls.AddRange(new Control[] { objectiveProgress, rewards, milestoneThreshold, acquisitionSources, counterLinks,
-                setupChoices, setupBlockers, historicalSummary, numberSettings });
+                setupChoices, setupBlockers, historicalSummary, checkboxGroup, numberSettings });
             var fieldsViewport = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(0, 0, 4, 0),
                 AccessibleName = "Objective fields" };
             fieldsViewport.Controls.Add(fields);
@@ -350,11 +360,17 @@ namespace AcctDatabaseEditor
             rewards.Click += (sender, args) => this.editRewards(this, Selected);
             acquisitionSources.Click += (sender, args) => EditAcquisitionSources();
             counterLinks.Click += (sender, args) => EditCounterLinks();
+            checkboxGroup.Click += (sender, args) => EditCheckboxGroup();
             list.Format += (sender, args) =>
             {
                 var row = (SimpleProgressObjective)args.ListItem;
-                string caption = string.IsNullOrWhiteSpace(row.Title) ? "(untitled objective)" : row.Title;
-                args.Value = row.IsSetupChoice ? caption + "  [Setup choice]" : row.IsInformation ? caption + "  [Info]" : caption;
+                string type;
+                if (row.IsSetupChoice) type = "Setup choice";
+                else if (row.IsInformation) type = "Info";
+                else if (row.IsNumber) type = "Counter";
+                else if (GameProgressLayout.HasCheckboxGroup(row)) type = "Checkbox group";
+                else type = "Checkbox";
+                args.Value = $"{ObjectiveCaption(section, row)}  [{type}]";
             };
             list.FormattingEnabled = true;
             list.SelectedIndexChanged += (sender, args) => ShowSelection();
@@ -1073,6 +1089,67 @@ namespace AcctDatabaseEditor
             }
         }
 
+        private void EditCheckboxGroup()
+        {
+            var summary = Selected;
+            if (summary == null) return;
+            var rows = (from tab in tabs
+                        from section in tab.Sections
+                        from objective in section.Objectives
+                        select (Objective: objective, Caption: tab.Title + " / " + section.Title + " — " + objective.Title)).ToList();
+            var memberIds = new HashSet<string>(summary.CheckboxGroupMembers ?? Array.Empty<string>(), StringComparer.Ordinal);
+            var allowed = new HashSet<SimpleProgressObjective>(
+                GameProgressLayout.CheckboxGroupCandidates(summary, rows.Select(row => row.Objective).ToList()));
+            var candidates = rows.Where(row => memberIds.Contains(row.Objective.Id) || allowed.Contains(row.Objective)).ToList();
+
+            using (var dialog = new Form
+            {
+                Text = "Checkbox group — " + summary.Title, ClientSize = new Size(640, 350),
+                StartPosition = FormStartPosition.CenterParent, ShowInTaskbar = false, MinimizeBox = false
+            })
+            {
+                var list = new CheckedListBox
+                {
+                    AccessibleName = "Group members", Dock = DockStyle.Fill, CheckOnClick = true,
+                    IntegralHeight = false, HorizontalScrollbar = true
+                };
+                foreach (var row in candidates)
+                    list.Items.Add(row.Caption, memberIds.Contains(row.Objective.Id));
+                var apply = new Button { Text = "Apply", AutoSize = true };
+                var cancel = new Button { Text = "Cancel", AutoSize = true, DialogResult = DialogResult.Cancel };
+                var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, FlowDirection = FlowDirection.RightToLeft };
+                actions.Controls.AddRange(new Control[] { cancel, apply });
+                var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(12), ColumnCount = 1, RowCount = 3 };
+                layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+                layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+                layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+                layout.Controls.Add(new Label
+                {
+                    AutoSize = true, MaximumSize = new Size(610, 0),
+                    Text = "Choose which checkboxes this objective controls. Turning the group off restores its members’ manual marks. Clear the list to remove the group."
+                }, 0, 0);
+                layout.Controls.Add(list, 0, 1);
+                layout.Controls.Add(actions, 0, 2);
+                dialog.Controls.Add(layout);
+                dialog.AcceptButton = apply;
+                dialog.CancelButton = cancel;
+                apply.Click += (sender, args) =>
+                {
+                    var members = list.CheckedIndices.Cast<int>().Select(index => candidates[index].Objective).ToArray();
+                    if (members.Any(row => !allowed.Contains(row)))
+                    {
+                        EditorDialogs.Notice(dialog, GameProgressLayout.CheckboxGroupError, "Checkbox group");
+                        return;
+                    }
+                    summary.CheckboxGroupMembers = members.Length == 0 ? null : members.Select(row => row.Id).ToArray();
+                    dialog.DialogResult = DialogResult.OK;
+                };
+                if (dialog.ShowDialog(FindForm()) != DialogResult.OK) return;
+                RefreshList(summary);
+                DraftChanged?.Invoke();
+            }
+        }
+
         private void EditCounterLinks()
         {
             var row = Selected;
@@ -1392,9 +1469,13 @@ namespace AcctDatabaseEditor
                 objective.UnlocksEverObjectiveId = null;
             foreach (var objective in Objectives.Where(row => row.PrerequisiteObjectiveId == id))
                 objective.PrerequisiteObjectiveId = null;
-            if (selected.IsNumber)
-                foreach (var objective in tabs.SelectMany(tab => tab.Sections).SelectMany(item => item.Objectives))
+            foreach (var objective in tabs.SelectMany(tab => tab.Sections).SelectMany(item => item.Objectives))
+            {
+                if (selected.IsNumber)
                     objective.CounterLinks = objective.CounterLinks.Where(link => link.CounterId != id).ToArray();
+                if (GameProgressLayout.HasCheckboxGroup(objective) && objective.CheckboxGroupMembers.Contains(id))
+                    objective.CheckboxGroupMembers = objective.CheckboxGroupMembers.Where(member => member != id).ToArray();
+            }
             Objectives.Remove(selected);
             RefreshList(next);
             DraftChanged?.Invoke();
@@ -1504,10 +1585,26 @@ namespace AcctDatabaseEditor
             string newTitle = title.Text.Trim();
             if (row.Title != newTitle)
             {
+                bool renumber = string.IsNullOrWhiteSpace(row.Title) != string.IsNullOrWhiteSpace(newTitle);
                 row.Title = newTitle;
                 loading = true;
-                list.Items[list.SelectedIndex] = row;
-                loading = false;
+                list.BeginUpdate();
+                try
+                {
+                    int selectedIndex = list.SelectedIndex;
+                    list.Items[selectedIndex] = row;
+                    if (renumber)
+                        for (int i = selectedIndex + 1; i < list.Items.Count; i++)
+                        {
+                            var draft = (SimpleProgressObjective)list.Items[i];
+                            if (string.IsNullOrWhiteSpace(draft.Title)) list.Items[i] = draft;
+                        }
+                }
+                finally
+                {
+                    list.EndUpdate();
+                    loading = false;
+                }
             }
             row.Description = description.Text.Trim();
             if (row.IsSetupChoice)
@@ -1560,6 +1657,7 @@ namespace AcctDatabaseEditor
             if (row != null && !choiceReward && row.MirrorsObjectiveId == null)
                 foreach (var option in Objectives.Where(candidate =>
                     candidate.Id == row.PrerequisiteObjectiveId ||
+                    !string.IsNullOrWhiteSpace(candidate.Title) &&
                     row.UnlocksEverObjectiveId == null && !summaryTargets.Contains(row.Id) &&
                     candidate.UnlocksEverObjectiveId == null && !summaryTargets.Contains(candidate.Id) &&
                     section.CanRequire(row, candidate) &&
@@ -1616,19 +1714,25 @@ namespace AcctDatabaseEditor
             bool showSources = isCheckbox && selected.TrackCurrentPlaythrough &&
                 (selected.EarnedAtDungeonId != null || selected.ManualSources.Length > 0);
             var objectives = tabs.SelectMany(tab => tab.Sections).SelectMany(item => item.Objectives).ToList();
+            bool showCheckboxGroup = selected != null && (GameProgressLayout.HasCheckboxGroup(selected) ||
+                isCheckbox && GameProgressLayout.CheckboxGroupCandidates(selected, objectives).Any());
+            bool showThisRunLink = selected?.ThisRunProfileLink != null ||
+                isCheckbox && GameProgressLayout.CanLinkThisRunProfile(selected, objectives);
             bool showCounterLinks = isCheckbox && (selected.CounterLinks.Length > 0 ||
                 objectives.Any(counter => GameProgressLayout.CanLinkCounter(selected, counter)));
             bool showSummary = isCheckbox && (GameProgressLayout.CanMirrorHistory(selected, objectives) ||
                 objectives.Any(row => row.UnlocksEverObjectiveId == selected.Id));
             bool isNumber = selected?.IsNumber == true;
-            objectiveActions.Visible = showProgress || showRewards || showThreshold || showSources || showCounterLinks || showSummary || isSetup || isNumber;
+            objectiveActions.Visible = showProgress || showRewards || showThisRunLink || showThreshold || showSources || showCounterLinks || showSummary || showCheckboxGroup || isSetup || isNumber;
             numberSettings.Visible = isNumber;
             objectiveProgress.Visible = showProgress;
-            rewards.Visible = rewards.Enabled = showRewards;
+            rewards.Text = showThisRunLink ? (selected.ThisRunProfileLink == null ? "Link This run..." : "Edit This run link...") : "Reward links…";
+            rewards.Visible = rewards.Enabled = showRewards || showThisRunLink;
             milestoneThreshold.Visible = showThreshold;
             acquisitionSources.Visible = showSources;
             counterLinks.Visible = showCounterLinks;
             historicalSummary.Visible = showSummary;
+            checkboxGroup.Visible = showCheckboxGroup;
             setupChoices.Visible = isSetup;
             setupBlockers.Visible = isSetup;
             bool missingTitle = Objectives?.Any(row => string.IsNullOrWhiteSpace(row.Title)) == true;

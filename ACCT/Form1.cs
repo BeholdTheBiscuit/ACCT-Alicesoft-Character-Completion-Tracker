@@ -597,7 +597,7 @@ namespace AliceSoftCharacterCompletionTracker
             public void InstallScrollBar()
             {
                 if (SystemInformation.HighContrast) return;
-                scrollBar = new ProgressScrollBar(this);
+                scrollBar = new ProgressScrollBar(this, Parent is CompositedPanel);
                 Parent.Controls.Add(scrollBar);
                 scrollBar.BringToFront();
                 SizeChanged += (sender, args) => SyncScrollBar();
@@ -1228,6 +1228,7 @@ namespace AliceSoftCharacterCompletionTracker
             CreateMarkerLayoutMenu();
             CreateProgressOverlayMenu();
             InitializeGalleryColumnControls();
+            InitializeUpdateCheck();
             AttachAffiliationPopupDismissalHandlers(AppMenuStrip.Items);
             AppMenuStrip.MenuActivate += CloseAffiliationPopupOnMenuActivation;
             AppMenuStrip.MouseDown += CloseAffiliationPopupOnMenuStripMouseDown;
@@ -1436,10 +1437,11 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void Panel2_Paint(object sender, PaintEventArgs e)
         {
+            if (Panel2.Parent != this) return;
+
             using (var divider = new Pen(MainPanelDividerColor))
             {
-                if (Panel2.Parent != anchorRightWindow)
-                    e.Graphics.DrawLine(divider, 0, 0, 0, Panel2.ClientSize.Height);
+                e.Graphics.DrawLine(divider, 0, 0, 0, Panel2.ClientSize.Height);
                 e.Graphics.DrawLine(divider, 0, 0, Panel2.ClientSize.Width, 0);
             }
         }
@@ -1978,6 +1980,7 @@ namespace AliceSoftCharacterCompletionTracker
             CustomGameGuideMenuItem.Text = T("Custom Game Setup Guide");
             ChangelogMenuItem.Text = T("Changelog");
             AboutMenuItem.Text = T("About ACCT");
+            UpdateCheckMenuText();
             languageMenuItem.Text = T("Language");
             UpdateGallerySortingMenuText();
             foreach (ToolStripMenuItem item in languageMenuItem.DropDownItems)
@@ -2259,8 +2262,8 @@ namespace AliceSoftCharacterCompletionTracker
                 var state = GameProgressForm.ReadRecruitment(definition, progress);
                 // Older profiles could record the acquisition step before it was linked to the dungeon.
                 var recordedSteps = allCharacters.SelectMany(character => state.TryGetValue(character.Name, out var links)
-                    ? links.Where(link => link.CaptureStep != null && link.Current != true &&
-                        ProfileSteps(character, link).Any(step => step.ManuallyDone))
+                    ? links.Where(link => link.ObjectiveId == null && link.Target.Scope == ProfileLinkScope.Recruitment && link.Target.HasSpecificStep && link.Current != true &&
+                        ProfileSteps(character, link).Any(step => step.ManuallyDone && !step.PreservedAfterRunReset))
                     : Enumerable.Empty<GameProgressForm.ProfileRewardState>()).ToList();
                 if (recordedSteps.Count > 0)
                 {
@@ -2275,6 +2278,31 @@ namespace AliceSoftCharacterCompletionTracker
                 ex is InvalidOperationException || ex is UnauthorizedAccessException)
             {
                 System.Diagnostics.Debug.WriteLine(ex);
+            }
+        }
+
+        private bool PreserveLinkedProfileChecksBeforeRunReset(Dictionary<string, List<GameProgressForm.ProfileRewardState>> state)
+        {
+            var steps = allCharacters
+                .Where(character => state.ContainsKey(character.Name))
+                .SelectMany(character => state[character.Name].SelectMany(link => ProfileSteps(character, link))
+                    .Where(step => step.IsDone)
+                    .SelectMany(step => ChecklistMembers(character, step)))
+                .Select(member => member.Step).Distinct().Where(step => !step.PreservedAfterRunReset).ToList();
+            if (steps.Count == 0) return true;
+
+            // Save profile credit before clearing its source in the playthrough file.
+            foreach (var step in steps) step.PreservedAfterRunReset = true;
+            try
+            {
+                WriteProgress();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                foreach (var step in steps) step.PreservedAfterRunReset = false;
+                ShowErrorDialog(T("Could not save progress:") + " " + ex.Message, T("Save Error"));
+                return false;
             }
         }
 
@@ -2295,13 +2323,13 @@ namespace AliceSoftCharacterCompletionTracker
                     bool? recruited = link.Current;
                     var steps = ProfileSteps(character, link);
                     if (steps.Count == 0) continue;
-                    bool lostRecruitment = link.ConfirmRecruitmentLoss && recruited != true &&
+                    bool lostRecruitment = link.Target.ConfirmRecruitmentLoss && recruited != true &&
                         steps.Any(step => step.RecruitmentOverride == true) && wasRecruited;
-                    var manualStepsToClear = (reset && link.CaptureStep != null) || lostRecruitment
+                    var manualStepsToClear = (lostRecruitment
                         ? (character.CaptureRequirements ?? Enumerable.Empty<CharacterRequirement>()).Where(step => step != null && step.IsCheckable)
-                        : steps;
-                    bool clearSteps = (reset || lostRecruitment ||
-                        ((link.CaptureStep != null || link.CgDescription != null || link.ClearDescription != null) && recruited == true)) &&
+                        : steps).Where(step => !step.PreservedAfterRunReset);
+                    bool clearSteps = !reset && (link.ObjectiveId != null || lostRecruitment ||
+                        (link.Target.HasSpecificStep && recruited == true)) &&
                         manualStepsToClear.Any(step => step.ManuallyDone);
                     if (refresh && !clearSteps && steps.All(step => step.RecruitmentOverride == recruited)) continue;
                     if (clearSteps)
@@ -2358,6 +2386,7 @@ namespace AliceSoftCharacterCompletionTracker
                 gameProgressForm.InstallTitleBarMenu(() => CreateAppMenuCheckRenderer());
                 gameProgressForm.RecruitmentChanged = (state, reset) => ApplyGameProgressRecruitment(state, true, reset);
                 gameProgressForm.ConfirmRecruitmentRemoval = ConfirmRecruitmentRemoval;
+                gameProgressForm.PreserveProfileChecksBeforeReset = PreserveLinkedProfileChecksBeforeRunReset;
                 gameProgressForm.FormClosed += (s, args) =>
                 {
                     CloseAnchorGameProgress();
@@ -2929,7 +2958,8 @@ namespace AliceSoftCharacterCompletionTracker
                 }).Where(group => group.Values.Length > 0).ToArray();
 
             const int tagModeWidth = 134;
-            var dialog = new Panel { Size = new Size(505, 474), BackColor = Color.White };
+            // Composite the owner-drawn tags with their background during wheel scrolling.
+            var dialog = new CompositedPanel { Size = new Size(505, 474), BackColor = Color.White };
             var popup = CreateFilterPopup(dialog, darkTheme);
             metadataDropDown = popup;
             popup.Closed += (sender, args) =>
@@ -3036,7 +3066,7 @@ namespace AliceSoftCharacterCompletionTracker
                 {
                     var flags = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
                     foreach (var value in groups.SelectMany(group => group.Values).Distinct())
-                        measuredWidths[value] = new[] { "✓ ", "− ", "· " }
+                        measuredWidths[value] = new[] { "✓ ", "− " }
                             .Max(prefix => TextRenderer.MeasureText(graphics, prefix + value, list.Font, Size.Empty, flags).Width) + 10;
                 }
 
@@ -3059,7 +3089,7 @@ namespace AliceSoftCharacterCompletionTracker
                     galleryFilters.MetadataSelections.TryGetValue(field, out var selection);
                     if (selection?.Contains("+" + value) == true) return "✓ " + value;
                     if (selection?.Contains("!" + value) == true) return "− " + value;
-                    return "· " + value;
+                    return value;
                 }
 
                 list.DrawItem += (s, e) =>
@@ -6028,7 +6058,7 @@ namespace AliceSoftCharacterCompletionTracker
             foreach (Panel block in host.Controls.OfType<Panel>().OrderBy(panel => panel.Top).ToList())
             {
                 block.Width = width;
-                TableLayoutPanel table = block.Controls.OfType<TableLayoutPanel>().FirstOrDefault();
+                StatisticsTableLayout table = block.Controls.OfType<StatisticsTableLayout>().FirstOrDefault();
                 var textRows = block.Controls.Cast<Control>().Where(row => row is Label || row is EmphasizedText)
                     .OrderBy(row => row.Top).ToList();
                 int contentTop = 0;
@@ -6199,8 +6229,7 @@ namespace AliceSoftCharacterCompletionTracker
                 else
                 {
                     var checkBox = CreateRequirementCheckBox(requirement, width - 12, null);
-                    if (requirement.RecruitmentOverride == false && requirement.SharedStep?.HasActiveReward != true)
-                        checkBox.Checked = requirement.ManuallyDone;
+                    checkBox.Checked = DisplayedChecklistMark(character, requirement);
                     checkBox.CheckedChanged += CaptureRequirementCheckBox_CheckedChanged;
                     checkBox.Location = new Point(8, y);
                     body.Controls.Add(checkBox);
@@ -6630,7 +6659,7 @@ namespace AliceSoftCharacterCompletionTracker
                 List<List<string>> rows = block.Rows ?? new List<List<string>>();
                 if (columns.Count == 0 || rows.Count == 0) return null;
                 int rowCount = rows.Count + 1;
-                var table = new TableLayoutPanel
+                var table = new StatisticsTableLayout
                 {
                     Location = new Point(0, top),
                     Size = new Size(width, rowCount * 27),
@@ -6643,9 +6672,8 @@ namespace AliceSoftCharacterCompletionTracker
                     Padding = Padding.Empty
                 };
                 EnableDoubleBuffering(table);
-                float columnPercent = 100f / columns.Count;
                 for (int column = 0; column < columns.Count; column++)
-                    table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, columnPercent));
+                    table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1));
                 for (int row = 0; row < rowCount; row++)
                     table.RowStyles.Add(new RowStyle(SizeType.Absolute, 27));
 
@@ -6665,20 +6693,6 @@ namespace AliceSoftCharacterCompletionTracker
                         var cell = CreateStatisticsCell(cells[column], isHeader: false);
                         if (column == 0 && block.ShadeFirstColumn) cell.BackColor = table.GetControlFromPosition(0, 0).BackColor;
                         table.Controls.Add(cell, column, row + 1);
-                    }
-                }
-                if (columns.Count > 1 && block.Title == "Territory control" &&
-                    (activeGameId == "daiakuji" || activeGameId == "daibanchou"))
-                {
-                    int lawColumn = columns.FindIndex(name => string.Equals(InlineEmphasis.PlainText(name).Trim(),
-                        "Law", StringComparison.OrdinalIgnoreCase));
-                    if (lawColumn >= 0)
-                    {
-                        // These built-in Law cells contain short grades or numbers. Measure them once.
-                        int minimumWidth = table.Controls.OfType<StatisticsCellLabel>()
-                            .Where(cell => table.GetColumn(cell) == lawColumn)
-                            .Select(cell => cell.MeasureUnwrappedWidth()).DefaultIfEmpty().Max();
-                        table.Tag = (lawColumn, minimumWidth);
                     }
                 }
                 ResizeStatisticsTable(table, width);
@@ -6745,42 +6759,20 @@ namespace AliceSoftCharacterCompletionTracker
             return label;
         }
 
-        private static void ResizeStatisticsTable(TableLayoutPanel table, int width)
+        private static void ResizeStatisticsTable(StatisticsTableLayout table, int width)
         {
             table.SuspendLayout();
             try { FitStatisticsRows(table, width); }
             finally { table.ResumeLayout(true); }
         }
 
-        private static void FitStatisticsRows(TableLayoutPanel table, int width)
+        private static void FitStatisticsRows(StatisticsTableLayout table, int width)
         {
             table.Width = width;
-            int columnCount = Math.Max(1, table.ColumnCount);
-            int availableWidth = Math.Max(columnCount, width - columnCount - 1);
-            int cellWidth = availableWidth / columnCount;
-            int lawColumn = -1;
-            int lawWidth = 0;
-            if (table.Tag is ValueTuple<int, int> law)
-            {
-                var style = table.ColumnStyles[law.Item1];
-                int minimumOtherWidth = Math.Min(36, cellWidth);
-                int reservedWidth = Math.Min(law.Item2, availableWidth - minimumOtherWidth * (columnCount - 1));
-                // WinForms assigns the spare pixel from percentage rounding to the last column.
-                int equalLawWidth = Math.Max(1, (availableWidth - 1) / columnCount);
-                if (reservedWidth > equalLawWidth)
-                {
-                    lawColumn = law.Item1;
-                    lawWidth = reservedWidth;
-                    if (style.SizeType != SizeType.Absolute) style.SizeType = SizeType.Absolute;
-                    if (style.Width != lawWidth) style.Width = lawWidth;
-                    cellWidth = (availableWidth - lawWidth) / (columnCount - 1);
-                }
-                else if (style.SizeType != SizeType.Percent)
-                {
-                    style.SizeType = SizeType.Percent;
-                    style.Width = 100f / columnCount;
-                }
-            }
+            int[] columnWidths = table.DistributeColumnWidths(width);
+            for (int column = 0; column < columnWidths.Length; column++)
+                if (table.ColumnStyles[column].Width != columnWidths[column])
+                    table.ColumnStyles[column].Width = columnWidths[column];
             int tableHeight = 0;
             for (int row = 0; row < table.RowCount; row++)
             {
@@ -6788,17 +6780,14 @@ namespace AliceSoftCharacterCompletionTracker
                 for (int column = 0; column < table.ColumnCount; column++)
                 {
                     Control cell = table.GetControlFromPosition(column, row);
-                    int measuredWidth = column == lawColumn ? lawWidth : cellWidth;
+                    int measuredWidth = columnWidths[column];
                     if (cell is StatisticsTextCell richCell)
                         rowHeight = Math.Max(rowHeight, richCell.MeasureRowHeight(Math.Max(1, measuredWidth - 6)));
                     else if (cell is StatisticsCellLabel label && !string.IsNullOrEmpty(label.Text))
                         rowHeight = Math.Max(rowHeight, label.MeasureRowHeight(measuredWidth));
                 }
-                if (row < table.RowStyles.Count)
-                {
-                    table.RowStyles[row].SizeType = SizeType.Absolute;
+                if (table.RowStyles[row].Height != rowHeight)
                     table.RowStyles[row].Height = rowHeight;
-                }
                 tableHeight += rowHeight;
             }
             // Include the table's single-pixel cell borders in its final bounds so the
@@ -7038,12 +7027,10 @@ namespace AliceSoftCharacterCompletionTracker
 
         private static List<CharacterRequirement> ProfileSteps(Character character, GameProgressForm.ProfileRewardState link)
         {
-            string description = link.CgDescription ?? link.ClearDescription ?? link.CaptureStep;
-            var requirements = link.CgDescription != null ? character.CGRequirements :
-                link.ClearDescription != null ? character.Requirements : character.CaptureRequirements;
-            var matches = (requirements ?? Enumerable.Empty<CharacterRequirement>())
-                .Where(step => step != null && step.IsCheckable && (description == null || step.Description == description)).ToList();
-            if (description != null && matches.Count > 1) matches.Clear();
+            var target = link.Target;
+            var matches = GetProfileLinkRequirements(character, target.Scope)
+                .Where(step => target.MatchesStep(step.Id, step.Description)).ToList();
+            if (target.HasSpecificStep && matches.Count > 1) matches.Clear();
             return matches;
         }
 
@@ -7104,6 +7091,8 @@ namespace AliceSoftCharacterCompletionTracker
                 RefreshLinkedChecklistControls(members.Select(item => item.Step));
                 return;
             }
+            if (!done)
+                foreach (var member in members) member.Step.PreservedAfterRunReset = false;
             foreach (var owner in members.Select(member => member.Character).Distinct())
                 UpdateCharacterCompletionFromRequirements(owner);
             if (members.Count > 1) RefreshLinkedChecklistControls(members.Select(member => member.Step));
@@ -7137,9 +7126,13 @@ namespace AliceSoftCharacterCompletionTracker
             var links = affected.GroupBy(member => member.Character).SelectMany(members => ProfileLinks(members.Key)
                     .Where(link => ProfileSteps(members.Key, link).Any(step => members.Any(member => member.Step == step)))
                     .Select(link => (Character: members.Key, Link: link)))
-                .GroupBy(item => (item.Link.DungeonId, item.Link.Floor, item.Link.OptionId)).ToList();
+                .GroupBy(item => (item.Link.DungeonId, item.Link.Floor, item.Link.OptionId, item.Link.ObjectiveId)).ToList();
             if (!shouldBeCompleted && links.Any(group => !RecordProfileReward(group.First().Character, group.First().Link, false))) return;
-            foreach (var member in affected) member.Step.IsDone = shouldBeCompleted;
+            foreach (var member in affected)
+            {
+                member.Step.IsDone = shouldBeCompleted;
+                if (!shouldBeCompleted) member.Step.PreservedAfterRunReset = false;
+            }
 
             if (shouldBeCompleted)
                 foreach (var group in links)
@@ -7336,12 +7329,20 @@ namespace AliceSoftCharacterCompletionTracker
                 IsCompleted = c.IsCompleted,
                 IsFavorite = IsFavorite(c.Name),
                 IsSentToBottom = IsSentToBottom(c.Name),
-                CaptureRequirements = (c.CaptureRequirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.ManuallyDone }).ToList(),
-                Requirements = (c.Requirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.ManuallyDone }).ToList(),
-                CGRequirements = (c.CGRequirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(r => new RequirementProgress { Description = r.Description, IsDone = r.ManuallyDone }).ToList()
+                CaptureRequirements = (c.CaptureRequirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(ToRequirementProgress).ToList(),
+                Requirements = (c.Requirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(ToRequirementProgress).ToList(),
+                CGRequirements = (c.CGRequirements ?? new List<CharacterRequirement>()).Where(r => r != null).Select(ToRequirementProgress).ToList()
             }).ToList();
             WriteJsonAtomically(saveFilePath, progress);
         }
+
+        private static RequirementProgress ToRequirementProgress(CharacterRequirement step) => new RequirementProgress
+        {
+            Id = step.Id,
+            Description = step.Description,
+            IsDone = step.ManuallyDone,
+            PreservedAfterRunReset = step.PreservedAfterRunReset
+        };
 
         private void LoadSectionStates()
         {
@@ -7460,6 +7461,7 @@ namespace AliceSoftCharacterCompletionTracker
                 ["Shaa"] = "Char",
                 ["Ootsugi Himeko"] = "Ootsuki Himeko",
                 ["Pan'ichi"] = "Panichi",
+                ["Randomly named YS League Girl (Midorigaoka)"] = "Furutaka Mui",
                 ["Calikoriruli"] = "Calicoliluri"
             };
             foreach (var rename in renames)
@@ -7834,32 +7836,44 @@ namespace AliceSoftCharacterCompletionTracker
             bool progressPredatesInformationalRows = targetRequirements.Any(requirement => requirement != null && requirement.IsNote)
                 && savedRequirements.Count == legacyRequirements.Count;
             var candidates = progressPredatesInformationalRows ? legacyRequirements : targetRequirements;
-            var byText = candidates.Where(requirement => requirement != null)
+            var matched = new HashSet<CharacterRequirement>();
+            var byId = candidates.Where(requirement => !string.IsNullOrWhiteSpace(requirement?.Id))
+                .ToLookup(requirement => requirement.Id, StringComparer.OrdinalIgnoreCase);
+            bool missingId = false;
+            foreach (var saved in savedRequirements.Where(saved => !string.IsNullOrWhiteSpace(saved?.Id)))
+            {
+                var matches = byId[saved.Id].Take(2).ToArray();
+                if (matches.Length == 1 && matched.Add(matches[0])) ApplyMark(matches[0], saved);
+                else missingId = true;
+            }
+
+            var byText = candidates.Where(requirement => requirement != null && !matched.Contains(requirement))
                 .GroupBy(requirement => InlineEmphasis.PlainText(requirement.Description), StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => new Queue<CharacterRequirement>(group), StringComparer.OrdinalIgnoreCase);
-            var matched = new HashSet<CharacterRequirement>();
-            var unmatched = new List<int>();
-
-            for (int i = 0; i < savedRequirements.Count; i++)
+            var unmatched = new List<RequirementProgress>();
+            foreach (var saved in savedRequirements.Where(saved => saved != null && string.IsNullOrWhiteSpace(saved.Id)))
             {
-                var savedRequirement = savedRequirements[i];
-                if (savedRequirement == null) continue;
-                string text = InlineEmphasis.PlainText(savedRequirement.Description);
+                string text = InlineEmphasis.PlainText(saved.Description);
                 if (byText.TryGetValue(text, out var remaining) && remaining.Count > 0)
                 {
                     var requirement = remaining.Dequeue();
-                    requirement.IsDone = savedRequirement.IsDone;
+                    ApplyMark(requirement, saved);
                     matched.Add(requirement);
                 }
-                else unmatched.Add(i);
+                else unmatched.Add(saved);
             }
 
-            // A single remaining pair can be a renamed step, even if it changed position.
-            // With several unmatched steps, position can transfer a checkmark to the wrong one.
-            if (unmatched.Count != 1 || savedRequirements.Count != candidates.Count) return;
+            // Older saves can recover a single rewritten step. A missing explicit ID must never move its mark.
+            if (missingId || unmatched.Count != 1 || savedRequirements.Count != candidates.Count) return;
             var remainingSteps = candidates.Where(requirement => requirement != null && !matched.Contains(requirement)).Take(2).ToArray();
             if (remainingSteps.Length == 1 && remainingSteps[0].IsCheckable)
-                remainingSteps[0].IsDone = savedRequirements[unmatched[0]].IsDone;
+                ApplyMark(remainingSteps[0], unmatched[0]);
+
+            void ApplyMark(CharacterRequirement requirement, RequirementProgress saved)
+            {
+                requirement.IsDone = saved.IsDone;
+                requirement.PreservedAfterRunReset = saved.PreservedAfterRunReset;
+            }
         }
 
         #endregion
@@ -7880,8 +7894,10 @@ namespace AliceSoftCharacterCompletionTracker
     // Requirement descriptions provide a stable match when the game database changes order.
     public class RequirementProgress
     {
+        public string Id { get; set; }
         public string Description { get; set; }
         public bool IsDone { get; set; }
+        public bool PreservedAfterRunReset { get; set; }
     }
 }
 

@@ -14,14 +14,16 @@ namespace AliceSoftCharacterCompletionTracker
     // A capture or character-clear step; notes and alternatives are informational where supported.
     public class CharacterRequirement
     {
+        public string Id { get; set; }
         public string Description { get; set; } = "";
         private bool manuallyDone;
         internal bool? RecruitmentOverride { get; set; }
+        internal bool PreservedAfterRunReset { get; set; }
         internal SharedChecklistStep SharedStep { get; set; }
         internal bool ManuallyDone => SharedStep?.Checked ?? manuallyDone;
         public bool IsDone
         {
-            get => SharedStep?.HasActiveReward == true || (RecruitmentOverride ?? ManuallyDone);
+            get => PreservedAfterRunReset || SharedStep?.HasActiveReward == true || (RecruitmentOverride ?? ManuallyDone);
             set
             {
                 if (SharedStep == null) manuallyDone = value;

@@ -105,7 +105,9 @@ namespace AliceSoftCharacterCompletionTracker
                 }
             }
             if (!GameProgressLayout.ValidFloorRewardLinks(Tabs, objectiveIds))
-                throw new InvalidDataException("Invalid recruitment link or exclusive choice. Use a valid floor, a unique character link, and at least two eligible alternatives for a choice.");
+                throw new InvalidDataException("Invalid Game Progress profile link or exclusive choice. Check the linked step, the objective type, and any reward floors or alternatives.");
+            if (GameProgressLayout.InvalidCheckboxGroups(Tabs).Any())
+                throw new InvalidDataException(GameProgressLayout.CheckboxGroupError);
             if (!GameProgressLayout.ValidCounterLinks(Tabs))
                 throw new InvalidDataException("A counter link needs a valid counter and a tracked checkbox for the same scope.");
             if (GameProgressLayout.InvalidNumberRecords(Tabs).Any())
@@ -239,6 +241,8 @@ namespace AliceSoftCharacterCompletionTracker
         public int[] ProgressTicks { get; set; } = Array.Empty<int>();
         public FloorRecruitment[] FloorRecruitments { get; set; } = Array.Empty<FloorRecruitment>();
         public ExclusiveFloorReward ExclusiveReward { get; set; }
+        public ProfileRecruitmentLink ThisRunProfileLink { get; set; }
+        public string[] CheckboxGroupMembers { get; set; }
         public bool TrackEver { get; set; }
         public bool TrackCurrentPlaythrough { get; set; }
         public bool IsNumber { get; set; }
@@ -265,7 +269,7 @@ namespace AliceSoftCharacterCompletionTracker
         public string PrerequisiteObjectiveId { get; set; }
         public string MirrorsObjectiveId { get; set; }
         public string UnlocksEverObjectiveId { get; set; }
-        public override string ToString() => Title;
+        public override string ToString() => string.IsNullOrWhiteSpace(Title) ? "(untitled objective)" : Title;
     }
 
     internal sealed class NumberRecordGrouping
@@ -322,20 +326,64 @@ namespace AliceSoftCharacterCompletionTracker
         public bool HideEverSuffix { get; set; }
     }
 
+    internal enum ProfileLinkScope { Recruitment, Cg, CharacterClear }
+
     internal class ProfileRecruitmentLink
     {
         public string Character { get; set; }
         public string CaptureStep { get; set; }
+        public string CaptureStepId { get; set; }
         public string ProfileCg { get; set; }
+        public string ProfileCgId { get; set; }
         public string ProfileClear { get; set; }
+        public string ProfileClearId { get; set; }
         public bool ConfirmRecruitmentLoss { get; set; }
+
+        internal string StepId => ProfileCgId ?? ProfileClearId ?? CaptureStepId;
+        internal string StepText => ProfileCg ?? ProfileClear ?? CaptureStep;
+        internal bool HasSpecificStep => StepId != null || StepText != null;
+        internal ProfileLinkScope Scope => ProfileCgId != null || ProfileCg != null ? ProfileLinkScope.Cg :
+            ProfileClearId != null || ProfileClear != null ? ProfileLinkScope.CharacterClear : ProfileLinkScope.Recruitment;
+
+        internal bool MatchesStep(string id, string description) =>
+            StepId != null ? string.Equals(StepId, id, StringComparison.OrdinalIgnoreCase) :
+            StepText == null || string.Equals(StepText, description, StringComparison.Ordinal);
+
+        internal bool HasValidTarget(bool allowProfileSteps)
+        {
+            if (!HasSpecificStep) return true;
+            if ((StepId != null && string.IsNullOrWhiteSpace(StepId)) ||
+                (StepText != null && string.IsNullOrWhiteSpace(StepText))) return false;
+
+            switch (Scope)
+            {
+                case ProfileLinkScope.Cg:
+                    return allowProfileSteps && !ConfirmRecruitmentLoss && ProfileClear == null && ProfileClearId == null &&
+                        CaptureStep == null && CaptureStepId == null;
+                case ProfileLinkScope.CharacterClear:
+                    return allowProfileSteps && !ConfirmRecruitmentLoss && CaptureStep == null && CaptureStepId == null;
+                default:
+                    return true;
+            }
+        }
+
+        internal void UseStepId(string id)
+        {
+            switch (Scope)
+            {
+                case ProfileLinkScope.Cg: ProfileCgId = id; ProfileCg = null; break;
+                case ProfileLinkScope.CharacterClear: ProfileClearId = id; ProfileClear = null; break;
+                default: CaptureStepId = id; CaptureStep = null; break;
+            }
+        }
 
         internal bool ConflictsWith(ProfileRecruitmentLink other)
         {
-            if (!string.Equals(Character, other.Character, StringComparison.OrdinalIgnoreCase)) return false;
-            if (ProfileCg != null || other.ProfileCg != null) return ProfileCg != null && ProfileCg == other.ProfileCg;
-            if (ProfileClear != null || other.ProfileClear != null) return ProfileClear != null && ProfileClear == other.ProfileClear;
-            return CaptureStep == null || other.CaptureStep == null || CaptureStep == other.CaptureStep;
+            if (Scope != other.Scope || !string.Equals(Character, other.Character, StringComparison.OrdinalIgnoreCase)) return false;
+            if (!HasSpecificStep || !other.HasSpecificStep) return true;
+            return StepId != null && other.StepId != null
+                ? string.Equals(StepId, other.StepId, StringComparison.OrdinalIgnoreCase)
+                : StepText != null && StepText == other.StepText;
         }
     }
 
@@ -346,10 +394,24 @@ namespace AliceSoftCharacterCompletionTracker
 
     internal static class GameProgressLayout
     {
+        internal const string ProfileLinkConflict = "This checklist step already has a Game Progress link in \"{0}\".";
+        internal const string SharedProfileLinkConflict =
+            "This shared checklist step already has a Game Progress link in \"{0}\".";
+
         internal static IEnumerable<ProfileRecruitmentLink> ProfileRewardLinks(SimpleProgressObjective objective) =>
             (objective.FloorRecruitments ?? Array.Empty<FloorRecruitment>()).Cast<ProfileRecruitmentLink>()
                 .Concat(objective.ExclusiveReward == null ? Enumerable.Empty<ProfileRecruitmentLink>() :
-                    objective.ExclusiveReward.RewardIds.SelectMany(objective.ExclusiveReward.LinksFor));
+                    objective.ExclusiveReward.RewardIds.SelectMany(objective.ExclusiveReward.LinksFor))
+                .Concat(objective.ThisRunProfileLink == null ? Enumerable.Empty<ProfileRecruitmentLink>() :
+                    new[] { objective.ThisRunProfileLink });
+
+        internal static bool CanLinkThisRunProfile(SimpleProgressObjective row, IEnumerable<SimpleProgressObjective> objectives) =>
+            row.TrackCurrentPlaythrough && !row.IsNumber && !row.IsSetupChoice && !row.IsInformation &&
+            row.ProgressMaximum == 0 && row.Threshold == 0 && row.EarnedAtDungeonId == null &&
+            row.EarnedAtMilestoneId == null && row.PrerequisiteObjectiveId == null &&
+            row.MirrorsObjectiveId == null && row.UnlocksEverObjectiveId == null &&
+            !objectives.Any(other => other.PrerequisiteObjectiveId == row.Id ||
+                other.ExclusiveReward?.RewardIds.Contains(row.Id) == true);
 
         internal static IEnumerable<(SimpleProgressObjective Row, string Message)> InvalidMilestoneRewards(IEnumerable<GameProgressTab> tabs)
         {
@@ -362,6 +424,50 @@ namespace AliceSoftCharacterCompletionTracker
                 if (reward.EarnedAtMilestoneId != null && !milestones.Contains(reward.EarnedAtMilestoneId))
                     yield return (reward, $"Restore a positive threshold on the linked milestone (ID: {reward.EarnedAtMilestoneId}) " +
                         "or change the reward link.");
+        }
+
+        internal const string CheckboxGroupError =
+            "Checkbox groups need standalone checkboxes with compatible tracking columns. Groups cannot contain other groups.";
+
+        internal static bool HasCheckboxGroup(SimpleProgressObjective row) => row.CheckboxGroupMembers?.Length > 0;
+
+        private static bool IsStandaloneGroupCheckbox(SimpleProgressObjective row) =>
+            (row.TrackEver || row.TrackCurrentPlaythrough) && !row.IsNumber && !row.IsSetupChoice && !row.IsInformation &&
+            row.ProgressMaximum == 0 && row.Threshold == 0 && row.EarnedAtDungeonId == null &&
+            row.EarnedAtMilestoneId == null && row.PrerequisiteObjectiveId == null &&
+            row.MirrorsObjectiveId == null && row.UnlocksEverObjectiveId == null && !row.AffectsCampaignClears &&
+            row.ThisRunProfileLink == null && row.ExclusiveReward == null && row.CounterLinks?.Length == 0;
+
+        internal static IEnumerable<SimpleProgressObjective> CheckboxGroupCandidates(SimpleProgressObjective summary,
+            IReadOnlyList<SimpleProgressObjective> objectives)
+        {
+            if (!IsStandaloneGroupCheckbox(summary)) return Enumerable.Empty<SimpleProgressObjective>();
+            var referenced = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var row in objectives)
+            {
+                referenced.Add(row.PrerequisiteObjectiveId);
+                referenced.Add(row.MirrorsObjectiveId);
+                referenced.Add(row.UnlocksEverObjectiveId);
+                if (row.ExclusiveReward?.RewardIds != null) referenced.UnionWith(row.ExclusiveReward.RewardIds);
+                if (row.SetupOptions != null)
+                    referenced.UnionWith(row.SetupOptions.Where(option => option != null).Select(option => option.RequiresEverId));
+            }
+            if (referenced.Contains(summary.Id)) return Enumerable.Empty<SimpleProgressObjective>();
+            return objectives.Where(row => row != summary && !HasCheckboxGroup(row) && IsStandaloneGroupCheckbox(row) &&
+                !referenced.Contains(row.Id) && (!summary.TrackEver || row.TrackEver) &&
+                (!summary.TrackCurrentPlaythrough || row.TrackCurrentPlaythrough));
+        }
+
+        internal static IEnumerable<SimpleProgressObjective> InvalidCheckboxGroups(IEnumerable<GameProgressTab> tabs)
+        {
+            var objectives = tabs.SelectMany(tab => tab.Sections).SelectMany(section => section.Objectives).ToList();
+            foreach (var row in objectives.Where(HasCheckboxGroup))
+            {
+                var candidates = new HashSet<string>(CheckboxGroupCandidates(row, objectives).Select(candidate => candidate.Id), StringComparer.Ordinal);
+                if (row.CheckboxGroupMembers.Distinct(StringComparer.Ordinal).Count() != row.CheckboxGroupMembers.Length ||
+                    row.CheckboxGroupMembers.Any(id => !candidates.Contains(id)))
+                    yield return row;
+            }
         }
 
         internal static bool CanUnlockSetup(SimpleProgressObjective row) =>
@@ -554,16 +660,19 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 if (!(link != null &&
                 !string.IsNullOrWhiteSpace(link.Character) &&
-                (link.ProfileCg == null && link.ProfileClear == null ? link.CaptureStep == null || !string.IsNullOrWhiteSpace(link.CaptureStep) :
-                    allowProfileSteps && link.CaptureStep == null && !link.ConfirmRecruitmentLoss &&
-                    (link.ProfileCg == null ? !string.IsNullOrWhiteSpace(link.ProfileClear) :
-                        link.ProfileClear == null && !string.IsNullOrWhiteSpace(link.ProfileCg))) &&
+                link.HasValidTarget(allowProfileSteps) &&
                 !linkedSteps.Any(link.ConflictsWith))) return false;
                 linkedSteps.Add(link);
                 return true;
             }
-            foreach (var source in sections.SelectMany(section => section.Objectives))
+            var objectives = sections.SelectMany(section => section.Objectives).ToList();
+            foreach (var source in objectives)
             {
+                if (source.ThisRunProfileLink is ProfileRecruitmentLink directLink &&
+                    (!CanLinkThisRunProfile(source, objectives) || directLink.ConfirmRecruitmentLoss ||
+                     !directLink.HasSpecificStep ||
+                     !ValidRecruitment(directLink, allowProfileSteps: true)))
+                    yield return (source, "This run needs a normal checkbox and a unique, checkable profile step. Edit or remove its profile link.");
                 if (source.FloorRecruitments == null || source.FloorRecruitments.Any(link =>
                     link == null || link.Floor < 1 || link.Floor > source.ProgressMaximum))
                     yield return (source, "Check the automatic reward floors in Reward links. They must fit within the progress bar.");

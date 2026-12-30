@@ -62,6 +62,11 @@ namespace AliceSoftCharacterCompletionTracker
                         ("Talk to him",
                          "Talk to him once to start his personal event chain."));
                     break;
+                case "daiakuji/Furutaka Mui":
+                    RenameRewrittenSteps(saved.CaptureRequirements, target.CaptureRequirements,
+                        ("With fewer than 10 subordinates, select \"Scout YS League Member\" in Midorigaoka to recruit the YS League Girl.",
+                         "With fewer than 10 subordinates, select \"Scout YS League Member\" in Midorigaoka. The event appears only after Shimamoto Jun has joined."));
+                    break;
                 case "daibanchou/Doctor Ravi":
                     RenameRewrittenSteps(saved.CGRequirements, target.CGRequirements,
                         ("CG [9-4-3] — Final obscene-dream CG: cure all the girls, wait for the automatic event, follow the story " +

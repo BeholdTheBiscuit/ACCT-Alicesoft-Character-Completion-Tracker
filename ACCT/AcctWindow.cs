@@ -13,16 +13,35 @@ namespace AliceSoftCharacterCompletionTracker
         private bool minimized, restoring;
         private bool darkFrame, compositorPaintsBorder;
         private Color FrameBorderColor => darkFrame ? Color.FromArgb(74, 84, 98) : Color.FromArgb(205, 213, 223);
+        private bool compactFrameActive;
+
+        private Color CompactFrameBorderColor
+        {
+            get
+            {
+                if (SystemInformation.HighContrast) return SystemColors.WindowText;
+                if (darkFrame)
+                    return compactFrameActive ? Color.FromArgb(51, 59, 70) : Color.FromArgb(69, 79, 92);
+                return compactFrameActive ? FrameBorderColor : Color.FromArgb(218, 224, 231);
+            }
+        }
 
         protected override void SetBoundsCore(int x, int y, int width, int height, BoundsSpecified specified)
         {
-            // WinForms converts the restored client size back to a window size
-            // using the full native top frame. Keep the size Windows just restored.
+            // WinForms adds the native frame to its cached client size during restore.
+            // Keep the rectangle Windows just restored when that is the adjustment.
             if (restoring && IsHandleCreated && !IsZoomed(Handle) &&
-                GetWindowRect(Handle, out var window) && GetClientRect(Handle, out var client) &&
-                width == window.Right - window.Left &&
-                height == SizeFromClientSize(new Size(client.Right, client.Bottom)).Height)
-                height = window.Bottom - window.Top;
+                GetWindowRect(Handle, out var window) && GetClientRect(Handle, out var client))
+            {
+                var nativeSize = SizeFromClientSize(new Size(client.Right, client.Bottom));
+                int restoredWidth = window.Right - window.Left;
+                if (height == nativeSize.Height &&
+                    (width == restoredWidth || (DrawCompactFrame && width == nativeSize.Width)))
+                {
+                    width = restoredWidth;
+                    height = window.Bottom - window.Top;
+                }
+            }
             base.SetBoundsCore(x, y, width, height, specified);
         }
 
@@ -69,6 +88,7 @@ namespace AliceSoftCharacterCompletionTracker
             base.OnHandleCreated(e);
             caption.Visible = HasCaption;
             caption.Sync();
+            UpdateCompactFrameLayout();
             ApplyFrameBorder();
         }
 
@@ -79,6 +99,7 @@ namespace AliceSoftCharacterCompletionTracker
             {
                 caption.Visible = HasCaption;
                 caption.Sync();
+                UpdateCompactFrameLayout();
                 ApplyFrameBorder();
             }
         }
@@ -87,12 +108,54 @@ namespace AliceSoftCharacterCompletionTracker
         {
             base.OnResize(e);
             caption?.Sync();
+            UpdateCompactFrameLayout();
+            if (UseCompactFrame && Padding != Padding.Empty)
+            {
+                Invalidate(new Rectangle(ClientSize.Width - 1, 0, 1, ClientSize.Height));
+                Invalidate(new Rectangle(0, ClientSize.Height - 1, ClientSize.Width, 1));
+            }
         }
 
         protected override void OnTextChanged(EventArgs e)
         {
             base.OnTextChanged(e);
             caption?.Invalidate();
+        }
+
+        protected virtual bool UseCompactFrame => false;
+        private bool DrawCompactFrame => UseCompactFrame && HasCaption && !IsZoomed(Handle) && !IsIconic(Handle);
+
+        private void UpdateCompactFrameLayout()
+        {
+            if (!UseCompactFrame || !IsHandleCreated) return;
+            var padding = DrawCompactFrame ? new Padding(0, 1, 0, 0) : Padding.Empty;
+            if (Padding != padding) Padding = padding;
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs e)
+        {
+            if (!UseCompactFrame || Padding == Padding.Empty || ClientSize.Width < 2 || ClientSize.Height < 2)
+            {
+                base.OnPaintBackground(e);
+                return;
+            }
+
+            // The one-pixel frame belongs to the background pass. Keep the form's
+            // background fill away from it during focus changes and partial paints.
+            var interior = new Rectangle(0, 1, ClientSize.Width, ClientSize.Height - 1);
+            if (e.ClipRectangle.IntersectsWith(interior))
+            {
+                var graphicsState = e.Graphics.Save();
+                try
+                {
+                    e.Graphics.IntersectClip(interior);
+                    base.OnPaintBackground(e);
+                }
+                finally { e.Graphics.Restore(graphicsState); }
+            }
+
+            using (var pen = new Pen(caption.BackColor))
+                e.Graphics.DrawLine(pen, 0, 0, ClientSize.Width - 1, 0);
         }
 
         protected virtual bool BufferWindowFrame => false;
@@ -119,12 +182,26 @@ namespace AliceSoftCharacterCompletionTracker
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
 
+        [DllImport("user32.dll")]
+        private static extern uint GetDpiForWindow(IntPtr window);
+        [DllImport("user32.dll")]
+        private static extern int GetSystemMetricsForDpi(int index, uint dpi);
         private const int DwmCloak = 13, DwmBorderColor = 34;
         private IntPtr restoringFrame;
 
         private void ApplyFrameBorder()
         {
-            if (!HasCaption || !IsHandleCreated) return;
+            if (!IsHandleCreated) return;
+            if (UseCompactFrame)
+            {
+                const int ncRenderingPolicy = 2, useWindowStyle = 0;
+                int policy = useWindowStyle;
+                DwmSetWindowAttribute(Handle, ncRenderingPolicy, ref policy, sizeof(int));
+                ApplyCompactCompositorBorder();
+                Invalidate();
+                return;
+            }
+            if (!HasCaption) return;
             bool highContrast = SystemInformation.HighContrast;
             int color = highContrast ? -1 : ColorTranslator.ToWin32(FrameBorderColor);
             compositorPaintsBorder = DwmSetWindowAttribute(Handle, DwmBorderColor, ref color, sizeof(int)) == 0;
@@ -133,6 +210,13 @@ namespace AliceSoftCharacterCompletionTracker
                 const uint invalidate = 0x0001, updateNow = 0x0100, frame = 0x0400;
                 RedrawWindow(Handle, IntPtr.Zero, IntPtr.Zero, invalidate | updateNow | frame);
             }
+        }
+
+        private void ApplyCompactCompositorBorder()
+        {
+            if (!HasCaption || !IsHandleCreated) return;
+            int color = SystemInformation.HighContrast ? -1 : ColorTranslator.ToWin32(CompactFrameBorderColor);
+            DwmSetWindowAttribute(Handle, DwmBorderColor, ref color, sizeof(int));
         }
 
         private void BeginRestoreFrame()
@@ -225,27 +309,48 @@ namespace AliceSoftCharacterCompletionTracker
                 return;
             }
 
-            // During restore Windows has already changed the native state, but
-            // WinForms still reports Minimized until WM_SIZE arrives.
-            if (message.Msg == NcCalcSize && HasCaption && message.LParam != IntPtr.Zero &&
-                !IsIconic(message.HWnd) && !IsZoomed(message.HWnd))
+            if (UseCompactFrame && HasCaption && !IsIconic(message.HWnd))
             {
-                const int topOffset = sizeof(int);
-                int windowTop = Marshal.ReadInt32(message.LParam, topOffset);
-                base.WndProc(ref message);
-                int clientTop = Marshal.ReadInt32(message.LParam, topOffset);
-                // Leave the outer border, but paint the rest of the top frame as client area.
-                Marshal.WriteInt32(message.LParam, topOffset, Math.Min(clientTop, windowTop + 1));
-                message.Result = IntPtr.Zero;
-                return;
+                if (message.Msg == NcCalcSize && message.WParam != IntPtr.Zero && !IsZoomed(message.HWnd))
+                {
+                    // Keep the native resize band outside the client on three
+                    // sides. The compact caption starts at the top of the client.
+                    const int sizeFrame = 32, paddedBorder = 92;
+                    uint dpi = GetDpiForWindow(message.HWnd);
+                    int edge = GetSystemMetricsForDpi(sizeFrame, dpi) + GetSystemMetricsForDpi(paddedBorder, dpi);
+                    Marshal.WriteInt32(message.LParam, 0, Marshal.ReadInt32(message.LParam, 0) + edge);
+                    Marshal.WriteInt32(message.LParam, 8, Marshal.ReadInt32(message.LParam, 8) - edge);
+                    Marshal.WriteInt32(message.LParam, 12, Marshal.ReadInt32(message.LParam, 12) - edge);
+                    message.Result = IntPtr.Zero;
+                    return;
+                }
+                if (message.Msg == NcPaint)
+                {
+                    message.Result = IntPtr.Zero;
+                    return;
+                }
             }
 
             if ((message.Msg == NcActivate || message.Msg == NcPaint) &&
-                HasCaption && !IsIconic(message.HWnd) && !IsZoomed(message.HWnd))
+                HasCaption && !IsIconic(message.HWnd) && (UseCompactFrame || !IsZoomed(message.HWnd)))
             {
                 if (message.Msg == NcActivate)
                 {
                     // Update native activation without repainting over the client caption.
+                    bool active = message.WParam != IntPtr.Zero;
+                    if (UseCompactFrame && compactFrameActive != active)
+                    {
+                        compactFrameActive = active;
+                        ApplyCompactCompositorBorder();
+                        if (Padding != Padding.Empty)
+                        {
+                            int width = ClientSize.Width, height = ClientSize.Height;
+                            Invalidate(new Rectangle(0, 0, width, 1));
+                            Invalidate(new Rectangle(0, height - 1, width, 1));
+                            Invalidate(new Rectangle(0, 0, 1, height));
+                            Invalidate(new Rectangle(width - 1, 0, 1, height));
+                        }
+                    }
                     message.LParam = new IntPtr(-1);
                 }
                 else if (message.Msg == NcPaint && IsHandleCreated)
@@ -275,9 +380,12 @@ namespace AliceSoftCharacterCompletionTracker
                     else
                         message.Result = (IntPtr)HitCaption;
                 }
+                else if (DrawCompactFrame && ClientRectangle.Contains(point))
+                {
+                    message.Result = (IntPtr)HitClient;
+                }
             }
         }
-
         private void PaintNativeFrame(ref Message message)
         {
             const int intersect = 1, subtract = 4;

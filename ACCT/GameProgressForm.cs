@@ -17,6 +17,7 @@ namespace AliceSoftCharacterCompletionTracker
         private bool resizingInteractively;
         private Form1.TitleBarSystemMenu titleBarMenu;
 
+        protected override bool UseCompactFrame => true;
         protected override bool BufferWindowFrame => TopLevel && !anchorEmbedded;
         protected override IDisposable CaptureZoomFrame() =>
             Form1.GalleryTransitionFrame.ShowOver(this, independent: true);
@@ -730,6 +731,9 @@ namespace AliceSoftCharacterCompletionTracker
             internal bool OptionalNumber { get; set; }
             internal ObjectiveCounterLink[] CounterLinks { get; set; } = Array.Empty<ObjectiveCounterLink>();
             public FloorRecruitment[] FloorRecruitments { get; set; } = Array.Empty<FloorRecruitment>();
+            public ProfileRecruitmentLink ThisRunProfileLink { get; set; }
+            public string[] CheckboxGroupMembers { get; set; } = Array.Empty<string>();
+            public bool IsCheckboxGroup => CheckboxGroupMembers.Length > 0;
             public bool IsCondition { get; set; }
             public bool TrackCurrentPlaythrough { get; set; }
             internal bool ExcludeFromHeaderCounts { get; set; }
@@ -765,6 +769,8 @@ namespace AliceSoftCharacterCompletionTracker
         {
             public List<string> Completed { get; set; } = new List<string>();
             public List<string> CompletedThisPlaythrough { get; set; } = new List<string>();
+            public List<string> CheckboxGroupsEver { get; set; }
+            public List<string> CheckboxGroupsThisPlaythrough { get; set; }
             public List<string> IndependentEver { get; set; }
             public List<string> IndependentCurrent { get; set; }
             public Dictionary<string, int> Floors { get; set; }
@@ -783,6 +789,9 @@ namespace AliceSoftCharacterCompletionTracker
         private readonly Func<string, string> translate;
         private readonly HashSet<string> completed;
         private readonly HashSet<string> completedThisPlaythrough;
+        private readonly HashSet<string> checkboxGroupsEver;
+        private readonly HashSet<string> checkboxGroupsThisPlaythrough;
+        private readonly ILookup<string, Entry> checkboxGroupsByMember;
         private HashSet<string> independentEver;
         private HashSet<string> independentCurrent;
         private bool LinkedCheckboxUpdatesPaused => independentEver != null;
@@ -846,13 +855,57 @@ namespace AliceSoftCharacterCompletionTracker
 
         private bool IsCurrent(Entry entry) => !entry.IsNumber && entry.TrackCurrentPlaythrough &&
             (LinkedCheckboxUpdatesPaused ? independentCurrent.Contains(entry.Id) :
-                string.IsNullOrEmpty(entry.CounterId)
-                    ? completedThisPlaythrough.Contains(entry.Id) || IsEarnedAtMilestone(entry) || IsEarnedAtFloor(entry)
-                    : CountFor(entry.CounterId) >= entry.Threshold);
+                entry.IsCheckboxGroup ? entry.CheckboxGroupMembers.All(id => IsCurrent(byId[id])) :
+                IsCurrentWithoutGroup(entry) || checkboxGroupsByMember[entry.Id].Any(group => checkboxGroupsThisPlaythrough.Contains(group.Id)));
+
+        private bool IsCurrentWithoutGroup(Entry entry) => !entry.IsNumber && entry.TrackCurrentPlaythrough &&
+            (string.IsNullOrEmpty(entry.CounterId)
+                ? completedThisPlaythrough.Contains(entry.Id) || IsEarnedAtMilestone(entry) || IsEarnedAtFloor(entry)
+                : CountFor(entry.CounterId) >= entry.Threshold);
 
         private bool IsEver(Entry entry) => !entry.IsNumber && entry.TrackEver &&
             (LinkedCheckboxUpdatesPaused ? independentEver.Contains(entry.Id) :
-                completed.Contains(entry.Id) || IsUnlockedByEverRecord(entry));
+                entry.IsCheckboxGroup ? entry.CheckboxGroupMembers.All(id => IsEver(byId[id])) :
+                completed.Contains(entry.Id) || IsUnlockedByEverRecord(entry) ||
+                checkboxGroupsByMember[entry.Id].Any(group => checkboxGroupsEver.Contains(group.Id) ||
+                    checkboxGroupsThisPlaythrough.Contains(group.Id)));
+
+        private void SetCheckboxGroup(Entry entry, bool currentColumn, bool value)
+        {
+            var marks = currentColumn ? checkboxGroupsThisPlaythrough : checkboxGroupsEver;
+            bool changed = value ? marks.Add(entry.Id) : marks.Remove(entry.Id);
+            bool removedRun = !value && !currentColumn && checkboxGroupsThisPlaythrough.Remove(entry.Id);
+            if ((!changed && !removedRun) || SaveProgress()) return;
+            if (changed)
+            {
+                if (value) marks.Remove(entry.Id);
+                else marks.Add(entry.Id);
+            }
+            if (removedRun) checkboxGroupsThisPlaythrough.Add(entry.Id);
+        }
+
+        private bool ClearCheckboxGroupMember(Entry entry, bool currentColumn)
+        {
+            var groups = checkboxGroupsByMember[entry.Id];
+            if (!groups.Any()) return false;
+            var run = groups.Select(group => group.Id).Where(checkboxGroupsThisPlaythrough.Contains).ToArray();
+            var ever = currentColumn ? Array.Empty<string>() :
+                groups.Select(group => group.Id).Where(checkboxGroupsEver.Contains).ToArray();
+            if (run.Length == 0 && ever.Length == 0) return false;
+
+            checkboxGroupsThisPlaythrough.ExceptWith(run);
+            checkboxGroupsEver.ExceptWith(ever);
+            bool removedCurrent = completedThisPlaythrough.Remove(entry.Id);
+            bool removedEver = !currentColumn && completed.Remove(entry.Id);
+            if (!SaveProgress())
+            {
+                checkboxGroupsThisPlaythrough.UnionWith(run);
+                checkboxGroupsEver.UnionWith(ever);
+                if (removedCurrent) completedThisPlaythrough.Add(entry.Id);
+                if (removedEver) completed.Add(entry.Id);
+            }
+            return true;
+        }
 
         internal bool SetLinkedCheckboxUpdatesPaused(bool paused)
         {
@@ -892,7 +945,7 @@ namespace AliceSoftCharacterCompletionTracker
             bool oldCurrent = completedThisPlaythrough.Contains(id);
             // Keep direct checklist progress when links resume; counter and reward
             // rows keep their own sources of truth.
-            if (IsIndependentSimpleObjective(entry) && entry.RequiresChoiceId == null)
+            if (!entry.IsCheckboxGroup && IsIndependentSimpleObjective(entry) && entry.RequiresChoiceId == null)
             {
                 SetMark(completed, entry.TrackEver && (currentColumn ? oldEver || value : value));
                 SetMark(completedThisPlaythrough, entry.TrackCurrentPlaythrough && value && (currentColumn || oldCurrent));
@@ -1022,12 +1075,30 @@ namespace AliceSoftCharacterCompletionTracker
 
         internal bool RecordProfileReward(ProfileRewardState link, bool completedStep = true)
         {
+            if (LinkedCheckboxUpdatesPaused) return true;
+            if (link.ObjectiveId != null)
+                return byId.TryGetValue(link.ObjectiveId, out var objective) &&
+                    objective.ThisRunProfileLink != null && SetThisRunCompletion(objective, completedStep);
             if (!byId.TryGetValue(link.DungeonId, out var dungeon)) return false;
             if (link.OptionId != null)
                 return completedStep ? SetFloorChoice(dungeon, link.OptionId, advanceFloor: true) :
                     !completedThisPlaythrough.Contains(link.OptionId) || SetFloorChoice(dungeon, null);
             int floor = FloorFor(dungeon);
             return SetFloor(dungeon, completedStep ? Math.Max(floor, link.Floor) : Math.Min(floor, link.Floor - 1));
+        }
+
+        private bool SetThisRunCompletion(Entry entry, bool value)
+        {
+            bool wasCurrent = completedThisPlaythrough.Contains(entry.Id);
+            bool addedEver = value && entry.TrackEver && completed.Add(entry.Id);
+            if (wasCurrent == value && !addedEver) return true;
+            if (value) completedThisPlaythrough.Add(entry.Id);
+            else completedThisPlaythrough.Remove(entry.Id);
+            if (SaveProgress()) return true;
+            if (wasCurrent) completedThisPlaythrough.Add(entry.Id);
+            else completedThisPlaythrough.Remove(entry.Id);
+            if (addedEver) completed.Remove(entry.Id);
+            return false;
         }
 
         private void CompleteChoiceAction(Entry entry)
@@ -1168,7 +1239,7 @@ namespace AliceSoftCharacterCompletionTracker
         private void SetLifetimeRecord(Entry entry, bool value)
         {
             if (IsUnlockedByEverRecord(entry)) return;
-            if (HasMirroredCompletion(entry) || (IsIndependentSimpleObjective(entry) && entry.UnlocksEverObjectiveId == null))
+            if (HasMirroredCompletion(entry) || (IsIndependentSimpleObjective(entry) && entry.UnlocksEverObjectiveId == null && entry.ThisRunProfileLink == null))
             {
                 SetMirroredCompletion(entry, currentColumn: false, value: value);
                 return;
@@ -1209,7 +1280,7 @@ namespace AliceSoftCharacterCompletionTracker
 
         private bool CanEditLifetimeRecord(Entry entry) =>
             LinkedCheckboxUpdatesPaused || !IsUnlockedByEverRecord(entry) &&
-            (IsIndependentSimpleObjective(entry) || HasMirroredCompletion(entry) ||
+            ((IsIndependentSimpleObjective(entry) && entry.ThisRunProfileLink == null) || HasMirroredCompletion(entry) ||
                 HistoricalMilestone(entry) != null || HistoricalRewardDungeon(entry) != null ||
                 !lifetimeRecords[LifetimeRecordId(entry)].Any(IsCurrent));
 
@@ -1538,6 +1609,22 @@ namespace AliceSoftCharacterCompletionTracker
                 : null);
             completed = new HashSet<string>(state?.Completed ?? new List<string>(), StringComparer.Ordinal);
             completedThisPlaythrough = new HashSet<string>(state?.CompletedThisPlaythrough ?? new List<string>(), StringComparer.Ordinal);
+            var checkboxGroups = entries.Where(entry => entry.IsCheckboxGroup).ToList();
+            var savedEverGroups = new HashSet<string>(state?.CheckboxGroupsEver ?? new List<string>(), StringComparer.Ordinal);
+            var savedRunGroups = new HashSet<string>(state?.CheckboxGroupsThisPlaythrough ?? new List<string>(), StringComparer.Ordinal);
+            checkboxGroupsEver = new HashSet<string>(StringComparer.Ordinal);
+            checkboxGroupsThisPlaythrough = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var group in checkboxGroups)
+            {
+                // A previously standalone summary may already have a saved mark.
+                bool recordedEver = completed.Remove(group.Id);
+                bool recordedRun = completedThisPlaythrough.Remove(group.Id);
+                if (group.TrackEver && (recordedEver || savedEverGroups.Contains(group.Id))) checkboxGroupsEver.Add(group.Id);
+                if (group.TrackCurrentPlaythrough && (recordedRun || savedRunGroups.Contains(group.Id)))
+                    checkboxGroupsThisPlaythrough.Add(group.Id);
+            }
+            checkboxGroupsByMember = checkboxGroups.SelectMany(group => group.CheckboxGroupMembers
+                .Select(id => (Member: id, Group: group))).ToLookup(link => link.Member, link => link.Group, StringComparer.Ordinal);
             completed.UnionWith(completedThisPlaythrough);
             completed.ExceptWith(entries.Where(entry => !entry.TrackEver).Select(entry => entry.Id));
             // Bring forward Ever from builds that still tracked run marks for these rows.
@@ -1604,7 +1691,7 @@ namespace AliceSoftCharacterCompletionTracker
                 counters[milestone.CounterId] = Math.Max(CountFor(milestone.CounterId), milestone.Threshold);
             }
             foreach (var entry in entries)
-                if (entry.TrackEver && (IsCurrent(entry) || IsEarnedAtFloor(entry))) completed.Add(entry.Id);
+                if (entry.TrackEver && (IsCurrentWithoutGroup(entry) || IsEarnedAtFloor(entry))) completed.Add(entry.Id);
             NormalizeLinkedCheckboxRecords();
             if (pauseLinkedCheckboxUpdates)
             {
@@ -1628,7 +1715,7 @@ namespace AliceSoftCharacterCompletionTracker
             FormBorderStyle = FormBorderStyle.Sizable;
             MinimizeBox = true;
             MaximizeBox = true;
-            ShowInTaskbar = false;
+            ShowInTaskbar = savePath != null;
             MinimumSize = new Size(SizeFromClientSize(new Size(MinimumProgressWidth, 0)).Width, MinimumProgressHeight);
             Size = new Size(440, 720);
             BuildProgressTabs(definition.Tabs);
@@ -1636,6 +1723,10 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void NormalizeLinkedCheckboxRecords()
         {
+            foreach (var entry in entries.Where(entry => entry.ThisRunProfileLink != null && entry.TrackEver &&
+                completedThisPlaythrough.Contains(entry.Id)))
+                completed.Add(entry.Id);
+
             foreach (var group in everUnlockers)
                 if (group.Any(entry => completed.Contains(entry.Id)))
                     completed.Remove(group.Key);
@@ -1711,6 +1802,7 @@ namespace AliceSoftCharacterCompletionTracker
             if (embedded) TopMost = false;
             anchorEmbedded = embedded;
             TopLevel = !embedded;
+            ShowInTaskbar = !embedded && savePath != null;
             FormBorderStyle = embedded ? FormBorderStyle.None : FormBorderStyle.Sizable;
             Dock = embedded ? DockStyle.Fill : DockStyle.None;
             MinimumSize = embedded ? Size.Empty :
@@ -1803,6 +1895,7 @@ namespace AliceSoftCharacterCompletionTracker
                     CheckboxBesideTitle = section.CheckboxBesideTitle(objective),
                     MaxFloor = objective.ProgressMaximum, RewardFloors = objective.ProgressTicks,
                     FloorRecruitments = objective.FloorRecruitments,
+                    ThisRunProfileLink = objective.ThisRunProfileLink,
                     FloorChoice = objective.ExclusiveReward == null ? null : new FloorChoice
                     {
                         Floor = objective.ExclusiveReward.Floor,
@@ -1830,7 +1923,8 @@ namespace AliceSoftCharacterCompletionTracker
                         objective.ManualSources.Length > 0,
                     ManualSources = objective.ManualSources,
                     TrackEver = objective.TrackEver, TrackCurrentPlaythrough = objective.TrackCurrentPlaythrough,
-                    ExcludeFromHeaderCounts = objective.ExcludeFromHeaderCounts
+                    CheckboxGroupMembers = objective.CheckboxGroupMembers ?? Array.Empty<string>(),
+                    ExcludeFromHeaderCounts = objective.ExcludeFromHeaderCounts || GameProgressLayout.HasCheckboxGroup(objective)
                 }));
             }
             ValidateEntries(rows, path);
@@ -1844,6 +1938,55 @@ namespace AliceSoftCharacterCompletionTracker
                 dungeon.RewardFloors = rewardFloors.Distinct().OrderBy(floor => floor).ToArray();
             }
             return (definition.Tabs, rows);
+        }
+
+        private sealed class AnchoredResetTip : Form
+        {
+            private readonly Label caption = new Label
+            {
+                Dock = DockStyle.Fill, UseMnemonic = false, Padding = new Padding(6, 4, 6, 4)
+            };
+
+            public AnchoredResetTip()
+            {
+                FormBorderStyle = FormBorderStyle.None;
+                ShowInTaskbar = false;
+                StartPosition = FormStartPosition.Manual;
+                Font = SystemFonts.StatusFont;
+                Padding = new Padding(1);
+                Controls.Add(caption);
+            }
+
+            protected override bool ShowWithoutActivation => true;
+
+            protected override CreateParams CreateParams
+            {
+                get
+                {
+                    const int toolWindow = 0x80, noActivate = 0x08000000;
+                    var parameters = base.CreateParams;
+                    parameters.ExStyle |= toolWindow | noActivate;
+                    return parameters;
+                }
+            }
+
+            public void ShowAbove(Control anchor, string text, bool dark)
+            {
+                caption.Text = text;
+                caption.BackColor = dark ? Color.FromArgb(34, 39, 46) : SystemColors.Info;
+                caption.ForeColor = dark ? Color.FromArgb(229, 235, 243) : SystemColors.InfoText;
+                BackColor = dark ? Color.FromArgb(74, 84, 98) : SystemColors.InfoText;
+                var area = Screen.FromControl(anchor).WorkingArea;
+                var inset = caption.Padding.Size + Padding.Size;
+                int width = Math.Max(1, Math.Min(area.Width - inset.Width, LogicalToDeviceUnits(340)));
+                var size = TextRenderer.MeasureText(text, Font, new Size(width, int.MaxValue),
+                    TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+                ClientSize = new Size(Math.Min(size.Width, width) + inset.Width, size.Height + inset.Height);
+                var button = anchor.RectangleToScreen(anchor.ClientRectangle);
+                Location = new Point(Math.Max(area.Left, Math.Min(button.Left, area.Right - Width)),
+                    Math.Max(area.Top, button.Top - Height - 4));
+                if (!Visible) Show(anchor.TopLevelControl);
+            }
         }
 
         private void BuildProgressTabs(List<GameProgressTab> layout)
@@ -1864,7 +2007,54 @@ namespace AliceSoftCharacterCompletionTracker
             ButtonBase rightAction;
             ButtonBase embeddedClose = null;
             ApplyPalette(() => StyleProgressButton(reset, palette));
-            Localize(() => reset.Text = T("Reset current playthrough"));
+            const int resetTipDuration = 12000;
+            var resetTip = new ThemeToolTip { ShowAlways = true, AutoPopDelay = resetTipDuration };
+            var dismissResetTip = new Timer { Interval = resetTipDuration };
+            AnchoredResetTip anchoredResetTip = null;
+            void HideAnchoredResetTip()
+            {
+                dismissResetTip.Stop();
+                anchoredResetTip?.Hide();
+            }
+            dismissResetTip.Tick += (sender, args) => HideAnchoredResetTip();
+            ApplyPalette(() =>
+            {
+                resetTip.SetDarkPalette(palette.Dark);
+                HideAnchoredResetTip();
+            });
+            void RefreshResetTip()
+            {
+                HideAnchoredResetTip();
+                resetTip.SetWrappedToolTip(reset, anchorEmbedded ? null : reset.AccessibleDescription);
+            }
+            AnchorEmbeddingChanged += RefreshResetTip;
+            reset.Disposed += (sender, args) =>
+            {
+                AnchorEmbeddingChanged -= RefreshResetTip;
+                dismissResetTip.Dispose();
+                anchoredResetTip?.Dispose();
+                resetTip.Dispose();
+            };
+            Localize(() =>
+            {
+                reset.Text = T("Reset current playthrough");
+                reset.AccessibleDescription = T("Linked Character Clear and CG checkmarks in character profiles stay checked.");
+                RefreshResetTip();
+            });
+            // The game can keep foreground focus. Show the tooltip from the button's own hover event.
+            reset.MouseHover += (sender, args) =>
+            {
+                if (!anchorEmbedded) return;
+                if (anchoredResetTip == null) anchoredResetTip = new AnchoredResetTip();
+                anchoredResetTip.ShowAbove(reset, reset.AccessibleDescription, palette.Dark);
+                dismissResetTip.Start();
+            };
+            reset.MouseLeave += (sender, args) => HideAnchoredResetTip();
+            reset.MouseDown += (sender, args) => HideAnchoredResetTip();
+            reset.VisibleChanged += (sender, args) =>
+            {
+                if (!reset.Visible) HideAnchoredResetTip();
+            };
             reset.Click += (sender, args) => ResetCurrentPlaythrough();
             footer.Controls.Add(reset);
             if (savePath != null)
@@ -2610,7 +2800,8 @@ namespace AliceSoftCharacterCompletionTracker
         private void ResetCurrentPlaythrough()
         {
             if (counters.Values.All(value => value == 0) && floors.Values.All(value => value == 0) &&
-                completedThisPlaythrough.Count == 0 && (independentCurrent?.Count ?? 0) == 0 && setupSelections.Count == 0) return;
+                completedThisPlaythrough.Count == 0 && checkboxGroupsThisPlaythrough.Count == 0 &&
+                (independentCurrent?.Count ?? 0) == 0 && setupSelections.Count == 0) return;
             if (ShowProgressDialog(T("Reset current playthrough"),
                 T("Reset setup choices, counters, dungeon floors and completion marks for this playthrough? Lifetime records will be kept."),
                 T("Reset")) != DialogResult.OK) return;
@@ -2737,10 +2928,13 @@ namespace AliceSoftCharacterCompletionTracker
 
         private void ClearPlaythrough()
         {
+            if (PreserveProfileChecksBeforeReset?.Invoke(RecruitmentFor(entries, completedThisPlaythrough, FloorFor)) == false) return;
+
             var previousFloors = floors.ToArray();
             floors.Clear();
             var previousCounts = counters.ToArray();
             var previousCompletion = completedThisPlaythrough.ToArray();
+            var previousRunGroups = checkboxGroupsThisPlaythrough.ToArray();
             var previousIndependentCurrent = independentCurrent?.ToArray();
             var previousSources = manualAcquisitionSources.ToArray();
             var previousSetup = setupSelections.ToArray();
@@ -2750,6 +2944,7 @@ namespace AliceSoftCharacterCompletionTracker
             setupSelections.Clear();
             counters.Clear();
             completedThisPlaythrough.Clear();
+            checkboxGroupsThisPlaythrough.Clear();
             independentCurrent?.Clear();
             manualAcquisitionSources.Clear();
             if (!SaveProgress(resetRecruitment: true))
@@ -2757,6 +2952,7 @@ namespace AliceSoftCharacterCompletionTracker
                 foreach (var pair in previousFloors) floors[pair.Key] = pair.Value;
                 foreach (var pair in previousCounts) counters[pair.Key] = pair.Value;
                 completedThisPlaythrough.UnionWith(previousCompletion);
+                checkboxGroupsThisPlaythrough.UnionWith(previousRunGroups);
                 independentCurrent?.UnionWith(previousIndependentCurrent);
                 foreach (var pair in previousSources) manualAcquisitionSources[pair.Key] = pair.Value;
                 foreach (var pair in previousSetup) setupSelections[pair.Key] = pair.Value;
@@ -2887,17 +3083,16 @@ namespace AliceSoftCharacterCompletionTracker
 
         internal sealed class ProfileRewardState
         {
+            public string ObjectiveId { get; set; }
             public string DungeonId { get; set; }
             public string OptionId { get; set; }
             public int Floor { get; set; }
-            public string CgDescription { get; set; }
-            public string ClearDescription { get; set; }
-            public string CaptureStep { get; set; }
-            public bool ConfirmRecruitmentLoss { get; set; }
+            public ProfileRecruitmentLink Target { get; set; }
             public bool? Current { get; set; }
         }
 
         internal Action<Dictionary<string, List<ProfileRewardState>>, bool> RecruitmentChanged { get; set; }
+        internal Func<Dictionary<string, List<ProfileRewardState>>, bool> PreserveProfileChecksBeforeReset { get; set; }
 
         internal static Dictionary<string, List<ProfileRewardState>> ReadRecruitment(string definitionPath, string progressPath)
         {
@@ -2918,15 +3113,19 @@ namespace AliceSoftCharacterCompletionTracker
                     result.Add(character, links = new List<ProfileRewardState>());
                 links.Add(state);
             }
+            foreach (var objective in definitions.Where(entry => entry.ThisRunProfileLink != null))
+            {
+                var link = objective.ThisRunProfileLink;
+                AddLink(link.Character, new ProfileRewardState
+                {
+                    ObjectiveId = objective.Id, Target = link, Current = current.Contains(objective.Id)
+                });
+            }
             foreach (var dungeon in definitions)
                 foreach (var link in dungeon.FloorRecruitments)
                     AddLink(link.Character, new ProfileRewardState
                     {
-                        DungeonId = dungeon.Id, Floor = link.Floor,
-                        CaptureStep = link.CaptureStep,
-                        CgDescription = link.ProfileCg,
-                        ClearDescription = link.ProfileClear,
-                        ConfirmRecruitmentLoss = link.ConfirmRecruitmentLoss,
+                        DungeonId = dungeon.Id, Floor = link.Floor, Target = link,
                         Current = floorFor(dungeon) >= link.Floor
                     });
             foreach (var dungeon in definitions.Where(entry => entry.FloorChoice != null))
@@ -2937,11 +3136,7 @@ namespace AliceSoftCharacterCompletionTracker
                 foreach (var link in option.Links)
                     AddLink(link.Character, new ProfileRewardState
                     {
-                        DungeonId = dungeon.Id, OptionId = option.Id, Floor = dungeon.FloorChoice.Floor,
-                        CaptureStep = link.CaptureStep,
-                        CgDescription = link.ProfileCg,
-                        ClearDescription = link.ProfileClear,
-                        ConfirmRecruitmentLoss = link.ConfirmRecruitmentLoss,
+                        DungeonId = dungeon.Id, OptionId = option.Id, Floor = dungeon.FloorChoice.Floor, Target = link,
                         Current = selected ? (bool?)current.Contains(option.Id) : null
                     });
             }
@@ -2984,6 +3179,8 @@ namespace AliceSoftCharacterCompletionTracker
         {
             Completed = completed.OrderBy(id => id, StringComparer.Ordinal).ToList(),
             CompletedThisPlaythrough = completedThisPlaythrough.OrderBy(id => id, StringComparer.Ordinal).ToList(),
+            CheckboxGroupsEver = checkboxGroupsEver.OrderBy(id => id, StringComparer.Ordinal).ToList(),
+            CheckboxGroupsThisPlaythrough = checkboxGroupsThisPlaythrough.OrderBy(id => id, StringComparer.Ordinal).ToList(),
             IndependentEver = independentEver?.OrderBy(id => id, StringComparer.Ordinal).ToList(),
             IndependentCurrent = independentCurrent?.OrderBy(id => id, StringComparer.Ordinal).ToList(),
             ZooAnimalsSent = CountFor("zoo"),
