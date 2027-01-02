@@ -56,7 +56,10 @@ For a new playthrough, choose **Options → Reset recruitment…** to clear recr
 
 ## Roadmap
 
-- **2.0 — Full coverage for all four games.** Complete campaign objective tracking for DaiAkuji, DaiBanchou, DaiTeikoku, and Sengoku Rance.
-- **After 2.0 — Walkthroughs.** Add step-by-step guides to complement the campaign tracker.
+- **Current release (1.5.x) — DaiAkuji Game Progress.** Track campaign objectives alongside character progress.
+- **Guide foundation.** Build and test the guide system using complex pages from all four games.
+- **First complete game — DaiAkuji.** Complete its guides alongside the existing Game Progress.
+- **Game-by-game expansion.** Add guides and Game Progress for each remaining game, one at a time.
+- **2.0 — Full coverage for all four games.** Guides and campaign tracking for DaiAkuji, DaiBanchou, DaiTeikoku, and Sengoku Rance.
 
-![ACCT roadmap through post-2.0 walkthroughs](docs/ACCT-2.0-Roadmap.png)
+![ACCT 2.0 roadmap: guide foundation, DaiAkuji, and game-by-game expansion](docs/ACCT-2.0-Roadmap.png)
